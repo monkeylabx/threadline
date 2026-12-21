@@ -1,0 +1,119 @@
+syntax = "proto3";
+
+// Slice A dedicated-dev authored-field representation and profile-binding types.
+//
+// NOT PRODUCTION. These types never replace EncryptedField and never carry
+// cryptographic meaning, authorization authority, or Capability Grants.
+package threadline.type.v1;
+
+import "google/protobuf/timestamp.proto";
+import "threadline/type/v1/common.proto";
+
+// DevAuthoredFieldKind binds a DevAuthoredField wrapper to its exact containing
+// Task or Approval slot. Zero and unknown values are invalid.
+enum DevAuthoredFieldKind {
+  DEV_AUTHORED_FIELD_KIND_UNSPECIFIED = 0;
+  DEV_AUTHORED_FIELD_KIND_TASK_TITLE = 1;
+  DEV_AUTHORED_FIELD_KIND_TASK_GOAL = 2;
+  DEV_AUTHORED_FIELD_KIND_APPROVAL_JUSTIFICATION = 3;
+  DEV_AUTHORED_FIELD_KIND_APPROVAL_DECISION_NOTE = 4;
+}
+
+// AuthoredDeploymentClass identifies whether a deployment is production or an
+// isolated dedicated-dev environment. Production with dev enabled fails closed.
+enum AuthoredDeploymentClass {
+  AUTHORED_DEPLOYMENT_CLASS_UNSPECIFIED = 0;
+  AUTHORED_DEPLOYMENT_CLASS_PRODUCTION = 1;
+  AUTHORED_DEPLOYMENT_CLASS_DEDICATED_DEV = 2;
+}
+
+// AuthoredProfileMode selects exactly one mutually exclusive authored-field
+// mode under operator-controlled deployment configuration.
+enum AuthoredProfileMode {
+  AUTHORED_PROFILE_MODE_UNSPECIFIED = 0;
+  AUTHORED_PROFILE_MODE_ENCRYPTED_ONLY = 1;
+  AUTHORED_PROFILE_MODE_DEV_AUTHORED = 2;
+}
+
+// DevAuthoredField carries plaintext C3 authored text treated opaquely by
+// Core and Gateway on dedicated-dev deployments only.
+//
+// Wire rules enforced before lossy generated decoding:
+// - All four members require explicit wire presence, including empty bytes for
+//   an allowed empty decision note.
+// - Duplicate tags (even with equal values), unknown tags, encryption metadata,
+//   duplicate ProtoJSON snake/camel aliases, and explicit JSON null are invalid.
+// - Received wrapper caps: 65,536 binary bytes; 131,072 ProtoJSON bytes.
+// - Payload UTF-8 byte caps: title 1-256, goal 1-61,440, justification 1-8,192,
+//   decision note 0-8,192 when present. Only the decision note may be omitted.
+// - Core/Gateway do not decode or normalize opaque_payload; consuming clients
+//   enforce strict UTF-8 decoding and reject invalid bytes atomically.
+message DevAuthoredField {
+  // Exact ASCII "tl-slice-a-dev-authored". Not a Crypto Profile.
+  optional string profile_id = 1;
+
+  // Format version within profile_id. v1 requires exact value 1; 0 and unknown
+  // versions fail closed with ENVELOPE_VERSION_UNSUPPORTED.
+  optional uint32 format_version = 2;
+
+  // Must match the containing sibling field slot (1-4).
+  optional DevAuthoredFieldKind kind = 3;
+
+  // Exact strict UTF-8 bytes without normalization, JSON, BOM insertion,
+  // compression, crypto framing, or trailing terminator.
+  optional bytes opaque_payload = 4;
+}
+
+// AuthoredProfileOffer declares one (profile_id, format_version) pair that a
+// caller implements. Support offers are compatibility claims, not authority.
+message AuthoredProfileOffer {
+  // 1-64 printable non-space ASCII bytes.
+  optional string profile_id = 1;
+
+  // Explicit unsigned 32-bit format version.
+  optional uint32 format_version = 2;
+}
+
+// AuthoredHumanSessionBinding pins a profile binding to one human login
+// session and generation so relogin requires renegotiation.
+message AuthoredHumanSessionBinding {
+  string session_id = 1;
+  string session_generation = 2;
+}
+
+// AuthoredRuntimeBinding pins a profile binding to one enrolled Runtime
+// identity and generation; Gateway never substitutes a Human Session.
+message AuthoredRuntimeBinding {
+  string runtime_id = 1;
+  string runtime_generation = 2;
+}
+
+// AuthoredProfileBinding is the volatile server-owned result of
+// NegotiateAuthoredProfile. It is never a bearer credential or signed Grant.
+//
+// Subsequent RPCs carry binding_handle in transport metadata header
+// `x-threadline-authored-profile-binding`, which is explicitly excluded from
+// retry command projection. Lifetime is at most 600 seconds and never exceeds
+// the authenticated session or credential lifetime; at now >= expires_at it is
+// invalid.
+message AuthoredProfileBinding {
+  // Opaque server-issued handle, 1-128 printable non-space ASCII bytes.
+  string binding_handle = 1;
+
+  string deployment_id = 2;
+  AuthoredDeploymentClass deployment_class = 3;
+  string tenant_id = 4;
+  ActorRef actor = 5;
+  string device_id = 6;
+
+  oneof principal_binding {
+    AuthoredHumanSessionBinding human_session = 7;
+    AuthoredRuntimeBinding runtime = 8;
+  }
+
+  string policy_generation = 9;
+  AuthoredProfileMode mode = 10;
+  string selected_profile_id = 11;
+  uint32 selected_format_version = 12;
+  google.protobuf.Timestamp expires_at = 13;
+}
