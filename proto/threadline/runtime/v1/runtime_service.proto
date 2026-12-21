@@ -11,6 +11,7 @@ package threadline.runtime.v1;
 import "threadline/capability/v1/capability.proto";
 import "threadline/runtime/v1/runtime.proto";
 import "threadline/task/v1/run.proto";
+import "threadline/type/v1/authored_field.proto";
 import "threadline/type/v1/common.proto";
 
 // RuntimeGatewayService is the Desktop Runtime's only server-facing API.
@@ -115,6 +116,10 @@ message RequestApprovalRequest {
   // Reason and expected effect, authored by the Agent and shown to the
   // approver. Class C3, so it is encrypted before it leaves the Device.
   threadline.type.v1.EncryptedField justification = 5;
+
+  // Dedicated-dev sibling for Slice A; mutually exclusive with `justification`.
+  // Requires the Runtime's negotiated dev profile binding.
+  threadline.type.v1.DevAuthoredField dev_justification = 6;
 }
 
 message RequestApprovalResponse {
