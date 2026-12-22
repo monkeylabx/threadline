@@ -8,11 +8,30 @@ syntax = "proto3";
 package threadline.task.v1;
 
 import "threadline/capability/v1/capability.proto";
+import "threadline/task/v1/control.proto";
 import "threadline/task/v1/run.proto";
 import "threadline/task/v1/task.proto";
+import "threadline/type/v1/authored_field.proto";
 import "threadline/type/v1/common.proto";
 
 // TaskService manages Tasks and their context.
+//
+// Supported Slice A mutating Human RPCs (`CreateTask`, `StartRun`, `CancelRun`,
+// `DecideApproval` and `RevokeApproval`) require a caller-persisted
+// `operation_id` (1-128 printable non-space ASCII bytes) bound in namespace
+// `threadline.task-command-ns/human/1\0 || STR(tenant_id) || U32BE(actor_type)
+// || STR(actor_id) || STR(authenticated_device_id) || STR(full_rpc) ||
+// STR(operation_id)` over the `threadline.task-command/1` canonical request
+// projection. Unsupported Slice A mutation RPCs (`UpdateTask`,
+// `AddParticipants`, `UpdateContextManifest` and `TransferRun`) return
+// UNIMPLEMENTED after authentication. Session tokens, login generations,
+// transport correlation IDs and `x-threadline-authored-profile-binding` handles
+// are excluded from durable command identity so same-Device relogin recovers
+// receipts safely.
+//
+// Full authored Task and Approval views require current source-history
+// entitlement plus a negotiated authored-field profile binding; Core never
+// returns omitted required authored fields or synthesized empty text.
 service TaskService {
   // Creates a Task, optionally from selected messages.
   //
@@ -46,6 +65,10 @@ message CreateTaskRequest {
 
   TaskPriority priority = 5;
 
+  // Omitted (empty) delegates participant set derivation to Core; a nonempty
+  // list (1-16 unique Actors, no caller `added_at` timestamps) must match
+  // Core's derived `(actor, role)` set. Canonical retry projection preserves
+  // whether the caller omitted or explicitly supplied the set.
   repeated TaskParticipant participants = 6;
 
   // Message this Task came from, when created by converting a conversation.
@@ -61,6 +84,15 @@ message CreateTaskRequest {
   // Desktop Runtime to dispatch to. When it is offline the Run queues; it never
   // drifts to another device or to the server.
   string target_runtime_id = 11;
+
+  // Dedicated-dev siblings for Slice A; mutually exclusive with `title` and
+  // `goal`. Both must match the negotiated dev profile binding.
+  threadline.type.v1.DevAuthoredField dev_title = 12;
+  threadline.type.v1.DevAuthoredField dev_goal = 13;
+
+  // Stable client-persisted command identity (1-128 printable non-space ASCII).
+  // Old clients omitting this field fail closed with INVALID_ARGUMENT.
+  string operation_id = 14;
 }
 
 message CreateTaskResponse {
@@ -152,8 +184,16 @@ service RunService {
   // from `after_sequence` deduplicates at-least-once redelivery.
   rpc StreamRunEvents(StreamRunEventsRequest) returns (stream StreamRunEventsResponse);
 
-  // Requests cancellation. The Run reaches CANCELLED when its Execution Owner
-  // acknowledges; work already committed is not rolled back.
+  // Requests durable cancellation intent.
+  //
+  // RPC success does not by itself mean the Run is CANCELLED: for admitted or
+  // uncertain Runs, Core records a pending `RunCancellationIntent` with
+  // `confirmed_cancelled = false` until verified current owner/supervisor
+  // cleanup commits. Core transitions a QUEUED Run immediately to CANCELLED
+  // only in the same serialized transaction that atomically proves no execution
+  // authority was ever admitted and invalidates all outstanding dispatch/claim
+  // authority (`CANCELLATION_DISPOSITION_CONFIRMED_NEVER_ADMITTED`); a QUEUED
+  // label, missing ACK or disconnected Gateway is never sufficient proof.
   rpc CancelRun(CancelRunRequest) returns (CancelRunResponse);
 
   // Moves a Run to a different Device.
@@ -169,7 +209,8 @@ service RunService {
 message StartRunRequest {
   string task_id = 1;
 
-  // Runtime to execute on. Empty uses the Task's `target_runtime_id`.
+  // Runtime to execute on. Slice A requires an explicit target matching the
+  // Task's authorized `target_runtime_id`, with no silent device fallback.
   string runtime_id = 2;
 
   // Workspace this Run may write to. The Grant is narrowed to it.
@@ -178,6 +219,9 @@ message StartRunRequest {
   // Capabilities the Run is expected to need. Core intersects these with the
   // initiator's own authority; it never widens them.
   repeated threadline.capability.v1.Capability requested_capabilities = 4;
+
+  // Stable client-persisted command identity (1-128 printable non-space ASCII).
+  string operation_id = 5;
 }
 
 message StartRunResponse {
@@ -218,10 +262,21 @@ message CancelRunRequest {
   string run_id = 1;
 
   string reason = 2;
+
+  // Stable client-persisted command identity (1-128 printable non-space ASCII).
+  string operation_id = 3;
 }
 
 message CancelRunResponse {
   Run run = 1;
+
+  // Durable cancellation intent committed or shared by this request.
+  RunCancellationIntent cancellation_intent = 2;
+
+  // True only when `run.state` is already RUN_STATE_CANCELLED (including the
+  // atomic never-admitted queued exception); false while owner cleanup
+  // confirmation remains pending.
+  bool confirmed_cancelled = 3;
 }
 
 message TransferRunRequest {
@@ -311,21 +366,54 @@ message DecideApprovalRequest {
 
   threadline.type.v1.EncryptedField decision_note = 6;
 
-  // Expiry for TIME_BOUNDED scope, in seconds from the decision.
+  // Expiry for TIME_BOUNDED scope, in seconds from the decision. Must remain 0
+  // for Slice A ONCE decisions (non-zero durations fail with UNIMPLEMENTED).
   uint32 valid_for_seconds = 7;
+
+  // Dedicated-dev sibling for Slice A; mutually exclusive with `decision_note`.
+  // May be omitted, but an omitted note still requires the Task's profile
+  // binding.
+  threadline.type.v1.DevAuthoredField dev_decision_note = 8;
+
+  // Stable client-persisted command identity (1-128 printable non-space ASCII).
+  string operation_id = 9;
+
+  // Exact prepared-action identity and positive version this decision applies
+  // to; mismatches fail closed rather than authorizing a changed action.
+  string expected_action_id = 10;
+  uint64 expected_action_version = 11;
 }
 
 message DecideApprovalResponse {
   Approval approval = 1;
 
-  // Grant issued on approval. Absent on denial.
+  // Grant issued on initial approval commit. Absent on denial and omitted on
+  // same-key duplicate receipt reads (`own_receipt_read`), which return current
+  // Approval and issuance metadata without replaying reusable Grant bytes.
   threadline.capability.v1.CapabilityGrant capability_grant = 2;
+
+  // Stable Grant identifier issued when `approved = true`, retained across
+  // authorized duplicate receipt reads even when `capability_grant` is omitted.
+  string issued_capability_grant_id = 3;
+
+  // Committed positive decision revision for this decision.
+  optional uint64 decision_revision = 4;
+
+  // True when recovered from an existing committed operation receipt
+  // (`own_receipt_read`), in which case `capability_grant` is never replayed.
+  bool receipt_replayed = 5;
 }
 
 message RevokeApprovalRequest {
   string approval_id = 1;
 
   string reason = 2;
+
+  // Stable client-persisted command identity (1-128 printable non-space ASCII).
+  string operation_id = 3;
+
+  // Optional positive decision revision expected by the revoking approver.
+  optional uint64 expected_decision_revision = 4;
 }
 
 message RevokeApprovalResponse {

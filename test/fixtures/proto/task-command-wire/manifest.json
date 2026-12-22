@@ -1,0 +1,348 @@
+{
+  "schemaVersion": 1,
+  "profile": "threadline.task-command/1",
+  "classification": "synthetic-contract-schema-and-wire-expectations-no-secrets",
+  "frozenCapabilityGrantTags": "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19",
+  "frozenWorkspaceLeaseTags": "1,2,3,4,5,6,7,8",
+  "canonicalGrammar": {
+    "commandDomainAscii": "threadline.task-command/1\\u0000",
+    "humanNamespaceDomainAscii": "threadline.task-command-ns/human/1\\u0000",
+    "runtimeNamespaceDomainAscii": "threadline.task-command-ns/runtime/1\\u0000",
+    "excludedFromIdentity": [
+      "authorization bearer credentials",
+      "human session_id and session_generation",
+      "x-threadline-authored-profile-binding header",
+      "runtime stream connection_epoch",
+      "transport request/correlation/trace headers",
+      "Core-assigned timestamps and output identifiers"
+    ],
+    "humanNamespaceTuple": "humanNamespaceDomain || STR(tenant_id) || U32BE(actor_type) || STR(actor_id) || STR(authenticated_device_id) || STR(full_rpc) || STR(operation_id)",
+    "runtimeNamespaceTuple": "runtimeNamespaceDomain || STR(tenant_id) || U32BE(operator_actor_type) || STR(operator_actor_id) || STR(authenticated_device_id) || STR(runtime_id) || U64BE(runtime_generation) || STR(bound_run_id) || U64BE(bound_owner_generation) || STR(full_rpc) || STR(operation_id)",
+    "primitives": {
+      "U8": "1 unsigned octet",
+      "BOOL": "U8(0x00) for false, U8(0x01) for true",
+      "U32BE": "4-byte unsigned big-endian integer",
+      "U64BE": "8-byte unsigned big-endian integer (positive signed-bigint fields restricted to 1..9223372036854775807)",
+      "I64BE": "8-byte two's-complement big-endian signed integer",
+      "BYTES": "U32BE(byte_length(b)) || b",
+      "STR": "BYTES(strict_utf8(s))",
+      "OPT": "U8(0x00) when omitted, U8(0x01) || encode(value) when present",
+      "LIST": "U32BE(count) || encode(item_0) || ... || encode(item_{count-1}) preserving caller order",
+      "SET": "reject duplicates before sorting; sort items strictly ascending by unsigned key bytes (raw UTF-8 bytes for string sets, U32BE(enum) for enum sets, U32BE(actor_type)||BYTES(utf8(actor_id)) for participants); emit U32BE(count) || encode(sorted_0) || ...",
+      "TIMESTAMP": "I64BE(utc_seconds) || U32BE(nanos) within RFC 3339 range",
+      "AUTHORED_SLOT": "0x00 || threadline.authored-field/1_subprojection(slot, absent) when optional slot 4 is omitted; 0x01 || U8(slot) || BYTES(ciphertext) || STR(e2ee_group_id) || U64BE(epoch) || STR(crypto_profile) || U32BE(envelope_version) for EncryptedField; 0x02 || threadline.authored-field/1_subprojection(slot, present) for DevAuthoredField"
+    },
+    "commandHeader": "commandDomain || STR(full_rpc) || STR(operation_id) || rpcBody",
+    "rpcBodies": {
+      "threadline.task.v1.TaskService/CreateTask": "U8(1=channel_id|2=dm_id) || STR(conversation_id) || AUTHORED_SLOT(1) || AUTHORED_SLOT(2) || U32BE(priority) || SET(participants: U32BE(actor_type)||STR(actor_id)||U32BE(role)) || STR(trigger_event_id) || LIST(event_refs, STR) || LIST(file_refs, STR) || LIST(workspace_binding_refs, STR) || STR(target_runtime_id)",
+      "threadline.task.v1.RunService/StartRun": "STR(task_id) || STR(runtime_id) || STR(workspace_binding_id) || SET(requested_capabilities, U32BE)",
+      "threadline.task.v1.RunService/CancelRun": "STR(run_id) || STR(reason)",
+      "threadline.task.v1.ApprovalService/DecideApproval": "STR(approval_id) || BOOL(approved) || U32BE(scope) || SET(granted_capabilities, U32BE) || OPT(granted_scope, RESOURCE_SCOPE) || AUTHORED_SLOT(4) || U32BE(valid_for_seconds) || STR(expected_action_id) || U64BE(expected_action_version)",
+      "threadline.task.v1.ApprovalService/RevokeApproval": "STR(approval_id) || STR(reason) || OPT(expected_decision_revision, U64BE)",
+      "threadline.runtime.v1.RuntimeGatewayService/RequestApproval": "STR(run_id) || STR(requested_action) || SET(requested_capabilities, U32BE) || RESOURCE_SCOPE(requested_scope) || AUTHORED_SLOT(3) || OWNER_PROOF(owner_proof) || ACTION_BINDING(action_binding) || TIMESTAMP(requested_expires_at)",
+      "threadline.runtime.v1.RuntimeGatewayService/SubmitRunEvents": "STR(run_id) || U64BE(fencing_token) || OWNER_PROOF(owner_proof) || LIST(producer_events: STR(producer_id)||STR(producer_event_id)||U64BE(producer_position)||U32BE(event_type)||STR(subject_id))",
+      "threadline.runtime.v1.RuntimeGatewayService/CompleteRun": "STR(run_id) || U64BE(fencing_token) || U32BE(state) || STR(failure_reason) || OPT(usage, USAGE_LEDGER) || OWNER_PROOF(owner_proof) || STR(cancellation_intent_id) || CLEANUP_EVIDENCE(cleanup_evidence)"
+    }
+  },
+  "sequentialEnums": {
+    "ACTOR_TYPES": ["ACTOR_TYPE", ["HUMAN", "AGENT", "SERVICE"]],
+    "TASK_PRIORITIES": ["TASK_PRIORITY", ["LOW", "NORMAL", "HIGH", "URGENT"]],
+    "PARTICIPANT_ROLES": ["TASK_PARTICIPANT_ROLE", ["OWNER", "ASSIGNEE", "OBSERVER", "APPROVER"]],
+    "CAPABILITIES": ["CAPABILITY", [
+      "MESSAGE_READ", "MESSAGE_READ_HISTORY", "MESSAGE_PUBLISH", "MESSAGE_PUBLISH_DRAFT",
+      "FILE_READ", "FILE_WRITE", "WORKSPACE_READ", "WORKSPACE_WRITE",
+      "TOOL_INVOKE", "ACTION_EXECUTE", "AGENT_DELEGATE", "MEMORY_RETAIN",
+      "TASK_APPROVE", "AUDIT_READ"
+    ]],
+    "APPROVAL_SCOPES": ["APPROVAL_SCOPE", ["ONCE", "TASK", "TIME_BOUNDED"]],
+    "RUN_STATES": ["RUN_STATE", ["QUEUED", "RUNNING", "WAITING_APPROVAL", "BLOCKED", "COMPLETED", "FAILED", "CANCELLED"]],
+    "RUN_EVENT_TYPES": ["RUN_EVENT_TYPE", [
+      "RUN_STARTED", "STEP_STARTED", "STEP_COMPLETED", "STEP_FAILED",
+      "APPROVAL_REQUIRED", "APPROVAL_DECIDED", "ARTIFACT_CREATED",
+      "RUN_COMPLETED", "RUN_FAILED", "RUN_CANCELLED", "AUTHORITY_REVOKED",
+      "OWNERSHIP_TRANSFERRED", "RUN_QUEUED", "CANCELLATION_REQUESTED", "RUN_BLOCKED",
+      "APPROVAL_CONSUMED", "APPROVAL_REVOKED", "APPROVAL_EXPIRED",
+      "SAFETY_BARRIER_RECORDED", "SAFETY_BARRIER_CLEARED"
+    ]],
+    "BINDING_PROFILES": ["PREPARED_ACTION_BINDING_PROFILE", ["HMAC_SHA256_V1"]],
+    "CLEANUP_VERDICTS": ["CLEANUP_VERDICT", ["SEALED_AND_EMPTY", "SYNTHETIC_NO_WORKER", "CLEANUP_FAILED"]]
+  },
+  "scopeFields": [
+    "channel_ids", "dm_ids", "event_ids", "thread_ids",
+    "file_ids", "workspace_binding_ids", "workspace_path_prefixes", "tool_ids"
+  ],
+  "rpcs": {
+    "CreateTask": "threadline.task.v1.TaskService/CreateTask",
+    "StartRun": "threadline.task.v1.RunService/StartRun",
+    "CancelRun": "threadline.task.v1.RunService/CancelRun",
+    "DecideApproval": "threadline.task.v1.ApprovalService/DecideApproval",
+    "RevokeApproval": "threadline.task.v1.ApprovalService/RevokeApproval",
+    "RequestApproval": "threadline.runtime.v1.RuntimeGatewayService/RequestApproval",
+    "SubmitRunEvents": "threadline.runtime.v1.RuntimeGatewayService/SubmitRunEvents",
+    "CompleteRun": "threadline.runtime.v1.RuntimeGatewayService/CompleteRun"
+  },
+  "rpcProjectionSteps": {
+    "threadline.task.v1.TaskService/CreateTask": [
+      ["conversationOneof"],
+      ["authoredSlot", { "slot": 1, "legacy": "title", "dev": "dev_title", "required": true, "pairGoal": ["goal", "dev_goal"] }],
+      ["authoredSlot", { "slot": 2, "legacy": "goal", "dev": "dev_goal", "required": true }],
+      ["enum", "priority", "TASK_PRIORITIES"],
+      ["participants", "participants"],
+      ["id", "trigger_event_id"],
+      ["extraRefList", "event_refs"],
+      ["extraRefList", "file_refs"],
+      ["extraRefList", "workspace_binding_refs"],
+      ["id", "target_runtime_id"]
+    ],
+    "threadline.task.v1.RunService/StartRun": [
+      ["id", "task_id"],
+      ["id", "runtime_id"],
+      ["emptyOnlyId", "workspace_binding_id"],
+      ["capabilitySet", "requested_capabilities", { "nonEmpty": false }]
+    ],
+    "threadline.task.v1.RunService/CancelRun": [
+      ["id", "run_id"],
+      ["reason", "reason"]
+    ],
+    "threadline.task.v1.ApprovalService/DecideApproval": [
+      ["id", "approval_id"],
+      ["bool", "approved"],
+      ["onceScope", "scope"],
+      ["capabilitySet", "granted_capabilities", { "nonEmpty": false }],
+      ["optResourceScope", "granted_scope"],
+      ["authoredSlot", { "slot": 4, "legacy": "decision_note", "dev": "dev_decision_note", "required": false }],
+      ["zeroOnlyUint32", "valid_for_seconds"],
+      ["id", "expected_action_id"],
+      ["pos64", "expected_action_version"]
+    ],
+    "threadline.task.v1.ApprovalService/RevokeApproval": [
+      ["id", "approval_id"],
+      ["reason", "reason"],
+      ["optPos64", "expected_decision_revision"]
+    ],
+    "threadline.runtime.v1.RuntimeGatewayService/RequestApproval": [
+      ["id", "run_id"],
+      ["id", "requested_action"],
+      ["capabilitySet", "requested_capabilities", { "nonEmpty": true }],
+      ["noopResourceScope", "requested_scope"],
+      ["authoredSlot", { "slot": 3, "legacy": "justification", "dev": "dev_justification", "required": true }],
+      ["ownerProof", "owner_proof", null],
+      ["actionBinding", "action_binding"],
+      ["timestamp", "requested_expires_at"]
+    ],
+    "threadline.runtime.v1.RuntimeGatewayService/SubmitRunEvents": [
+      ["forbidLegacyEvents", "events"],
+      ["id", "run_id"],
+      ["pos64", "fencing_token"],
+      ["ownerProof", "owner_proof", "fencing_token"],
+      ["producerBatch", "producer_events"]
+    ],
+    "threadline.runtime.v1.RuntimeGatewayService/CompleteRun": [
+      ["terminalChecks"],
+      ["id", "run_id"],
+      ["pos64", "fencing_token"],
+      ["enum", "state", "RUN_STATES"],
+      ["optId", "failure_reason"],
+      ["optUsage", "usage"],
+      ["ownerProof", "owner_proof", "fencing_token"],
+      ["optId", "cancellation_intent_id"],
+      ["cleanupEvidence", "cleanup_evidence"]
+    ]
+  },
+  "messageSchemas": {
+    "ActorRef": [[1, "actor_id", "string"], [2, "actor_type", "enum", { "enum": "ACTOR_TYPES" }]],
+    "EncryptedField": [
+      [1, "ciphertext", "bytes"], [2, "e2ee_group_id", "string"], [3, "epoch", "uint64"],
+      [4, "crypto_profile", "string"], [5, "envelope_version", "uint32"]
+    ],
+    "Timestamp": [[1, "seconds", "int64"], [2, "nanos", "uint32"]],
+    "TaskParticipant": [
+      [1, "actor", "message", { "schema": "ActorRef" }],
+      [2, "role", "enum", { "enum": "PARTICIPANT_ROLES" }],
+      [3, "added_at", "timestamp"]
+    ],
+    "ResourceScope": [
+      [1, "channel_ids", "string", { "repeated": true }], [2, "dm_ids", "string", { "repeated": true }],
+      [3, "event_ids", "string", { "repeated": true }], [4, "thread_ids", "string", { "repeated": true }],
+      [5, "file_ids", "string", { "repeated": true }], [6, "workspace_binding_ids", "string", { "repeated": true }],
+      [7, "workspace_path_prefixes", "string", { "repeated": true }], [8, "tool_ids", "string", { "repeated": true }]
+    ],
+    "UsageLedger": [
+      [1, "input_tokens", "uint64"], [2, "output_tokens", "uint64"], [3, "cost_minor_units", "int64"],
+      [4, "currency_code", "string"], [5, "model_id", "string"], [6, "model_version", "string"],
+      [7, "wall_clock_millis", "uint64"]
+    ],
+    "RunOwnerProof": [
+      [1, "runtime_id", "string"], [2, "runtime_generation", "uint64"], [3, "device_id", "string"],
+      [4, "owner_generation", "uint64"], [5, "run_fence", "uint64"], [6, "execution_lease_id", "string"]
+    ],
+    "PreparedActionRef": [
+      [1, "action_id", "string"], [2, "action_version", "uint64"], [3, "adapter_id", "string"],
+      [4, "adapter_version", "uint64"], [5, "operation", "string"], [6, "argument_encoding", "string"],
+      [7, "binding_profile", "enum", { "enum": "BINDING_PROFILES" }]
+    ],
+    "PreparedActionBinding": [
+      [1, "action", "message", { "schema": "PreparedActionRef" }], [2, "commitment", "bytes"]
+    ],
+    "RunProducerEvent": [
+      [1, "producer_id", "string"], [2, "producer_event_id", "string"], [3, "producer_position", "uint64"],
+      [4, "event_type", "enum", { "enum": "RUN_EVENT_TYPES" }], [5, "subject_id", "string"]
+    ],
+    "RunCleanupEvidence": [
+      [1, "evidence_id", "string"], [2, "worker_incarnation_id", "string"],
+      [3, "containment_profile_id", "string"], [4, "evidence_format_version", "uint32"],
+      [5, "verdict", "enum", { "enum": "CLEANUP_VERDICTS" }], [6, "minimized_reason", "string"]
+    ],
+    "LegacyRunEvent": [[1, "run_event_id", "string"]],
+    "threadline.task.v1.TaskService/CreateTask": [
+      [1, "channel_id", "string", { "oneof": "conversation" }], [2, "dm_id", "string", { "oneof": "conversation" }],
+      [3, "title", "message", { "schema": "EncryptedField" }], [4, "goal", "message", { "schema": "EncryptedField" }],
+      [5, "priority", "enum", { "enum": "TASK_PRIORITIES" }],
+      [6, "participants", "message", { "schema": "TaskParticipant", "repeated": true }],
+      [7, "trigger_event_id", "string"], [8, "event_refs", "string", { "repeated": true }],
+      [9, "file_refs", "string", { "repeated": true }], [10, "workspace_binding_refs", "string", { "repeated": true }],
+      [11, "target_runtime_id", "string"], [12, "dev_title", "devAuthored", { "slot": 1 }],
+      [13, "dev_goal", "devAuthored", { "slot": 2 }], [14, "operation_id", "string"]
+    ],
+    "threadline.task.v1.RunService/StartRun": [
+      [1, "task_id", "string"], [2, "runtime_id", "string"], [3, "workspace_binding_id", "string"],
+      [4, "requested_capabilities", "enum", { "enum": "CAPABILITIES", "repeated": true }], [5, "operation_id", "string"]
+    ],
+    "threadline.task.v1.RunService/CancelRun": [
+      [1, "run_id", "string"], [2, "reason", "string"], [3, "operation_id", "string"]
+    ],
+    "threadline.task.v1.ApprovalService/DecideApproval": [
+      [1, "approval_id", "string"], [2, "approved", "bool"], [3, "scope", "enum", { "enum": "APPROVAL_SCOPES" }],
+      [4, "granted_capabilities", "enum", { "enum": "CAPABILITIES", "repeated": true }],
+      [5, "granted_scope", "message", { "schema": "ResourceScope" }],
+      [6, "decision_note", "message", { "schema": "EncryptedField" }], [7, "valid_for_seconds", "uint32"],
+      [8, "dev_decision_note", "devAuthored", { "slot": 4 }], [9, "operation_id", "string"],
+      [10, "expected_action_id", "string"], [11, "expected_action_version", "uint64"]
+    ],
+    "threadline.task.v1.ApprovalService/RevokeApproval": [
+      [1, "approval_id", "string"], [2, "reason", "string"], [3, "operation_id", "string"],
+      [4, "expected_decision_revision", "uint64", { "optional": true }]
+    ],
+    "threadline.runtime.v1.RuntimeGatewayService/RequestApproval": [
+      [1, "run_id", "string"], [2, "requested_action", "string"],
+      [3, "requested_capabilities", "enum", { "enum": "CAPABILITIES", "repeated": true }],
+      [4, "requested_scope", "message", { "schema": "ResourceScope" }],
+      [5, "justification", "message", { "schema": "EncryptedField" }],
+      [6, "dev_justification", "devAuthored", { "slot": 3 }], [7, "operation_id", "string"],
+      [8, "owner_proof", "message", { "schema": "RunOwnerProof" }],
+      [9, "action_binding", "message", { "schema": "PreparedActionBinding" }],
+      [10, "requested_expires_at", "timestamp"]
+    ],
+    "threadline.runtime.v1.RuntimeGatewayService/SubmitRunEvents": [
+      [1, "run_id", "string"], [2, "fencing_token", "uint64"],
+      [3, "events", "message", { "schema": "LegacyRunEvent", "repeated": true }], [4, "operation_id", "string"],
+      [5, "owner_proof", "message", { "schema": "RunOwnerProof" }],
+      [6, "producer_events", "message", { "schema": "RunProducerEvent", "repeated": true }]
+    ],
+    "threadline.runtime.v1.RuntimeGatewayService/CompleteRun": [
+      [1, "run_id", "string"], [2, "fencing_token", "uint64"], [3, "state", "enum", { "enum": "RUN_STATES" }],
+      [4, "failure_reason", "string"], [5, "usage", "message", { "schema": "UsageLedger" }],
+      [6, "operation_id", "string"], [7, "owner_proof", "message", { "schema": "RunOwnerProof" }],
+      [8, "cancellation_intent_id", "string"],
+      [9, "cleanup_evidence", "message", { "schema": "RunCleanupEvidence" }]
+    ]
+  },
+  "blockExpectations": [
+    ["threadline/task/v1/control.proto", "message", "RunExecutionLease", [
+      "string lease_id = 1", "string run_id = 2", "string runtime_id = 3",
+      "uint64 runtime_generation = 4", "string device_id = 5",
+      "uint64 owner_generation = 7", "uint64 run_fence = 8"
+    ]],
+    ["threadline/task/v1/control.proto", "message", "RunOwnerProof", [
+      "string runtime_id = 1", "uint64 runtime_generation = 2", "string device_id = 3",
+      "uint64 owner_generation = 4", "uint64 run_fence = 5", "string execution_lease_id = 6"
+    ]],
+    ["threadline/task/v1/control.proto", "message", "PreparedActionRef", [
+      "string action_id = 1", "uint64 action_version = 2", "string adapter_id = 3",
+      "uint64 adapter_version = 4", "string operation = 5", "string argument_encoding = 6",
+      "PreparedActionBindingProfile binding_profile = 7"
+    ]],
+    ["threadline/task/v1/control.proto", "message", "PreparedActionBinding", [
+      "PreparedActionRef action = 1", "bytes commitment = 2"
+    ]],
+    ["threadline/task/v1/control.proto", "message", "RunCancellationIntent", [
+      "string cancellation_intent_id = 1", "string run_id = 2",
+      "CancellationIntentCause cause = 3", "uint64 intent_version = 4",
+      "CancellationDisposition disposition = 5"
+    ]],
+    ["threadline/task/v1/control.proto", "message", "RunSafetyBarrier", [
+      "string safety_barrier_id = 1", "string task_id = 2", "string run_id = 3",
+      "uint64 owner_generation = 4", "SafetyBarrierReason reason = 5",
+      "SafetyBarrierState state = 6", "uint64 barrier_version = 7",
+      "string clearance_reconciliation_id = 11"
+    ]],
+    ["threadline/task/v1/control.proto", "message", "RunCleanupEvidence", [
+      "string evidence_id = 1", "string worker_incarnation_id = 2",
+      "string containment_profile_id = 3", "uint32 evidence_format_version = 4",
+      "CleanupVerdict verdict = 5", "string minimized_reason = 6"
+    ]],
+    ["threadline/task/v1/task.proto", "message", "ContextManifest", ["uint64 manifest_version = 11"]],
+    ["threadline/task/v1/task.proto", "message", "Task", ["RunSafetyBarrier active_safety_barrier = 18"]],
+    ["threadline/task/v1/task.proto", "message", "Approval", [
+      "string target_runtime_id = 21", "uint64 owner_generation = 22", "uint64 run_fence = 23",
+      "PreparedActionRef prepared_action = 24", "optional uint64 decision_revision = 25",
+      "string consumption_id = 26"
+    ]],
+    ["threadline/task/v1/run.proto", "enum", "RunEventType", [
+      "RUN_EVENT_TYPE_RUN_QUEUED = 13", "RUN_EVENT_TYPE_CANCELLATION_REQUESTED = 14",
+      "RUN_EVENT_TYPE_RUN_BLOCKED = 15", "RUN_EVENT_TYPE_APPROVAL_CONSUMED = 16",
+      "RUN_EVENT_TYPE_APPROVAL_REVOKED = 17", "RUN_EVENT_TYPE_APPROVAL_EXPIRED = 18",
+      "RUN_EVENT_TYPE_SAFETY_BARRIER_RECORDED = 19", "RUN_EVENT_TYPE_SAFETY_BARRIER_CLEARED = 20"
+    ]],
+    ["threadline/task/v1/run.proto", "message", "RunProducerEvent", [
+      "string producer_id = 1", "string producer_event_id = 2", "uint64 producer_position = 3",
+      "RunEventType event_type = 4", "string subject_id = 5"
+    ]],
+    ["threadline/task/v1/run.proto", "message", "RunProducerEventReceipt", [
+      "string producer_id = 1", "string producer_event_id = 2", "uint64 producer_position = 3",
+      "string run_event_id = 4", "uint64 canonical_sequence = 5"
+    ]],
+    ["threadline/task/v1/run.proto", "message", "Run", [
+      "RunExecutionLease execution_lease = 17", "string target_runtime_id = 18",
+      "string context_manifest_id = 19", "uint64 context_manifest_version = 20",
+      "RunCancellationIntent cancellation_intent = 21", "RunSafetyBarrier safety_barrier = 22"
+    ]],
+    ["threadline/task/v1/task_service.proto", "message", "CreateTaskRequest", ["string operation_id = 14"]],
+    ["threadline/task/v1/task_service.proto", "message", "StartRunRequest", ["string operation_id = 5"]],
+    ["threadline/task/v1/task_service.proto", "message", "CancelRunRequest", ["string operation_id = 3"]],
+    ["threadline/task/v1/task_service.proto", "message", "CancelRunResponse", [
+      "RunCancellationIntent cancellation_intent = 2", "bool confirmed_cancelled = 3"
+    ]],
+    ["threadline/task/v1/task_service.proto", "message", "DecideApprovalRequest", [
+      "string operation_id = 9", "string expected_action_id = 10", "uint64 expected_action_version = 11"
+    ]],
+    ["threadline/task/v1/task_service.proto", "message", "DecideApprovalResponse", [
+      "string issued_capability_grant_id = 3", "optional uint64 decision_revision = 4", "bool receipt_replayed = 5"
+    ]],
+    ["threadline/task/v1/task_service.proto", "message", "RevokeApprovalRequest", [
+      "string operation_id = 3", "optional uint64 expected_decision_revision = 4"
+    ]],
+    ["threadline/runtime/v1/runtime.proto", "message", "RuntimeInstance", ["uint64 runtime_generation = 12"]],
+    ["threadline/runtime/v1/runtime.proto", "message", "TaskDispatch", [
+      "string target_runtime_id = 10", "uint64 target_runtime_generation = 11",
+      "string target_device_id = 12", "uint64 context_manifest_version = 13",
+      "threadline.task.v1.RunExecutionLease execution_lease = 14"
+    ]],
+    ["threadline/runtime/v1/runtime_service.proto", "message", "SubmitRunEventsRequest", [
+      "string operation_id = 4", "threadline.task.v1.RunOwnerProof owner_proof = 5",
+      "repeated threadline.task.v1.RunProducerEvent producer_events = 6"
+    ]],
+    ["threadline/runtime/v1/runtime_service.proto", "message", "SubmitRunEventsResponse", [
+      "repeated threadline.task.v1.RunProducerEventReceipt receipts = 2"
+    ]],
+    ["threadline/runtime/v1/runtime_service.proto", "message", "RequestApprovalRequest", [
+      "string operation_id = 7", "threadline.task.v1.RunOwnerProof owner_proof = 8",
+      "threadline.task.v1.PreparedActionBinding action_binding = 9",
+      "google.protobuf.Timestamp requested_expires_at = 10"
+    ]],
+    ["threadline/runtime/v1/runtime_service.proto", "message", "CompleteRunRequest", [
+      "string operation_id = 6", "threadline.task.v1.RunOwnerProof owner_proof = 7",
+      "string cancellation_intent_id = 8", "threadline.task.v1.RunCleanupEvidence cleanup_evidence = 9"
+    ]]
+  ]
+}

@@ -1,0 +1,193 @@
+syntax = "proto3";
+
+// Common Task/Run/Approval control, ownership, action-binding, cancellation,
+// safety-barrier and cleanup-evidence types shared by Core and Runtime wire
+// contracts.
+//
+// Sequence, version, generation and fence values declared as uint64 in this
+// file use the positive signed-bigint domain [1, 9223372036854775807] when
+// present; zero and values above INT64_MAX are invalid.
+//
+// Canonical retry projection (`threadline.task-command/1\0`):
+// - Primitives: `U8(b)`, `BOOL(0|1)`, `U32BE(n)`, `U64BE(n)`, `I64BE(n)`,
+//   `BYTES(b) = U32BE(len) || b`, `STR(s) = BYTES(utf8(s))`,
+//   `OPT(v) = 0x00 | (0x01 || enc(v))`, `LIST(xs) = U32BE(count) || enc(x_i)`,
+//   `SET(xs) = U32BE(count) || enc(sorted_by_unsigned_key_bytes(x_i))`,
+//   `TS(t) = I64BE(seconds) || U32BE(nanos)`.
+// - Authored slots: `0x00 || authored_subprojection(slot, absent)` when an
+//   optional slot is omitted; `0x01 || U8(slot) || BYTES(ciphertext) ||
+//   STR(e2ee_group_id) || U64BE(epoch) || STR(crypto_profile) ||
+//   U32BE(envelope_version)` for genuine `EncryptedField`; `0x02 ||
+//   authored_subprojection(slot, present)` for `DevAuthoredField`.
+// - Command frame: `domain || STR(full_rpc) || STR(operation_id) ||
+//   rpc_fields_in_tag_order`. Exact per-RPC field grammar is pinned in
+//   `test/fixtures/proto/task-command-wire/manifest.json`.
+package threadline.task.v1;
+
+import "google/protobuf/timestamp.proto";
+import "threadline/type/v1/common.proto";
+
+// PreparedActionBindingProfile identifies the versioned commitment transcript
+// that binds an Approval to one immutable prepared action.
+enum PreparedActionBindingProfile {
+  PREPARED_ACTION_BINDING_PROFILE_UNSPECIFIED = 0;
+  // HMAC-SHA-256 with a volatile 32-byte per-action local random key over the
+  // ordered `threadline.action-binding/1` tuple.
+  PREPARED_ACTION_BINDING_PROFILE_HMAC_SHA256_V1 = 1;
+}
+
+// PreparedActionRef is the C2 reference projection of one immutable prepared
+// action. It exposes no raw arguments, volatile HMAC key, or content
+// commitment.
+message PreparedActionRef {
+  string action_id = 1;
+  uint64 action_version = 2;
+  string adapter_id = 3;
+  uint64 adapter_version = 4;
+  string operation = 5;
+  string argument_encoding = 6;
+  PreparedActionBindingProfile binding_profile = 7;
+}
+
+// PreparedActionBinding carries a PreparedActionRef plus its opaque commitment
+// from the executing Runtime into Core's restricted action/receipt store.
+message PreparedActionBinding {
+  PreparedActionRef action = 1;
+  // Exact 32-byte HMAC-SHA-256 commitment for HMAC_SHA256_V1. Never copied into
+  // C2 read views, audit logs, outbox notifications or telemetry.
+  bytes commitment = 2;
+}
+
+// RunExecutionLease is the explicit Core-owned Run execution lease, generation
+// and fencing token, including for no-workspace Slice A Runs. WorkspaceLease
+// remains separate and is never overloaded to represent no-workspace ownership.
+message RunExecutionLease {
+  string lease_id = 1;
+  string run_id = 2;
+  string runtime_id = 3;
+  uint64 runtime_generation = 4;
+  string device_id = 5;
+  threadline.type.v1.ActorRef agent = 6;
+  uint64 owner_generation = 7;
+  uint64 run_fence = 8;
+  google.protobuf.Timestamp issued_at = 9;
+  google.protobuf.Timestamp expires_at = 10;
+}
+
+// RunOwnerProof asserts the executing Runtime, owner generation and Run fence
+// on Runtime commands. Core verifies these fields as equality checks against
+// authenticated Runtime identity and authoritative Run ownership; caller fields
+// never select authority or a command namespace.
+message RunOwnerProof {
+  string runtime_id = 1;
+  uint64 runtime_generation = 2;
+  string device_id = 3;
+  uint64 owner_generation = 4;
+  uint64 run_fence = 5;
+  // Current Core RunExecutionLease identifier required on normal Runtime
+  // execution and reporting commands (`RequestApproval`, `SubmitRunEvents` and
+  // `CompleteRun`). Post-lease restricted cleanup uses its separate
+  // reconciliation interface.
+  string execution_lease_id = 6;
+}
+
+// CancellationIntentCause records why Core committed durable stop intent.
+enum CancellationIntentCause {
+  CANCELLATION_INTENT_CAUSE_UNSPECIFIED = 0;
+  CANCELLATION_INTENT_CAUSE_USER_CANCEL = 1;
+  CANCELLATION_INTENT_CAUSE_APPROVAL_DENIED = 2;
+}
+
+// CancellationDisposition distinguishes pending stop intent from confirmed
+// terminal cancellation so callers never render RPC success as CANCELLED.
+enum CancellationDisposition {
+  CANCELLATION_DISPOSITION_UNSPECIFIED = 0;
+  // Stop intent is durable, but execution cleanup is not yet confirmed.
+  CANCELLATION_DISPOSITION_PENDING_OWNER_CONFIRMATION = 1;
+  // Confirmed CANCELLED by verified current owner/supervisor cleanup evidence.
+  CANCELLATION_DISPOSITION_CONFIRMED_OWNER_CLEANUP = 2;
+  // Confirmed CANCELLED immediately in the sole queued exception where Core
+  // atomically proved no execution authority was ever admitted and invalidated
+  // all outstanding dispatch/claim authority.
+  CANCELLATION_DISPOSITION_CONFIRMED_NEVER_ADMITTED = 3;
+  // Intent was not confirmed as CANCELLED because another terminal outcome
+  // won (for example FAILED with cleanup_failed and an active safety barrier).
+  CANCELLATION_DISPOSITION_SUPERSEDED_BY_TERMINAL = 4;
+}
+
+// RunCancellationIntent is the typed read projection of durable stop intent.
+message RunCancellationIntent {
+  string cancellation_intent_id = 1;
+  string run_id = 2;
+  CancellationIntentCause cause = 3;
+  uint64 intent_version = 4;
+  CancellationDisposition disposition = 5;
+  threadline.type.v1.ActorRef requested_by = 6;
+  // Populated when cause is APPROVAL_DENIED.
+  string source_approval_id = 7;
+  google.protobuf.Timestamp requested_at = 8;
+  google.protobuf.Timestamp confirmed_at = 9;
+}
+
+// SafetyBarrierReason identifies why replacement or fresh Run execution is
+// blocked until trusted reconciliation clears the barrier.
+enum SafetyBarrierReason {
+  SAFETY_BARRIER_REASON_UNSPECIFIED = 0;
+  SAFETY_BARRIER_REASON_CLEANUP_FAILED = 1;
+  SAFETY_BARRIER_REASON_UNCERTAIN_ACTION_OUTCOME = 2;
+  SAFETY_BARRIER_REASON_UNRECONCILED_OWNER_LOSS = 3;
+}
+
+// SafetyBarrierState tracks whether a RunSafetyBarrier still blocks fresh Runs.
+enum SafetyBarrierState {
+  SAFETY_BARRIER_STATE_UNSPECIFIED = 0;
+  // Blocks fresh or replacement StartRun even after the Run is terminal and
+  // even when the caller supplies a fresh operation_id.
+  SAFETY_BARRIER_STATE_ACTIVE = 1;
+  // Immutably cleared by the reviewed Core/owner/operator reconciliation path
+  // without rewriting terminal Run history.
+  SAFETY_BARRIER_STATE_CLEARED = 2;
+}
+
+// RunSafetyBarrier is the typed read projection of an unresolved execution or
+// cleanup hazard on a Run and its parent Task.
+message RunSafetyBarrier {
+  string safety_barrier_id = 1;
+  string task_id = 2;
+  string run_id = 3;
+  uint64 owner_generation = 4;
+  SafetyBarrierReason reason = 5;
+  SafetyBarrierState state = 6;
+  uint64 barrier_version = 7;
+  string source_cancellation_intent_id = 8;
+  string source_approval_id = 9;
+  string triggering_evidence_id = 10;
+  string clearance_reconciliation_id = 11;
+  google.protobuf.Timestamp recorded_at = 12;
+  google.protobuf.Timestamp cleared_at = 13;
+}
+
+// CleanupVerdict classifies verified supervisor containment cleanup evidence.
+enum CleanupVerdict {
+  CLEANUP_VERDICT_UNSPECIFIED = 0;
+  // Exclusive containment instance irreversibly fenced, descendants unable to
+  // escape, no live members, and OS wait/resource release complete.
+  CLEANUP_VERDICT_SEALED_AND_EMPTY = 1;
+  // Dedicated-dev synthetic fake-engine lifecycle with no native/Goose worker.
+  // Never accepted as cleanup proof for a native worker Run.
+  CLEANUP_VERDICT_SYNTHETIC_NO_WORKER = 2;
+  // Cleanup failed or remained incomplete. Valid only when reporting RunState
+  // FAILED with failure_reason "cleanup_failed", leaving an ACTIVE barrier.
+  CLEANUP_VERDICT_CLEANUP_FAILED = 3;
+}
+
+// RunCleanupEvidence binds a terminal report to immutable supervisor evidence
+// rather than an unverified caller boolean, PID or UsageLedger/reason overload.
+message RunCleanupEvidence {
+  string evidence_id = 1;
+  string worker_incarnation_id = 2;
+  string containment_profile_id = 3;
+  uint32 evidence_format_version = 4;
+  CleanupVerdict verdict = 5;
+  string minimized_reason = 6;
+}

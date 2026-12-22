@@ -92,3 +92,16 @@ Consumers size the field from its content between the two and scroll only past
 the cap, so an empty composer no longer reserves blank lines. The resting group
 is 78px and the largest 197px at a 16px root; `test/composer.test.mjs` derives
 both bounds from the caption role and the input inset.
+
+## V35 palette & floating island roles (#455)
+
+Aligns light and dark semantic roles with the confirmed V35 desktop prototype
+(#453): calm neutral sidebar (`navigationSurface` `#F5F6F8` light / `#1B1D22`
+dark), clean reading canvas (`canvas` `#FCFCFD` light / `#16171A` dark), white /
+lifted active selection cards (`controlSelectedSurface`), vivid work-blue
+emphasis (`accent` `#2563EB`, `accentHover` `#1D4ED8`), and explicit V35 roles
+(`segmentedTrack`, `unreadSurface`, `scopeSurface`, `scopeBorder`, `scopeText`,
+`statusOnline`, `success`, `successSubtle`, plus `radius.island` at `1.125rem` /
+`18px`). Existing V34 composer scale tokens remain intact for backwards
+compatibility. Every declared contrast pair satisfies the 4.5:1 WCAG threshold
+across all four color modes.

@@ -51,3 +51,12 @@ test("the hue helper rejects the pre-V34 green accent", () => {
   assert.ok(saturation > 0.08 && (hue < 200 || hue > 235));
   assert.deepEqual(hueAndSaturation("#FFFFFF"), { hue: 0, saturation: 0 });
 });
+
+test("V35 semantic shell and floating island roles are present in every mode", () => {
+  assert.equal(tokens.radius.island, 1.125);
+  for (const [mode, colors] of Object.entries(tokens.color)) {
+    for (const role of ["segmentedTrack", "unreadSurface", "scopeSurface", "scopeBorder", "scopeText", "statusOnline", "success", "successSubtle"]) {
+      assert.match(colors[role], /^#[0-9A-F]{6}$/, `${mode}.${role} must be an uppercase hex color`);
+    }
+  }
+});
