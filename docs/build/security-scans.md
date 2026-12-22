@@ -4,10 +4,11 @@ Status: P00-06A activation validation; branch protection is enabled after this
 documentation-only pull request records a green trusted `Secret Scan` check.
 
 Every pull request runs the free, open-source Gitleaks CLI over the exact
-base-to-head commit range. The `pull_request_target` workflow executes only the
-trusted base commit's workflow, scripts, and configuration. It fetches the
-server-owned PR head ref as Git objects, verifies the event's exact head SHA,
-and never checks out or executes PR content. Scanning history, rather than only
+base-to-head commit range. The `pull_request` workflow checks out only the base
+commit's scripts and configuration, fetches the server-owned PR head ref as Git
+objects, verifies the event's exact head SHA, and never checks out or executes
+PR content. Changes to `.github/workflows/secret-scan.yml` itself are governed
+by pull request review. Scanning history, rather than only
 the checked-out tree, means a credential added in one pull-request commit and
 deleted in a later commit still blocks the pull request.
 
@@ -56,11 +57,11 @@ a safe repository passes, a finding fails without exposing the complete
 canary, malformed or unavailable ranges fail, and a secret committed and then
 removed remains detectable in an exact commit range.
 
-Because GitHub loads a `pull_request_target` workflow only from the default
-branch, the PR that first adds this workflow is a bootstrap change and cannot
-produce its own trusted Secret Scan check. After bootstrap merges, a separate
-activation PR must record a green trusted run before `Secret Scan` is added to
-the protected branch's required checks.
+This workflow originally used `pull_request_target`, which GitHub now blocks
+by default in public repositories unless an explicit Actions event policy allows
+it. Because `Secret Scan` uses only `contents: read` and no repository secrets,
+it runs on standard `pull_request` instead of adding an organization-level
+`pull_request_target` exception.
 
 ## Remediation
 

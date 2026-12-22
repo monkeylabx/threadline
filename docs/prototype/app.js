@@ -216,7 +216,7 @@ document.querySelector("#simulate-gap").addEventListener("click", (event) => {
 });
 
 // PROTOTYPE #183 — three disposable task-delivery layouts, enabled only by URL.
-const initialParams = new URLSearchParams(window.location.search);
+const initialParams = resolvePrototypeEntry(window.location.search);
 const artifactPrototypeEnabled = initialParams.get("prototype") === "artifact";
 const artifactVariantNames = {
   A: "A · 画布审阅",
@@ -436,6 +436,7 @@ function setImAgentVariant(requestedVariant, { updateUrl = true } = {}) {
     nextUrl.searchParams.set("screen", "channel");
     nextUrl.searchParams.set("prototype", "im-agent-fusion");
     nextUrl.searchParams.set("variant", variant);
+    if (variant === "A") nextUrl.searchParams.set("ui", "v34");
     window.history.replaceState({}, "", nextUrl);
   }
 }
@@ -608,51 +609,19 @@ if (imAgentPrototypeEnabled) {
     row.title = row.dataset.navSignal;
     row.setAttribute("aria-label", row.dataset.navSignal);
   });
-  const v20NavToggle = document.querySelector("[data-v20-nav-toggle]");
   const v17OrgMenuToggle = document.querySelector("[data-v17-org-menu-toggle]");
   const v17OrgMenu = document.querySelector("[data-v17-org-menu]");
   const v18ProfileToggle = document.querySelector("[data-v18-profile-toggle]");
   const v18ProfileMenu = document.querySelector("[data-v18-profile-menu]");
-  const v19HistoryToggle = document.querySelector("[data-v19-history-toggle]");
-  const v19HistoryMenu = document.querySelector("[data-v19-history]");
-  const v19Back = document.querySelector("[data-v19-back]");
-  const v19Forward = document.querySelector("[data-v19-forward]");
-  const v19Visits = [v14Shell.dataset.v14App];
-  let v19VisitIndex = 0;
-  const renderV19History = () => {
-    v19Back.disabled = v19VisitIndex === 0;
-    v19Forward.disabled = v19VisitIndex === v19Visits.length - 1;
-    const labels = { messages: "消息", work: "私人工作", attention: "需要处理" };
-    const items = document.querySelector("[data-v19-history-items]");
-    items.replaceChildren();
-    v19Visits.forEach((app, index) => {
-      const button = document.createElement("button");
-      button.textContent = labels[app];
-      if (index === v19VisitIndex) button.setAttribute("aria-current", "page");
-      button.addEventListener("click", () => {
-        v19VisitIndex = index;
-        setV14App(app, false);
-        v19HistoryToggle.focus();
-      });
-      items.prepend(button);
-    });
-  };
   const closeV18Menus = () => {
     v17OrgMenu.hidden = true;
     v17OrgMenuToggle.setAttribute("aria-expanded", "false");
     v18ProfileMenu.hidden = true;
     v18ProfileToggle.setAttribute("aria-expanded", "false");
-    v19HistoryMenu.hidden = true;
-    v19HistoryToggle.setAttribute("aria-expanded", "false");
   };
   const v14Search = document.querySelector("[data-v14-search]");
   const v14SearchResults = document.querySelector("[data-v14-search-results]");
-  const setV14App = (app, recordVisit = true) => {
-    if (recordVisit && v19Visits[v19VisitIndex] !== app) {
-      v19Visits.splice(v19VisitIndex + 1);
-      v19Visits.push(app);
-      v19VisitIndex = v19Visits.length - 1;
-    }
+  const setV14App = (app) => {
     v14Shell.dataset.v14App = app;
     document.querySelectorAll("[data-v14-app-button]").forEach((button) => {
       const current = button.dataset.v14AppButton === app;
@@ -664,33 +633,16 @@ if (imAgentPrototypeEnabled) {
     document.querySelectorAll("[data-v14-content]").forEach((panel) => { panel.hidden = panel.dataset.v14Content !== app; });
     v14SearchResults.hidden = true;
     closeV18Menus();
-    renderV19History();
   };
-  renderV19History();
-  v19Back.addEventListener("click", () => {
-    if (v19VisitIndex > 0) setV14App(v19Visits[--v19VisitIndex], false);
-  });
-  v19Forward.addEventListener("click", () => {
-    if (v19VisitIndex < v19Visits.length - 1) setV14App(v19Visits[++v19VisitIndex], false);
-  });
-  v19HistoryToggle.addEventListener("click", () => {
-    const open = v19HistoryMenu.hidden;
-    closeV18Menus();
-    v14SearchResults.hidden = true;
-    v19HistoryMenu.hidden = !open;
-    v19HistoryToggle.setAttribute("aria-expanded", String(open));
-  });
-
-  const navPane = { element: document.querySelector("[data-v23-resizer]"), preferred: 104, initial: 104, min: 88, max: 160, css: "--v23-nav-width" };
-  const contextPane = { element: document.querySelector("[data-v22-resizer]"), preferred: 180, initial: 180, min: 112, max: 360, css: "--v22-context-width" };
+  const contextPane = { element: document.querySelector("[data-v22-resizer]"), preferred: 240, initial: 240, min: 208, max: 320, css: "--v22-context-width" };
   document.querySelectorAll(".v14-context-list > button").forEach(row => {
     if (!row.title) row.title = [...row.querySelectorAll("div > b, div > strong, div > small, div:not(:has(*)), i")].map(part => part.textContent.trim()).join(" · ");
     if (!row.hasAttribute("aria-label")) row.setAttribute("aria-label", row.title);
   });
-  const paneMax = pane => Math.max(pane.min, Math.min(pane.max, v14Shell.clientWidth - 320 - (pane === navPane ? contextPane.min : v14Shell.classList.contains("is-app-compact") ? 48 : navPane.width || 104)));
+  const paneMax = pane => Math.max(pane.min, Math.min(pane.max, v14Shell.clientWidth - 360));
   const applyPaneWidths = () => {
     if (!v14Shell.clientWidth) return;
-    for (const pane of [navPane, contextPane]) {
+    for (const pane of [contextPane]) {
       pane.width = Math.round(Math.max(pane.min, Math.min(pane.preferred, paneMax(pane))));
       v14Shell.style.setProperty(pane.css, `${pane.width}px`);
       pane.element.setAttribute("aria-valuenow", String(pane.width));
@@ -711,7 +663,7 @@ if (imAgentPrototypeEnabled) {
     v14Shell.classList.remove("is-resizing");
     if (pane.element.hasPointerCapture(pointerId)) pane.element.releasePointerCapture(pointerId);
   };
-  for (const pane of [navPane, contextPane]) {
+  for (const pane of [contextPane]) {
     const handle = pane.element;
     handle.addEventListener("pointerdown", event => {
       if (event.button !== 0 || paneDrag) return;
@@ -740,20 +692,6 @@ if (imAgentPrototypeEnabled) {
   new ResizeObserver(applyPaneWidths).observe(v14Shell);
   applyPaneWidths();
 
-  const setV20NavCompact = (compact) => {
-    v14Shell.classList.toggle("is-app-compact", compact);
-    applyPaneWidths();
-    closeV18Menus();
-    v20NavToggle.setAttribute("aria-expanded", String(!compact));
-    v20NavToggle.setAttribute("aria-label", compact ? "展开导航文字" : "收起导航文字");
-    v20NavToggle.title = compact ? "展开导航文字" : "收起导航文字";
-  };
-
-  v20NavToggle.addEventListener("click", (event) => {
-    setV20NavCompact(!v14Shell.classList.contains("is-app-compact"));
-    if (event.detail) event.currentTarget.blur();
-  });
-
   v17OrgMenuToggle?.addEventListener("click", (event) => {
     const open = v17OrgMenu.hidden;
     closeV18Menus();
@@ -780,17 +718,67 @@ if (imAgentPrototypeEnabled) {
     v18ProfileToggle.setAttribute("aria-label", `林嘉 · ${dnd ? "勿扰中" : "在线"} · 个人菜单`);
   });
   document.addEventListener("click", event => {
-    if (!event.target.closest(".v17-org-control, .v18-personal, .v19-window-tools")) closeV18Menus();
+    if (!event.target.closest(".v17-org-control, .v18-personal")) closeV18Menus();
   });
   document.addEventListener("keydown", event => {
     if (event.key !== "Escape") return;
-    const opener = !v17OrgMenu.hidden ? v17OrgMenuToggle : !v18ProfileMenu.hidden ? v18ProfileToggle : !v19HistoryMenu.hidden ? v19HistoryToggle : null;
+    const opener = !v17OrgMenu.hidden ? v17OrgMenuToggle : !v18ProfileMenu.hidden ? v18ProfileToggle : null;
     closeV18Menus();
     opener?.focus();
   });
   document.querySelectorAll("[data-v14-app-button]").forEach((button) => {
     button.addEventListener("click", () => setV14App(button.dataset.v14AppButton));
   });
+  // All decisions are in-memory prototype state; no runtime or local file access.
+  const detailSheet = document.querySelector("[data-v34-sheet]");
+  let approvalDecision = null;
+  let resultAccepted = false;
+  const renderV34Decisions = () => {
+    const pending = Number(!approvalDecision) + Number(!resultAccepted);
+    document.querySelector("[data-v34-pending-count]").textContent = `${pending} 项待确认`;
+    const overviewButton = document.querySelector(".v14-attention-list > button");
+    overviewButton.title = `全部待办 · ${pending} 项待确认`;
+    overviewButton.setAttribute("aria-label", overviewButton.title);
+    document.querySelector('[data-v14-context="attention"] header small').textContent = `${pending} 项待确认`;
+    const attentionButton = document.querySelector('[data-v14-app-button="attention"]');
+    attentionButton.dataset.navCount = String(pending);
+    attentionButton.title = `需要处理 · ${pending} 项`;
+    attentionButton.setAttribute("aria-label", attentionButton.title);
+    const signal = attentionButton.querySelector(".nav-signal");
+    if (signal) signal.hidden = !pending;
+    document.querySelector("[data-v34-approval-status]").textContent = approvalDecision ? (approvalDecision === "approve" ? "已批准" : "已拒绝") : "待审批";
+    document.querySelector("[data-v34-result-status]").textContent = resultAccepted ? "已确认" : "待确认";
+    document.querySelector("[data-v34-approval-actions]").hidden = !!approvalDecision;
+    document.querySelector("[data-v34-request-summary]").textContent = approvalDecision ? (approvalDecision === "approve" ? "本次文件删除授权已模拟批准。原型不会实际执行文件操作。" : "本次文件删除请求已拒绝，任务保持暂停。") : "ENG-248 已暂停，等待你确认 3 个缓存文件的删除范围。";
+    const approvalStatus = document.querySelector("[data-v34-approval-decision]");
+    approvalStatus.hidden = !approvalDecision;
+    approvalStatus.textContent = approvalDecision === "approve" ? "已模拟批准一次。未执行文件操作。" : "已模拟拒绝。任务保持暂停。";
+    document.querySelector("[data-v34-result-decision]").hidden = !resultAccepted;
+    document.querySelector("[data-v34-result-decision]").textContent = "已确认成果。私人草稿尚未发布。";
+    document.querySelector("[data-v34-accept-result]").hidden = resultAccepted;
+  };
+  document.querySelectorAll("[data-v34-open]").forEach(button => {
+    button.addEventListener("click", () => {
+      const kind = button.dataset.v34Open;
+      document.querySelectorAll("[data-v34-detail]").forEach(panel => { panel.hidden = panel.dataset.v34Detail !== kind; });
+      detailSheet.setAttribute("aria-labelledby", kind === "approval" ? "v34-detail-title" : "v34-result-title");
+      document.querySelector("[data-v34-sheet-kind]").textContent = kind === "approval" ? "一次性审批" : "成果确认";
+      renderV34Decisions();
+      detailSheet.showModal();
+      document.querySelector(kind === "approval" ? "#v34-detail-title" : "#v34-result-title").focus();
+    });
+  });
+  document.querySelector("[data-v34-close]").addEventListener("click", () => detailSheet.close());
+  detailSheet.addEventListener("click", event => {
+    const bounds = detailSheet.getBoundingClientRect();
+    if (event.target === detailSheet && (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom)) detailSheet.close();
+  });
+  document.querySelectorAll("[data-v34-decide]").forEach(button => {
+    button.addEventListener("click", () => { approvalDecision = button.dataset.v34Decide; renderV34Decisions(); document.querySelector("[data-v34-close]").focus(); });
+  });
+  document.querySelector("[data-v34-accept-result]").addEventListener("click", () => { resultAccepted = true; renderV34Decisions(); document.querySelector("[data-v34-close]").focus(); });
+  document.querySelector("[data-v34-review-result]").addEventListener("click", () => { detailSheet.close(); setV14App("work"); document.querySelector("#v14-work-title").setAttribute("tabindex", "-1"); document.querySelector("#v14-work-title").focus(); });
+
   const filterV14Search = () => {
     const query = v14Search.value.trim().toLocaleLowerCase("zh-CN");
     document.querySelectorAll("[data-v14-search-item]").forEach((item) => {
@@ -825,7 +813,7 @@ if (imAgentPrototypeEnabled) {
   document.addEventListener("keydown", (event) => {
     const active = document.activeElement;
     const isEditing = active instanceof HTMLElement && active.matches("input, textarea, [contenteditable='true']");
-    if (isEditing || (event.key !== "ArrowLeft" && event.key !== "ArrowRight")) return;
+    if (!document.querySelector(".im-agent-variant-a").hidden || detailSheet.open || isEditing || (event.key !== "ArrowLeft" && event.key !== "ArrowRight")) return;
     event.preventDefault();
     const current = new URLSearchParams(window.location.search).get("variant") || "A";
     const currentIndex = imAgentVariantKeys.indexOf(current);
@@ -833,6 +821,17 @@ if (imAgentPrototypeEnabled) {
     setImAgentVariant(imAgentVariantKeys[(currentIndex + step + imAgentVariantKeys.length) % imAgentVariantKeys.length]);
   });
 }
+
+// The V34 channel field follows its draft; CSS clamps it to the shared min/max roles.
+function fitComposerField(field) {
+  field.style.height = "auto";
+  field.style.height = `${field.scrollHeight}px`;
+}
+document.addEventListener("input", (event) => {
+  if (event.target instanceof HTMLTextAreaElement && event.target.matches(".v34-two-pane .v14-message-composer textarea")) {
+    fitComposerField(event.target);
+  }
+});
 
 switchRoute(initialParams.get("screen") || (artifactPrototypeEnabled ? "task-result" : "channel"));
 if (artifactPrototypeEnabled) setArtifactVariant(initialParams.get("variant"), { updateUrl: true });

@@ -7,6 +7,7 @@ Threadline uses one machine-readable token source for web/desktop, iOS, and Andr
 [`design-tokens.schema.json`](../../packages/design-tokens/schema/design-tokens.schema.json) publishes the portable shape. The dependency-free verifier enforces the same contract and additional executable invariants. It defines:
 
 - semantic colors for light, dark, high-contrast light, and high-contrast dark modes;
+- identity colors for person avatars (`identitySlate`, `identityPlum`, `identityClay`, `identityAmber` with `onIdentity`), mapped from a stable author key rather than chosen per screen;
 - typography roles with web `rem`, iOS Dynamic Type style, and Android `sp` mappings;
 - logical spacing, radius, and layer scales;
 - motion durations, easing, and a fail-closed reduced-motion policy; and
@@ -44,3 +45,5 @@ When the platform requests reduced motion, nonessential spatial movement and dur
 The examples under [`packages/design-tokens/examples`](../../packages/design-tokens/examples) show direct consumption for TypeScript, SwiftUI, and Jetpack Compose. Native adapters may translate the generated string colors into platform color objects, but they must not substitute different values or rename the semantic roles.
 
 Existing prototype hard-coded values are migration inventory, not additional token authority. Page implementation tasks should replace them with these semantic tokens within their own owned paths; T013 deliberately does not edit product-page surfaces.
+
+Message-composer geometry and static CSS scale naming are defined in [the composer contract](message-composer.md).

@@ -1437,3 +1437,143 @@ body.is-im-agent-prototype .screen-channel.is-visible { grid-template-columns: m
     outline-offset: 2px;
   }
 }
+
+/* V34 — a single workspace sidebar, conversation, and on-demand detail sheets. */
+.slack-shell-v14.v34-two-pane {
+  --ink: var(--tl-color-text-primary); --muted: var(--tl-color-text-secondary); --subtle: var(--tl-color-text-muted);
+  --line: var(--tl-color-border); --line-strong: var(--tl-color-border-strong);
+  --green: var(--tl-color-accent); --green-strong: var(--tl-color-accent-hover); --green-soft: var(--tl-color-accent-subtle);
+  --v34-chrome: var(--tl-color-surface); --v34-sidebar: var(--tl-color-surface); --v34-navigation: var(--tl-color-navigation-surface); --v34-navigation-accent: var(--tl-color-navigation-accent); --v34-group: var(--green-soft); --v34-control: var(--tl-color-navigation-control-surface);
+  --v34-selected: var(--tl-color-control-selected-surface); --v34-hover: var(--tl-color-control-hover-surface); --v34-icon: var(--tl-color-text-muted);
+  color: var(--ink); background: var(--v34-sidebar); grid-template-columns: var(--v22-context-width,240px) minmax(0,1fr); grid-template-rows: 52px minmax(0,1fr); }
+.slack-shell-v14.v34-two-pane .v14-global-topbar.v17-global-topbar { grid-column: 1 / -1; grid-template-columns: 72px minmax(0,1fr) 72px; gap: 0; padding-inline: 16px; border: 0; background: var(--v34-chrome); }
+.v34-two-pane .v19-window-controls { width: auto; gap: 8px; }
+.v34-two-pane .v19-window-controls i { width: 12px; height: 12px; }
+.v34-two-pane .v19-window-tools { gap: 0; }
+.v34-two-pane .v14-global-search-wrap { grid-column: 2; width: min(480px,100%); }
+.v34-two-pane .v14-global-search { min-height: 30px; border: 0; border-radius: 10px; box-shadow: none; }
+.v34-two-pane .v14-global-search input { font-size: 12px; }
+.v34-two-pane .v14-context-sidebar { grid-column: 1; grid-row: 2; position: relative; display: flex; flex-direction: column; margin: 0 8px 8px; padding: 0; border-radius: 12px; background: var(--v34-navigation); border: 0; container: none; }
+.v34-two-pane .v14-context-sidebar > .v19-rail-enterprise { flex-shrink: 0; width: auto; align-self: stretch; margin: 12px 12px 8px; padding: 0; }
+.v34-two-pane .v19-rail-enterprise > .v18-enterprise { display: flex; justify-content: flex-start; gap: 8px; width: 100%; min-height: 44px; height: auto; padding: 8px; border-radius: 12px; }
+.v34-two-pane .v18-enterprise-logo { width: 29px; height: 29px; border-radius: 10px; font-size: 12px; background: var(--v34-control); color: var(--v34-navigation-accent); }
+.v34-two-pane .v18-enterprise strong { flex: 1; min-width: 0; text-align: left; overflow-wrap: anywhere; font-size: 13px; color: inherit; }
+.v34-two-pane .v19-rail-enterprise .v17-org-menu { top: calc(100% + 8px); left: 0; }
+.v34-two-pane .v14-app-rail { flex-shrink: 0; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; margin: 0 12px 16px; padding: 0; border: 0; background: transparent; }
+.slack-shell-v14.v34-two-pane .v14-app-rail > button { justify-self: center; width: 40px; height: 40px; min-height: 40px; display: grid; grid-template-columns: 1fr; place-items: center; align-content: center; gap: 0; padding: 0; border-radius: 12px; }
+.slack-shell-v14.v34-two-pane .v14-app-rail > button.is-current { box-shadow: none; }
+.slack-shell-v14.v34-two-pane .v14-app-rail > button > .nav-icon-frame, .slack-shell-v14.v34-two-pane .v14-app-rail > button.is-current > .nav-icon-frame { width: 22px; height: 22px; background: transparent; border-radius: 0; }
+.v34-two-pane .v14-app-rail svg { width: 21px; height: 21px; stroke-width: 1.8; }
+.v34-two-pane .nav-icon-frame > .nav-signal--status { top: -1px; right: -2px; width: 6px; height: 6px; border: 1px solid var(--v34-sidebar); background: #f54a45; }
+.v34-two-pane .v14-context-sidebar > section { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow-y: auto; }
+.v34-two-pane .v14-context-sidebar > section > header { min-height: 39px; padding: 0 18px 10px; border: 0; background: transparent; }
+.v34-two-pane .v14-context-sidebar > section > header strong { font-size: 12px; }
+.v34-two-pane .v14-context-sidebar > section > header small { font-size: 10px; margin-top: 4px; }
+.v34-two-pane .v14-context-list { flex: 0 0 auto; padding: 0 10px; overflow: visible; }
+.v34-two-pane .v14-context-list > span { display: block; padding: 14px 9px 7px; font-size: 10px; font-weight: 500; color: var(--subtle); }
+.v34-two-pane .v14-context-list > button { min-height: 39px; margin-bottom: 3px; padding: 7px 9px; border-radius: 12px; }
+.v34-two-pane .v14-context-list > button.is-current { box-shadow: none; }
+.v34-two-pane .v14-context-list > button > div { font-size: 12px; }
+.v34-two-pane .v14-work-list > button { min-height: 54px; grid-template-columns: 20px minmax(0,1fr); }
+.v34-two-pane .v14-work-list button b, .v34-two-pane .v14-attention-list button strong { font-size: 12px; font-weight: 500; }
+.v34-two-pane .v14-work-list button small, .v34-two-pane .v14-attention-list button small { font-size: 10px; margin-top: 4px; }
+.v34-two-pane .v14-context-sidebar > section > footer { margin-top: auto; padding: 12px 18px; border: 0; }
+.v34-two-pane .v14-context-sidebar > section > footer span { font-size: 10px; }
+.v34-two-pane .context-icon-frame > b { background: transparent; font-size: 17px; color: var(--v34-icon); }
+.slack-shell-v14.v34-two-pane .v18-personal { position: relative; flex-shrink: 0; align-self: stretch; margin: 12px; padding: 0; border: 0; }
+.v34-two-pane .v18-profile-button { display: flex; align-items: center; width: 100%; min-height: 44px; height: auto; padding: 8px; gap: 8px; border-radius: 12px; text-align: left; }
+.v34-two-pane .v18-profile-button .avatar { width: 27px; height: 27px; border-radius: 9px; background: var(--green-soft); color: var(--v34-navigation-accent); }
+.v34-two-pane .v34-profile-name { display: grid; gap: 2px; font-size: 12px; }
+.v34-two-pane .v34-profile-name small { color: var(--muted); font-size: 10px; }
+.v34-two-pane .v18-profile-button > i { position: static; width: 6px; height: 6px; margin-left: auto; border: 0; }
+.v34-two-pane .v18-profile-menu { left: 0; bottom: 52px; width: 215px; }
+.v34-two-pane .v14-content-area { grid-column: 2; grid-row: 2; margin: 0 8px 8px 0; overflow: hidden; border-radius: 12px; background: white; }
+.v34-two-pane .v14-content-view > header { min-width: 0; padding-inline: 24px; border: 0; }
+.v34-two-pane .v14-content-view > header strong { font-size: 14px; font-weight: 600; }
+.v34-two-pane .v14-content-view > header small { font-size: 10px; }
+.v34-two-pane .v14-work-content > header { flex-wrap: wrap; gap: 8px; }
+.v34-two-pane .v14-work-content { grid-template-rows: auto minmax(0,1fr); }
+.v34-two-pane .v14-work-content > header { min-height: 70px; }
+.v34-two-pane .v14-work-content > header .directory-picker { max-width: 210px; }
+.v34-two-pane .v14-work-content > main { width: min(720px,calc(100% - 40px)); }
+.v34-two-pane .v14-message-content > main { padding: 16px 28px 30px; }
+.v34-two-pane .v14-message-content article { margin: 22px 0; gap: 12px; }
+.v34-two-pane .v14-message-content article b { font-size: 12px; font-weight: 600; }
+.v34-two-pane .v14-message-content article time { font-size: 10px; margin-left: 8px; }
+.v34-two-pane .v14-message-content article p { margin-top: 6px; font-size: 13px; line-height: 1.7; }
+.v34-two-pane .v14-message-content article.is-agent > div { padding: 0; background: transparent; }
+.v34-two-pane .v14-message-content article.is-agent button { padding: 5px 10px; font-size: 11px; border-radius: 8px; }
+.v34-two-pane .v14-message-composer { display: grid; grid-template-rows: auto auto; gap: var(--tl-space-composer-field-gap); margin: 0 var(--tl-space-composer-outer-inset) var(--tl-space-composer-outer-inset); border: 0; box-shadow: none; border-radius: var(--tl-radius-xl); background: var(--v34-sidebar); }
+.v34-two-pane .v14-message-composer textarea { display: block; min-height: var(--tl-space-composer-field-min); max-height: var(--tl-space-composer-field-max); overflow-y: auto; margin: 0; padding: var(--tl-space-composer-input-inset); resize: none; font-size: var(--tl-font-caption-size); line-height: var(--tl-font-caption-line); background: transparent; }
+.v34-two-pane .v14-message-composer footer { height: auto; gap: var(--tl-space-md); padding: 0 var(--tl-space-composer-toolbar-inset) var(--tl-space-sm); font-size: var(--tl-font-caption-size); line-height: var(--tl-font-caption-line); }
+.v34-two-pane .v14-message-composer footer button { width: var(--tl-space-composer-control); height: var(--tl-space-composer-control); padding: 0; border-radius: var(--tl-radius-composer-tool); }
+.v34-two-pane .v14-message-composer footer button svg { width: var(--tl-space-composer-icon-width); height: var(--tl-space-composer-icon-height); }
+.v34-two-pane .v14-message-composer footer .focus-send { border-radius: var(--tl-radius-composer-send); }
+.v34-two-pane .v14-message-composer footer span { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.v34-two-pane .v14-global-search:focus-within { outline: 2px solid var(--green); outline-offset: 2px; box-shadow: none; }
+.v34-two-pane .v14-search-results { border-radius: 12px; }
+.v34-two-pane .v14-search-results button { border-radius: 8px; }
+.v34-two-pane .v14-context-list > button.is-current > div { color: var(--tl-control-foreground); }
+.v34-two-pane .v14-context-list > button.is-current .context-icon-frame > b { color: var(--tl-control-foreground); }
+.v34-two-pane .v14-message-content article p { color: #373c43; }
+.v34-two-pane .avatar-agent { background: var(--green-soft); color: var(--green-strong); box-shadow: none; }
+.v34-two-pane .nav-signal { color: #b82f38; }
+.v34-two-pane .focus-send { border-radius: 9px; }
+.v34-two-pane .v14-message-composer:focus-within { outline: 2px solid var(--tl-color-focus-ring); outline-offset: 2px; }
+.v34-inline-action { display: inline-flex; align-items: center; gap: 14px; margin-top: 10px; padding: 7px 0; font-size: 12px; }
+.v34-inline-action:hover { text-decoration: underline; }
+.v34-two-pane .v14-attention-content > main { width: 100%; margin: 0; padding: 28px; border: 0; border-radius: 0; background: transparent; overflow-y: auto; }
+.v34-section-label { margin: 0 0 16px; font-size: 11px !important; color: #8d9891; }
+.v34-attention-row { display: flex; align-items: center; gap: 13px; width: 100%; min-height: 81px; padding: 16px 0; border-bottom: 1px solid #edf0ee; border-radius: 0; text-align: left; }
+.v34-row-icon { display: grid; place-items: center; flex-shrink: 0; width: 30px; height: 30px; border-radius: 8px; background: #fcf2e2; color: #a57a35; font-size: 14px; }
+.v34-result-icon { background: #edf3ef; color: #5e856b; }
+.v34-attention-row > span:nth-child(2) { flex: 1; min-width: 0; display: grid; gap: 6px; }
+.v34-attention-row strong { font-size: 13px; font-weight: 500; }
+.v34-attention-row small { color: #929b95; font-size: 11px; }
+.v34-attention-row em { color: #9a7b45; font-size: 11px; font-style: normal; white-space: nowrap; }
+.v34-attention-row svg { width: 15px; height: 15px; color: #9da6a0; }
+.v34-quiet-note, .v34-sidebar-note { margin-top: 22px; color: #929b95; font-size: 11px; line-height: 1.7; }
+.v34-sidebar-note { padding: 0 19px; }
+.v34-two-pane.is-sidebar-hidden { grid-template-columns: 0 minmax(0,1fr); }
+.v34-two-pane.is-sidebar-hidden .v14-context-sidebar { visibility: hidden; }
+.v34-two-pane.is-sidebar-hidden .v18-list-toggle svg { transform: rotate(180deg); }
+.v34-detail-sheet { position: fixed; inset: 10px 10px 10px auto; width: min(420px,calc(100vw - 20px)); height: calc(100dvh - 20px); max-height: none; max-width: none; margin: 0; padding: 0; border: 1px solid #e3e8e5; border-radius: 12px; color: var(--ink); background: white; box-shadow: -12px 0 50px #172c2320; }
+.v34-detail-sheet::backdrop { background: #1e322320; }
+.v34-detail-sheet > header { position: sticky; top: 0; display: flex; align-items: center; justify-content: space-between; height: 58px; padding: 0 24px; border-bottom: 1px solid #edf0ee; background: white; color: #7d8981; font-size: 12px; }
+.v34-detail-sheet > header button { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 6px; }
+.v34-detail-sheet > header svg { width: 17px; height: 17px; }
+.v34-detail-sheet > section { padding: 28px 24px; }
+.v34-detail-sheet h2 { margin: 18px 0 8px; font-size: 18px; line-height: 1.5; font-weight: 600; outline: none; }
+.v34-detail-sheet p { margin: 8px 0 16px; font-size: 12px; color: #7c8880; line-height: 1.8; }
+.v34-detail-sheet dl { display: grid; gap: 8px; margin: 28px 0; }
+.v34-detail-sheet dt { margin-top: 12px; color: #939d96; font-size: 11px; }
+.v34-detail-sheet dd { margin: 0; color: #3c4d42; font-size: 12px; line-height: 1.8; overflow-wrap: anywhere; }
+.v34-detail-sheet dd code { display: block; font-size: 11px; }
+.v34-detail-sheet footer { display: flex; justify-content: flex-end; gap: 9px; margin-top: 30px; }
+.v34-detail-sheet footer button { min-height: 35px; padding-inline: 15px; font-size: 12px; }
+.v34-detail-sheet .v34-quiet-note { font-size: 11px; color: #959f98; }
+.v34-detail-sheet .v34-decision { padding-block: 14px; border-top: 1px solid #edf0ee; color: #47765a; }
+@media (max-width: 900px) {
+  .v34-two-pane .v17-global-topbar { grid-template-columns: 178px minmax(0,1fr) 20px; gap: 8px; }
+  .v34-two-pane .v14-runtime-status { padding: 0; }
+  .v34-two-pane .v14-runtime-status span { display: none; }
+  .v34-two-pane .v14-content-view > header { padding-inline: 18px; }
+  .v34-two-pane .v14-message-content > main { padding-inline: 18px; }
+  .v34-two-pane .v14-work-content > header > div:last-child { flex-wrap: wrap; }
+  .v34-two-pane .v34-attention-overview { padding: 20px; }
+  .v34-attention-row { flex-wrap: wrap; }
+}
+@media (prefers-reduced-motion: reduce) { .v34-two-pane { transition: none; } }
+.slack-shell-v14.v34-two-pane .v19-rail-enterprise > .v18-enterprise { width: 100%; justify-content: flex-start; }
+.slack-shell-v14.v34-two-pane .v19-rail-enterprise .v18-enterprise-logo { flex-shrink: 0; }
+.slack-shell-v14.v34-two-pane .v19-rail-enterprise strong { display: block; white-space: nowrap; }
+
+body:has(.im-agent-variant-a:not([hidden]) .v34-two-pane) #im-agent-switcher { display: none; }
+.v34-detail-sheet[open] { display: flex; flex-direction: column; }
+.v34-detail-sheet > header { flex-shrink: 0; }
+.v34-detail-sheet > section { flex: 1; min-height: 0; overflow-y: auto; }
+.v34-detail-sheet footer { position: sticky; bottom: -28px; margin-bottom: -28px; padding-block: 16px; background: white; }
+
+body.is-im-agent-prototype:has(.im-agent-variant-a:not([hidden]) .v34-two-pane) { overflow: hidden; }
+
+.im-agent-variant-a:has(.v34-two-pane) { padding: 0; }

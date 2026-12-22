@@ -1,0 +1,40 @@
+syntax = "proto3";
+
+// Authenticated authored-field profile negotiation served by threadline-core.
+//
+// Unnegotiated peers must fail closed before returning or deciding on Task or
+// Approval authored fields; binary unknown-field skipping alone is never
+// sufficient for rolling compatibility.
+package threadline.task.v1;
+
+import "threadline/type/v1/authored_field.proto";
+
+// AuthoredProfileService selects one mutually exclusive authored-field profile
+// under trusted deployment policy before any Task/Approval authored RPC runs.
+//
+// Subsequent calls transmit the returned binding handle in transport metadata
+// header `x-threadline-authored-profile-binding`. That header is volatile
+// session state and is explicitly excluded from retry command projection.
+service AuthoredProfileService {
+  // Negotiates one server-selected AuthoredProfileBinding for the caller's
+  // authenticated deployment, tenant, Actor, Device, and Session or Runtime
+  // generation.
+  //
+  // Callers seeing UNIMPLEMENTED on an older server must stop with
+  // incompatibility without sending dev authored bytes or falling back to
+  // legacy EncryptedField placeholders.
+  rpc NegotiateAuthoredProfile(NegotiateAuthoredProfileRequest) returns (NegotiateAuthoredProfileResponse);
+}
+
+message NegotiateAuthoredProfileRequest {
+  // 0-8 distinct (profile_id, format_version) pairs supported by the caller.
+  // More than 8 pairs fails with PAYLOAD_TOO_LARGE; duplicates or malformed
+  // identifiers fail with INVALID_ARGUMENT; empty or non-intersecting offers
+  // fail with CRYPTO_PROFILE_UNSUPPORTED.
+  repeated threadline.type.v1.AuthoredProfileOffer supported_profiles = 1;
+}
+
+message NegotiateAuthoredProfileResponse {
+  // Server-selected binding containing no authored content.
+  threadline.type.v1.AuthoredProfileBinding binding = 1;
+}
