@@ -13,7 +13,7 @@ beforeEach(() => {
 afterEach(() => {
   cleanup();
   delete (HTMLTextAreaElement.prototype as { scrollHeight?: number }).scrollHeight;
-  if (scrollHeight) Object.defineProperty(Element.prototype, "scrollHeight", scrollHeight);
+  if (scrollHeight) Object.defineProperty(HTMLTextAreaElement.prototype, "scrollHeight", scrollHeight);
 });
 
 function renderComposer(onSend = vi.fn()) {
@@ -21,12 +21,15 @@ function renderComposer(onSend = vi.fn()) {
   return screen.getByRole<HTMLTextAreaElement>("textbox", { name: "发消息到 产品研发 频道" });
 }
 
-test("rests at one line and labels the toolbar with the keyboard hint", () => {
+test("rests at one line and renders the V35 Floating Command Island mode pill", () => {
   const field = renderComposer();
   expect(field.rows).toBe(1);
   expect(field.style.height).toBe("43px");
-  expect(screen.getByText("Enter 发送 · Shift+Enter 换行")).toBeTruthy();
-  expect(screen.queryByText("消息")).toBeNull();
+  expect(screen.getByRole("button", { name: "消息" }).getAttribute("aria-pressed")).toBe("true");
+  const agentBtn = screen.getByRole("button", { name: "交给 Agent" });
+  expect(agentBtn.hasAttribute("disabled")).toBe(true);
+  expect(agentBtn.getAttribute("title")).toBeTruthy();
+  expect(screen.getByRole("button", { name: "发送" }).hasAttribute("disabled")).toBe(true);
 });
 
 test("grows with the draft and returns to one line after sending", () => {
@@ -38,4 +41,15 @@ test("grows with the draft and returns to one line after sending", () => {
   expect(onSend).toHaveBeenCalledWith("第一行\n第二行\n第三行");
   expect(field.value).toBe("");
   expect(field.style.height).toBe("43px");
+});
+
+test("ignores a stray newline event emitted immediately after Enter submission", () => {
+  const onSend = vi.fn();
+  const field = renderComposer(onSend);
+  fireEvent.change(field, { target: { value: "测试消息" } });
+  fireEvent.keyDown(field, { key: "Enter" });
+  fireEvent.change(field, { target: { value: "\n" } });
+  fireEvent.keyUp(field, { key: "Enter" });
+  expect(onSend).toHaveBeenCalledWith("测试消息");
+  expect(field.value).toBe("");
 });

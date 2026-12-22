@@ -58,15 +58,11 @@ function timelineChecks(timeline: HTMLElement, composer: HTMLElement): readonly 
 }
 function textReflowChecks(): readonly Check[] {
   const heading = document.querySelector<HTMLElement>(".tl-workspace-header");
-  const title = heading?.querySelector<HTMLElement>("div");
-  const search = document.querySelector<HTMLElement>(".tl-search");
-  const field = search?.querySelector<HTMLInputElement>("input");
-  if (!heading || !title || !search || !field) return [[false, "text fixture is not ready"]];
+  const title = heading?.querySelector<HTMLElement>(".tl-heading-group");
+  if (!heading || !title) return [[false, "text fixture is not ready"]];
   const titleBox = title.getBoundingClientRect(), headerBox = heading.getBoundingClientRect();
-  const inputBox = field.getBoundingClientRect(), searchBox = search.getBoundingClientRect();
   return [
     [titleBox.top >= headerBox.top - 1 && titleBox.bottom <= headerBox.bottom + 1, "conversation title must reflow within its heading"],
-    [inputBox.top >= searchBox.top - 1 && inputBox.bottom <= searchBox.bottom + 1, "search text must fit within its container"],
   ];
 }
 
