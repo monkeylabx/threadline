@@ -1,14 +1,17 @@
 import { useEffect, useState } from "react";
 
 import type { Channel, ConnectionState, Message, Repository } from "../repository.ts";
+import { useChannelDirectory, type DirectoryStatus } from "./channel-directory.ts";
 import { Composer } from "./Composer.tsx";
 import { OfflineBanner } from "./OfflineBanner.tsx";
-import { Sidebar } from "./Sidebar.tsx";
+import { MessagingLayout } from "./MessagingLayout.tsx";
 import { Timeline } from "./Timeline.tsx";
 
 interface ShellProps {
   readonly repository: Repository;
   readonly organization?: string;
+  /** Wall clock for relative day labels; injectable for deterministic tests. */
+  readonly clock?: () => number;
 }
 
 /**
@@ -16,44 +19,37 @@ interface ShellProps {
  * here; every read and write goes through the Repository so A8 can swap the
  * fixtures for locald without touching the panes.
  */
-export function Shell({ repository, organization = "北辰科技" }: ShellProps) {
-  const [channels, setChannels] = useState<readonly Channel[]>([]);
+export function Shell({ repository, organization = "北辰科技", clock = Date.now }: ShellProps) {
+  const directory = useChannelDirectory(repository);
+  const channels = directory.channels;
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [messages, setMessages] = useState<readonly Message[]>([]);
   const [connection, setConnection] = useState<ConnectionState>(repository.connectionState());
 
+  useEffect(() => repository.onConnectionChange(setConnection), [repository]);
   useEffect(() => {
-    let cancelled = false;
-    void repository.listChannels().then((list) => {
-      if (cancelled) return;
-      setChannels(list);
-      setSelectedId((current) => current ?? list[0]?.channelId ?? null);
-    });
-    return repository.onConnectionChange((state) => {
-      cancelled = cancelled || false;
-      setConnection(state);
-    });
-  }, [repository]);
+    setSelectedId(channels[0]?.channelId ?? null);
+  }, [channels]);
+  const selected = channels.find((channel) => channel.channelId === selectedId) ?? null;
+  const activeChannel = selected?.channelId ?? null;
 
   useEffect(() => {
-    if (selectedId === null) return;
+    if (activeChannel === null) return;
     let cancelled = false;
     const refresh = () => {
-      void repository.listMessages(selectedId).then((list) => {
+      void repository.listMessages(activeChannel).then((list) => {
         if (!cancelled) setMessages(list);
       });
     };
     refresh();
     const unsubscribe = repository.onMessagesChange((channelId) => {
-      if (channelId === selectedId) refresh();
+      if (channelId === activeChannel) refresh();
     });
     return () => {
       cancelled = true;
       unsubscribe();
     };
-  }, [repository, selectedId]);
-
-  const selected = channels.find((channel) => channel.channelId === selectedId) ?? null;
+  }, [repository, activeChannel]);
 
   const send = (body: string) => {
     if (selected === null) return;
@@ -66,23 +62,38 @@ export function Shell({ repository, organization = "北辰科技" }: ShellProps)
   };
 
   return (
-    <main className="tl-shell" aria-label="Threadline">
-      <Sidebar organization={organization} channels={channels} selectedChannelId={selectedId} onSelect={setSelectedId} />
+    <MessagingLayout organization={organization} channels={channels} selectedId={selectedId} onSelect={setSelectedId} connection={directory.status === "retrying" ? "offline" : connection}>
       <section className="tl-workspace" aria-label="当前会话">
-        <header className="tl-workspace-header">
-          <span aria-hidden="true">#</span>
+        <ConversationHeading selected={selected} />
+        <DirectoryBanner status={directory.status} connection={connection} />
+        <Timeline channelName={selected?.name ?? ""} messages={selected ? messages : []} now={clock()} />
+        <Composer channelName={selected?.name ?? ""} disabled={selected === null} onSend={send} />
+      </section>
+    </MessagingLayout>
+  );
+}
+
+function ConversationHeading({ selected }: { readonly selected: Channel | null }) {
+  return (
+    <header className="tl-workspace-header">
+  <span aria-hidden="true">#</span>
           <div>
             <h1>{selected?.name ?? "选择一个频道"}</h1>
-            {selected ? <small>{`${selected.memberCount} 位成员`}</small> : null}
+            {selected ? <small>{selected.memberCount > 0 ? `${selected.memberCount} 位成员` : "频道"}</small> : null}
           </div>
           <span role="status" aria-live="polite" className="tl-visually-hidden">
             {selected ? `已打开 ${selected.name}` : ""}
           </span>
         </header>
-        <OfflineBanner state={connection} />
-        <Timeline channelName={selected?.name ?? ""} messages={messages} />
-        <Composer channelName={selected?.name ?? ""} disabled={selected === null} onSend={send} />
-      </section>
-    </main>
   );
+}
+
+function DirectoryBanner({ status, connection }: { readonly status: DirectoryStatus; readonly connection: ConnectionState }) {
+  const labels: Partial<Record<DirectoryStatus, string>> = {
+    retrying: "暂时无法载入频道，恢复连接后会自动重试。",
+    denied: "没有访问频道的权限。",
+    failed: "频道加载失败，请重新打开窗口后重试。",
+  };
+  const label = labels[status];
+  return label ? <div className="tl-banner" role="status">{label}</div> : <OfflineBanner state={connection} />;
 }

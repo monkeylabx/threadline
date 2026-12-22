@@ -1,0 +1,11 @@
+.layout-controls { position: fixed; right: 12px; top: 52px; z-index: 3; max-width: 440px; padding: 8px; display: grid; gap: 4px; background: var(--tl-color-canvas); border: 1px solid var(--tl-color-border); font-size: 12px; }
+.layout-controls nav { display: flex; gap: 12px; }
+.layout-controls output { display: block; overflow-wrap: anywhere; }
+/* Mutation reproduces the original implicit placement when the banner is absent. */
+[data-layout-legacy="true"] .tl-workspace > * { grid-area: auto; }
+
+html:has([data-layout-text-scale="true"]) { font-size: 200%; }
+
+/* Mutation proves the composer geometry checks reject the previous defect. */
+[data-layout-composer-legacy="true"] .tl-composer textarea { resize: vertical; min-height: 63px; max-height: 63px; }
+[data-layout-composer-legacy="true"] .tl-composer-toolbar { padding: var(--tl-space-sm) var(--tl-space-md); }

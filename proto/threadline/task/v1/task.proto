@@ -9,6 +9,7 @@ package threadline.task.v1;
 
 import "google/protobuf/timestamp.proto";
 import "threadline/capability/v1/capability.proto";
+import "threadline/type/v1/authored_field.proto";
 import "threadline/type/v1/common.proto";
 
 // TaskState is the Task lifecycle.
@@ -148,6 +149,12 @@ message Task {
   google.protobuf.Timestamp created_at = 13;
   google.protobuf.Timestamp due_at = 14;
   google.protobuf.Timestamp completed_at = 15;
+
+  // Dedicated-dev sibling fields for Slice A; mutually exclusive with `title`
+  // and `goal`. Never populated alongside EncryptedField placeholders or under
+  // encrypted-only policy. Unnegotiated peers fail closed.
+  threadline.type.v1.DevAuthoredField dev_title = 16;
+  threadline.type.v1.DevAuthoredField dev_goal = 17;
 }
 
 // ApprovalState is the Approval lifecycle.
@@ -235,4 +242,10 @@ message Approval {
   // When the authorization lapses. After this instant the next protected action
   // fails, whether or not the Run is mid-step.
   google.protobuf.Timestamp expires_at = 18;
+
+  // Dedicated-dev sibling fields for Slice A; mutually exclusive with
+  // `justification` and `decision_note`. Only `dev_decision_note` may be
+  // omitted. Unnegotiated peers fail closed.
+  threadline.type.v1.DevAuthoredField dev_justification = 19;
+  threadline.type.v1.DevAuthoredField dev_decision_note = 20;
 }

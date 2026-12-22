@@ -10,6 +10,7 @@ package threadline.task.v1;
 import "threadline/capability/v1/capability.proto";
 import "threadline/task/v1/run.proto";
 import "threadline/task/v1/task.proto";
+import "threadline/type/v1/authored_field.proto";
 import "threadline/type/v1/common.proto";
 
 // TaskService manages Tasks and their context.
@@ -61,6 +62,11 @@ message CreateTaskRequest {
   // Desktop Runtime to dispatch to. When it is offline the Run queues; it never
   // drifts to another device or to the server.
   string target_runtime_id = 11;
+
+  // Dedicated-dev siblings for Slice A; mutually exclusive with `title` and
+  // `goal`. Both must match the negotiated dev profile binding.
+  threadline.type.v1.DevAuthoredField dev_title = 12;
+  threadline.type.v1.DevAuthoredField dev_goal = 13;
 }
 
 message CreateTaskResponse {
@@ -313,6 +319,11 @@ message DecideApprovalRequest {
 
   // Expiry for TIME_BOUNDED scope, in seconds from the decision.
   uint32 valid_for_seconds = 7;
+
+  // Dedicated-dev sibling for Slice A; mutually exclusive with `decision_note`.
+  // May be omitted, but an omitted note still requires the Task's profile
+  // binding.
+  threadline.type.v1.DevAuthoredField dev_decision_note = 8;
 }
 
 message DecideApprovalResponse {

@@ -1,19 +1,19 @@
-// Generated from src/tokens.json (SHA-256: 03dc33ef3d4dfa9b654d6c21b3a8fa14be5577fcaf702230a4654c4f9c1ffc81). Do not edit.
+// Generated from src/tokens.json (SHA-256: 20394858975d49f5413eb3e72a0086e2442c4da55c41b004897e2f8f2a067242). Do not edit.
 export const threadlineTokens = {
   "schemaVersion": 1,
   "color": {
     "light": {
       "canvas": "#FFFFFF",
-      "surface": "#F5F7F5",
+      "surface": "#F5F6F7",
       "surfaceElevated": "#FFFFFF",
-      "textPrimary": "#17211D",
-      "textSecondary": "#53605B",
-      "textMuted": "#68736E",
-      "border": "#DCE2DF",
-      "borderStrong": "#C8D0CC",
-      "accent": "#1D705E",
-      "accentHover": "#125B49",
-      "accentSubtle": "#E2F1EB",
+      "textPrimary": "#1F2329",
+      "textSecondary": "#5A626E",
+      "textMuted": "#626A75",
+      "border": "#E4E6E9",
+      "borderStrong": "#D5D9DF",
+      "accent": "#4467B8",
+      "accentHover": "#365DA9",
+      "accentSubtle": "#EAF0FF",
       "onAccent": "#FFFFFF",
       "info": "#2D5F8C",
       "infoSubtle": "#E8F0F7",
@@ -23,30 +23,70 @@ export const threadlineTokens = {
       "dangerSubtle": "#F8E9E7",
       "rail": "#173D35",
       "onRail": "#FFFFFF",
-      "focusRing": "#005FCC"
+      "focusRing": "#1456F0",
+      "chrome": "#FAFBFC",
+      "surfaceHover": "#ECEFF3",
+      "selection": "#E5EDFF",
+      "unread": "#B82F38",
+      "navigationSurface": "#EAF0F8",
+      "navigationAccent": "#245BDB",
+      "navigationControlSurface": "#DCE6F7",
+      "controlHoverSurface": "#D7E4F8",
+      "controlPressedSurface": "#C9DAF3",
+      "controlSelectedSurface": "#DCE7FF",
+      "controlSelectedHoverSurface": "#D0DFF8",
+      "controlSelectedPressedSurface": "#C2D5F4",
+      "controlSelectedText": "#204FA8",
+      "controlDisabledSurface": "#E9EDF3",
+      "actionPressed": "#2C4F91",
+      "identitySlate": "#315B76",
+      "identityPlum": "#7D5A8E",
+      "identityClay": "#99654A",
+      "identityAmber": "#9A6935",
+      "onIdentity": "#FFFFFF"
     },
     "dark": {
-      "canvas": "#101713",
-      "surface": "#17211D",
-      "surfaceElevated": "#1E2A25",
-      "textPrimary": "#F4F7F5",
-      "textSecondary": "#CDD7D2",
-      "textMuted": "#A7B3AD",
-      "border": "#35443D",
-      "borderStrong": "#4A5B53",
-      "accent": "#6FC6AB",
-      "accentHover": "#8AD7BE",
-      "accentSubtle": "#213E34",
-      "onAccent": "#071C15",
+      "canvas": "#1F2227",
+      "surface": "#16181C",
+      "surfaceElevated": "#282C33",
+      "textPrimary": "#E9ECF0",
+      "textSecondary": "#B5BCC6",
+      "textMuted": "#9BA3AE",
+      "border": "#343840",
+      "borderStrong": "#464C56",
+      "accent": "#7FA2EE",
+      "accentHover": "#9AB7F3",
+      "accentSubtle": "#263250",
+      "onAccent": "#0C1730",
       "info": "#83B6E0",
       "infoSubtle": "#203545",
       "warning": "#E7B864",
       "warningSubtle": "#3D301A",
       "danger": "#F09A91",
       "dangerSubtle": "#422522",
-      "rail": "#0B2721",
-      "onRail": "#F4F7F5",
-      "focusRing": "#82B8FF"
+      "rail": "#111A2B",
+      "onRail": "#E9ECF0",
+      "focusRing": "#82B8FF",
+      "chrome": "#16181C",
+      "surfaceHover": "#262A31",
+      "selection": "#263250",
+      "unread": "#F09A91",
+      "navigationSurface": "#1C2029",
+      "navigationAccent": "#8FB1FF",
+      "navigationControlSurface": "#27303F",
+      "controlHoverSurface": "#2C3546",
+      "controlPressedSurface": "#35405A",
+      "controlSelectedSurface": "#263452",
+      "controlSelectedHoverSurface": "#2E3E63",
+      "controlSelectedPressedSurface": "#374A74",
+      "controlSelectedText": "#A9C3FF",
+      "controlDisabledSurface": "#24282F",
+      "actionPressed": "#B4C9F7",
+      "identitySlate": "#315B76",
+      "identityPlum": "#7D5A8E",
+      "identityClay": "#99654A",
+      "identityAmber": "#9A6935",
+      "onIdentity": "#FFFFFF"
     },
     "highContrastLight": {
       "canvas": "#FFFFFF",
@@ -57,9 +97,9 @@ export const threadlineTokens = {
       "textMuted": "#333333",
       "border": "#000000",
       "borderStrong": "#000000",
-      "accent": "#004C3E",
-      "accentHover": "#00382E",
-      "accentSubtle": "#D6F5EA",
+      "accent": "#0B3FA8",
+      "accentHover": "#082F80",
+      "accentSubtle": "#DCE7FF",
       "onAccent": "#FFFFFF",
       "info": "#004C9E",
       "infoSubtle": "#DCEBFF",
@@ -69,7 +109,27 @@ export const threadlineTokens = {
       "dangerSubtle": "#FFE3E0",
       "rail": "#000000",
       "onRail": "#FFFFFF",
-      "focusRing": "#005FCC"
+      "focusRing": "#005FCC",
+      "chrome": "#FFFFFF",
+      "surfaceHover": "#FFFFFF",
+      "selection": "#DCE7FF",
+      "unread": "#7A1710",
+      "navigationSurface": "#FFFFFF",
+      "navigationAccent": "#0B3FA8",
+      "navigationControlSurface": "#FFFFFF",
+      "controlHoverSurface": "#E6ECF7",
+      "controlPressedSurface": "#D0DCF0",
+      "controlSelectedSurface": "#DCE7FF",
+      "controlSelectedHoverSurface": "#C9D9FB",
+      "controlSelectedPressedSurface": "#B3C9F5",
+      "controlSelectedText": "#0B3FA8",
+      "controlDisabledSurface": "#FFFFFF",
+      "actionPressed": "#082F80",
+      "identitySlate": "#1F4560",
+      "identityPlum": "#5E3F6E",
+      "identityClay": "#6F4530",
+      "identityAmber": "#6E4A20",
+      "onIdentity": "#FFFFFF"
     },
     "highContrastDark": {
       "canvas": "#000000",
@@ -80,9 +140,9 @@ export const threadlineTokens = {
       "textMuted": "#D9D9D9",
       "border": "#FFFFFF",
       "borderStrong": "#FFFFFF",
-      "accent": "#73F2C6",
-      "accentHover": "#A4FFDF",
-      "accentSubtle": "#123E31",
+      "accent": "#8CB4FF",
+      "accentHover": "#B3CDFF",
+      "accentSubtle": "#12213E",
       "onAccent": "#000000",
       "info": "#8FC7FF",
       "infoSubtle": "#173A5E",
@@ -92,7 +152,27 @@ export const threadlineTokens = {
       "dangerSubtle": "#501A16",
       "rail": "#000000",
       "onRail": "#FFFFFF",
-      "focusRing": "#A8D1FF"
+      "focusRing": "#A8D1FF",
+      "chrome": "#000000",
+      "surfaceHover": "#0D0D0D",
+      "selection": "#12213E",
+      "unread": "#FF9E95",
+      "navigationSurface": "#000000",
+      "navigationAccent": "#8CB4FF",
+      "navigationControlSurface": "#0D0D0D",
+      "controlHoverSurface": "#19202C",
+      "controlPressedSurface": "#26324A",
+      "controlSelectedSurface": "#12213E",
+      "controlSelectedHoverSurface": "#1A2D52",
+      "controlSelectedPressedSurface": "#233B69",
+      "controlSelectedText": "#B3CDFF",
+      "controlDisabledSurface": "#0D0D0D",
+      "actionPressed": "#B3CDFF",
+      "identitySlate": "#1F4560",
+      "identityPlum": "#5E3F6E",
+      "identityClay": "#6F4530",
+      "identityAmber": "#6E4A20",
+      "onIdentity": "#FFFFFF"
     }
   },
   "typography": {
@@ -109,6 +189,13 @@ export const threadlineTokens = {
       "weight": 600,
       "swiftTextStyle": "subheadline",
       "androidSp": 14
+    },
+    "bodyCompact": {
+      "webRem": 0.8125,
+      "lineHeight": 1.7,
+      "weight": 400,
+      "swiftTextStyle": "footnote",
+      "androidSp": 13
     },
     "body": {
       "webRem": 1,
@@ -149,20 +236,32 @@ export const threadlineTokens = {
   "space": {
     "none": 0,
     "xxs": 0.125,
+    "composerFieldGap": 0.1875,
     "xs": 0.25,
     "sm": 0.375,
     "md": 0.5,
+    "composerToolbarInset": 0.625,
     "lg": 0.75,
+    "composerInputInset": 0.8125,
+    "composerIconWidth": 0.8125,
     "xl": 1,
+    "composerIconHeight": 1.125,
+    "composerOuterInset": 1.25,
     "2xl": 1.5,
+    "composerControl": 1.625,
     "3xl": 2,
-    "4xl": 3
+    "composerFieldMin": 2.6875,
+    "4xl": 3,
+    "composerFieldMax": 10.125
   },
   "radius": {
     "none": 0,
     "sm": 0.25,
+    "composerTool": 0.3125,
     "md": 0.375,
     "lg": 0.5,
+    "composerSend": 0.5625,
+    "control": 0.625,
     "xl": 0.75,
     "full": 9999
   },
@@ -245,6 +344,131 @@ export const threadlineTokens = {
         "foreground": "focusRing",
         "background": "canvas",
         "minimum": 3
+      },
+      {
+        "foreground": "accent",
+        "background": "selection",
+        "minimum": 4.5
+      },
+      {
+        "foreground": "textSecondary",
+        "background": "chrome",
+        "minimum": 4.5
+      },
+      {
+        "foreground": "textMuted",
+        "background": "surface",
+        "minimum": 4.5
+      },
+      {
+        "foreground": "unread",
+        "background": "surface",
+        "minimum": 4.5
+      },
+      {
+        "foreground": "textPrimary",
+        "background": "navigationSurface",
+        "minimum": 4.5
+      },
+      {
+        "foreground": "textSecondary",
+        "background": "navigationSurface",
+        "minimum": 4.5
+      },
+      {
+        "foreground": "textMuted",
+        "background": "navigationSurface",
+        "minimum": 4.5
+      },
+      {
+        "foreground": "unread",
+        "background": "navigationSurface",
+        "minimum": 4.5
+      },
+      {
+        "foreground": "navigationAccent",
+        "background": "navigationSurface",
+        "minimum": 4.5
+      },
+      {
+        "foreground": "navigationAccent",
+        "background": "selection",
+        "minimum": 4.5
+      },
+      {
+        "foreground": "textPrimary",
+        "background": "navigationControlSurface",
+        "minimum": 4.5
+      },
+      {
+        "foreground": "textSecondary",
+        "background": "navigationControlSurface",
+        "minimum": 4.5
+      },
+      {
+        "foreground": "navigationAccent",
+        "background": "navigationControlSurface",
+        "minimum": 4.5
+      },
+      {
+        "foreground": "textPrimary",
+        "background": "controlHoverSurface",
+        "minimum": 4.5
+      },
+      {
+        "foreground": "textPrimary",
+        "background": "controlPressedSurface",
+        "minimum": 4.5
+      },
+      {
+        "foreground": "controlSelectedText",
+        "background": "controlSelectedSurface",
+        "minimum": 4.5
+      },
+      {
+        "foreground": "controlSelectedText",
+        "background": "controlSelectedHoverSurface",
+        "minimum": 4.5
+      },
+      {
+        "foreground": "controlSelectedText",
+        "background": "controlSelectedPressedSurface",
+        "minimum": 4.5
+      },
+      {
+        "foreground": "textMuted",
+        "background": "controlDisabledSurface",
+        "minimum": 4.5
+      },
+      {
+        "foreground": "onAccent",
+        "background": "actionPressed",
+        "minimum": 4.5
+      },
+      {
+        "foreground": "onAccent",
+        "background": "danger",
+        "minimum": 4.5
+      },
+      {
+        "foreground": "onIdentity",
+        "background": "identitySlate",
+        "minimum": 4.5
+      },
+      {
+        "foreground": "onIdentity",
+        "background": "identityPlum",
+        "minimum": 4.5
+      },
+      {
+        "foreground": "onIdentity",
+        "background": "identityClay",
+        "minimum": 4.5
+      },
+      {
+        "foreground": "onIdentity",
+        "background": "identityAmber",
+        "minimum": 4.5
       }
     ]
   }
