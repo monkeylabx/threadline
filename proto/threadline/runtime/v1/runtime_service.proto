@@ -8,13 +8,23 @@ syntax = "proto3";
 // truth for Task or Run state.
 package threadline.runtime.v1;
 
+import "google/protobuf/timestamp.proto";
 import "threadline/capability/v1/capability.proto";
 import "threadline/runtime/v1/runtime.proto";
+import "threadline/task/v1/control.proto";
 import "threadline/task/v1/run.proto";
+import "threadline/task/v1/task.proto";
 import "threadline/type/v1/authored_field.proto";
 import "threadline/type/v1/common.proto";
 
 // RuntimeGatewayService is the Desktop Runtime's only server-facing API.
+//
+// Mutating Runtime commands (`SubmitRunEvents`, `RequestApproval` and
+// `CompleteRun`) bind `operation_id` in namespace `(tenant, operator_actor_type,
+// operator_actor_id, authenticated_device_id, runtime_id, runtime_generation,
+// run_id, owner_generation, rpc, operation_id)` resolved from verified Runtime
+// credentials and Core Run ownership, excluding connection epochs, bearer
+// credentials and `x-threadline-authored-profile-binding` handles.
 service RuntimeGatewayService {
   // Registers an `agentd` on an already-authorized Device. Enrollment fails if
   // the Device is not AUTHORIZED: Runtime authority is derived from Device
@@ -43,8 +53,11 @@ service RuntimeGatewayService {
   // renewed in place; the Run stops and the lease may be transferred.
   rpc RenewLease(RenewLeaseRequest) returns (RenewLeaseResponse);
 
-  // Reports terminal Run state. Idempotent by `run_id` and state, so a
-  // reconnecting Runtime can safely repeat it.
+  // Reports terminal Run state with exact `operation_id`, `owner_proof`,
+  // `cancellation_intent_id` (when confirming CANCELLED) and verified
+  // `cleanup_evidence`. Exact same-key retries return the committed terminal
+  // receipt; altered state, usage, reason, intent or cleanup evidence fails
+  // closed rather than treating `run_id` and `state` alone as idempotent.
   rpc CompleteRun(CompleteRunRequest) returns (CompleteRunResponse);
 }
 
@@ -94,13 +107,31 @@ message SubmitRunEventsRequest {
   // Run's current token before accepting anything.
   uint64 fencing_token = 2;
 
+  // Legacy unmapped event slice. Slice A callers must leave `events` empty and
+  // submit `producer_events` so Core allocates canonical `RunEvent` IDs and
+  // sequences.
   repeated threadline.task.v1.RunEvent events = 3;
+
+  // Stable Runtime-persisted command identity (1-128 printable non-space ASCII).
+  string operation_id = 4;
+
+  // Asserted current Runtime, owner generation and Run fence (`run_fence` must
+  // equal `fencing_token`).
+  threadline.task.v1.RunOwnerProof owner_proof = 5;
+
+  // Ordered 1-128 producer events with contiguous 1-based `producer_position`.
+  repeated threadline.task.v1.RunProducerEvent producer_events = 6;
 }
 
 message SubmitRunEventsResponse {
-  // Highest sequence Core committed. A Runtime resumes from here after a
-  // reconnect rather than replaying from the start.
+  // Highest canonical Core `RunEvent.sequence` committed for this Run (Core
+  // history head, never a producer position).
   uint64 last_committed_sequence = 1;
+
+  // 1:1 mapping from each submitted `(producer_id, producer_event_id,
+  // producer_position)` to its Core-allocated `(run_event_id,
+  // canonical_sequence)`.
+  repeated threadline.task.v1.RunProducerEventReceipt receipts = 2;
 }
 
 message RequestApprovalRequest {
@@ -120,10 +151,26 @@ message RequestApprovalRequest {
   // Dedicated-dev sibling for Slice A; mutually exclusive with `justification`.
   // Requires the Runtime's negotiated dev profile binding.
   threadline.type.v1.DevAuthoredField dev_justification = 6;
+
+  // Stable Runtime-persisted command identity (1-128 printable non-space ASCII).
+  string operation_id = 7;
+
+  // Current execution owner generation and Run fence proof.
+  threadline.task.v1.RunOwnerProof owner_proof = 8;
+
+  // Immutable prepared-action metadata and 32-byte HMAC-SHA-256 commitment.
+  threadline.task.v1.PreparedActionBinding action_binding = 9;
+
+  // Requested approval expiry ceiling evaluated under serialized Core time.
+  google.protobuf.Timestamp requested_expires_at = 10;
 }
 
 message RequestApprovalResponse {
   string approval_id = 1;
+  threadline.task.v1.ApprovalState state = 2;
+  string action_id = 3;
+  uint64 action_version = 4;
+  google.protobuf.Timestamp expires_at = 5;
 }
 
 message RenewLeaseRequest {
@@ -148,6 +195,24 @@ message CompleteRunRequest {
   string failure_reason = 4;
 
   threadline.task.v1.UsageLedger usage = 5;
+
+  // Stable Runtime-persisted terminal report identity (1-128 printable
+  // non-space ASCII).
+  string operation_id = 6;
+
+  // Asserted Runtime, owner generation and Run fence (`run_fence` must equal
+  // `fencing_token`).
+  threadline.task.v1.RunOwnerProof owner_proof = 7;
+
+  // Required when confirming `RUN_STATE_CANCELLED` (and populated when cleanup
+  // fails while stopping for an existing cancellation/denial intent); must be
+  // empty for `RUN_STATE_COMPLETED`.
+  string cancellation_intent_id = 8;
+
+  // Verified supervisor containment cleanup evidence. `CLEANUP_FAILED` is
+  // permitted only with `RUN_STATE_FAILED` and `failure_reason`
+  // `"cleanup_failed"`, recording an ACTIVE `RunSafetyBarrier`.
+  threadline.task.v1.RunCleanupEvidence cleanup_evidence = 9;
 }
 
 message CompleteRunResponse {
