@@ -20,6 +20,8 @@ type (
 	DeploymentClass uint8
 	ProfileMode     uint8
 	PrincipalKind   uint8
+	Transport       uint8
+	Slot            uint8
 	MetadataOp      uint8
 )
 
@@ -55,6 +57,12 @@ const (
 	MetadataOpLocalStop          MetadataOp = 3
 	MetadataOpReportCleanup      MetadataOp = 4
 	MetadataOpRevocationDelivery MetadataOp = 5
+
+	MaxBinaryWrapperBytes, MaxProtoJSONWrapperBytes               = 65536, 131072
+	CodeEnvelopeVersionUnsupported                      Code      = "ENVELOPE_VERSION_UNSUPPORTED"
+	TransportBinary, TransportProtoJSON                 Transport = 0, 1
+	SlotTaskTitle, SlotTaskGoal                         Slot      = 1, 2
+	SlotApprovalJustification, SlotApprovalDecisionNote Slot      = 3, 4
 )
 
 // Refusal contains only static C2 status, code, and reason tokens.
@@ -128,6 +136,33 @@ type (
 		Profile                        TaskProfile
 		DeploymentID, PolicyGeneration string
 	}
+	EncryptedWrapper struct {
+		Ciphertext                 []byte
+		E2EEGroupID, CryptoProfile string
+		Epoch                      uint64
+		EnvelopeVersion            uint32
+	}
+	SlotInput struct {
+		Slot                      Slot
+		DevPresent, LegacyPresent bool
+		Transport                 Transport
+		RawDev                    []byte
+		Encrypted                 EncryptedWrapper
+	}
+	AdmittedSlot struct {
+		Slot          Slot
+		Present       bool
+		Profile       TaskProfile
+		OpaquePayload []byte
+	}
+	AdmitDecision struct {
+		BindingDecision
+		Slots []AdmittedSlot
+	}
+	AdmitRequest struct {
+		BindingHandle, TaskID, PinTaskID string
+		Slots                            []SlotInput
+	}
 	Clock          interface{ Now() time.Time }
 	PolicyResolver interface {
 		ResolvePolicy(ctx context.Context) (OperatorPolicy, error)
@@ -136,16 +171,24 @@ type (
 		Lookup(ctx context.Context, handle string) (Binding, bool, error)
 		Acquire(ctx context.Context, now time.Time, candidate Binding) (Binding, bool, Refusal, error)
 	}
+	TaskProfilePort interface {
+		LookupTaskProfile(ctx context.Context, tenantID, taskID string) (TaskProfile, bool, error)
+		PinTaskProfile(ctx context.Context, tenantID, taskID string, profile TaskProfile) error
+	}
 	Dependencies struct {
 		Clock    Clock
 		Policy   PolicyResolver
 		Bindings BindingStore
+		Tasks    TaskProfilePort
 	}
 	Interface interface {
 		NegotiateAuthoredProfile(ctx context.Context, p Principal, offers []Offer) (NegotiateDecision, error)
 		AdmitBinding(ctx context.Context, p Principal, bindingHandle string) (BindingDecision, error)
+		AdmitAuthored(ctx context.Context, p Principal, req AdmitRequest) (AdmitDecision, error)
 		AdmitMetadataControl(ctx context.Context, p Principal, op MetadataOp) (BindingDecision, error)
 		RejectUnsupportedEdit(ctx context.Context, p Principal) (BindingDecision, error)
+		CheckReceivedWrapperBound(transport Transport, encodedBytes int) Refusal
+		ValidateOuterAuthoredJSON(raw []byte) Refusal
 	}
 )
 
