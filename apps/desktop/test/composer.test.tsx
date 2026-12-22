@@ -1,8 +1,8 @@
-import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { Composer } from "../src/shell/Composer.tsx";
 
-// jsdom has no layout: stub content height independently of the CSS layout clamp.
+// jsdom has no layout: model the content height as 13px insets plus one 17px row per line.
 const scrollHeight = Object.getOwnPropertyDescriptor(Element.prototype, "scrollHeight");
 beforeEach(() => {
   Object.defineProperty(HTMLTextAreaElement.prototype, "scrollHeight", {
@@ -13,7 +13,7 @@ beforeEach(() => {
 afterEach(() => {
   cleanup();
   delete (HTMLTextAreaElement.prototype as { scrollHeight?: number }).scrollHeight;
-  if (scrollHeight) Object.defineProperty(Element.prototype, "scrollHeight", scrollHeight);
+  if (scrollHeight) Object.defineProperty(HTMLTextAreaElement.prototype, "scrollHeight", scrollHeight);
 });
 
 function renderComposer(onSend = vi.fn()) {
@@ -21,21 +21,18 @@ function renderComposer(onSend = vi.fn()) {
   return screen.getByRole<HTMLTextAreaElement>("textbox", { name: "发消息到 产品研发 频道" });
 }
 
-test("places the unavailable tools above the draft and sends below it", () => {
+test("rests at one line and renders the V35 Floating Command Island mode pill", () => {
   const field = renderComposer();
   expect(field.rows).toBe(1);
   expect(field.style.height).toBe("43px");
-  const toolbar = screen.getByRole("toolbar", { name: "消息工具" });
-  const tools = within(toolbar).getAllByRole<HTMLButtonElement>("button");
-  const send = screen.getByRole("button", { name: "发送" });
-  expect(tools).toHaveLength(6);
-  expect(tools.every((tool) => tool.disabled && tool.type === "button")).toBe(true);
-  expect(toolbar.nextElementSibling).toBe(field);
-  expect(field.nextElementSibling?.contains(send)).toBe(true);
-  expect(screen.getByText("Enter 发送 · Shift+Enter 换行")).toBeTruthy();
+  expect(screen.getByRole("button", { name: "消息" }).getAttribute("aria-pressed")).toBe("true");
+  const agentBtn = screen.getByRole("button", { name: "交给 Agent" });
+  expect(agentBtn.hasAttribute("disabled")).toBe(true);
+  expect(agentBtn.getAttribute("title")).toBeTruthy();
+  expect(screen.getByRole("button", { name: "发送" }).hasAttribute("disabled")).toBe(true);
 });
 
-test("fits the draft and clears it after sending", () => {
+test("grows with the draft and returns to one line after sending", () => {
   const onSend = vi.fn();
   const field = renderComposer(onSend);
   fireEvent.change(field, { target: { value: "第一行\n第二行\n第三行" } });
@@ -44,4 +41,15 @@ test("fits the draft and clears it after sending", () => {
   expect(onSend).toHaveBeenCalledWith("第一行\n第二行\n第三行");
   expect(field.value).toBe("");
   expect(field.style.height).toBe("43px");
+});
+
+test("ignores a stray newline event emitted immediately after Enter submission", () => {
+  const onSend = vi.fn();
+  const field = renderComposer(onSend);
+  fireEvent.change(field, { target: { value: "测试消息" } });
+  fireEvent.keyDown(field, { key: "Enter" });
+  fireEvent.change(field, { target: { value: "\n" } });
+  fireEvent.keyUp(field, { key: "Enter" });
+  expect(onSend).toHaveBeenCalledWith("测试消息");
+  expect(field.value).toBe("");
 });

@@ -3,8 +3,9 @@ import { useEffect, useState } from "react";
 import type { Channel, ConnectionState, Message, Repository } from "../repository.ts";
 import { useChannelDirectory, type DirectoryStatus } from "./channel-directory.ts";
 import { Composer } from "./Composer.tsx";
-import { OfflineBanner } from "./OfflineBanner.tsx";
+import { Icon } from "./Icon.tsx";
 import { MessagingLayout } from "./MessagingLayout.tsx";
+import { OfflineBanner } from "./OfflineBanner.tsx";
 import { Timeline } from "./Timeline.tsx";
 
 interface ShellProps {
@@ -15,9 +16,8 @@ interface ShellProps {
 }
 
 /**
- * Two-pane IM shell: channel list and the selected conversation. State lives
- * here; every read and write goes through the Repository so A8 can swap the
- * fixtures for locald without touching the panes.
+ * V35 two-pane IM shell: compact collapsible sidebar and centered conversation.
+ * Every read and write flows through Repository so fixtures and locald stay swappable.
  */
 export function Shell({ repository, organization = "北辰科技", clock = Date.now }: ShellProps) {
   const directory = useChannelDirectory(repository);
@@ -25,6 +25,7 @@ export function Shell({ repository, organization = "北辰科技", clock = Date.
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [messages, setMessages] = useState<readonly Message[]>([]);
   const [connection, setConnection] = useState<ConnectionState>(repository.connectionState());
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
 
   useEffect(() => repository.onConnectionChange(setConnection), [repository]);
   useEffect(() => {
@@ -62,9 +63,13 @@ export function Shell({ repository, organization = "北辰科技", clock = Date.
   };
 
   return (
-    <MessagingLayout organization={organization} channels={channels} selectedId={selectedId} onSelect={setSelectedId} connection={directory.status === "retrying" ? "offline" : connection}>
+    <MessagingLayout
+      organization={organization} channels={channels} selectedId={selectedId} onSelect={setSelectedId}
+      connection={directory.status === "retrying" ? "offline" : connection}
+      sidebarCollapsed={sidebarCollapsed} onToggleSidebar={() => setSidebarCollapsed((current) => !current)}
+    >
       <section className="tl-workspace" aria-label="当前会话">
-        <ConversationHeading selected={selected} />
+        <ConversationHeading selected={selected} sidebarCollapsed={sidebarCollapsed} onExpandSidebar={() => setSidebarCollapsed(false)} />
         <DirectoryBanner status={directory.status} connection={connection} />
         <Timeline channelName={selected?.name ?? ""} messages={selected ? messages : []} now={clock()} />
         <Composer channelName={selected?.name ?? ""} disabled={selected === null} onSend={send} />
@@ -73,18 +78,38 @@ export function Shell({ repository, organization = "北辰科技", clock = Date.
   );
 }
 
-function ConversationHeading({ selected }: { readonly selected: Channel | null }) {
+interface HeadingProps {
+  readonly selected: Channel | null;
+  readonly sidebarCollapsed: boolean;
+  readonly onExpandSidebar: () => void;
+}
+
+function ConversationHeading({ selected, sidebarCollapsed, onExpandSidebar }: HeadingProps) {
   return (
-    <header className="tl-workspace-header">
-  <span aria-hidden="true">#</span>
-          <div>
-            <h1>{selected?.name ?? "选择一个频道"}</h1>
-            {selected ? <small>{selected.memberCount > 0 ? `${selected.memberCount} 位成员` : "频道"}</small> : null}
-          </div>
-          <span role="status" aria-live="polite" className="tl-visually-hidden">
-            {selected ? `已打开 ${selected.name}` : ""}
-          </span>
-        </header>
+    <header className="tl-workspace-header" data-tauri-drag-region>
+      {sidebarCollapsed ? (
+        <div className="tl-collapsed-lead">
+          <span className="tl-traffic-gutter" aria-hidden="true" data-tauri-drag-region />
+          <button
+            type="button"
+            className="tl-icon-btn"
+            aria-label="展开侧栏"
+            title="展开侧栏"
+            onClick={onExpandSidebar}
+          >
+            <Icon name="sidebar" />
+          </button>
+        </div>
+      ) : null}
+      <div className="tl-heading-group">
+        <span className="tl-heading-hash" aria-hidden="true">#</span>
+        <h1>{selected?.name ?? "选择一个频道"}</h1>
+        {selected ? <small>· {selected.memberCount > 0 ? `${selected.memberCount} 位成员` : "频道"}</small> : null}
+      </div>
+      <span role="status" aria-live="polite" className="tl-visually-hidden">
+        {selected ? `已打开 ${selected.name}` : ""}
+      </span>
+    </header>
   );
 }
 
