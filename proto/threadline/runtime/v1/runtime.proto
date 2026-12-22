@@ -9,6 +9,7 @@ package threadline.runtime.v1;
 
 import "google/protobuf/timestamp.proto";
 import "threadline/capability/v1/capability.proto";
+import "threadline/task/v1/control.proto";
 import "threadline/task/v1/task.proto";
 
 // RuntimeState is the Desktop Runtime lifecycle.
@@ -59,6 +60,9 @@ message RuntimeInstance {
   google.protobuf.Timestamp enrolled_at = 9;
   google.protobuf.Timestamp last_heartbeat_at = 10;
   google.protobuf.Timestamp revoked_at = 11;
+
+  // Positive monotonic Runtime enrollment generation assigned by Core.
+  uint64 runtime_generation = 12;
 }
 
 // RuntimeHeartbeat reports liveness and capacity.
@@ -116,6 +120,16 @@ message TaskDispatch {
   // After this instant the Runtime must not start the Run. An expired dispatch
   // returns to the queue rather than starting late under stale authority.
   google.protobuf.Timestamp expires_at = 9;
+
+  // Explicit envelope-level recipient Runtime/generation/Device and pinned
+  // manifest version for pre-admission dispatch checks, plus the Core-owned Run
+  // execution lease (including for no-workspace Slice A Runs, without
+  // overloading `workspace_lease`).
+  string target_runtime_id = 10;
+  uint64 target_runtime_generation = 11;
+  string target_device_id = 12;
+  uint64 context_manifest_version = 13;
+  threadline.task.v1.RunExecutionLease execution_lease = 14;
 }
 
 // ModelRoute is the pinned model selection for one Run.

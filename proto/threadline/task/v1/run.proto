@@ -9,6 +9,7 @@ package threadline.task.v1;
 
 import "google/protobuf/timestamp.proto";
 import "threadline/capability/v1/capability.proto";
+import "threadline/task/v1/control.proto";
 import "threadline/type/v1/common.proto";
 
 // RunState is the Run lifecycle.
@@ -142,6 +143,24 @@ enum RunEventType {
   RUN_EVENT_TYPE_AUTHORITY_REVOKED = 11;
   // Ownership moved to a different Device.
   RUN_EVENT_TYPE_OWNERSHIP_TRANSFERRED = 12;
+  // Core committed a queued Run attempt.
+  RUN_EVENT_TYPE_RUN_QUEUED = 13;
+  // Core recorded durable cancellation/denial stop intent; distinct from
+  // confirmed terminal RUN_CANCELLED.
+  RUN_EVENT_TYPE_CANCELLATION_REQUESTED = 14;
+  // Core moved the Run to BLOCKED (expiry, revocation or authority loss);
+  // distinct from terminal RUN_FAILED.
+  RUN_EVENT_TYPE_RUN_BLOCKED = 15;
+  // Core atomically consumed a ONCE prepared-action Approval.
+  RUN_EVENT_TYPE_APPROVAL_CONSUMED = 16;
+  // An eligible human withdrew an APPROVED decision.
+  RUN_EVENT_TYPE_APPROVAL_REVOKED = 17;
+  // Core expired a PENDING Approval under serialized trusted time.
+  RUN_EVENT_TYPE_APPROVAL_EXPIRED = 18;
+  // Core recorded an ACTIVE RunSafetyBarrier blocking replacement execution.
+  RUN_EVENT_TYPE_SAFETY_BARRIER_RECORDED = 19;
+  // Trusted reconciliation immutably cleared a RunSafetyBarrier.
+  RUN_EVENT_TYPE_SAFETY_BARRIER_CLEARED = 20;
 }
 
 // RunEvent is one append-only entry in a Run's activity stream.
@@ -171,6 +190,36 @@ message RunEvent {
   uint64 fencing_token = 6;
 
   google.protobuf.Timestamp occurred_at = 7;
+
+  // Owner generation active when this event was recorded, when bound to an
+  // execution owner.
+  uint64 owner_generation = 8;
+}
+
+// RunProducerEvent is a Runtime-submitted activity report with producer-scoped
+// identity and contiguous 1-based producer position, distinct from Core's
+// canonical `RunEvent.sequence` and device-local C1 activity cursors.
+//
+// Slice A permits RUN_EVENT_TYPE_RUN_STARTED only; other producer event types
+// fail with UNIMPLEMENTED. Core allocates canonical RunEvent identifiers and
+// sequences under the Run lock.
+message RunProducerEvent {
+  string producer_id = 1;
+  string producer_event_id = 2;
+  uint64 producer_position = 3;
+  RunEventType event_type = 4;
+  string subject_id = 5;
+}
+
+// RunProducerEventReceipt maps one accepted RunProducerEvent to its canonical
+// Core RunEvent identity and sequence. Exact retries return the original
+// mapping without allocating a new sequence.
+message RunProducerEventReceipt {
+  string producer_id = 1;
+  string producer_event_id = 2;
+  uint64 producer_position = 3;
+  string run_event_id = 4;
+  uint64 canonical_sequence = 5;
 }
 
 // UsageLedger is the cost and consumption record for a Run.
@@ -236,4 +285,18 @@ message Run {
   google.protobuf.Timestamp created_at = 14;
   google.protobuf.Timestamp started_at = 15;
   google.protobuf.Timestamp finished_at = 16;
+
+  // Explicit Core-owned Run execution lease, generation and Run fence,
+  // including for no-workspace Slice A Runs. Never overloads WorkspaceLease.
+  RunExecutionLease execution_lease = 17;
+
+  // Target Runtime and immutable Context Manifest revision pinned at StartRun.
+  string target_runtime_id = 18;
+  string context_manifest_id = 19;
+  uint64 context_manifest_version = 20;
+
+  // Typed pending or confirmed cancellation-intent and safety-barrier read
+  // projections for this Run.
+  RunCancellationIntent cancellation_intent = 21;
+  RunSafetyBarrier safety_barrier = 22;
 }

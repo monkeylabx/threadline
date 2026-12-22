@@ -9,6 +9,7 @@ package threadline.task.v1;
 
 import "google/protobuf/timestamp.proto";
 import "threadline/capability/v1/capability.proto";
+import "threadline/task/v1/control.proto";
 import "threadline/type/v1/authored_field.proto";
 import "threadline/type/v1/common.proto";
 
@@ -82,6 +83,10 @@ message ContextManifest {
   string policy_version = 9;
 
   google.protobuf.Timestamp created_at = 10;
+
+  // Positive monotonic manifest version, starting at 1. Runs pin both
+  // `context_manifest_id` and `manifest_version`.
+  uint64 manifest_version = 11;
 }
 
 // TaskParticipant is an Actor involved in a Task.
@@ -155,6 +160,10 @@ message Task {
   // encrypted-only policy. Unnegotiated peers fail closed.
   threadline.type.v1.DevAuthoredField dev_title = 16;
   threadline.type.v1.DevAuthoredField dev_goal = 17;
+
+  // Present when an unreconciled Run safety barrier blocks fresh StartRun on
+  // this Task, or retains the latest barrier resolution provenance.
+  RunSafetyBarrier active_safety_barrier = 18;
 }
 
 // ApprovalState is the Approval lifecycle.
@@ -248,4 +257,21 @@ message Approval {
   // omitted. Unnegotiated peers fail closed.
   threadline.type.v1.DevAuthoredField dev_justification = 19;
   threadline.type.v1.DevAuthoredField dev_decision_note = 20;
+
+  // Exact Runtime, owner generation, fence and prepared-action reference bound
+  // at RequestApproval time from trusted Core facts.
+  string target_runtime_id = 21;
+  uint64 owner_generation = 22;
+  uint64 run_fence = 23;
+  PreparedActionRef prepared_action = 24;
+
+  // Positive monotonic decision revision once decided, expired or revoked;
+  // absent while PENDING.
+  optional uint64 decision_revision = 25;
+
+  // Core-assigned ONCE consumption identity once AdmitAction consumes this
+  // approval; empty while unconsumed.
+  string consumption_id = 26;
+  google.protobuf.Timestamp consumed_at = 27;
+  google.protobuf.Timestamp revoked_at = 28;
 }
