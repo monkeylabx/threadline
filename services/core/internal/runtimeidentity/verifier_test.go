@@ -30,7 +30,9 @@ type testHarness struct {
 	secrets           *ri.StaticSecretStore
 	facts             ri.CurrentFacts
 	enrollments       *ri.MemoryEnrollmentStore
+	cleanups          *ri.MemoryCleanupStore
 	verifier          *ri.Verifier
+	cleanupAuth       *ri.CleanupAuthority
 }
 
 func (h *testHarness) CurrentProfile(ctx context.Context) (ri.DeploymentProfile, error) {
@@ -66,9 +68,12 @@ func newHarness(t *testing.T) *testHarness {
 	if err != nil {
 		t.Fatalf("NewStaticSecretStore: %v", err)
 	}
-	h := &testHarness{now: baseTime, profile: ri.DeploymentProfile{Class: ri.DeploymentDedicatedDev, DevRuntimeEnabled: true}, secrets: secrets, enrollments: ri.NewMemoryEnrollmentStore(), facts: ri.CurrentFacts{Available: true, OrganizationActive: true, OperatorActive: true, DeviceOwnerID: "human-op", DeviceExists: true, DeviceAuthorized: true, RuntimeAllowed: true}}
-	if h.verifier, err = ri.NewVerifier(ri.VerifierConfig{Profile: h, Secrets: h.secrets, Facts: h, Enrollments: h.enrollments, Now: func() time.Time { return h.now }}); err != nil {
+	h := &testHarness{now: baseTime, profile: ri.DeploymentProfile{Class: ri.DeploymentDedicatedDev, DevRuntimeEnabled: true}, secrets: secrets, enrollments: ri.NewMemoryEnrollmentStore(), cleanups: ri.NewMemoryCleanupStore(), facts: ri.CurrentFacts{Available: true, OrganizationActive: true, OperatorActive: true, DeviceOwnerID: "human-op", DeviceExists: true, DeviceAuthorized: true, RuntimeAllowed: true}}
+	if h.verifier, err = ri.NewVerifier(ri.VerifierConfig{Profile: h, Secrets: h.secrets, Facts: h, Enrollments: h.enrollments, Cleanups: h.cleanups, Now: func() time.Time { return h.now }}); err != nil {
 		t.Fatalf("NewVerifier: %v", err)
+	}
+	if h.cleanupAuth, err = ri.NewCleanupAuthority(ri.CleanupAuthorityConfig{Profile: h, Enrollments: h.enrollments, Facts: h, Cleanups: h.cleanups, Secrets: h.secrets, Now: func() time.Time { return h.now }}); err != nil {
+		t.Fatalf("NewCleanupAuthority: %v", err)
 	}
 	return h
 }
