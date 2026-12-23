@@ -11,6 +11,7 @@ pub mod envelope;
 pub mod realtime;
 mod rpc;
 mod server;
+pub mod task_authored;
 mod transport;
 
 pub use rpc::Channel;
