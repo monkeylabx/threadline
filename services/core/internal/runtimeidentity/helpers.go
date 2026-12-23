@@ -63,3 +63,15 @@ func validBearerToken(v string) bool {
 			return !((r >= 'a' && r <= 'z') || (r >= 'A' && r <= 'Z') || (r >= '0' && r <= '9') || strings.ContainsRune("-._~+/", r))
 		})
 }
+
+func checkDevProfile(ctx context.Context, src ProfileSource) error {
+	if err := ctx.Err(); err != nil {
+		return err
+	}
+	profile, err := src.CurrentProfile(ctx)
+	return firstErr(mapPortError(ctx, err), cond(!profile.AllowsDevRuntime(), errProfileDisabled))
+}
+
+func checkDevTransport(ctx context.Context, src ProfileSource, ev TransportEvidence) error {
+	return firstErr(checkDevProfile(ctx, src), cond(!ev.TLSVerified || !ev.GatewayAuthenticated || !validBearerToken(ev.BearerToken), errInvalidTransport))
+}
