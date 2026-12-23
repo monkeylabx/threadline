@@ -20,10 +20,25 @@ license = "Apache-2.0"
 publish = false
 
 [workspace.dependencies]
+base64 = { version = "=0.22.1", default-features = false, features = ["std"] }
+bytes = { version = "=1.12.1", default-features = false, features = ["std"] }
 getrandom = { version = "=0.3.4" }
+h2 = { version = "=0.4.21", default-features = false }
+http = { version = "=1.5.0", default-features = false, features = ["std"] }
+libc = { version = "=0.2.189", default-features = false, features = ["std"] }
 prost = { version = "=0.14.1" }
 prost-types = { version = "=0.14.1" }
+rcgen = { version = "=0.14.12", default-features = false, features = ["crypto", "ring", "zeroize"] }
+ring = { version = "=0.17.14", default-features = false, features = ["alloc", "dev_urandom_fallback", "std"] }
 rusqlite = { version = "=0.40.2", default-features = false }
+rustls = { version = "=0.23.47", default-features = false, features = ["ring", "std"] }
+rustls-pki-types = { version = "=1.16.0", default-features = false, features = ["alloc", "std"] }
+rustls-webpki = { version = "=0.103.17", default-features = false, features = ["ring", "std"] }
+sha2 = { version = "=0.10.9" }
+subtle = { version = "=2.6.1", default-features = false }
+tokio = { version = "=1.53.1", default-features = false }
+tokio-rustls = { version = "=0.26.6", default-features = false, features = ["ring"] }
+windows-sys = { version = "=0.61.2", default-features = false }
 zeroize = { version = "=1.8.2", default-features = false, features = ["alloc"] }
 
 [workspace.lints.rust]
