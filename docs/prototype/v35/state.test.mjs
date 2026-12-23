@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 
 import { renderMessagesPane } from "./render-messages.js";
@@ -117,4 +118,20 @@ test("renderers enforce approved V35 chrome, 2-line todo rows, and HTML escaping
   assert.match(renderWorkPane(state, getV35Snapshot(state)), /离线恢复状态机排查/);
   selectV35Nav(state, "todo");
   assert.match(renderTodoPane(state, getV35Snapshot(state)), /精确授权路径（3 项）/);
+});
+
+test("V35 prototype tokens bind to generated --tl-color-* variables without raw hex literals", () => {
+  const tokensCss = readFileSync(new URL("./tokens.css", import.meta.url), "utf8");
+  assert.doesNotMatch(tokensCss, /#[0-9A-Fa-f]{3,8}\b/, "tokens.css must bind shared --tl-color-* tokens instead of raw hex");
+  for (const role of [
+    "--tl-color-canvas",
+    "--tl-color-navigation-surface",
+    "--tl-color-surface-elevated",
+    "--tl-color-control-selected-surface",
+    "--tl-color-accent",
+    "--tl-color-scope-surface",
+    "--tl-color-status-online",
+  ]) {
+    assert.ok(tokensCss.includes(`var(${role})`), `tokens.css missing ${role}`);
+  }
 });
