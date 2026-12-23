@@ -2,6 +2,7 @@
 
 pub mod acp;
 pub mod local_interface;
+pub mod reconciliation_evidence;
 
 mod stop;
 mod stop_driver;
