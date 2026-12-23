@@ -11,6 +11,7 @@ package threadline.runtime.v1;
 import "google/protobuf/timestamp.proto";
 import "threadline/capability/v1/capability.proto";
 import "threadline/runtime/v1/runtime.proto";
+import "threadline/runtime/v1/runtime_control.proto";
 import "threadline/task/v1/control.proto";
 import "threadline/task/v1/run.proto";
 import "threadline/task/v1/task.proto";
@@ -25,6 +26,10 @@ import "threadline/type/v1/common.proto";
 // run_id, owner_generation, rpc, operation_id)` resolved from verified Runtime
 // credentials and Core Run ownership, excluding connection epochs, bearer
 // credentials and `x-threadline-authored-profile-binding` handles.
+// `AcknowledgeControl` binds `operation_id` per recipient stream generation in
+// `threadline.runtime-control-ack-ns/1` over `(tenant, operator_actor_type,
+// operator_actor_id, authenticated_device_id, runtime_id, runtime_generation,
+// rpc, operation_id)`.
 service RuntimeGatewayService {
   // Registers an `agentd` on an already-authorized Device. Enrollment fails if
   // the Device is not AUTHORIZED: Runtime authority is derived from Device
@@ -38,7 +43,28 @@ service RuntimeGatewayService {
   // The Runtime dials out and holds this open; the gateway never connects
   // inbound to a workstation. When the stream drops, queued Runs wait for the
   // Runtime to return rather than moving elsewhere.
+  //
+  // Initial-work compatibility declaration only, never control replay or Run
+  // admission. A `runtime-control/1` participant uses `ReceiveControl` and
+  // `AcknowledgeControl` exclusively; running both `ReceiveDispatch` and
+  // `ReceiveControl` for one `(tenant, runtime_id, runtime_generation)` is
+  // prohibited and rejected.
   rpc ReceiveDispatch(ReceiveDispatchRequest) returns (stream ReceiveDispatchResponse);
+
+  // Versioned `runtime-control/1` server stream carrying an initial
+  // `ControlStreamReady` epoch/window header followed by ordered, reference-only
+  // C2 `ControlEnvelope` hints for one `(runtime_id, runtime_generation)`.
+  // Opening a new stream fences any prior `connection_epoch` for delivery and
+  // ACK without transferring Run ownership or retargeting queued Runs, and is
+  // mutually exclusive with `ReceiveDispatch` for that generation.
+  rpc ReceiveControl(ReceiveControlRequest) returns (stream ReceiveControlResponse);
+
+  // Commits a monotonic cumulative handled-notification checkpoint for one
+  // exact `(connection_epoch, delivery_id, sequence)` delivered on
+  // `ReceiveControl`. Exact same-`operation_id` retries return the committed
+  // receipt; altered, future, gap or fenced-epoch ACKs fail closed. Means
+  // handled notification only, never admission, action execution or cleanup.
+  rpc AcknowledgeControl(AcknowledgeControlRequest) returns (AcknowledgeControlResponse);
 
   // Reports Run activity. Events carry the fencing token they were produced
   // under; Core rejects any whose token is below the current one, so a resumed

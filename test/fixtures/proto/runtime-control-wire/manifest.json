@@ -1,0 +1,339 @@
+{
+  "schemaVersion": 1,
+  "profile": "runtime-control/1",
+  "contract": "docs/contracts/runtime-control-delivery.md",
+  "classification": "synthetic-contract-schema-and-wire-expectations-no-secrets",
+  "frozenReceiveDispatchRequestTags": "1,2",
+  "frozenReceiveDispatchResponseTags": "1",
+  "frozenCapabilityGrantTags": "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19",
+  "frozenWorkspaceLeaseTags": "1,2,3,4,5,6,7,8",
+  "forbiddenRuntimeControlTypes": [
+    "EncryptedField",
+    "DevAuthoredField",
+    "PreparedActionBinding",
+    "CapabilityGrant",
+    "ModelRoute",
+    "WorkspaceLease",
+    "RunAuthoritySnapshot",
+    "AdmitRun",
+    "AdmitAction",
+    "ReportCleanup"
+  ],
+  "limits": {
+    "maxIdBytes": 128,
+    "maxReasonBytes": 256,
+    "maxEnvelopeBytes": 16384,
+    "maxUnackedEnvelopes": 32,
+    "maxUnackedBytes": 262144,
+    "reservedSlotsPerRun": 128,
+    "maxOutstandingRunsPerGeneration": 8,
+    "maxReservedSlotsPerGeneration": 1024,
+    "maxDispatchIssuancesPerRun": 8,
+    "maxPreparedActionsPerRun": 16,
+    "int64Max": "9223372036854775807"
+  },
+  "canonicalGrammar": {
+    "frameDigestDomainAscii": "threadline.runtime-control-frame/1\\u0000",
+    "ackCommandDomainAscii": "threadline.runtime-control-ack/1\\u0000",
+    "ackNamespaceDomainAscii": "threadline.runtime-control-ack-ns/1\\u0000",
+    "ackNamespaceTuple": "ackNamespaceDomain || STR(tenant_id) || U32BE(operator_actor_type) || STR(operator_actor_id) || STR(authenticated_device_id) || STR(runtime_id) || U64BE(runtime_generation) || STR(full_rpc) || STR(operation_id)",
+    "ackProjectionTuple": "ackCommandDomain || STR(full_rpc) || STR(operation_id) || STR(control_profile) || STR(runtime_id) || U64BE(runtime_generation) || STR(device_id) || STR(delivery_id) || U64BE(sequence) || U32BE(handling_outcome)",
+    "excludedFromAckIdentity": [
+      "runtime stream connection_epoch (verified live before receipt lookup)",
+      "authorization bearer credentials",
+      "x-threadline-authored-profile-binding header",
+      "transport correlation and trace headers",
+      "Core-assigned timestamps"
+    ],
+    "distinctCursorNamespaces": {
+      "runtime_control_sequence": "Per-(tenant_id, runtime_id, runtime_generation) contiguous sequence in ControlEnvelope.sequence and ControlCheckpoint.checkpoint_sequence",
+      "core_control_revision": "Per-Run aggregate control revision in ControlEnvelope.control_revision",
+      "canonical_run_event_sequence": "Core-allocated RunEvent.sequence and Run.last_event_sequence",
+      "run_producer_position": "Per-producer contiguous 1-based RunProducerEvent.producer_position",
+      "local_c1_activity_sequence": "Device-local agentd incarnation WatchRunActivity (stream_id, after_sequence)"
+    }
+  },
+  "sequentialEnums": {
+    "ACTOR_TYPES": ["ACTOR_TYPE", ["HUMAN", "AGENT", "SERVICE"]],
+    "APPROVAL_STATES": ["APPROVAL_STATE", ["PENDING", "APPROVED", "DENIED", "EXPIRED", "REVOKED"]],
+    "RUN_STATES": ["RUN_STATE", ["QUEUED", "RUNNING", "WAITING_APPROVAL", "BLOCKED", "COMPLETED", "FAILED", "CANCELLED"]],
+    "CANCEL_CAUSES": ["CANCELLATION_INTENT_CAUSE", ["USER_CANCEL", "APPROVAL_DENIED"]],
+    "CANCEL_DISPOSITIONS": ["CANCELLATION_DISPOSITION", [
+      "PENDING_OWNER_CONFIRMATION",
+      "CONFIRMED_OWNER_CLEANUP",
+      "CONFIRMED_NEVER_ADMITTED",
+      "SUPERSEDED_BY_TERMINAL"
+    ]],
+    "CONTROL_KINDS": ["CONTROL_KIND", [
+      "DISPATCH_AVAILABLE",
+      "APPROVAL_CHANGED",
+      "AUTHORITY_INVALIDATED",
+      "CANCEL_REQUESTED",
+      "RUN_TERMINAL"
+    ]],
+    "INVALIDATION_REASONS": ["AUTHORITY_INVALIDATION_REASON", [
+      "GRANT_REVOKED",
+      "GRANT_EXPIRED",
+      "APPROVAL_REVOKED",
+      "APPROVAL_EXPIRED",
+      "EXECUTION_LEASE_EXPIRED",
+      "PRINCIPAL_OR_POLICY_REVOKED",
+      "ROUTE_INVALIDATED"
+    ]],
+    "HANDLING_OUTCOMES": ["CONTROL_HANDLING_OUTCOME", [
+      "RECONCILED_CURRENT",
+      "STALE_OR_NOOP",
+      "SUPERVISOR_STOP_SIGNALED"
+    ]]
+  },
+  "messageSchemas": {
+    "Timestamp": [[1, "seconds", "int64"], [2, "nanos", "uint32"]],
+    "ActorRef": [[1, "actor_id", "string"], [2, "actor_type", "enum", { "enum": "ACTOR_TYPES" }]],
+    "ControlCheckpoint": [
+      [1, "runtime_id", "string"],
+      [2, "runtime_generation", "uint64"],
+      [3, "checkpoint_sequence", "uint64"]
+    ],
+    "ControlStreamReady": [
+      [1, "control_profile", "string"],
+      [2, "tenant_id", "string"],
+      [3, "runtime_id", "string"],
+      [4, "runtime_generation", "uint64"],
+      [5, "device_id", "string"],
+      [6, "connection_epoch", "uint64"],
+      [7, "retained_floor_sequence", "uint64"],
+      [8, "head_sequence", "uint64"],
+      [9, "committed_checkpoint", "message", { "schema": "ControlCheckpoint" }]
+    ],
+    "DispatchAvailableHint": [
+      [1, "dispatch_id", "string"],
+      [2, "context_manifest_id", "string"],
+      [3, "context_manifest_version", "uint64"],
+      [4, "expires_at", "timestamp"]
+    ],
+    "ApprovalChangedHint": [
+      [1, "approval_id", "string"],
+      [2, "approval_state", "enum", { "enum": "APPROVAL_STATES" }],
+      [3, "action_id", "string"],
+      [4, "action_version", "uint64"],
+      [5, "decision_revision", "uint64", { "optional": true }],
+      [6, "consumption_id", "string"],
+      [7, "expires_at", "timestamp"]
+    ],
+    "AuthorityInvalidatedHint": [
+      [1, "reason", "enum", { "enum": "INVALIDATION_REASONS" }],
+      [2, "subject_id", "string"],
+      [3, "policy_version", "string"]
+    ],
+    "CancelRequestedHint": [
+      [1, "cancellation_intent_id", "string"],
+      [2, "intent_version", "uint64"],
+      [3, "cause", "enum", { "enum": "CANCEL_CAUSES" }],
+      [4, "source_approval_id", "string"],
+      [5, "requested_at", "timestamp"]
+    ],
+    "RunTerminalHint": [
+      [1, "terminal_state", "enum", { "enum": "RUN_STATES" }],
+      [2, "failure_reason", "string"],
+      [3, "cancellation_intent_id", "string"],
+      [4, "cancellation_disposition", "enum", { "enum": "CANCEL_DISPOSITIONS" }],
+      [5, "safety_barrier_id", "string"],
+      [6, "finished_at", "timestamp"]
+    ],
+    "ControlEnvelope": [
+      [1, "control_profile", "string"],
+      [2, "tenant_id", "string"],
+      [3, "runtime_id", "string"],
+      [4, "runtime_generation", "uint64"],
+      [5, "delivery_id", "string"],
+      [6, "sequence", "uint64"],
+      [7, "task_id", "string"],
+      [8, "run_id", "string"],
+      [9, "agent", "message", { "schema": "ActorRef" }],
+      [10, "device_id", "string"],
+      [11, "owner_generation", "uint64"],
+      [12, "run_fence", "uint64"],
+      [13, "control_revision", "uint64"],
+      [14, "kind", "controlKind"],
+      [15, "committed_at", "timestamp"],
+      [16, "dispatch_available", "message", { "schema": "DispatchAvailableHint", "oneof": "hint" }],
+      [17, "approval_changed", "message", { "schema": "ApprovalChangedHint", "oneof": "hint" }],
+      [18, "authority_invalidated", "message", { "schema": "AuthorityInvalidatedHint", "oneof": "hint" }],
+      [19, "cancel_requested", "message", { "schema": "CancelRequestedHint", "oneof": "hint" }],
+      [20, "run_terminal", "message", { "schema": "RunTerminalHint", "oneof": "hint" }]
+    ],
+    "ReceiveControlRequest": [
+      [1, "control_profile", "string"],
+      [2, "runtime_id", "string"],
+      [3, "runtime_generation", "uint64"],
+      [4, "device_id", "string"],
+      [5, "last_checkpoint", "message", { "schema": "ControlCheckpoint" }]
+    ],
+    "ReceiveControlResponse": [
+      [1, "ready", "message", { "schema": "ControlStreamReady", "oneof": "frame" }],
+      [2, "envelope", "message", { "schema": "ControlEnvelope", "oneof": "frame" }]
+    ],
+    "AcknowledgeControlRequest": [
+      [1, "control_profile", "string"],
+      [2, "runtime_id", "string"],
+      [3, "runtime_generation", "uint64"],
+      [4, "device_id", "string"],
+      [5, "connection_epoch", "uint64"],
+      [6, "delivery_id", "string"],
+      [7, "sequence", "uint64"],
+      [8, "operation_id", "string"],
+      [9, "handling_outcome", "enum", { "enum": "HANDLING_OUTCOMES" }]
+    ],
+    "AcknowledgeControlResponse": [
+      [1, "control_profile", "string"],
+      [2, "connection_epoch", "uint64"],
+      [3, "acknowledged_delivery_id", "string"],
+      [4, "acknowledged_sequence", "uint64"],
+      [5, "committed_checkpoint", "message", { "schema": "ControlCheckpoint" }],
+      [6, "receipt_replayed", "bool"],
+      [7, "acknowledged_at", "timestamp"]
+    ]
+  },
+  "blockExpectations": [
+    ["threadline/runtime/v1/runtime_control.proto", "enum", "ControlKind", [
+      "CONTROL_KIND_UNSPECIFIED = 0",
+      "CONTROL_KIND_DISPATCH_AVAILABLE = 1",
+      "CONTROL_KIND_APPROVAL_CHANGED = 2",
+      "CONTROL_KIND_AUTHORITY_INVALIDATED = 3",
+      "CONTROL_KIND_CANCEL_REQUESTED = 4",
+      "CONTROL_KIND_RUN_TERMINAL = 5"
+    ]],
+    ["threadline/runtime/v1/runtime_control.proto", "enum", "AuthorityInvalidationReason", [
+      "AUTHORITY_INVALIDATION_REASON_UNSPECIFIED = 0",
+      "AUTHORITY_INVALIDATION_REASON_GRANT_REVOKED = 1",
+      "AUTHORITY_INVALIDATION_REASON_GRANT_EXPIRED = 2",
+      "AUTHORITY_INVALIDATION_REASON_APPROVAL_REVOKED = 3",
+      "AUTHORITY_INVALIDATION_REASON_APPROVAL_EXPIRED = 4",
+      "AUTHORITY_INVALIDATION_REASON_EXECUTION_LEASE_EXPIRED = 5",
+      "AUTHORITY_INVALIDATION_REASON_PRINCIPAL_OR_POLICY_REVOKED = 6",
+      "AUTHORITY_INVALIDATION_REASON_ROUTE_INVALIDATED = 7"
+    ]],
+    ["threadline/runtime/v1/runtime_control.proto", "enum", "ControlHandlingOutcome", [
+      "CONTROL_HANDLING_OUTCOME_UNSPECIFIED = 0",
+      "CONTROL_HANDLING_OUTCOME_RECONCILED_CURRENT = 1",
+      "CONTROL_HANDLING_OUTCOME_STALE_OR_NOOP = 2",
+      "CONTROL_HANDLING_OUTCOME_SUPERVISOR_STOP_SIGNALED = 3"
+    ]],
+    ["threadline/runtime/v1/runtime_control.proto", "message", "ControlCheckpoint", [
+      "string runtime_id = 1",
+      "uint64 runtime_generation = 2",
+      "uint64 checkpoint_sequence = 3"
+    ]],
+    ["threadline/runtime/v1/runtime_control.proto", "message", "ControlStreamReady", [
+      "string control_profile = 1",
+      "string tenant_id = 2",
+      "string runtime_id = 3",
+      "uint64 runtime_generation = 4",
+      "string device_id = 5",
+      "uint64 connection_epoch = 6",
+      "uint64 retained_floor_sequence = 7",
+      "uint64 head_sequence = 8",
+      "ControlCheckpoint committed_checkpoint = 9"
+    ]],
+    ["threadline/runtime/v1/runtime_control.proto", "message", "DispatchAvailableHint", [
+      "string dispatch_id = 1",
+      "string context_manifest_id = 2",
+      "uint64 context_manifest_version = 3",
+      "google.protobuf.Timestamp expires_at = 4"
+    ]],
+    ["threadline/runtime/v1/runtime_control.proto", "message", "ApprovalChangedHint", [
+      "string approval_id = 1",
+      "threadline.task.v1.ApprovalState approval_state = 2",
+      "string action_id = 3",
+      "uint64 action_version = 4",
+      "optional uint64 decision_revision = 5",
+      "string consumption_id = 6",
+      "google.protobuf.Timestamp expires_at = 7"
+    ]],
+    ["threadline/runtime/v1/runtime_control.proto", "message", "AuthorityInvalidatedHint", [
+      "AuthorityInvalidationReason reason = 1",
+      "string subject_id = 2",
+      "string policy_version = 3"
+    ]],
+    ["threadline/runtime/v1/runtime_control.proto", "message", "CancelRequestedHint", [
+      "string cancellation_intent_id = 1",
+      "uint64 intent_version = 2",
+      "threadline.task.v1.CancellationIntentCause cause = 3",
+      "string source_approval_id = 4",
+      "google.protobuf.Timestamp requested_at = 5"
+    ]],
+    ["threadline/runtime/v1/runtime_control.proto", "message", "RunTerminalHint", [
+      "threadline.task.v1.RunState terminal_state = 1",
+      "string failure_reason = 2",
+      "string cancellation_intent_id = 3",
+      "threadline.task.v1.CancellationDisposition cancellation_disposition = 4",
+      "string safety_barrier_id = 5",
+      "google.protobuf.Timestamp finished_at = 6"
+    ]],
+    ["threadline/runtime/v1/runtime_control.proto", "message", "ControlEnvelope", [
+      "string control_profile = 1",
+      "string tenant_id = 2",
+      "string runtime_id = 3",
+      "uint64 runtime_generation = 4",
+      "string delivery_id = 5",
+      "uint64 sequence = 6",
+      "string task_id = 7",
+      "string run_id = 8",
+      "threadline.type.v1.ActorRef agent = 9",
+      "string device_id = 10",
+      "uint64 owner_generation = 11",
+      "uint64 run_fence = 12",
+      "uint64 control_revision = 13",
+      "ControlKind kind = 14",
+      "google.protobuf.Timestamp committed_at = 15",
+      "DispatchAvailableHint dispatch_available = 16",
+      "ApprovalChangedHint approval_changed = 17",
+      "AuthorityInvalidatedHint authority_invalidated = 18",
+      "CancelRequestedHint cancel_requested = 19",
+      "RunTerminalHint run_terminal = 20"
+    ]],
+    ["threadline/runtime/v1/runtime_control.proto", "message", "ReceiveControlRequest", [
+      "string control_profile = 1",
+      "string runtime_id = 2",
+      "uint64 runtime_generation = 3",
+      "string device_id = 4",
+      "ControlCheckpoint last_checkpoint = 5"
+    ]],
+    ["threadline/runtime/v1/runtime_control.proto", "message", "ReceiveControlResponse", [
+      "ControlStreamReady ready = 1",
+      "ControlEnvelope envelope = 2"
+    ]],
+    ["threadline/runtime/v1/runtime_control.proto", "message", "AcknowledgeControlRequest", [
+      "string control_profile = 1",
+      "string runtime_id = 2",
+      "uint64 runtime_generation = 3",
+      "string device_id = 4",
+      "uint64 connection_epoch = 5",
+      "string delivery_id = 6",
+      "uint64 sequence = 7",
+      "string operation_id = 8",
+      "ControlHandlingOutcome handling_outcome = 9"
+    ]],
+    ["threadline/runtime/v1/runtime_control.proto", "message", "AcknowledgeControlResponse", [
+      "string control_profile = 1",
+      "uint64 connection_epoch = 2",
+      "string acknowledged_delivery_id = 3",
+      "uint64 acknowledged_sequence = 4",
+      "ControlCheckpoint committed_checkpoint = 5",
+      "bool receipt_replayed = 6",
+      "google.protobuf.Timestamp acknowledged_at = 7"
+    ]],
+    ["threadline/runtime/v1/runtime_service.proto", "service", "RuntimeGatewayService", [
+      "rpc ReceiveDispatch(ReceiveDispatchRequest) returns (stream ReceiveDispatchResponse)",
+      "rpc ReceiveControl(ReceiveControlRequest) returns (stream ReceiveControlResponse)",
+      "rpc AcknowledgeControl(AcknowledgeControlRequest) returns (AcknowledgeControlResponse)"
+    ]],
+    ["threadline/runtime/v1/runtime_service.proto", "message", "ReceiveDispatchRequest", [
+      "string runtime_id = 1",
+      "repeated string known_dispatch_ids = 2"
+    ]],
+    ["threadline/runtime/v1/runtime_service.proto", "message", "ReceiveDispatchResponse", [
+      "TaskDispatch dispatch = 1"
+    ]]
+  ]
+}
