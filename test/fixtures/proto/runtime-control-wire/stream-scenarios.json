@@ -1,0 +1,1188 @@
+{
+  "schemaVersion": 1,
+  "profile": "runtime-control/1",
+  "classification": "synthetic-stream-replay-ack-cursor-and-limit-expectations-no-secrets",
+  "defaults": {
+    "principal": {
+      "tenantId": "tenant-alpha",
+      "operatorActorType": 1,
+      "operatorId": "actor-operator-1",
+      "deviceId": "device-workstation-1",
+      "runtimeId": "runtime-desktop-1",
+      "runtimeGeneration": "1",
+      "authenticated": true,
+      "tlsVerified": true,
+      "profileEnabled": true,
+      "audience": "runtime",
+      "enrolled": true,
+      "deviceRevoked": false,
+      "runtimeRevoked": false,
+      "permissionCurrent": true
+    },
+    "state": {
+      "connection": {
+        "epoch": "3",
+        "current": true
+      },
+      "queue": {
+        "floorSequence": "1",
+        "headSequence": "4",
+        "coreCheckpoint": "3",
+        "deliveredInEpochMax": "4",
+        "deliveriesBySequence": {
+          "3": "del-0003",
+          "4": "del-0004",
+          "5": "del-0005"
+        }
+      },
+      "run": {
+        "state": "RUN_STATE_QUEUED"
+      },
+      "readyReceived": true,
+      "lastHandled": "3",
+      "legacyDispatchActive": false,
+      "controlStreamBound": false,
+      "namespaceRetired": false,
+      "commitState": "confirmed",
+      "unackedEnvelopes": 0,
+      "unackedBytes": 0,
+      "coreCheckpoint": "3",
+      "outstandingRuns": 1,
+      "dispatchIssuances": 1,
+      "preparedActions": 1,
+      "runRemainingReservedSlots": 120,
+      "firstInvalidationSent": false,
+      "distinctCursors": {
+        "runEventSequence": "8",
+        "coreControlRevision": "7",
+        "producerPosition": "1",
+        "localC1StreamId": "local-stream-incarnation-1",
+        "localC1Sequence": "12"
+      },
+      "receipts": {}
+    }
+  },
+  "scenarios": [
+    {
+      "id": "auth-unauthenticated-caller",
+      "when": "ReceiveControl.open",
+      "transport": "protojson",
+      "principal": {
+        "authenticated": false
+      },
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "1",
+        "deviceId": "device-workstation-1",
+        "lastCheckpoint": {
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "checkpointSequence": "3"
+        }
+      },
+      "expect": {
+        "status": "UNAUTHENTICATED",
+        "code": null
+      }
+    },
+    {
+      "id": "auth-tls-failed-no-fallback",
+      "when": "ReceiveControl.open",
+      "transport": "binary",
+      "principal": {
+        "tlsVerified": false
+      },
+      "payload": "0a1172756e74696d652d636f6e74726f6c2f31121172756e74696d652d6465736b746f702d31180122146465766963652d776f726b73746174696f6e2d312a170a1172756e74696d652d6465736b746f702d3110011803",
+      "expect": {
+        "status": "UNAUTHENTICATED",
+        "code": null
+      }
+    },
+    {
+      "id": "auth-human-audience-rejected",
+      "when": "ReceiveControl.open",
+      "transport": "protojson",
+      "principal": {
+        "audience": "human"
+      },
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "1",
+        "deviceId": "device-workstation-1",
+        "lastCheckpoint": {
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "checkpointSequence": "3"
+        }
+      },
+      "expect": {
+        "status": "UNAUTHENTICATED",
+        "code": null
+      }
+    },
+    {
+      "id": "auth-cleanup-audience-rejected-on-control-ack",
+      "when": "AcknowledgeControl",
+      "transport": "protojson",
+      "principal": {
+        "audience": "cleanup"
+      },
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "1",
+        "deviceId": "device-workstation-1",
+        "connectionEpoch": "3",
+        "deliveryId": "del-0004",
+        "sequence": "4",
+        "operationId": "ack-op-seq-4",
+        "handlingOutcome": "CONTROL_HANDLING_OUTCOME_RECONCILED_CURRENT"
+      },
+      "expect": {
+        "status": "UNAUTHENTICATED",
+        "code": null
+      }
+    },
+    {
+      "id": "auth-device-revoked",
+      "when": "ReceiveControl.open",
+      "transport": "protojson",
+      "principal": {
+        "deviceRevoked": true
+      },
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "1",
+        "deviceId": "device-workstation-1",
+        "lastCheckpoint": {
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "checkpointSequence": "3"
+        }
+      },
+      "expect": {
+        "status": "PERMISSION_DENIED",
+        "code": "DEVICE_REVOKED"
+      }
+    },
+    {
+      "id": "auth-runtime-not-enrolled",
+      "when": "ReceiveControl.open",
+      "transport": "protojson",
+      "principal": {
+        "enrolled": false
+      },
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "1",
+        "deviceId": "device-workstation-1",
+        "lastCheckpoint": {
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "checkpointSequence": "3"
+        }
+      },
+      "expect": {
+        "status": "PERMISSION_DENIED",
+        "code": "DEVICE_NOT_ENROLLED"
+      }
+    },
+    {
+      "id": "auth-forged-other-runtime-recipient",
+      "when": "ReceiveControl.open",
+      "transport": "protojson",
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "runtimeId": "runtime-other-2",
+        "runtimeGeneration": "1",
+        "deviceId": "device-workstation-1",
+        "lastCheckpoint": {
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "checkpointSequence": "3"
+        }
+      },
+      "expect": {
+        "status": "PERMISSION_DENIED",
+        "code": "PERMISSION_DENIED"
+      }
+    },
+    {
+      "id": "auth-wrong-runtime-generation-recipient",
+      "when": "AcknowledgeControl",
+      "transport": "protojson",
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "2",
+        "deviceId": "device-workstation-1",
+        "connectionEpoch": "3",
+        "deliveryId": "del-0004",
+        "sequence": "4",
+        "operationId": "ack-op-seq-4",
+        "handlingOutcome": "CONTROL_HANDLING_OUTCOME_RECONCILED_CURRENT"
+      },
+      "expect": {
+        "status": "PERMISSION_DENIED",
+        "code": "PERMISSION_DENIED"
+      }
+    },
+    {
+      "id": "auth-envelope-names-foreign-tenant-or-recipient",
+      "when": "ReceiveControl.frame",
+      "transport": "protojson",
+      "payload": {
+        "envelope": {
+          "controlProfile": "runtime-control/1",
+          "tenantId": "tenant-foreign",
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "deliveryId": "del-0004",
+          "sequence": "4",
+          "taskId": "task-alpha-1",
+          "runId": "run-alpha-1",
+          "agent": {
+            "actorId": "agent-coder-1",
+            "actorType": "ACTOR_TYPE_AGENT"
+          },
+          "deviceId": "device-workstation-1",
+          "ownerGeneration": "1",
+          "runFence": "9",
+          "controlRevision": "7",
+          "kind": "CONTROL_KIND_APPROVAL_CHANGED",
+          "committedAt": "2030-01-01T00:00:05Z",
+          "approvalChanged": {
+            "approvalId": "approval-alpha-1",
+            "approvalState": "APPROVAL_STATE_APPROVED",
+            "actionId": "action-noop-1",
+            "actionVersion": "1",
+            "decisionRevision": "1",
+            "consumptionId": "consume-once-1",
+            "expiresAt": "2030-01-01T00:10:00Z"
+          }
+        }
+      },
+      "expect": {
+        "status": "PERMISSION_DENIED",
+        "code": "PERMISSION_DENIED"
+      }
+    },
+    {
+      "id": "dual-consumer-receive-control-rejected-when-receive-dispatch-active",
+      "when": "ReceiveControl.open",
+      "transport": "protojson",
+      "state": {
+        "legacyDispatchActive": true
+      },
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "1",
+        "deviceId": "device-workstation-1",
+        "lastCheckpoint": {
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "checkpointSequence": "3"
+        }
+      },
+      "expect": {
+        "status": "FAILED_PRECONDITION",
+        "code": "INVALID_STATE_TRANSITION"
+      }
+    },
+    {
+      "id": "dual-consumer-receive-dispatch-rejected-when-control-stream-bound",
+      "when": "ReceiveDispatch.open",
+      "state": {
+        "controlStreamBound": true
+      },
+      "payload": {
+        "runtimeId": "runtime-desktop-1",
+        "knownDispatchIds": [
+          "dispatch-0001"
+        ]
+      },
+      "expect": {
+        "status": "FAILED_PRECONDITION",
+        "code": "INVALID_STATE_TRANSITION"
+      }
+    },
+    {
+      "id": "legacy-receive-dispatch-preserves-compatibility-without-runnable-dispatch",
+      "when": "ReceiveDispatch.open",
+      "state": {
+        "controlStreamBound": false
+      },
+      "payload": {
+        "runtimeId": "runtime-desktop-1",
+        "knownDispatchIds": [
+          "dispatch-old-1",
+          "dispatch-old-2"
+        ]
+      },
+      "expect": {
+        "status": "OK",
+        "compatibilityOnly": true,
+        "knownDispatchCount": 2,
+        "runnableDispatches": 0,
+        "newEffects": 0
+      }
+    },
+    {
+      "id": "ready-frame-is-not-execution-admission",
+      "when": "ReceiveControl.frame",
+      "transport": "binary",
+      "state": {
+        "readyReceived": false,
+        "run": {
+          "state": "RUN_STATE_QUEUED"
+        }
+      },
+      "payload": "0a6b0a1172756e74696d652d636f6e74726f6c2f31120c74656e616e742d616c7068611a1172756e74696d652d6465736b746f702d3120012a146465766963652d776f726b73746174696f6e2d313003380440064a170a1172756e74696d652d6465736b746f702d3110011803",
+      "expect": {
+        "status": "OK",
+        "readyAccepted": true,
+        "connectionEpoch": "3",
+        "committedCheckpoint": "3",
+        "runState": "RUN_STATE_QUEUED",
+        "newEffects": 0
+      }
+    },
+    {
+      "id": "open-fresh-empty-queue-advances-epoch",
+      "when": "ReceiveControl.open",
+      "transport": "binary",
+      "state": {
+        "connection": {
+          "epoch": "0"
+        },
+        "queue": {
+          "floorSequence": "1",
+          "headSequence": "0",
+          "coreCheckpoint": "0"
+        }
+      },
+      "payload": "0a1172756e74696d652d636f6e74726f6c2f31121172756e74696d652d6465736b746f702d31180122146465766963652d776f726b73746174696f6e2d312a150a1172756e74696d652d6465736b746f702d311001",
+      "expect": {
+        "status": "OK",
+        "issuedConnectionEpoch": "1",
+        "previousEpochFenced": false,
+        "committedCheckpoint": "0",
+        "resumeAfterSequence": "0",
+        "retainedFloorSequence": "1",
+        "headSequence": "0",
+        "replaySequences": [],
+        "runState": "RUN_STATE_QUEUED",
+        "newEffects": 0
+      }
+    },
+    {
+      "id": "open-volatile-restart-omitted-checkpoint-resumes-from-core-checkpoint",
+      "when": "ReceiveControl.open",
+      "transport": "binary",
+      "state": {
+        "connection": {
+          "epoch": "3"
+        },
+        "queue": {
+          "floorSequence": "1",
+          "headSequence": "5",
+          "coreCheckpoint": "3"
+        }
+      },
+      "payload": "0a1172756e74696d652d636f6e74726f6c2f31121172756e74696d652d6465736b746f702d31180122146465766963652d776f726b73746174696f6e2d31",
+      "expect": {
+        "status": "OK",
+        "issuedConnectionEpoch": "4",
+        "previousEpochFenced": true,
+        "committedCheckpoint": "3",
+        "resumeAfterSequence": "3",
+        "replaySequences": [
+          "4",
+          "5"
+        ],
+        "plaintextRestored": false,
+        "newEffects": 0
+      }
+    },
+    {
+      "id": "open-purged-checkpointed-prefix-valid-resume-at-checkpoint",
+      "when": "ReceiveControl.open",
+      "transport": "protojson",
+      "state": {
+        "queue": {
+          "floorSequence": "4",
+          "headSequence": "5",
+          "coreCheckpoint": "3"
+        }
+      },
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "1",
+        "deviceId": "device-workstation-1",
+        "lastCheckpoint": {
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "checkpointSequence": "3"
+        }
+      },
+      "expect": {
+        "status": "OK",
+        "committedCheckpoint": "3",
+        "resumeAfterSequence": "3",
+        "replaySequences": [
+          "4",
+          "5"
+        ],
+        "newEffects": 0
+      }
+    },
+    {
+      "id": "open-purged-required-segment-below-floor-fails-sequence-gap",
+      "when": "ReceiveControl.open",
+      "transport": "protojson",
+      "state": {
+        "queue": {
+          "floorSequence": "4",
+          "headSequence": "5",
+          "coreCheckpoint": "3"
+        }
+      },
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "1",
+        "deviceId": "device-workstation-1",
+        "lastCheckpoint": {
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "checkpointSequence": "2"
+        }
+      },
+      "expect": {
+        "status": "FAILED_PRECONDITION",
+        "code": "SEQUENCE_GAP"
+      }
+    },
+    {
+      "id": "open-retained-gap-past-core-checkpoint-fails-without-snapshot-skip",
+      "when": "ReceiveControl.open",
+      "transport": "protojson",
+      "state": {
+        "queue": {
+          "floorSequence": "5",
+          "headSequence": "5",
+          "coreCheckpoint": "3"
+        }
+      },
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "1",
+        "deviceId": "device-workstation-1"
+      },
+      "expect": {
+        "status": "FAILED_PRECONDITION",
+        "code": "SEQUENCE_GAP"
+      }
+    },
+    {
+      "id": "open-future-cursor-ahead-of-head-fails-cursor-invalid",
+      "when": "ReceiveControl.open",
+      "transport": "protojson",
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "1",
+        "deviceId": "device-workstation-1",
+        "lastCheckpoint": {
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "checkpointSequence": "5"
+        }
+      },
+      "expect": {
+        "status": "FAILED_PRECONDITION",
+        "code": "CURSOR_INVALID"
+      }
+    },
+    {
+      "id": "open-unacknowledged-cursor-ahead-of-core-checkpoint-fails-cursor-invalid",
+      "when": "ReceiveControl.open",
+      "transport": "protojson",
+      "state": {
+        "queue": {
+          "floorSequence": "1",
+          "headSequence": "4",
+          "coreCheckpoint": "3"
+        }
+      },
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "1",
+        "deviceId": "device-workstation-1",
+        "lastCheckpoint": {
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "checkpointSequence": "4"
+        }
+      },
+      "expect": {
+        "status": "FAILED_PRECONDITION",
+        "code": "CURSOR_INVALID"
+      }
+    },
+    {
+      "id": "open-foreign-generation-checkpoint-fails-cursor-invalid",
+      "when": "ReceiveControl.open",
+      "transport": "protojson",
+      "principal": {
+        "runtimeGeneration": "2"
+      },
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "2",
+        "deviceId": "device-workstation-1",
+        "lastCheckpoint": {
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "checkpointSequence": "2"
+        }
+      },
+      "expect": {
+        "status": "FAILED_PRECONDITION",
+        "code": "CURSOR_INVALID"
+      }
+    },
+    {
+      "id": "cursor-isolation-substituting-canonical-run-event-sequence-into-checkpoint-fails",
+      "when": "ReceiveControl.open",
+      "transport": "protojson",
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "1",
+        "deviceId": "device-workstation-1",
+        "lastCheckpoint": {
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "checkpointSequence": "8"
+        }
+      },
+      "expect": {
+        "status": "FAILED_PRECONDITION",
+        "code": "CURSOR_INVALID"
+      }
+    },
+    {
+      "id": "cursor-isolation-substituting-local-c1-sequence-into-ack-fails",
+      "when": "AcknowledgeControl",
+      "transport": "protojson",
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "1",
+        "deviceId": "device-workstation-1",
+        "connectionEpoch": "3",
+        "deliveryId": "del-0004",
+        "sequence": "12",
+        "operationId": "ack-op-seq-4",
+        "handlingOutcome": "CONTROL_HANDLING_OUTCOME_RECONCILED_CURRENT"
+      },
+      "expect": {
+        "status": "FAILED_PRECONDITION",
+        "code": "CURSOR_INVALID"
+      }
+    },
+    {
+      "id": "cursor-isolation-substituting-producer-position-into-ack-conflicts",
+      "when": "AcknowledgeControl",
+      "transport": "protojson",
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "1",
+        "deviceId": "device-workstation-1",
+        "connectionEpoch": "3",
+        "deliveryId": "del-0004",
+        "sequence": "1",
+        "operationId": "ack-fresh-wrong-ns",
+        "handlingOutcome": "CONTROL_HANDLING_OUTCOME_RECONCILED_CURRENT"
+      },
+      "expect": {
+        "status": "ALREADY_EXISTS",
+        "code": "IDEMPOTENCY_CONFLICT"
+      }
+    },
+    {
+      "id": "cursor-isolation-ack-advances-only-control-checkpoint",
+      "when": "AcknowledgeControl",
+      "transport": "binary",
+      "payload": "0a1172756e74696d652d636f6e74726f6c2f31121172756e74696d652d6465736b746f702d31180122146465766963652d776f726b73746174696f6e2d312803320864656c2d303030343804420c61636b2d6f702d7365712d344801",
+      "expect": {
+        "status": "OK",
+        "committedCheckpoint": "4",
+        "distinctCursors": {
+          "runEventSequence": "8",
+          "coreControlRevision": "7",
+          "producerPosition": "1",
+          "localC1StreamId": "local-stream-incarnation-1",
+          "localC1Sequence": "12"
+        },
+        "newWrites": 1,
+        "newEffects": 0
+      }
+    },
+    {
+      "id": "frame-envelope-before-ready-rejected",
+      "when": "ReceiveControl.frame",
+      "transport": "binary",
+      "state": {
+        "readyReceived": false
+      },
+      "payload": "12d8010a1172756e74696d652d636f6e74726f6c2f31120c74656e616e742d616c7068611a1172756e74696d652d6465736b746f702d3120012a0864656c2d3030303430043a0c7461736b2d616c7068612d31420b72756e2d616c7068612d314a110a0d6167656e742d636f6465722d31100252146465766963652d776f726b73746174696f6e2d3158016009680770027a060885b1ef86078a013f0a10617070726f76616c2d616c7068612d3110021a0d616374696f6e2d6e6f6f702d3120012801320e636f6e73756d652d6f6e63652d313a0608d8b5ef8607",
+      "expect": {
+        "status": "FAILED_PRECONDITION",
+        "code": "CURSOR_INVALID"
+      }
+    },
+    {
+      "id": "frame-duplicate-ready-rejected",
+      "when": "ReceiveControl.frame",
+      "transport": "protojson",
+      "state": {
+        "readyReceived": true
+      },
+      "payload": {
+        "ready": {
+          "controlProfile": "runtime-control/1",
+          "tenantId": "tenant-alpha",
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "deviceId": "device-workstation-1",
+          "connectionEpoch": "3",
+          "retainedFloorSequence": "4",
+          "headSequence": "6",
+          "committedCheckpoint": {
+            "runtimeId": "runtime-desktop-1",
+            "runtimeGeneration": "1",
+            "checkpointSequence": "3"
+          }
+        }
+      },
+      "expect": {
+        "status": "FAILED_PRECONDITION",
+        "code": "CURSOR_INVALID"
+      }
+    },
+    {
+      "id": "frame-contiguous-envelope-advances-handled-only-not-checkpoint",
+      "when": "ReceiveControl.frame",
+      "transport": "binary",
+      "state": {
+        "lastHandled": "3"
+      },
+      "payload": "12d8010a1172756e74696d652d636f6e74726f6c2f31120c74656e616e742d616c7068611a1172756e74696d652d6465736b746f702d3120012a0864656c2d3030303430043a0c7461736b2d616c7068612d31420b72756e2d616c7068612d314a110a0d6167656e742d636f6465722d31100252146465766963652d776f726b73746174696f6e2d3158016009680770027a060885b1ef86078a013f0a10617070726f76616c2d616c7068612d3110021a0d616374696f6e2d6e6f6f702d3120012801320e636f6e73756d652d6f6e63652d313a0608d8b5ef8607",
+      "expect": {
+        "status": "OK",
+        "duplicateDelivery": false,
+        "lastHandled": "4",
+        "checkpoint": "3",
+        "currentReadRequired": true,
+        "newEffects": 0
+      }
+    },
+    {
+      "id": "frame-replayed-dispatch-hint-launches-no-second-turn",
+      "when": "ReceiveControl.frame",
+      "transport": "binary",
+      "state": {
+        "lastHandled": "1",
+        "queue": {
+          "coreCheckpoint": "1"
+        }
+      },
+      "payload": "12c4010a1172756e74696d652d636f6e74726f6c2f31120c74656e616e742d616c7068611a1172756e74696d652d6465736b746f702d3120012a0864656c2d3030303130013a0c7461736b2d616c7068612d31420b72756e2d616c7068612d314a110a0d6167656e742d636f6465722d31100252146465766963652d776f726b73746174696f6e2d3158016009680170017a060885b1ef860782012b0a0d64697370617463682d3030303112106d616e69666573742d616c7068612d311801220608acb3ef8607",
+      "expect": {
+        "status": "OK",
+        "duplicateDelivery": true,
+        "lastHandled": "1",
+        "checkpoint": "1",
+        "currentReadRequired": true,
+        "newEffects": 0
+      }
+    },
+    {
+      "id": "frame-reordered-approval-across-gap-rejected",
+      "when": "ReceiveControl.frame",
+      "transport": "protojson",
+      "state": {
+        "lastHandled": "2",
+        "queue": {
+          "coreCheckpoint": "2"
+        }
+      },
+      "payload": {
+        "envelope": {
+          "controlProfile": "runtime-control/1",
+          "tenantId": "tenant-alpha",
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "deliveryId": "del-0004",
+          "sequence": "4",
+          "taskId": "task-alpha-1",
+          "runId": "run-alpha-1",
+          "agent": {
+            "actorId": "agent-coder-1",
+            "actorType": "ACTOR_TYPE_AGENT"
+          },
+          "deviceId": "device-workstation-1",
+          "ownerGeneration": "1",
+          "runFence": "9",
+          "controlRevision": "7",
+          "kind": "CONTROL_KIND_APPROVAL_CHANGED",
+          "committedAt": "2030-01-01T00:00:05Z",
+          "approvalChanged": {
+            "approvalId": "approval-alpha-1",
+            "approvalState": "APPROVAL_STATE_APPROVED",
+            "actionId": "action-noop-1",
+            "actionVersion": "1",
+            "decisionRevision": "1",
+            "consumptionId": "consume-once-1",
+            "expiresAt": "2030-01-01T00:10:00Z"
+          }
+        }
+      },
+      "expect": {
+        "status": "FAILED_PRECONDITION",
+        "code": "SEQUENCE_GAP"
+      }
+    },
+    {
+      "id": "frame-stop-hint-across-gap-stops-locally-without-advancing-checkpoint",
+      "when": "ReceiveControl.frame",
+      "transport": "binary",
+      "allowStopOnGap": true,
+      "state": {
+        "lastHandled": "3",
+        "queue": {
+          "coreCheckpoint": "3",
+          "headSequence": "6"
+        }
+      },
+      "payload": "12b6010a1172756e74696d652d636f6e74726f6c2f31120c74656e616e742d616c7068611a1172756e74696d652d6465736b746f702d3120012a0864656c2d3030303630063a0c7461736b2d616c7068612d31420b72756e2d616c7068612d314a110a0d6167656e742d636f6465722d31100252146465766963652d776f726b73746174696f6e2d3158016009680970047a060885b1ef86079a011d0a0f696e74656e742d63616e63656c2d31100118012a0608bcb1ef8607",
+      "expect": {
+        "status": "FAILED_PRECONDITION",
+        "code": "SEQUENCE_GAP",
+        "localStop": true,
+        "checkpoint": "3",
+        "confirmedCancelled": false,
+        "newEffects": 0
+      }
+    },
+    {
+      "id": "ack-exact-repeat-returns-replayed-receipt-zero-writes",
+      "when": "AcknowledgeControl",
+      "transport": "protojson",
+      "state": {
+        "queue": {
+          "coreCheckpoint": "5",
+          "headSequence": "5"
+        },
+        "receipts": {
+          "7468726561646c696e652e72756e74696d652d636f6e74726f6c2d61636b2d6e732f31000000000c74656e616e742d616c70686100000001000000106163746f722d6f70657261746f722d31000000146465766963652d776f726b73746174696f6e2d310000001172756e74696d652d6465736b746f702d3100000000000000010000003e7468726561646c696e652e72756e74696d652e76312e52756e74696d6547617465776179536572766963652f41636b6e6f776c65646765436f6e74726f6c0000000c61636b2d6f702d7365712d34": {
+            "projectionSha256": "e3c0cb7900b2fa742abef6328aa5779796ab978519f3cbf3daf05b290c89f35c",
+            "acknowledgedSequence": "4"
+          }
+        }
+      },
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "1",
+        "deviceId": "device-workstation-1",
+        "connectionEpoch": "3",
+        "deliveryId": "del-0004",
+        "sequence": "4",
+        "operationId": "ack-op-seq-4",
+        "handlingOutcome": "CONTROL_HANDLING_OUTCOME_RECONCILED_CURRENT"
+      },
+      "expect": {
+        "status": "OK",
+        "receiptReplayed": true,
+        "committedCheckpoint": "5",
+        "acknowledgedSequence": "4",
+        "newWrites": 0,
+        "newEffects": 0
+      }
+    },
+    {
+      "id": "ack-lost-response-reconnected-epoch-recovers-same-operation-receipt",
+      "when": "AcknowledgeControl",
+      "transport": "binary",
+      "state": {
+        "connection": {
+          "epoch": "4",
+          "current": true
+        },
+        "queue": {
+          "coreCheckpoint": "4",
+          "headSequence": "4"
+        },
+        "receipts": {
+          "7468726561646c696e652e72756e74696d652d636f6e74726f6c2d61636b2d6e732f31000000000c74656e616e742d616c70686100000001000000106163746f722d6f70657261746f722d31000000146465766963652d776f726b73746174696f6e2d310000001172756e74696d652d6465736b746f702d3100000000000000010000003e7468726561646c696e652e72756e74696d652e76312e52756e74696d6547617465776179536572766963652f41636b6e6f776c65646765436f6e74726f6c0000000c61636b2d6f702d7365712d34": {
+            "projectionSha256": "e3c0cb7900b2fa742abef6328aa5779796ab978519f3cbf3daf05b290c89f35c",
+            "acknowledgedSequence": "4"
+          }
+        }
+      },
+      "payload": "0a1172756e74696d652d636f6e74726f6c2f31121172756e74696d652d6465736b746f702d31180122146465766963652d776f726b73746174696f6e2d312804320864656c2d303030343804420c61636b2d6f702d7365712d344801",
+      "expect": {
+        "status": "OK",
+        "receiptReplayed": true,
+        "committedCheckpoint": "4",
+        "acknowledgedSequence": "4",
+        "newWrites": 0,
+        "newEffects": 0
+      }
+    },
+    {
+      "id": "ack-old-fenced-connection-epoch-rejected",
+      "when": "AcknowledgeControl",
+      "transport": "protojson",
+      "state": {
+        "connection": {
+          "epoch": "4",
+          "current": true
+        }
+      },
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "1",
+        "deviceId": "device-workstation-1",
+        "connectionEpoch": "3",
+        "deliveryId": "del-0004",
+        "sequence": "4",
+        "operationId": "ack-op-seq-4",
+        "handlingOutcome": "CONTROL_HANDLING_OUTCOME_RECONCILED_CURRENT"
+      },
+      "expect": {
+        "status": "FAILED_PRECONDITION",
+        "code": "CURSOR_INVALID"
+      }
+    },
+    {
+      "id": "ack-altered-payload-under-same-operation-id-conflicts",
+      "when": "AcknowledgeControl",
+      "transport": "binary",
+      "state": {
+        "queue": {
+          "coreCheckpoint": "4",
+          "headSequence": "4"
+        },
+        "receipts": {
+          "7468726561646c696e652e72756e74696d652d636f6e74726f6c2d61636b2d6e732f31000000000c74656e616e742d616c70686100000001000000106163746f722d6f70657261746f722d31000000146465766963652d776f726b73746174696f6e2d310000001172756e74696d652d6465736b746f702d3100000000000000010000003e7468726561646c696e652e72756e74696d652e76312e52756e74696d6547617465776179536572766963652f41636b6e6f776c65646765436f6e74726f6c0000000c61636b2d6f702d7365712d34": {
+            "projectionSha256": "e3c0cb7900b2fa742abef6328aa5779796ab978519f3cbf3daf05b290c89f35c",
+            "acknowledgedSequence": "4"
+          }
+        }
+      },
+      "payload": "0a1172756e74696d652d636f6e74726f6c2f31121172756e74696d652d6465736b746f702d31180122146465766963652d776f726b73746174696f6e2d312803320b64656c2d6f746865722d343804420c61636b2d6f702d7365712d344801",
+      "expect": {
+        "status": "ALREADY_EXISTS",
+        "code": "IDEMPOTENCY_CONFLICT"
+      }
+    },
+    {
+      "id": "ack-wrong-delivery-id-for-sequence-rejected",
+      "when": "AcknowledgeControl",
+      "transport": "protojson",
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "1",
+        "deviceId": "device-workstation-1",
+        "connectionEpoch": "3",
+        "deliveryId": "del-forged-99",
+        "sequence": "4",
+        "operationId": "ack-wrong-del",
+        "handlingOutcome": "CONTROL_HANDLING_OUTCOME_RECONCILED_CURRENT"
+      },
+      "expect": {
+        "status": "FAILED_PRECONDITION",
+        "code": "CURSOR_INVALID"
+      }
+    },
+    {
+      "id": "ack-skipping-unacknowledged-predecessor-fails-sequence-gap",
+      "when": "AcknowledgeControl",
+      "transport": "protojson",
+      "state": {
+        "queue": {
+          "coreCheckpoint": "3",
+          "headSequence": "5",
+          "deliveredInEpochMax": "5"
+        }
+      },
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "1",
+        "deviceId": "device-workstation-1",
+        "connectionEpoch": "3",
+        "deliveryId": "del-0005",
+        "sequence": "5",
+        "operationId": "ack-skip-5",
+        "handlingOutcome": "CONTROL_HANDLING_OUTCOME_RECONCILED_CURRENT"
+      },
+      "expect": {
+        "status": "FAILED_PRECONDITION",
+        "code": "SEQUENCE_GAP"
+      }
+    },
+    {
+      "id": "ack-future-undelivered-sequence-fails-cursor-invalid",
+      "when": "AcknowledgeControl",
+      "transport": "protojson",
+      "state": {
+        "queue": {
+          "coreCheckpoint": "3",
+          "headSequence": "4",
+          "deliveredInEpochMax": "3"
+        }
+      },
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "1",
+        "deviceId": "device-workstation-1",
+        "connectionEpoch": "3",
+        "deliveryId": "del-0004",
+        "sequence": "4",
+        "operationId": "ack-op-seq-4",
+        "handlingOutcome": "CONTROL_HANDLING_OUTCOME_RECONCILED_CURRENT"
+      },
+      "expect": {
+        "status": "FAILED_PRECONDITION",
+        "code": "CURSOR_INVALID"
+      }
+    },
+    {
+      "id": "ack-retired-namespace-fails-retention-expired",
+      "when": "AcknowledgeControl",
+      "transport": "protojson",
+      "state": {
+        "namespaceRetired": true
+      },
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "1",
+        "deviceId": "device-workstation-1",
+        "connectionEpoch": "3",
+        "deliveryId": "del-0004",
+        "sequence": "4",
+        "operationId": "ack-op-seq-4",
+        "handlingOutcome": "CONTROL_HANDLING_OUTCOME_RECONCILED_CURRENT"
+      },
+      "expect": {
+        "status": "FAILED_PRECONDITION",
+        "code": "RETENTION_EXPIRED"
+      }
+    },
+    {
+      "id": "ack-unconfirmed-commit-fails-not-durable",
+      "when": "AcknowledgeControl",
+      "transport": "protojson",
+      "state": {
+        "commitState": "unconfirmed"
+      },
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "1",
+        "deviceId": "device-workstation-1",
+        "connectionEpoch": "3",
+        "deliveryId": "del-0004",
+        "sequence": "4",
+        "operationId": "ack-op-seq-4",
+        "handlingOutcome": "CONTROL_HANDLING_OUTCOME_RECONCILED_CURRENT"
+      },
+      "expect": {
+        "status": "UNAVAILABLE",
+        "code": "NOT_DURABLE"
+      }
+    },
+    {
+      "id": "backpressure-boundary-32nd-envelope-and-262144-bytes-allowed",
+      "when": "ReceiveControl.backpressure",
+      "nextEnvelopeBytes": 16384,
+      "state": {
+        "unackedEnvelopes": 31,
+        "unackedBytes": 245760,
+        "coreCheckpoint": "3"
+      },
+      "expect": {
+        "status": "OK",
+        "sendingPaused": false,
+        "droppedEnvelopes": 0,
+        "unackedEnvelopes": 32,
+        "unackedBytes": 262144,
+        "checkpoint": "3",
+        "newEffects": 0
+      }
+    },
+    {
+      "id": "backpressure-33rd-unacked-envelope-pauses-without-skip",
+      "when": "ReceiveControl.backpressure",
+      "nextEnvelopeBytes": 512,
+      "state": {
+        "unackedEnvelopes": 32,
+        "unackedBytes": 32768,
+        "coreCheckpoint": "3"
+      },
+      "expect": {
+        "status": "OK",
+        "sendingPaused": true,
+        "droppedEnvelopes": 0,
+        "unackedEnvelopes": 32,
+        "checkpoint": "3",
+        "newEffects": 0
+      }
+    },
+    {
+      "id": "backpressure-over-262144-unacked-bytes-pauses-without-skip",
+      "when": "ReceiveControl.backpressure",
+      "nextEnvelopeBytes": 1025,
+      "state": {
+        "unackedEnvelopes": 16,
+        "unackedBytes": 261120,
+        "coreCheckpoint": "3"
+      },
+      "expect": {
+        "status": "OK",
+        "sendingPaused": true,
+        "droppedEnvelopes": 0,
+        "unackedBytes": 261120,
+        "checkpoint": "3",
+        "newEffects": 0
+      }
+    },
+    {
+      "id": "backpressure-single-envelope-16385-bytes-fails-payload-too-large",
+      "when": "ReceiveControl.backpressure",
+      "nextEnvelopeBytes": 16385,
+      "state": {
+        "unackedEnvelopes": 0,
+        "unackedBytes": 0,
+        "coreCheckpoint": "3"
+      },
+      "expect": {
+        "status": "RESOURCE_EXHAUSTED",
+        "code": "PAYLOAD_TOO_LARGE"
+      }
+    },
+    {
+      "id": "capacity-8th-run-assignment-reserves-1024th-slot",
+      "when": "QueueCapacity.reserve",
+      "action": "start_run",
+      "state": {
+        "outstandingRuns": 7
+      },
+      "expect": {
+        "status": "OK",
+        "slotsAllocated": 128,
+        "totalReservedSlots": 1024,
+        "newEffects": 0
+      }
+    },
+    {
+      "id": "capacity-9th-run-assignment-rejected-rate-limited",
+      "when": "QueueCapacity.reserve",
+      "action": "start_run",
+      "state": {
+        "outstandingRuns": 8
+      },
+      "expect": {
+        "status": "RESOURCE_EXHAUSTED",
+        "code": "RATE_LIMITED"
+      }
+    },
+    {
+      "id": "capacity-cancel-at-8-run-limit-uses-reserved-safety-slot",
+      "when": "QueueCapacity.reserve",
+      "action": "safety_stop",
+      "state": {
+        "outstandingRuns": 8,
+        "runRemainingReservedSlots": 4
+      },
+      "expect": {
+        "status": "OK",
+        "slotsAllocated": 0,
+        "reservedSlotUsed": true,
+        "cancelDiscarded": false,
+        "remainingReservedSlots": 3,
+        "newEffects": 0
+      }
+    },
+    {
+      "id": "capacity-unexpected-exhausted-safety-reserve-fails-closed",
+      "when": "QueueCapacity.reserve",
+      "action": "safety_stop",
+      "state": {
+        "outstandingRuns": 8,
+        "runRemainingReservedSlots": 0
+      },
+      "expect": {
+        "status": "RESOURCE_EXHAUSTED",
+        "code": "RATE_LIMITED"
+      }
+    },
+    {
+      "id": "capacity-8th-dispatch-issuance-allowed-9th-rejected",
+      "when": "QueueCapacity.reserve",
+      "action": "issue_dispatch",
+      "state": {
+        "dispatchIssuances": 8
+      },
+      "expect": {
+        "status": "RESOURCE_EXHAUSTED",
+        "code": "RATE_LIMITED"
+      }
+    },
+    {
+      "id": "capacity-16th-prepared-action-ceiling-17th-rejected",
+      "when": "QueueCapacity.reserve",
+      "action": "prepare_action",
+      "state": {
+        "preparedActions": 16
+      },
+      "expect": {
+        "status": "RESOURCE_EXHAUSTED",
+        "code": "RATE_LIMITED"
+      }
+    },
+    {
+      "id": "capacity-duplicate-fact-or-further-narrowing-allocates-zero-slots",
+      "when": "QueueCapacity.reserve",
+      "action": "narrowing_invalidation",
+      "state": {
+        "firstInvalidationSent": true
+      },
+      "expect": {
+        "status": "OK",
+        "slotsAllocated": 0,
+        "reservedSlotUsed": false,
+        "newEffects": 0
+      }
+    }
+  ]
+}

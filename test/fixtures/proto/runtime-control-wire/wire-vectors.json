@@ -1,0 +1,1957 @@
+{
+  "schemaVersion": 1,
+  "profile": "runtime-control/1",
+  "classification": "synthetic-cross-language-binary-and-protojson-wire-vectors-no-secrets",
+  "defaultPrincipal": {
+    "tenantId": "tenant-alpha",
+    "operatorActorType": 1,
+    "operatorId": "actor-operator-1",
+    "deviceId": "device-workstation-1",
+    "runtimeId": "runtime-desktop-1",
+    "runtimeGeneration": "1",
+    "authenticated": true,
+    "tlsVerified": true,
+    "profileEnabled": true,
+    "audience": "runtime",
+    "enrolled": true,
+    "deviceRevoked": false,
+    "runtimeRevoked": false,
+    "permissionCurrent": true
+  },
+  "positiveFrames": [
+    {
+      "id": "req-receive-initial-zero",
+      "type": "ReceiveControlRequest",
+      "binaryHex": "0a1172756e74696d652d636f6e74726f6c2f31121172756e74696d652d6465736b746f702d31180122146465766963652d776f726b73746174696f6e2d312a150a1172756e74696d652d6465736b746f702d311001",
+      "protoJson": {
+        "controlProfile": "runtime-control/1",
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "1",
+        "deviceId": "device-workstation-1",
+        "lastCheckpoint": {
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1"
+        }
+      },
+      "altProtoJson": {
+        "controlProfile": "runtime-control/1",
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "1",
+        "deviceId": "device-workstation-1",
+        "lastCheckpoint": {
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "checkpointSequence": "0"
+        }
+      },
+      "frameSha256": "7f34fe9e283d416b9189cc01f5ef64ab8eced5df618edd2b488ebd65c0d5195e"
+    },
+    {
+      "id": "req-receive-resume-checkpoint",
+      "type": "ReceiveControlRequest",
+      "binaryHex": "0a1172756e74696d652d636f6e74726f6c2f31121172756e74696d652d6465736b746f702d31180122146465766963652d776f726b73746174696f6e2d312a170a1172756e74696d652d6465736b746f702d3110011803",
+      "protoJson": {
+        "controlProfile": "runtime-control/1",
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "1",
+        "deviceId": "device-workstation-1",
+        "lastCheckpoint": {
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "checkpointSequence": "3"
+        }
+      },
+      "frameSha256": "a3dfe32592fd895367e10a1c8d37e196f5ae83d56cdeba0d86ab398313d121b6"
+    },
+    {
+      "id": "req-receive-volatile-restart-omitted-checkpoint",
+      "type": "ReceiveControlRequest",
+      "binaryHex": "0a1172756e74696d652d636f6e74726f6c2f31121172756e74696d652d6465736b746f702d31180122146465766963652d776f726b73746174696f6e2d31",
+      "protoJson": {
+        "controlProfile": "runtime-control/1",
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "1",
+        "deviceId": "device-workstation-1"
+      },
+      "frameSha256": "f708eeb87cd531b8a41cae3624512c09a0034b65da1da8dd16cf0700441aa8b8"
+    },
+    {
+      "id": "req-receive-high-bigint-precision",
+      "type": "ReceiveControlRequest",
+      "binaryHex": "0a1172756e74696d652d636f6e74726f6c2f31121172756e74696d652d6465736b746f702d3118818080808080801022146465766963652d776f726b73746174696f6e2d312a260a1172756e74696d652d6465736b746f702d3110818080808080801018ffffffffffffffff7f",
+      "protoJson": {
+        "controlProfile": "runtime-control/1",
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "9007199254740993",
+        "deviceId": "device-workstation-1",
+        "lastCheckpoint": {
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "9007199254740993",
+          "checkpointSequence": "9223372036854775807"
+        }
+      },
+      "frameSha256": "a138c210e942cecf9525cac99710e6ea07e5695b2470a0036d79cf4bc24460dc"
+    },
+    {
+      "id": "resp-ready-empty-queue",
+      "type": "ReceiveControlResponse",
+      "binaryHex": "0a670a1172756e74696d652d636f6e74726f6c2f31120c74656e616e742d616c7068611a1172756e74696d652d6465736b746f702d3120012a146465766963652d776f726b73746174696f6e2d31300138014a150a1172756e74696d652d6465736b746f702d311001",
+      "protoJson": {
+        "ready": {
+          "controlProfile": "runtime-control/1",
+          "tenantId": "tenant-alpha",
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "deviceId": "device-workstation-1",
+          "connectionEpoch": "1",
+          "retainedFloorSequence": "1",
+          "committedCheckpoint": {
+            "runtimeId": "runtime-desktop-1",
+            "runtimeGeneration": "1"
+          }
+        }
+      },
+      "altProtoJson": {
+        "ready": {
+          "controlProfile": "runtime-control/1",
+          "tenantId": "tenant-alpha",
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "deviceId": "device-workstation-1",
+          "connectionEpoch": "1",
+          "retainedFloorSequence": "1",
+          "headSequence": "0",
+          "committedCheckpoint": {
+            "runtimeId": "runtime-desktop-1",
+            "runtimeGeneration": "1",
+            "checkpointSequence": "0"
+          }
+        }
+      },
+      "frameSha256": "52712b570405a75112b7129315eeadbb4a50e45156501652bfec9619ab139f1b"
+    },
+    {
+      "id": "resp-ready-purged-checkpointed-prefix",
+      "type": "ReceiveControlResponse",
+      "binaryHex": "0a6b0a1172756e74696d652d636f6e74726f6c2f31120c74656e616e742d616c7068611a1172756e74696d652d6465736b746f702d3120012a146465766963652d776f726b73746174696f6e2d313003380440064a170a1172756e74696d652d6465736b746f702d3110011803",
+      "protoJson": {
+        "ready": {
+          "controlProfile": "runtime-control/1",
+          "tenantId": "tenant-alpha",
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "deviceId": "device-workstation-1",
+          "connectionEpoch": "3",
+          "retainedFloorSequence": "4",
+          "headSequence": "6",
+          "committedCheckpoint": {
+            "runtimeId": "runtime-desktop-1",
+            "runtimeGeneration": "1",
+            "checkpointSequence": "3"
+          }
+        }
+      },
+      "frameSha256": "5bef3dc9d24af356839745ea6983aa6e4de2b2e11054e74e2a01aa9e38e31f27"
+    },
+    {
+      "id": "resp-env-dispatch-available",
+      "type": "ReceiveControlResponse",
+      "binaryHex": "12c4010a1172756e74696d652d636f6e74726f6c2f31120c74656e616e742d616c7068611a1172756e74696d652d6465736b746f702d3120012a0864656c2d3030303130013a0c7461736b2d616c7068612d31420b72756e2d616c7068612d314a110a0d6167656e742d636f6465722d31100252146465766963652d776f726b73746174696f6e2d3158016009680170017a060885b1ef860782012b0a0d64697370617463682d3030303112106d616e69666573742d616c7068612d311801220608acb3ef8607",
+      "protoJson": {
+        "envelope": {
+          "controlProfile": "runtime-control/1",
+          "tenantId": "tenant-alpha",
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "deliveryId": "del-0001",
+          "sequence": "1",
+          "taskId": "task-alpha-1",
+          "runId": "run-alpha-1",
+          "agent": {
+            "actorId": "agent-coder-1",
+            "actorType": "ACTOR_TYPE_AGENT"
+          },
+          "deviceId": "device-workstation-1",
+          "ownerGeneration": "1",
+          "runFence": "9",
+          "controlRevision": "1",
+          "kind": "CONTROL_KIND_DISPATCH_AVAILABLE",
+          "committedAt": "2030-01-01T00:00:05Z",
+          "dispatchAvailable": {
+            "dispatchId": "dispatch-0001",
+            "contextManifestId": "manifest-alpha-1",
+            "contextManifestVersion": "1",
+            "expiresAt": "2030-01-01T00:05:00Z"
+          }
+        }
+      },
+      "altProtoJson": {
+        "envelope": {
+          "controlProfile": "runtime-control/1",
+          "tenantId": "tenant-alpha",
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "deliveryId": "del-0001",
+          "sequence": "1",
+          "taskId": "task-alpha-1",
+          "runId": "run-alpha-1",
+          "agent": {
+            "actorId": "agent-coder-1",
+            "actorType": "ACTOR_TYPE_AGENT"
+          },
+          "deviceId": "device-workstation-1",
+          "ownerGeneration": "1",
+          "runFence": "9",
+          "controlRevision": "1",
+          "committedAt": "2030-01-01T00:00:05Z",
+          "kind": "CONTROL_KIND_DISPATCH_AVAILABLE",
+          "dispatchAvailable": {
+            "dispatchId": "dispatch-0001",
+            "contextManifestId": "manifest-alpha-1",
+            "contextManifestVersion": "1",
+            "expiresAt": "2030-01-01T00:05:00Z"
+          }
+        }
+      },
+      "frameSha256": "e6daa18729f10d506e77f7c06671d5cf876ebbe66f1c939cdf9b082689f55a90"
+    },
+    {
+      "id": "resp-env-approval-pending",
+      "type": "ReceiveControlResponse",
+      "binaryHex": "12c6010a1172756e74696d652d636f6e74726f6c2f31120c74656e616e742d616c7068611a1172756e74696d652d6465736b746f702d3120012a0864656c2d3030303230023a0c7461736b2d616c7068612d31420b72756e2d616c7068612d314a110a0d6167656e742d636f6465722d31100252146465766963652d776f726b73746174696f6e2d3158016009680370027a060885b1ef86078a012d0a10617070726f76616c2d616c7068612d3110011a0d616374696f6e2d6e6f6f702d3120013a0608d8b5ef8607",
+      "protoJson": {
+        "envelope": {
+          "controlProfile": "runtime-control/1",
+          "tenantId": "tenant-alpha",
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "deliveryId": "del-0002",
+          "sequence": "2",
+          "taskId": "task-alpha-1",
+          "runId": "run-alpha-1",
+          "agent": {
+            "actorId": "agent-coder-1",
+            "actorType": "ACTOR_TYPE_AGENT"
+          },
+          "deviceId": "device-workstation-1",
+          "ownerGeneration": "1",
+          "runFence": "9",
+          "controlRevision": "3",
+          "kind": "CONTROL_KIND_APPROVAL_CHANGED",
+          "committedAt": "2030-01-01T00:00:05Z",
+          "approvalChanged": {
+            "approvalId": "approval-alpha-1",
+            "approvalState": "APPROVAL_STATE_PENDING",
+            "actionId": "action-noop-1",
+            "actionVersion": "1",
+            "expiresAt": "2030-01-01T00:10:00Z"
+          }
+        }
+      },
+      "altProtoJson": {
+        "envelope": {
+          "controlProfile": "runtime-control/1",
+          "tenantId": "tenant-alpha",
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "deliveryId": "del-0002",
+          "sequence": "2",
+          "taskId": "task-alpha-1",
+          "runId": "run-alpha-1",
+          "agent": {
+            "actorId": "agent-coder-1",
+            "actorType": "ACTOR_TYPE_AGENT"
+          },
+          "deviceId": "device-workstation-1",
+          "ownerGeneration": "1",
+          "runFence": "9",
+          "controlRevision": "3",
+          "committedAt": "2030-01-01T00:00:05Z",
+          "kind": "CONTROL_KIND_APPROVAL_CHANGED",
+          "approvalChanged": {
+            "approvalId": "approval-alpha-1",
+            "approvalState": "APPROVAL_STATE_PENDING",
+            "actionId": "action-noop-1",
+            "actionVersion": "1",
+            "expiresAt": "2030-01-01T00:10:00Z"
+          }
+        }
+      },
+      "frameSha256": "3c98f5b9412fd733a399d79139def8dfd52c66b6a94b8479f7ad334bab407d38"
+    },
+    {
+      "id": "resp-env-approval-approved",
+      "type": "ReceiveControlResponse",
+      "binaryHex": "12c8010a1172756e74696d652d636f6e74726f6c2f31120c74656e616e742d616c7068611a1172756e74696d652d6465736b746f702d3120012a0864656c2d3030303330033a0c7461736b2d616c7068612d31420b72756e2d616c7068612d314a110a0d6167656e742d636f6465722d31100252146465766963652d776f726b73746174696f6e2d3158016009680570027a060885b1ef86078a012f0a10617070726f76616c2d616c7068612d3110021a0d616374696f6e2d6e6f6f702d31200128013a0608d8b5ef8607",
+      "protoJson": {
+        "envelope": {
+          "controlProfile": "runtime-control/1",
+          "tenantId": "tenant-alpha",
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "deliveryId": "del-0003",
+          "sequence": "3",
+          "taskId": "task-alpha-1",
+          "runId": "run-alpha-1",
+          "agent": {
+            "actorId": "agent-coder-1",
+            "actorType": "ACTOR_TYPE_AGENT"
+          },
+          "deviceId": "device-workstation-1",
+          "ownerGeneration": "1",
+          "runFence": "9",
+          "controlRevision": "5",
+          "kind": "CONTROL_KIND_APPROVAL_CHANGED",
+          "committedAt": "2030-01-01T00:00:05Z",
+          "approvalChanged": {
+            "approvalId": "approval-alpha-1",
+            "approvalState": "APPROVAL_STATE_APPROVED",
+            "actionId": "action-noop-1",
+            "actionVersion": "1",
+            "decisionRevision": "1",
+            "expiresAt": "2030-01-01T00:10:00Z"
+          }
+        }
+      },
+      "altProtoJson": {
+        "envelope": {
+          "controlProfile": "runtime-control/1",
+          "tenantId": "tenant-alpha",
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "deliveryId": "del-0003",
+          "sequence": "3",
+          "taskId": "task-alpha-1",
+          "runId": "run-alpha-1",
+          "agent": {
+            "actorId": "agent-coder-1",
+            "actorType": "ACTOR_TYPE_AGENT"
+          },
+          "deviceId": "device-workstation-1",
+          "ownerGeneration": "1",
+          "runFence": "9",
+          "controlRevision": "5",
+          "committedAt": "2030-01-01T00:00:05Z",
+          "kind": "CONTROL_KIND_APPROVAL_CHANGED",
+          "approvalChanged": {
+            "approvalId": "approval-alpha-1",
+            "approvalState": "APPROVAL_STATE_APPROVED",
+            "actionId": "action-noop-1",
+            "actionVersion": "1",
+            "decisionRevision": "1",
+            "expiresAt": "2030-01-01T00:10:00Z"
+          }
+        }
+      },
+      "frameSha256": "8abbd51d08383aef17aa499e41025d139464b64be7f0d27e8d48c5e4758c7897"
+    },
+    {
+      "id": "resp-env-approval-consumed",
+      "type": "ReceiveControlResponse",
+      "binaryHex": "12d8010a1172756e74696d652d636f6e74726f6c2f31120c74656e616e742d616c7068611a1172756e74696d652d6465736b746f702d3120012a0864656c2d3030303430043a0c7461736b2d616c7068612d31420b72756e2d616c7068612d314a110a0d6167656e742d636f6465722d31100252146465766963652d776f726b73746174696f6e2d3158016009680770027a060885b1ef86078a013f0a10617070726f76616c2d616c7068612d3110021a0d616374696f6e2d6e6f6f702d3120012801320e636f6e73756d652d6f6e63652d313a0608d8b5ef8607",
+      "protoJson": {
+        "envelope": {
+          "controlProfile": "runtime-control/1",
+          "tenantId": "tenant-alpha",
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "deliveryId": "del-0004",
+          "sequence": "4",
+          "taskId": "task-alpha-1",
+          "runId": "run-alpha-1",
+          "agent": {
+            "actorId": "agent-coder-1",
+            "actorType": "ACTOR_TYPE_AGENT"
+          },
+          "deviceId": "device-workstation-1",
+          "ownerGeneration": "1",
+          "runFence": "9",
+          "controlRevision": "7",
+          "kind": "CONTROL_KIND_APPROVAL_CHANGED",
+          "committedAt": "2030-01-01T00:00:05Z",
+          "approvalChanged": {
+            "approvalId": "approval-alpha-1",
+            "approvalState": "APPROVAL_STATE_APPROVED",
+            "actionId": "action-noop-1",
+            "actionVersion": "1",
+            "decisionRevision": "1",
+            "consumptionId": "consume-once-1",
+            "expiresAt": "2030-01-01T00:10:00Z"
+          }
+        }
+      },
+      "altProtoJson": {
+        "envelope": {
+          "controlProfile": "runtime-control/1",
+          "tenantId": "tenant-alpha",
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "deliveryId": "del-0004",
+          "sequence": "4",
+          "taskId": "task-alpha-1",
+          "runId": "run-alpha-1",
+          "agent": {
+            "actorId": "agent-coder-1",
+            "actorType": "ACTOR_TYPE_AGENT"
+          },
+          "deviceId": "device-workstation-1",
+          "ownerGeneration": "1",
+          "runFence": "9",
+          "controlRevision": "7",
+          "committedAt": "2030-01-01T00:00:05Z",
+          "kind": "CONTROL_KIND_APPROVAL_CHANGED",
+          "approvalChanged": {
+            "approvalId": "approval-alpha-1",
+            "approvalState": "APPROVAL_STATE_APPROVED",
+            "actionId": "action-noop-1",
+            "actionVersion": "1",
+            "decisionRevision": "1",
+            "consumptionId": "consume-once-1",
+            "expiresAt": "2030-01-01T00:10:00Z"
+          }
+        }
+      },
+      "frameSha256": "9576c5480b18678f5a918914d779603bcd8e88a8eba5c4571d70b50d11183dcc"
+    },
+    {
+      "id": "resp-env-authority-invalidated",
+      "type": "ReceiveControlResponse",
+      "binaryHex": "12ba010a1172756e74696d652d636f6e74726f6c2f31120c74656e616e742d616c7068611a1172756e74696d652d6465736b746f702d3120012a0864656c2d3030303530053a0c7461736b2d616c7068612d31420b72756e2d616c7068612d314a110a0d6167656e742d636f6465722d31100252146465766963652d776f726b73746174696f6e2d3158016009680870037a060885b1ef86079201210801120d6772616e742d616c7068612d311a0e706f6c6963792d323033302d3031",
+      "protoJson": {
+        "envelope": {
+          "controlProfile": "runtime-control/1",
+          "tenantId": "tenant-alpha",
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "deliveryId": "del-0005",
+          "sequence": "5",
+          "taskId": "task-alpha-1",
+          "runId": "run-alpha-1",
+          "agent": {
+            "actorId": "agent-coder-1",
+            "actorType": "ACTOR_TYPE_AGENT"
+          },
+          "deviceId": "device-workstation-1",
+          "ownerGeneration": "1",
+          "runFence": "9",
+          "controlRevision": "8",
+          "kind": "CONTROL_KIND_AUTHORITY_INVALIDATED",
+          "committedAt": "2030-01-01T00:00:05Z",
+          "authorityInvalidated": {
+            "reason": "AUTHORITY_INVALIDATION_REASON_GRANT_REVOKED",
+            "subjectId": "grant-alpha-1",
+            "policyVersion": "policy-2030-01"
+          }
+        }
+      },
+      "altProtoJson": {
+        "envelope": {
+          "controlProfile": "runtime-control/1",
+          "tenantId": "tenant-alpha",
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "deliveryId": "del-0005",
+          "sequence": "5",
+          "taskId": "task-alpha-1",
+          "runId": "run-alpha-1",
+          "agent": {
+            "actorId": "agent-coder-1",
+            "actorType": "ACTOR_TYPE_AGENT"
+          },
+          "deviceId": "device-workstation-1",
+          "ownerGeneration": "1",
+          "runFence": "9",
+          "controlRevision": "8",
+          "committedAt": "2030-01-01T00:00:05Z",
+          "kind": "CONTROL_KIND_AUTHORITY_INVALIDATED",
+          "authorityInvalidated": {
+            "reason": "AUTHORITY_INVALIDATION_REASON_GRANT_REVOKED",
+            "subjectId": "grant-alpha-1",
+            "policyVersion": "policy-2030-01"
+          }
+        }
+      },
+      "frameSha256": "101201ece71c8abc268317019acd9dc80cd3fc45e2425766f236722a6728925f"
+    },
+    {
+      "id": "resp-env-cancel-user",
+      "type": "ReceiveControlResponse",
+      "binaryHex": "12b6010a1172756e74696d652d636f6e74726f6c2f31120c74656e616e742d616c7068611a1172756e74696d652d6465736b746f702d3120012a0864656c2d3030303630063a0c7461736b2d616c7068612d31420b72756e2d616c7068612d314a110a0d6167656e742d636f6465722d31100252146465766963652d776f726b73746174696f6e2d3158016009680970047a060885b1ef86079a011d0a0f696e74656e742d63616e63656c2d31100118012a0608bcb1ef8607",
+      "protoJson": {
+        "envelope": {
+          "controlProfile": "runtime-control/1",
+          "tenantId": "tenant-alpha",
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "deliveryId": "del-0006",
+          "sequence": "6",
+          "taskId": "task-alpha-1",
+          "runId": "run-alpha-1",
+          "agent": {
+            "actorId": "agent-coder-1",
+            "actorType": "ACTOR_TYPE_AGENT"
+          },
+          "deviceId": "device-workstation-1",
+          "ownerGeneration": "1",
+          "runFence": "9",
+          "controlRevision": "9",
+          "kind": "CONTROL_KIND_CANCEL_REQUESTED",
+          "committedAt": "2030-01-01T00:00:05Z",
+          "cancelRequested": {
+            "cancellationIntentId": "intent-cancel-1",
+            "intentVersion": "1",
+            "cause": "CANCELLATION_INTENT_CAUSE_USER_CANCEL",
+            "requestedAt": "2030-01-01T00:01:00Z"
+          }
+        }
+      },
+      "altProtoJson": {
+        "envelope": {
+          "controlProfile": "runtime-control/1",
+          "tenantId": "tenant-alpha",
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "deliveryId": "del-0006",
+          "sequence": "6",
+          "taskId": "task-alpha-1",
+          "runId": "run-alpha-1",
+          "agent": {
+            "actorId": "agent-coder-1",
+            "actorType": "ACTOR_TYPE_AGENT"
+          },
+          "deviceId": "device-workstation-1",
+          "ownerGeneration": "1",
+          "runFence": "9",
+          "controlRevision": "9",
+          "committedAt": "2030-01-01T00:00:05Z",
+          "kind": "CONTROL_KIND_CANCEL_REQUESTED",
+          "cancelRequested": {
+            "cancellationIntentId": "intent-cancel-1",
+            "intentVersion": "1",
+            "cause": "CANCELLATION_INTENT_CAUSE_USER_CANCEL",
+            "requestedAt": "2030-01-01T00:01:00Z"
+          }
+        }
+      },
+      "frameSha256": "8a014cea3ad18aee2cc5b449740e658c27e14c26b7c1de9298d9a9715978384e"
+    },
+    {
+      "id": "resp-env-cancel-approval-denied",
+      "type": "ReceiveControlResponse",
+      "binaryHex": "12c8010a1172756e74696d652d636f6e74726f6c2f31120c74656e616e742d616c7068611a1172756e74696d652d6465736b746f702d3120012a0864656c2d3030303730073a0c7461736b2d616c7068612d31420b72756e2d616c7068612d314a110a0d6167656e742d636f6465722d31100252146465766963652d776f726b73746174696f6e2d3158016009680a70047a060885b1ef86079a012f0a0f696e74656e742d63616e63656c2d32100118022210617070726f76616c2d616c7068612d322a0608dab1ef8607",
+      "protoJson": {
+        "envelope": {
+          "controlProfile": "runtime-control/1",
+          "tenantId": "tenant-alpha",
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "deliveryId": "del-0007",
+          "sequence": "7",
+          "taskId": "task-alpha-1",
+          "runId": "run-alpha-1",
+          "agent": {
+            "actorId": "agent-coder-1",
+            "actorType": "ACTOR_TYPE_AGENT"
+          },
+          "deviceId": "device-workstation-1",
+          "ownerGeneration": "1",
+          "runFence": "9",
+          "controlRevision": "10",
+          "kind": "CONTROL_KIND_CANCEL_REQUESTED",
+          "committedAt": "2030-01-01T00:00:05Z",
+          "cancelRequested": {
+            "cancellationIntentId": "intent-cancel-2",
+            "intentVersion": "1",
+            "cause": "CANCELLATION_INTENT_CAUSE_APPROVAL_DENIED",
+            "sourceApprovalId": "approval-alpha-2",
+            "requestedAt": "2030-01-01T00:01:30Z"
+          }
+        }
+      },
+      "altProtoJson": {
+        "envelope": {
+          "controlProfile": "runtime-control/1",
+          "tenantId": "tenant-alpha",
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "deliveryId": "del-0007",
+          "sequence": "7",
+          "taskId": "task-alpha-1",
+          "runId": "run-alpha-1",
+          "agent": {
+            "actorId": "agent-coder-1",
+            "actorType": "ACTOR_TYPE_AGENT"
+          },
+          "deviceId": "device-workstation-1",
+          "ownerGeneration": "1",
+          "runFence": "9",
+          "controlRevision": "10",
+          "committedAt": "2030-01-01T00:00:05Z",
+          "kind": "CONTROL_KIND_CANCEL_REQUESTED",
+          "cancelRequested": {
+            "cancellationIntentId": "intent-cancel-2",
+            "intentVersion": "1",
+            "cause": "CANCELLATION_INTENT_CAUSE_APPROVAL_DENIED",
+            "sourceApprovalId": "approval-alpha-2",
+            "requestedAt": "2030-01-01T00:01:30Z"
+          }
+        }
+      },
+      "frameSha256": "a02f989fa7dda982b885a2c8c5249b0f74f57238b5763da16e9cb56df0cc6fb8"
+    },
+    {
+      "id": "resp-env-terminal-completed",
+      "type": "ReceiveControlResponse",
+      "binaryHex": "12a3010a1172756e74696d652d636f6e74726f6c2f31120c74656e616e742d616c7068611a1172756e74696d652d6465736b746f702d3120012a0864656c2d3030303830083a0c7461736b2d616c7068612d31420b72756e2d616c7068612d314a110a0d6167656e742d636f6465722d31100252146465766963652d776f726b73746174696f6e2d3158016009680b70057a060885b1ef8607a2010a0805320608f8b1ef8607",
+      "protoJson": {
+        "envelope": {
+          "controlProfile": "runtime-control/1",
+          "tenantId": "tenant-alpha",
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "deliveryId": "del-0008",
+          "sequence": "8",
+          "taskId": "task-alpha-1",
+          "runId": "run-alpha-1",
+          "agent": {
+            "actorId": "agent-coder-1",
+            "actorType": "ACTOR_TYPE_AGENT"
+          },
+          "deviceId": "device-workstation-1",
+          "ownerGeneration": "1",
+          "runFence": "9",
+          "controlRevision": "11",
+          "kind": "CONTROL_KIND_RUN_TERMINAL",
+          "committedAt": "2030-01-01T00:00:05Z",
+          "runTerminal": {
+            "terminalState": "RUN_STATE_COMPLETED",
+            "finishedAt": "2030-01-01T00:02:00Z"
+          }
+        }
+      },
+      "altProtoJson": {
+        "envelope": {
+          "controlProfile": "runtime-control/1",
+          "tenantId": "tenant-alpha",
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "deliveryId": "del-0008",
+          "sequence": "8",
+          "taskId": "task-alpha-1",
+          "runId": "run-alpha-1",
+          "agent": {
+            "actorId": "agent-coder-1",
+            "actorType": "ACTOR_TYPE_AGENT"
+          },
+          "deviceId": "device-workstation-1",
+          "ownerGeneration": "1",
+          "runFence": "9",
+          "controlRevision": "11",
+          "committedAt": "2030-01-01T00:00:05Z",
+          "kind": "CONTROL_KIND_RUN_TERMINAL",
+          "runTerminal": {
+            "terminalState": "RUN_STATE_COMPLETED",
+            "finishedAt": "2030-01-01T00:02:00Z"
+          }
+        }
+      },
+      "frameSha256": "dcf31275412bb2fe8f82d9aaa3bc02d4e661391ef55a97d12d3fe776fa1c9241"
+    },
+    {
+      "id": "resp-env-terminal-cancelled-owner",
+      "type": "ReceiveControlResponse",
+      "binaryHex": "12b6010a1172756e74696d652d636f6e74726f6c2f31120c74656e616e742d616c7068611a1172756e74696d652d6465736b746f702d3120012a0864656c2d3030303930093a0c7461736b2d616c7068612d31420b72756e2d616c7068612d314a110a0d6167656e742d636f6465722d31100252146465766963652d776f726b73746174696f6e2d3158016009680c70057a060885b1ef8607a2011d08071a0f696e74656e742d63616e63656c2d31200232060887b2ef8607",
+      "protoJson": {
+        "envelope": {
+          "controlProfile": "runtime-control/1",
+          "tenantId": "tenant-alpha",
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "deliveryId": "del-0009",
+          "sequence": "9",
+          "taskId": "task-alpha-1",
+          "runId": "run-alpha-1",
+          "agent": {
+            "actorId": "agent-coder-1",
+            "actorType": "ACTOR_TYPE_AGENT"
+          },
+          "deviceId": "device-workstation-1",
+          "ownerGeneration": "1",
+          "runFence": "9",
+          "controlRevision": "12",
+          "kind": "CONTROL_KIND_RUN_TERMINAL",
+          "committedAt": "2030-01-01T00:00:05Z",
+          "runTerminal": {
+            "terminalState": "RUN_STATE_CANCELLED",
+            "cancellationIntentId": "intent-cancel-1",
+            "cancellationDisposition": "CANCELLATION_DISPOSITION_CONFIRMED_OWNER_CLEANUP",
+            "finishedAt": "2030-01-01T00:02:15Z"
+          }
+        }
+      },
+      "altProtoJson": {
+        "envelope": {
+          "controlProfile": "runtime-control/1",
+          "tenantId": "tenant-alpha",
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "deliveryId": "del-0009",
+          "sequence": "9",
+          "taskId": "task-alpha-1",
+          "runId": "run-alpha-1",
+          "agent": {
+            "actorId": "agent-coder-1",
+            "actorType": "ACTOR_TYPE_AGENT"
+          },
+          "deviceId": "device-workstation-1",
+          "ownerGeneration": "1",
+          "runFence": "9",
+          "controlRevision": "12",
+          "committedAt": "2030-01-01T00:00:05Z",
+          "kind": "CONTROL_KIND_RUN_TERMINAL",
+          "runTerminal": {
+            "terminalState": "RUN_STATE_CANCELLED",
+            "cancellationIntentId": "intent-cancel-1",
+            "cancellationDisposition": "CANCELLATION_DISPOSITION_CONFIRMED_OWNER_CLEANUP",
+            "finishedAt": "2030-01-01T00:02:15Z"
+          }
+        }
+      },
+      "frameSha256": "bbadcf0abc274a348891c29e60ffbd308791336e84c909e46d6f459816a125f4"
+    },
+    {
+      "id": "resp-env-terminal-cancelled-never-admitted",
+      "type": "ReceiveControlResponse",
+      "binaryHex": "12b6010a1172756e74696d652d636f6e74726f6c2f31120c74656e616e742d616c7068611a1172756e74696d652d6465736b746f702d3120012a0864656c2d30303130300a3a0c7461736b2d616c7068612d31420b72756e2d616c7068612d314a110a0d6167656e742d636f6465722d31100252146465766963652d776f726b73746174696f6e2d3158016009680270057a060885b1ef8607a2011d08071a0f696e74656e742d7175657565642d3120033206088ab1ef8607",
+      "protoJson": {
+        "envelope": {
+          "controlProfile": "runtime-control/1",
+          "tenantId": "tenant-alpha",
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "deliveryId": "del-0010",
+          "sequence": "10",
+          "taskId": "task-alpha-1",
+          "runId": "run-alpha-1",
+          "agent": {
+            "actorId": "agent-coder-1",
+            "actorType": "ACTOR_TYPE_AGENT"
+          },
+          "deviceId": "device-workstation-1",
+          "ownerGeneration": "1",
+          "runFence": "9",
+          "controlRevision": "2",
+          "kind": "CONTROL_KIND_RUN_TERMINAL",
+          "committedAt": "2030-01-01T00:00:05Z",
+          "runTerminal": {
+            "terminalState": "RUN_STATE_CANCELLED",
+            "cancellationIntentId": "intent-queued-1",
+            "cancellationDisposition": "CANCELLATION_DISPOSITION_CONFIRMED_NEVER_ADMITTED",
+            "finishedAt": "2030-01-01T00:00:10Z"
+          }
+        }
+      },
+      "altProtoJson": {
+        "envelope": {
+          "controlProfile": "runtime-control/1",
+          "tenantId": "tenant-alpha",
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "deliveryId": "del-0010",
+          "sequence": "10",
+          "taskId": "task-alpha-1",
+          "runId": "run-alpha-1",
+          "agent": {
+            "actorId": "agent-coder-1",
+            "actorType": "ACTOR_TYPE_AGENT"
+          },
+          "deviceId": "device-workstation-1",
+          "ownerGeneration": "1",
+          "runFence": "9",
+          "controlRevision": "2",
+          "committedAt": "2030-01-01T00:00:05Z",
+          "kind": "CONTROL_KIND_RUN_TERMINAL",
+          "runTerminal": {
+            "terminalState": "RUN_STATE_CANCELLED",
+            "cancellationIntentId": "intent-queued-1",
+            "cancellationDisposition": "CANCELLATION_DISPOSITION_CONFIRMED_NEVER_ADMITTED",
+            "finishedAt": "2030-01-01T00:00:10Z"
+          }
+        }
+      },
+      "frameSha256": "79cba187642b68d216ca3172d6828cdb133fa3f22cde86fd347097390bb48957"
+    },
+    {
+      "id": "resp-env-terminal-failed-cleanup-barrier",
+      "type": "ReceiveControlResponse",
+      "binaryHex": "12d9010a1172756e74696d652d636f6e74726f6c2f31120c74656e616e742d616c7068611a1172756e74696d652d6465736b746f702d3120012a0864656c2d30303131300b3a0c7461736b2d616c7068612d31420b72756e2d616c7068612d314a110a0d6167656e742d636f6465722d31100252146465766963652d776f726b73746174696f6e2d3158016009680d70057a060885b1ef8607a201400806120e636c65616e75705f6661696c65641a0f696e74656e742d63616e63656c2d3120042a11626172726965722d636c65616e75702d31320608a5b2ef8607",
+      "protoJson": {
+        "envelope": {
+          "controlProfile": "runtime-control/1",
+          "tenantId": "tenant-alpha",
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "deliveryId": "del-0011",
+          "sequence": "11",
+          "taskId": "task-alpha-1",
+          "runId": "run-alpha-1",
+          "agent": {
+            "actorId": "agent-coder-1",
+            "actorType": "ACTOR_TYPE_AGENT"
+          },
+          "deviceId": "device-workstation-1",
+          "ownerGeneration": "1",
+          "runFence": "9",
+          "controlRevision": "13",
+          "kind": "CONTROL_KIND_RUN_TERMINAL",
+          "committedAt": "2030-01-01T00:00:05Z",
+          "runTerminal": {
+            "terminalState": "RUN_STATE_FAILED",
+            "failureReason": "cleanup_failed",
+            "cancellationIntentId": "intent-cancel-1",
+            "cancellationDisposition": "CANCELLATION_DISPOSITION_SUPERSEDED_BY_TERMINAL",
+            "safetyBarrierId": "barrier-cleanup-1",
+            "finishedAt": "2030-01-01T00:02:45Z"
+          }
+        }
+      },
+      "altProtoJson": {
+        "envelope": {
+          "controlProfile": "runtime-control/1",
+          "tenantId": "tenant-alpha",
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "deliveryId": "del-0011",
+          "sequence": "11",
+          "taskId": "task-alpha-1",
+          "runId": "run-alpha-1",
+          "agent": {
+            "actorId": "agent-coder-1",
+            "actorType": "ACTOR_TYPE_AGENT"
+          },
+          "deviceId": "device-workstation-1",
+          "ownerGeneration": "1",
+          "runFence": "9",
+          "controlRevision": "13",
+          "committedAt": "2030-01-01T00:00:05Z",
+          "kind": "CONTROL_KIND_RUN_TERMINAL",
+          "runTerminal": {
+            "terminalState": "RUN_STATE_FAILED",
+            "failureReason": "cleanup_failed",
+            "cancellationIntentId": "intent-cancel-1",
+            "cancellationDisposition": "CANCELLATION_DISPOSITION_SUPERSEDED_BY_TERMINAL",
+            "safetyBarrierId": "barrier-cleanup-1",
+            "finishedAt": "2030-01-01T00:02:45Z"
+          }
+        }
+      },
+      "frameSha256": "e29d8f7d045ba4550e14898563fcb14003f94b2a9e53f3fe992cc2e26682aef4"
+    },
+    {
+      "id": "resp-env-boundary-16384-protojson",
+      "type": "ReceiveControlResponse",
+      "padJsonToBytes": 16384,
+      "binaryHex": "12ab040a1172756e74696d652d636f6e74726f6c2f31120c74656e616e742d616c7068611a1172756e74696d652d6465736b746f702d3120012a8001646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646464646430ffffffffffffffff7f3a0c7461736b2d616c7068612d31420b72756e2d616c7068612d314a110a0d6167656e742d636f6465722d31100252146465766963652d776f726b73746174696f6e2d315801600968ffffffffffffffff7f70037a060885b1ef860792018802080612800173737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373731a80017070707070707070707070707070707070707070707070707070707070707070707070707070707070707070707070707070707070707070707070707070707070707070707070707070707070707070707070707070707070707070707070707070707070707070707070707070707070707070707070707070707070707070",
+      "protoJson": {
+        "envelope": {
+          "controlProfile": "runtime-control/1",
+          "tenantId": "tenant-alpha",
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "deliveryId": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+          "sequence": "9223372036854775807",
+          "taskId": "task-alpha-1",
+          "runId": "run-alpha-1",
+          "agent": {
+            "actorId": "agent-coder-1",
+            "actorType": "ACTOR_TYPE_AGENT"
+          },
+          "deviceId": "device-workstation-1",
+          "ownerGeneration": "1",
+          "runFence": "9",
+          "controlRevision": "9223372036854775807",
+          "kind": "CONTROL_KIND_AUTHORITY_INVALIDATED",
+          "committedAt": "2030-01-01T00:00:05Z",
+          "authorityInvalidated": {
+            "reason": "AUTHORITY_INVALIDATION_REASON_PRINCIPAL_OR_POLICY_REVOKED",
+            "subjectId": "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+            "policyVersion": "pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp"
+          }
+        }
+      },
+      "altProtoJson": {
+        "envelope": {
+          "controlProfile": "runtime-control/1",
+          "tenantId": "tenant-alpha",
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "deliveryId": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+          "sequence": "9223372036854775807",
+          "taskId": "task-alpha-1",
+          "runId": "run-alpha-1",
+          "agent": {
+            "actorId": "agent-coder-1",
+            "actorType": "ACTOR_TYPE_AGENT"
+          },
+          "deviceId": "device-workstation-1",
+          "ownerGeneration": "1",
+          "runFence": "9",
+          "controlRevision": "9223372036854775807",
+          "committedAt": "2030-01-01T00:00:05Z",
+          "kind": "CONTROL_KIND_AUTHORITY_INVALIDATED",
+          "authorityInvalidated": {
+            "reason": "AUTHORITY_INVALIDATION_REASON_PRINCIPAL_OR_POLICY_REVOKED",
+            "subjectId": "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+            "policyVersion": "pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp"
+          }
+        }
+      },
+      "frameSha256": "050fbf2722fd2d75d2885095d3857a62232afa2aa919c42212964cf8af23a1b8"
+    },
+    {
+      "id": "req-ack-epoch3-seq4",
+      "type": "AcknowledgeControlRequest",
+      "binaryHex": "0a1172756e74696d652d636f6e74726f6c2f31121172756e74696d652d6465736b746f702d31180122146465766963652d776f726b73746174696f6e2d312803320864656c2d303030343804420c61636b2d6f702d7365712d344801",
+      "protoJson": {
+        "controlProfile": "runtime-control/1",
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "1",
+        "deviceId": "device-workstation-1",
+        "connectionEpoch": "3",
+        "deliveryId": "del-0004",
+        "sequence": "4",
+        "operationId": "ack-op-seq-4",
+        "handlingOutcome": "CONTROL_HANDLING_OUTCOME_RECONCILED_CURRENT"
+      },
+      "frameSha256": "b1059cfaeeb7031cc7d9eaae6736bf34752f0452e721bd5125e2e5bead643ba7",
+      "projectionHex": "7468726561646c696e652e72756e74696d652d636f6e74726f6c2d61636b2f31000000003e7468726561646c696e652e72756e74696d652e76312e52756e74696d6547617465776179536572766963652f41636b6e6f776c65646765436f6e74726f6c0000000c61636b2d6f702d7365712d340000001172756e74696d652d636f6e74726f6c2f310000001172756e74696d652d6465736b746f702d310000000000000001000000146465766963652d776f726b73746174696f6e2d310000000864656c2d30303034000000000000000400000001",
+      "projectionSha256": "e3c0cb7900b2fa742abef6328aa5779796ab978519f3cbf3daf05b290c89f35c",
+      "namespaceHex": "7468726561646c696e652e72756e74696d652d636f6e74726f6c2d61636b2d6e732f31000000000c74656e616e742d616c70686100000001000000106163746f722d6f70657261746f722d31000000146465766963652d776f726b73746174696f6e2d310000001172756e74696d652d6465736b746f702d3100000000000000010000003e7468726561646c696e652e72756e74696d652e76312e52756e74696d6547617465776179536572766963652f41636b6e6f776c65646765436f6e74726f6c0000000c61636b2d6f702d7365712d34"
+    },
+    {
+      "id": "req-ack-epoch4-seq4-reconnect-retry",
+      "type": "AcknowledgeControlRequest",
+      "binaryHex": "0a1172756e74696d652d636f6e74726f6c2f31121172756e74696d652d6465736b746f702d31180122146465766963652d776f726b73746174696f6e2d312804320864656c2d303030343804420c61636b2d6f702d7365712d344801",
+      "protoJson": {
+        "controlProfile": "runtime-control/1",
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "1",
+        "deviceId": "device-workstation-1",
+        "connectionEpoch": "4",
+        "deliveryId": "del-0004",
+        "sequence": "4",
+        "operationId": "ack-op-seq-4",
+        "handlingOutcome": "CONTROL_HANDLING_OUTCOME_RECONCILED_CURRENT"
+      },
+      "frameSha256": "65238c0255a5c5bcc916d4be46de08577f675f12298676b1a8d46f49d0c61537",
+      "projectionHex": "7468726561646c696e652e72756e74696d652d636f6e74726f6c2d61636b2f31000000003e7468726561646c696e652e72756e74696d652e76312e52756e74696d6547617465776179536572766963652f41636b6e6f776c65646765436f6e74726f6c0000000c61636b2d6f702d7365712d340000001172756e74696d652d636f6e74726f6c2f310000001172756e74696d652d6465736b746f702d310000000000000001000000146465766963652d776f726b73746174696f6e2d310000000864656c2d30303034000000000000000400000001",
+      "projectionSha256": "e3c0cb7900b2fa742abef6328aa5779796ab978519f3cbf3daf05b290c89f35c",
+      "namespaceHex": "7468726561646c696e652e72756e74696d652d636f6e74726f6c2d61636b2d6e732f31000000000c74656e616e742d616c70686100000001000000106163746f722d6f70657261746f722d31000000146465766963652d776f726b73746174696f6e2d310000001172756e74696d652d6465736b746f702d3100000000000000010000003e7468726561646c696e652e72756e74696d652e76312e52756e74696d6547617465776179536572766963652f41636b6e6f776c65646765436f6e74726f6c0000000c61636b2d6f702d7365712d34"
+    },
+    {
+      "id": "req-ack-altered-delivery-id",
+      "type": "AcknowledgeControlRequest",
+      "binaryHex": "0a1172756e74696d652d636f6e74726f6c2f31121172756e74696d652d6465736b746f702d31180122146465766963652d776f726b73746174696f6e2d312803320b64656c2d6f746865722d343804420c61636b2d6f702d7365712d344801",
+      "protoJson": {
+        "controlProfile": "runtime-control/1",
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "1",
+        "deviceId": "device-workstation-1",
+        "connectionEpoch": "3",
+        "deliveryId": "del-other-4",
+        "sequence": "4",
+        "operationId": "ack-op-seq-4",
+        "handlingOutcome": "CONTROL_HANDLING_OUTCOME_RECONCILED_CURRENT"
+      },
+      "frameSha256": "b4cf9c71bfc8a08a0bf5e12e409858dd8e5ab44b6abd38dd01ec670fa9a47b61",
+      "projectionHex": "7468726561646c696e652e72756e74696d652d636f6e74726f6c2d61636b2f31000000003e7468726561646c696e652e72756e74696d652e76312e52756e74696d6547617465776179536572766963652f41636b6e6f776c65646765436f6e74726f6c0000000c61636b2d6f702d7365712d340000001172756e74696d652d636f6e74726f6c2f310000001172756e74696d652d6465736b746f702d310000000000000001000000146465766963652d776f726b73746174696f6e2d310000000b64656c2d6f746865722d34000000000000000400000001",
+      "projectionSha256": "1d6470636fe7b631a3fca981f19648d1a15f72f7b799a49ae51245961104ec8c",
+      "namespaceHex": "7468726561646c696e652e72756e74696d652d636f6e74726f6c2d61636b2d6e732f31000000000c74656e616e742d616c70686100000001000000106163746f722d6f70657261746f722d31000000146465766963652d776f726b73746174696f6e2d310000001172756e74696d652d6465736b746f702d3100000000000000010000003e7468726561646c696e652e72756e74696d652e76312e52756e74696d6547617465776179536572766963652f41636b6e6f776c65646765436f6e74726f6c0000000c61636b2d6f702d7365712d34"
+    },
+    {
+      "id": "req-ack-altered-sequence",
+      "type": "AcknowledgeControlRequest",
+      "binaryHex": "0a1172756e74696d652d636f6e74726f6c2f31121172756e74696d652d6465736b746f702d31180122146465766963652d776f726b73746174696f6e2d312803320864656c2d303030343805420c61636b2d6f702d7365712d344801",
+      "protoJson": {
+        "controlProfile": "runtime-control/1",
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "1",
+        "deviceId": "device-workstation-1",
+        "connectionEpoch": "3",
+        "deliveryId": "del-0004",
+        "sequence": "5",
+        "operationId": "ack-op-seq-4",
+        "handlingOutcome": "CONTROL_HANDLING_OUTCOME_RECONCILED_CURRENT"
+      },
+      "frameSha256": "d94fa0d529986050d24bd493532c129331f337a4abe19ae91c2029684bae06ff",
+      "projectionHex": "7468726561646c696e652e72756e74696d652d636f6e74726f6c2d61636b2f31000000003e7468726561646c696e652e72756e74696d652e76312e52756e74696d6547617465776179536572766963652f41636b6e6f776c65646765436f6e74726f6c0000000c61636b2d6f702d7365712d340000001172756e74696d652d636f6e74726f6c2f310000001172756e74696d652d6465736b746f702d310000000000000001000000146465766963652d776f726b73746174696f6e2d310000000864656c2d30303034000000000000000500000001",
+      "projectionSha256": "f45c766026e03645ab277fb60e3411402980b2d82a9a1ddcaf4fb512b72e909e",
+      "namespaceHex": "7468726561646c696e652e72756e74696d652d636f6e74726f6c2d61636b2d6e732f31000000000c74656e616e742d616c70686100000001000000106163746f722d6f70657261746f722d31000000146465766963652d776f726b73746174696f6e2d310000001172756e74696d652d6465736b746f702d3100000000000000010000003e7468726561646c696e652e72756e74696d652e76312e52756e74696d6547617465776179536572766963652f41636b6e6f776c65646765436f6e74726f6c0000000c61636b2d6f702d7365712d34"
+    },
+    {
+      "id": "req-ack-altered-outcome",
+      "type": "AcknowledgeControlRequest",
+      "binaryHex": "0a1172756e74696d652d636f6e74726f6c2f31121172756e74696d652d6465736b746f702d31180122146465766963652d776f726b73746174696f6e2d312803320864656c2d303030343804420c61636b2d6f702d7365712d344802",
+      "protoJson": {
+        "controlProfile": "runtime-control/1",
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "1",
+        "deviceId": "device-workstation-1",
+        "connectionEpoch": "3",
+        "deliveryId": "del-0004",
+        "sequence": "4",
+        "operationId": "ack-op-seq-4",
+        "handlingOutcome": "CONTROL_HANDLING_OUTCOME_STALE_OR_NOOP"
+      },
+      "frameSha256": "41f8521e25dd069cea9560cf0ecdddc9880c6659e76a1db6f0fab6cca8a0cde6",
+      "projectionHex": "7468726561646c696e652e72756e74696d652d636f6e74726f6c2d61636b2f31000000003e7468726561646c696e652e72756e74696d652e76312e52756e74696d6547617465776179536572766963652f41636b6e6f776c65646765436f6e74726f6c0000000c61636b2d6f702d7365712d340000001172756e74696d652d636f6e74726f6c2f310000001172756e74696d652d6465736b746f702d310000000000000001000000146465766963652d776f726b73746174696f6e2d310000000864656c2d30303034000000000000000400000002",
+      "projectionSha256": "08230106df323b39393e2d983fff90e80bd098963fdc38448674a9fbd0b8ce03",
+      "namespaceHex": "7468726561646c696e652e72756e74696d652d636f6e74726f6c2d61636b2d6e732f31000000000c74656e616e742d616c70686100000001000000106163746f722d6f70657261746f722d31000000146465766963652d776f726b73746174696f6e2d310000001172756e74696d652d6465736b746f702d3100000000000000010000003e7468726561646c696e652e72756e74696d652e76312e52756e74696d6547617465776179536572766963652f41636b6e6f776c65646765436f6e74726f6c0000000c61636b2d6f702d7365712d34"
+    },
+    {
+      "id": "req-ack-stop-signaled-gen2",
+      "type": "AcknowledgeControlRequest",
+      "principal": {
+        "tenantId": "tenant-alpha",
+        "operatorActorType": 1,
+        "operatorId": "actor-operator-1",
+        "deviceId": "device-workstation-1",
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "2",
+        "authenticated": true,
+        "tlsVerified": true,
+        "profileEnabled": true,
+        "audience": "runtime",
+        "enrolled": true,
+        "deviceRevoked": false,
+        "runtimeRevoked": false,
+        "permissionCurrent": true
+      },
+      "binaryHex": "0a1172756e74696d652d636f6e74726f6c2f31121172756e74696d652d6465736b746f702d31180222146465766963652d776f726b73746174696f6e2d312801320864656c2d303030343804420c61636b2d6f702d7365712d344803",
+      "protoJson": {
+        "controlProfile": "runtime-control/1",
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "2",
+        "deviceId": "device-workstation-1",
+        "connectionEpoch": "1",
+        "deliveryId": "del-0004",
+        "sequence": "4",
+        "operationId": "ack-op-seq-4",
+        "handlingOutcome": "CONTROL_HANDLING_OUTCOME_SUPERVISOR_STOP_SIGNALED"
+      },
+      "frameSha256": "c3b19c503a155e7b2a03f806b8b3885cc2fc20098fb5d8bc06df8c82160667e9",
+      "projectionHex": "7468726561646c696e652e72756e74696d652d636f6e74726f6c2d61636b2f31000000003e7468726561646c696e652e72756e74696d652e76312e52756e74696d6547617465776179536572766963652f41636b6e6f776c65646765436f6e74726f6c0000000c61636b2d6f702d7365712d340000001172756e74696d652d636f6e74726f6c2f310000001172756e74696d652d6465736b746f702d310000000000000002000000146465766963652d776f726b73746174696f6e2d310000000864656c2d30303034000000000000000400000003",
+      "projectionSha256": "6c8f298a5449a0c09caee3067d32ecd588b009f309860e8267799b25784886bf",
+      "namespaceHex": "7468726561646c696e652e72756e74696d652d636f6e74726f6c2d61636b2d6e732f31000000000c74656e616e742d616c70686100000001000000106163746f722d6f70657261746f722d31000000146465766963652d776f726b73746174696f6e2d310000001172756e74696d652d6465736b746f702d3100000000000000020000003e7468726561646c696e652e72756e74696d652e76312e52756e74696d6547617465776179536572766963652f41636b6e6f776c65646765436f6e74726f6c0000000c61636b2d6f702d7365712d34"
+    },
+    {
+      "id": "req-ack-other-tenant",
+      "type": "AcknowledgeControlRequest",
+      "principal": {
+        "tenantId": "tenant-beta",
+        "operatorActorType": 1,
+        "operatorId": "actor-operator-1",
+        "deviceId": "device-workstation-1",
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "1",
+        "authenticated": true,
+        "tlsVerified": true,
+        "profileEnabled": true,
+        "audience": "runtime",
+        "enrolled": true,
+        "deviceRevoked": false,
+        "runtimeRevoked": false,
+        "permissionCurrent": true
+      },
+      "binaryHex": "0a1172756e74696d652d636f6e74726f6c2f31121172756e74696d652d6465736b746f702d31180122146465766963652d776f726b73746174696f6e2d312803320864656c2d303030343804420c61636b2d6f702d7365712d344801",
+      "protoJson": {
+        "controlProfile": "runtime-control/1",
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "1",
+        "deviceId": "device-workstation-1",
+        "connectionEpoch": "3",
+        "deliveryId": "del-0004",
+        "sequence": "4",
+        "operationId": "ack-op-seq-4",
+        "handlingOutcome": "CONTROL_HANDLING_OUTCOME_RECONCILED_CURRENT"
+      },
+      "frameSha256": "b1059cfaeeb7031cc7d9eaae6736bf34752f0452e721bd5125e2e5bead643ba7",
+      "projectionHex": "7468726561646c696e652e72756e74696d652d636f6e74726f6c2d61636b2f31000000003e7468726561646c696e652e72756e74696d652e76312e52756e74696d6547617465776179536572766963652f41636b6e6f776c65646765436f6e74726f6c0000000c61636b2d6f702d7365712d340000001172756e74696d652d636f6e74726f6c2f310000001172756e74696d652d6465736b746f702d310000000000000001000000146465766963652d776f726b73746174696f6e2d310000000864656c2d30303034000000000000000400000001",
+      "projectionSha256": "e3c0cb7900b2fa742abef6328aa5779796ab978519f3cbf3daf05b290c89f35c",
+      "namespaceHex": "7468726561646c696e652e72756e74696d652d636f6e74726f6c2d61636b2d6e732f31000000000b74656e616e742d6265746100000001000000106163746f722d6f70657261746f722d31000000146465766963652d776f726b73746174696f6e2d310000001172756e74696d652d6465736b746f702d3100000000000000010000003e7468726561646c696e652e72756e74696d652e76312e52756e74696d6547617465776179536572766963652f41636b6e6f776c65646765436f6e74726f6c0000000c61636b2d6f702d7365712d34"
+    },
+    {
+      "id": "resp-ack-fresh-commit",
+      "type": "AcknowledgeControlResponse",
+      "binaryHex": "0a1172756e74696d652d636f6e74726f6c2f3110031a0864656c2d3030303420042a170a1172756e74696d652d6465736b746f702d31100118043a0b0886b1ef86071080e59a77",
+      "protoJson": {
+        "controlProfile": "runtime-control/1",
+        "connectionEpoch": "3",
+        "acknowledgedDeliveryId": "del-0004",
+        "acknowledgedSequence": "4",
+        "committedCheckpoint": {
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "checkpointSequence": "4"
+        },
+        "acknowledgedAt": "2030-01-01T00:00:06.250Z"
+      },
+      "frameSha256": "eafb63234eb51eae25f0a09340ac0306bb920b27fa86d994d6f016e3e5d39254"
+    },
+    {
+      "id": "resp-ack-duplicate-replay",
+      "type": "AcknowledgeControlResponse",
+      "binaryHex": "0a1172756e74696d652d636f6e74726f6c2f3110041a0864656c2d3030303420042a170a1172756e74696d652d6465736b746f702d311001180530013a0b0886b1ef86071080e59a77",
+      "protoJson": {
+        "controlProfile": "runtime-control/1",
+        "connectionEpoch": "4",
+        "acknowledgedDeliveryId": "del-0004",
+        "acknowledgedSequence": "4",
+        "committedCheckpoint": {
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "checkpointSequence": "5"
+        },
+        "receiptReplayed": true,
+        "acknowledgedAt": "2030-01-01T00:00:06.250Z"
+      },
+      "frameSha256": "7444df460376f300476c522e78ad3e627bf1334b39446044835ffee2db6e572d"
+    }
+  ],
+  "ackComparisonPairs": [
+    {
+      "id": "same-op-across-connection-epoch-reconnect",
+      "left": "req-ack-epoch3-seq4",
+      "right": "req-ack-epoch4-seq4-reconnect-retry",
+      "sameNamespace": true,
+      "sameProjection": true
+    },
+    {
+      "id": "same-op-altered-delivery-id-conflicts",
+      "left": "req-ack-epoch3-seq4",
+      "right": "req-ack-altered-delivery-id",
+      "sameNamespace": true,
+      "sameProjection": false
+    },
+    {
+      "id": "same-op-altered-sequence-conflicts",
+      "left": "req-ack-epoch3-seq4",
+      "right": "req-ack-altered-sequence",
+      "sameNamespace": true,
+      "sameProjection": false
+    },
+    {
+      "id": "same-op-altered-outcome-conflicts",
+      "left": "req-ack-epoch3-seq4",
+      "right": "req-ack-altered-outcome",
+      "sameNamespace": true,
+      "sameProjection": false
+    },
+    {
+      "id": "same-op-isolated-across-runtime-generation",
+      "left": "req-ack-epoch3-seq4",
+      "right": "req-ack-stop-signaled-gen2",
+      "sameNamespace": false,
+      "sameProjection": false
+    },
+    {
+      "id": "same-op-isolated-across-tenant",
+      "left": "req-ack-epoch3-seq4",
+      "right": "req-ack-other-tenant",
+      "sameNamespace": false,
+      "sameProjection": true
+    }
+  ],
+  "negativeWireCases": [
+    {
+      "id": "neg-binary-frame-over-16384-bytes",
+      "type": "ReceiveControlResponse",
+      "transport": "binary",
+      "rawBinaryBytes": 16385,
+      "expect": {
+        "status": "RESOURCE_EXHAUSTED",
+        "code": "PAYLOAD_TOO_LARGE"
+      }
+    },
+    {
+      "id": "neg-protojson-frame-over-16384-bytes",
+      "type": "ReceiveControlResponse",
+      "transport": "protojson",
+      "baseJson": {
+        "envelope": {
+          "controlProfile": "runtime-control/1",
+          "tenantId": "tenant-alpha",
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "deliveryId": "del-0001",
+          "sequence": "1",
+          "taskId": "task-alpha-1",
+          "runId": "run-alpha-1",
+          "agent": {
+            "actorId": "agent-coder-1",
+            "actorType": "ACTOR_TYPE_AGENT"
+          },
+          "deviceId": "device-workstation-1",
+          "ownerGeneration": "1",
+          "runFence": "9",
+          "controlRevision": "1",
+          "kind": "CONTROL_KIND_DISPATCH_AVAILABLE",
+          "committedAt": "2030-01-01T00:00:05Z",
+          "dispatchAvailable": {
+            "dispatchId": "dispatch-0001",
+            "contextManifestId": "manifest-alpha-1",
+            "contextManifestVersion": "1",
+            "expiresAt": "2030-01-01T00:05:00Z"
+          }
+        }
+      },
+      "padJsonToBytes": 16385,
+      "expect": {
+        "status": "RESOURCE_EXHAUSTED",
+        "code": "PAYLOAD_TOO_LARGE"
+      }
+    },
+    {
+      "id": "neg-receive-unknown-profile-v2-json",
+      "type": "ReceiveControlRequest",
+      "transport": "protojson",
+      "payload": {
+        "controlProfile": "runtime-control/2",
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "1",
+        "deviceId": "device-workstation-1"
+      },
+      "expect": {
+        "status": "UNIMPLEMENTED",
+        "code": "ENVELOPE_VERSION_UNSUPPORTED"
+      }
+    },
+    {
+      "id": "neg-receive-unknown-profile-v2-binary",
+      "type": "ReceiveControlRequest",
+      "transport": "binary",
+      "payload": "0a1172756e74696d652d636f6e74726f6c2f32121172756e74696d652d6465736b746f702d31180122146465766963652d776f726b73746174696f6e2d31",
+      "expect": {
+        "status": "UNIMPLEMENTED",
+        "code": "ENVELOPE_VERSION_UNSUPPORTED"
+      }
+    },
+    {
+      "id": "neg-envelope-unknown-profile-legacy-fallback-refused",
+      "type": "ReceiveControlResponse",
+      "transport": "protojson",
+      "payload": {
+        "envelope": {
+          "controlProfile": "legacy-dispatch/1",
+          "tenantId": "tenant-alpha",
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "deliveryId": "del-0001",
+          "sequence": "1",
+          "taskId": "task-alpha-1",
+          "runId": "run-alpha-1",
+          "agent": {
+            "actorId": "agent-coder-1",
+            "actorType": "ACTOR_TYPE_AGENT"
+          },
+          "deviceId": "device-workstation-1",
+          "ownerGeneration": "1",
+          "runFence": "9",
+          "controlRevision": "1",
+          "kind": "CONTROL_KIND_DISPATCH_AVAILABLE",
+          "committedAt": "2030-01-01T00:00:05Z",
+          "dispatchAvailable": {
+            "dispatchId": "dispatch-0001",
+            "contextManifestId": "manifest-alpha-1",
+            "contextManifestVersion": "1",
+            "expiresAt": "2030-01-01T00:05:00Z"
+          }
+        }
+      },
+      "expect": {
+        "status": "UNIMPLEMENTED",
+        "code": "ENVELOPE_VERSION_UNSUPPORTED"
+      }
+    },
+    {
+      "id": "neg-ack-empty-profile",
+      "type": "AcknowledgeControlRequest",
+      "transport": "protojson",
+      "payload": {
+        "controlProfile": "",
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "1",
+        "deviceId": "device-workstation-1",
+        "connectionEpoch": "3",
+        "deliveryId": "del-0004",
+        "sequence": "4",
+        "operationId": "ack-op-seq-4",
+        "handlingOutcome": "CONTROL_HANDLING_OUTCOME_RECONCILED_CURRENT"
+      },
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-envelope-unknown-kind-binary-tag6",
+      "type": "ReceiveControlResponse",
+      "transport": "binary",
+      "payload": "12c4010a1172756e74696d652d636f6e74726f6c2f31120c74656e616e742d616c7068611a1172756e74696d652d6465736b746f702d3120012a0864656c2d3030303130013a0c7461736b2d616c7068612d31420b72756e2d616c7068612d314a110a0d6167656e742d636f6465722d31100252146465766963652d776f726b73746174696f6e2d315801600968017a060885b1ef860782012b0a0d64697370617463682d3030303112106d616e69666573742d616c7068612d311801220608acb3ef86077006",
+      "expect": {
+        "status": "UNIMPLEMENTED",
+        "code": "ENVELOPE_VERSION_UNSUPPORTED"
+      }
+    },
+    {
+      "id": "neg-envelope-unknown-kind-json-name",
+      "type": "ReceiveControlResponse",
+      "transport": "protojson",
+      "payload": {
+        "envelope": {
+          "controlProfile": "runtime-control/1",
+          "tenantId": "tenant-alpha",
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "deliveryId": "del-0001",
+          "sequence": "1",
+          "taskId": "task-alpha-1",
+          "runId": "run-alpha-1",
+          "agent": {
+            "actorId": "agent-coder-1",
+            "actorType": "ACTOR_TYPE_AGENT"
+          },
+          "deviceId": "device-workstation-1",
+          "ownerGeneration": "1",
+          "runFence": "9",
+          "controlRevision": "1",
+          "kind": "CONTROL_KIND_FUTURE_V2",
+          "committedAt": "2030-01-01T00:00:05Z",
+          "dispatchAvailable": {
+            "dispatchId": "dispatch-0001",
+            "contextManifestId": "manifest-alpha-1",
+            "contextManifestVersion": "1",
+            "expiresAt": "2030-01-01T00:05:00Z"
+          }
+        }
+      },
+      "expect": {
+        "status": "UNIMPLEMENTED",
+        "code": "ENVELOPE_VERSION_UNSUPPORTED"
+      }
+    },
+    {
+      "id": "neg-envelope-unknown-kind-json-number",
+      "type": "ReceiveControlResponse",
+      "transport": "protojson",
+      "payload": {
+        "envelope": {
+          "controlProfile": "runtime-control/1",
+          "tenantId": "tenant-alpha",
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "deliveryId": "del-0001",
+          "sequence": "1",
+          "taskId": "task-alpha-1",
+          "runId": "run-alpha-1",
+          "agent": {
+            "actorId": "agent-coder-1",
+            "actorType": "ACTOR_TYPE_AGENT"
+          },
+          "deviceId": "device-workstation-1",
+          "ownerGeneration": "1",
+          "runFence": "9",
+          "controlRevision": "1",
+          "kind": 99,
+          "committedAt": "2030-01-01T00:00:05Z",
+          "dispatchAvailable": {
+            "dispatchId": "dispatch-0001",
+            "contextManifestId": "manifest-alpha-1",
+            "contextManifestVersion": "1",
+            "expiresAt": "2030-01-01T00:05:00Z"
+          }
+        }
+      },
+      "expect": {
+        "status": "UNIMPLEMENTED",
+        "code": "ENVELOPE_VERSION_UNSUPPORTED"
+      }
+    },
+    {
+      "id": "neg-envelope-unspecified-zero-kind",
+      "type": "ReceiveControlResponse",
+      "transport": "protojson",
+      "payload": {
+        "envelope": {
+          "controlProfile": "runtime-control/1",
+          "tenantId": "tenant-alpha",
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "deliveryId": "del-0001",
+          "sequence": "1",
+          "taskId": "task-alpha-1",
+          "runId": "run-alpha-1",
+          "agent": {
+            "actorId": "agent-coder-1",
+            "actorType": "ACTOR_TYPE_AGENT"
+          },
+          "deviceId": "device-workstation-1",
+          "ownerGeneration": "1",
+          "runFence": "9",
+          "controlRevision": "1",
+          "kind": "CONTROL_KIND_UNSPECIFIED",
+          "committedAt": "2030-01-01T00:00:05Z",
+          "dispatchAvailable": {
+            "dispatchId": "dispatch-0001",
+            "contextManifestId": "manifest-alpha-1",
+            "contextManifestVersion": "1",
+            "expiresAt": "2030-01-01T00:05:00Z"
+          }
+        }
+      },
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-envelope-kind-hint-oneof-mismatch",
+      "type": "ReceiveControlResponse",
+      "transport": "protojson",
+      "payload": {
+        "envelope": {
+          "controlProfile": "runtime-control/1",
+          "tenantId": "tenant-alpha",
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "deliveryId": "del-0001",
+          "sequence": "1",
+          "taskId": "task-alpha-1",
+          "runId": "run-alpha-1",
+          "agent": {
+            "actorId": "agent-coder-1",
+            "actorType": "ACTOR_TYPE_AGENT"
+          },
+          "deviceId": "device-workstation-1",
+          "ownerGeneration": "1",
+          "runFence": "9",
+          "controlRevision": "1",
+          "kind": "CONTROL_KIND_CANCEL_REQUESTED",
+          "committedAt": "2030-01-01T00:00:05Z",
+          "dispatchAvailable": {
+            "dispatchId": "dispatch-0001",
+            "contextManifestId": "manifest-alpha-1",
+            "contextManifestVersion": "1",
+            "expiresAt": "2030-01-01T00:05:00Z"
+          }
+        }
+      },
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-binary-unknown-tag-smuggled-field",
+      "type": "ReceiveControlRequest",
+      "transport": "binary",
+      "payload": "0a1172756e74696d652d636f6e74726f6c2f31121172756e74696d652d6465736b746f702d31180122146465766963652d776f726b73746174696f6e2d312a170a1172756e74696d652d6465736b746f702d31100118039a0603626164",
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-binary-duplicate-scalar-tag",
+      "type": "ReceiveControlRequest",
+      "transport": "binary",
+      "payload": "0a1172756e74696d652d636f6e74726f6c2f31121172756e74696d652d6465736b746f702d31180122146465766963652d776f726b73746174696f6e2d312a170a1172756e74696d652d6465736b746f702d3110011803120472742d32",
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-binary-wrong-wire-type",
+      "type": "ReceiveControlRequest",
+      "transport": "binary",
+      "payload": "0a1172756e74696d652d636f6e74726f6c2f311a0131",
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-binary-invalid-utf8",
+      "type": "ReceiveControlRequest",
+      "transport": "binary",
+      "payload": "0a1172756e74696d652d636f6e74726f6c2f311202fffe",
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-binary-enum-varint-overflow-32bit",
+      "type": "AcknowledgeControlRequest",
+      "transport": "binary",
+      "payload": "0a1172756e74696d652d636f6e74726f6c2f31121172756e74696d652d6465736b746f702d31180122146465766963652d776f726b73746174696f6e2d312803320864656c2d303030343804420c61636b2d6f702d7365712d34488180808010",
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-binary-bool-varint-gt1",
+      "type": "AcknowledgeControlResponse",
+      "transport": "binary",
+      "payload": "0a1172756e74696d652d636f6e74726f6c2f3110031a0864656c2d3030303420042a170a1172756e74696d652d6465736b746f702d31100118043a0b0886b1ef86071080e59a773002",
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-binary-truncated-varint",
+      "type": "ReceiveControlRequest",
+      "transport": "binary",
+      "payload": "188080",
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-json-smuggled-c1-local-cursor-key",
+      "type": "ReceiveControlRequest",
+      "transport": "protojson",
+      "payload": "{\"controlProfile\":\"runtime-control/1\",\"runtimeId\":\"runtime-desktop-1\",\"runtimeGeneration\":\"1\",\"deviceId\":\"device-workstation-1\",\"afterSequence\":\"3\"}",
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-json-smuggled-legacy-known-dispatch-ids",
+      "type": "ReceiveControlRequest",
+      "transport": "protojson",
+      "payload": "{\"controlProfile\":\"runtime-control/1\",\"runtimeId\":\"runtime-desktop-1\",\"runtimeGeneration\":\"1\",\"deviceId\":\"device-workstation-1\",\"knownDispatchIds\":[\"d1\"]}",
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-json-duplicate-snake-and-camel-alias",
+      "type": "ReceiveControlRequest",
+      "transport": "protojson",
+      "payload": "{\"controlProfile\":\"runtime-control/1\",\"runtime_id\":\"runtime-desktop-1\",\"runtimeId\":\"runtime-desktop-1\",\"runtimeGeneration\":\"1\",\"deviceId\":\"device-workstation-1\"}",
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-json-explicit-null-checkpoint",
+      "type": "ReceiveControlRequest",
+      "transport": "protojson",
+      "payload": "{\"controlProfile\":\"runtime-control/1\",\"runtimeId\":\"runtime-desktop-1\",\"runtimeGeneration\":\"1\",\"deviceId\":\"device-workstation-1\",\"lastCheckpoint\":null}",
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-json-both-response-oneof-frames",
+      "type": "ReceiveControlResponse",
+      "transport": "protojson",
+      "payload": "{\"ready\":{\"controlProfile\":\"runtime-control/1\",\"tenantId\":\"tenant-alpha\",\"runtimeId\":\"runtime-desktop-1\",\"runtimeGeneration\":\"1\",\"deviceId\":\"device-workstation-1\",\"connectionEpoch\":\"1\",\"retainedFloorSequence\":\"1\",\"committedCheckpoint\":{\"runtimeId\":\"runtime-desktop-1\",\"runtimeGeneration\":\"1\"}},\"envelope\":{\"controlProfile\":\"runtime-control/1\",\"tenantId\":\"tenant-alpha\",\"runtimeId\":\"runtime-desktop-1\",\"runtimeGeneration\":\"1\",\"deliveryId\":\"del-0001\",\"sequence\":\"1\",\"taskId\":\"task-alpha-1\",\"runId\":\"run-alpha-1\",\"agent\":{\"actorId\":\"agent-coder-1\",\"actorType\":\"ACTOR_TYPE_AGENT\"},\"deviceId\":\"device-workstation-1\",\"ownerGeneration\":\"1\",\"runFence\":\"9\",\"controlRevision\":\"1\",\"kind\":\"CONTROL_KIND_DISPATCH_AVAILABLE\",\"committedAt\":\"2030-01-01T00:00:05Z\",\"dispatchAvailable\":{\"dispatchId\":\"dispatch-0001\",\"contextManifestId\":\"manifest-alpha-1\",\"contextManifestVersion\":\"1\",\"expiresAt\":\"2030-01-01T00:05:00Z\"}}}",
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-json-numeric-uint64-not-decimal-string",
+      "type": "AcknowledgeControlRequest",
+      "transport": "protojson",
+      "payload": "{\"controlProfile\":\"runtime-control/1\",\"runtimeId\":\"runtime-desktop-1\",\"runtimeGeneration\":\"1\",\"deviceId\":\"device-workstation-1\",\"connectionEpoch\":\"3\",\"deliveryId\":\"del-0004\",\"sequence\":4,\"operationId\":\"ack-op-seq-4\",\"handlingOutcome\":\"CONTROL_HANDLING_OUTCOME_RECONCILED_CURRENT\"}",
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-json-non-utc-timestamp",
+      "type": "AcknowledgeControlResponse",
+      "transport": "protojson",
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "connectionEpoch": "3",
+        "acknowledgedDeliveryId": "del-0004",
+        "acknowledgedSequence": "4",
+        "committedCheckpoint": {
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "checkpointSequence": "4"
+        },
+        "acknowledgedAt": "2030-01-01T08:00:06+08:00"
+      },
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-ack-sequence-zero",
+      "type": "AcknowledgeControlRequest",
+      "transport": "protojson",
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "1",
+        "deviceId": "device-workstation-1",
+        "connectionEpoch": "3",
+        "deliveryId": "del-0004",
+        "sequence": "0",
+        "operationId": "ack-op-seq-4",
+        "handlingOutcome": "CONTROL_HANDLING_OUTCOME_RECONCILED_CURRENT"
+      },
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-ack-uint64-above-int64-max-binary",
+      "type": "AcknowledgeControlRequest",
+      "transport": "binary",
+      "payload": "0a1172756e74696d652d636f6e74726f6c2f31121172756e74696d652d6465736b746f702d31180122146465766963652d776f726b73746174696f6e2d312803320864656c2d30303034420c61636b2d6f702d7365712d3448013880808080808080808001",
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-ack-uint64-above-int64-max-json",
+      "type": "AcknowledgeControlRequest",
+      "transport": "protojson",
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "1",
+        "deviceId": "device-workstation-1",
+        "connectionEpoch": "3",
+        "deliveryId": "del-0004",
+        "sequence": "9223372036854775808",
+        "operationId": "ack-op-seq-4",
+        "handlingOutcome": "CONTROL_HANDLING_OUTCOME_RECONCILED_CURRENT"
+      },
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-identifier-over-128-utf8-bytes",
+      "type": "ReceiveControlRequest",
+      "transport": "protojson",
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "runtimeId": "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
+        "runtimeGeneration": "1",
+        "deviceId": "device-workstation-1"
+      },
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-identifier-surrounding-whitespace",
+      "type": "ReceiveControlRequest",
+      "transport": "protojson",
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "runtimeId": " runtime-desktop-1 ",
+        "runtimeGeneration": "1",
+        "deviceId": "device-workstation-1"
+      },
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-operation-id-non-ascii-or-space",
+      "type": "AcknowledgeControlRequest",
+      "transport": "protojson",
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "1",
+        "deviceId": "device-workstation-1",
+        "connectionEpoch": "3",
+        "deliveryId": "del-0004",
+        "sequence": "4",
+        "operationId": "ack op 4",
+        "handlingOutcome": "CONTROL_HANDLING_OUTCOME_RECONCILED_CURRENT"
+      },
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-envelope-agent-must-not-be-human",
+      "type": "ReceiveControlResponse",
+      "transport": "protojson",
+      "payload": {
+        "envelope": {
+          "controlProfile": "runtime-control/1",
+          "tenantId": "tenant-alpha",
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "deliveryId": "del-0001",
+          "sequence": "1",
+          "taskId": "task-alpha-1",
+          "runId": "run-alpha-1",
+          "agent": {
+            "actorId": "actor-operator-1",
+            "actorType": "ACTOR_TYPE_HUMAN"
+          },
+          "deviceId": "device-workstation-1",
+          "ownerGeneration": "1",
+          "runFence": "9",
+          "controlRevision": "1",
+          "kind": "CONTROL_KIND_DISPATCH_AVAILABLE",
+          "committedAt": "2030-01-01T00:00:05Z",
+          "dispatchAvailable": {
+            "dispatchId": "dispatch-0001",
+            "contextManifestId": "manifest-alpha-1",
+            "contextManifestVersion": "1",
+            "expiresAt": "2030-01-01T00:05:00Z"
+          }
+        }
+      },
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-approval-pending-cannot-have-decision-revision",
+      "type": "ReceiveControlResponse",
+      "transport": "protojson",
+      "payload": {
+        "envelope": {
+          "controlProfile": "runtime-control/1",
+          "tenantId": "tenant-alpha",
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "deliveryId": "del-0002",
+          "sequence": "2",
+          "taskId": "task-alpha-1",
+          "runId": "run-alpha-1",
+          "agent": {
+            "actorId": "agent-coder-1",
+            "actorType": "ACTOR_TYPE_AGENT"
+          },
+          "deviceId": "device-workstation-1",
+          "ownerGeneration": "1",
+          "runFence": "9",
+          "controlRevision": "3",
+          "kind": "CONTROL_KIND_APPROVAL_CHANGED",
+          "committedAt": "2030-01-01T00:00:05Z",
+          "approvalChanged": {
+            "approvalId": "approval-alpha-1",
+            "approvalState": "APPROVAL_STATE_PENDING",
+            "actionId": "action-noop-1",
+            "actionVersion": "1",
+            "expiresAt": "2030-01-01T00:10:00Z",
+            "decisionRevision": "1"
+          }
+        }
+      },
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-approval-approved-missing-decision-revision",
+      "type": "ReceiveControlResponse",
+      "transport": "protojson",
+      "payload": {
+        "envelope": {
+          "controlProfile": "runtime-control/1",
+          "tenantId": "tenant-alpha",
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "deliveryId": "del-0002",
+          "sequence": "2",
+          "taskId": "task-alpha-1",
+          "runId": "run-alpha-1",
+          "agent": {
+            "actorId": "agent-coder-1",
+            "actorType": "ACTOR_TYPE_AGENT"
+          },
+          "deviceId": "device-workstation-1",
+          "ownerGeneration": "1",
+          "runFence": "9",
+          "controlRevision": "3",
+          "kind": "CONTROL_KIND_APPROVAL_CHANGED",
+          "committedAt": "2030-01-01T00:00:05Z",
+          "approvalChanged": {
+            "approvalId": "approval-alpha-1",
+            "approvalState": "APPROVAL_STATE_APPROVED",
+            "actionId": "action-noop-1",
+            "actionVersion": "1",
+            "expiresAt": "2030-01-01T00:10:00Z"
+          }
+        }
+      },
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-cancel-denied-missing-source-approval-id",
+      "type": "ReceiveControlResponse",
+      "transport": "protojson",
+      "payload": {
+        "envelope": {
+          "controlProfile": "runtime-control/1",
+          "tenantId": "tenant-alpha",
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "deliveryId": "del-0006",
+          "sequence": "6",
+          "taskId": "task-alpha-1",
+          "runId": "run-alpha-1",
+          "agent": {
+            "actorId": "agent-coder-1",
+            "actorType": "ACTOR_TYPE_AGENT"
+          },
+          "deviceId": "device-workstation-1",
+          "ownerGeneration": "1",
+          "runFence": "9",
+          "controlRevision": "9",
+          "kind": "CONTROL_KIND_CANCEL_REQUESTED",
+          "committedAt": "2030-01-01T00:00:05Z",
+          "cancelRequested": {
+            "cancellationIntentId": "intent-cancel-1",
+            "intentVersion": "1",
+            "cause": "CANCELLATION_INTENT_CAUSE_APPROVAL_DENIED",
+            "requestedAt": "2030-01-01T00:01:00Z"
+          }
+        }
+      },
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-terminal-hint-non-terminal-run-state",
+      "type": "ReceiveControlResponse",
+      "transport": "protojson",
+      "payload": {
+        "envelope": {
+          "controlProfile": "runtime-control/1",
+          "tenantId": "tenant-alpha",
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "deliveryId": "del-0008",
+          "sequence": "8",
+          "taskId": "task-alpha-1",
+          "runId": "run-alpha-1",
+          "agent": {
+            "actorId": "agent-coder-1",
+            "actorType": "ACTOR_TYPE_AGENT"
+          },
+          "deviceId": "device-workstation-1",
+          "ownerGeneration": "1",
+          "runFence": "9",
+          "controlRevision": "11",
+          "kind": "CONTROL_KIND_RUN_TERMINAL",
+          "committedAt": "2030-01-01T00:00:05Z",
+          "runTerminal": {
+            "terminalState": "RUN_STATE_RUNNING",
+            "finishedAt": "2030-01-01T00:02:00Z"
+          }
+        }
+      },
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-terminal-cleanup-failed-missing-safety-barrier-id",
+      "type": "ReceiveControlResponse",
+      "transport": "protojson",
+      "payload": {
+        "envelope": {
+          "controlProfile": "runtime-control/1",
+          "tenantId": "tenant-alpha",
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "deliveryId": "del-0011",
+          "sequence": "11",
+          "taskId": "task-alpha-1",
+          "runId": "run-alpha-1",
+          "agent": {
+            "actorId": "agent-coder-1",
+            "actorType": "ACTOR_TYPE_AGENT"
+          },
+          "deviceId": "device-workstation-1",
+          "ownerGeneration": "1",
+          "runFence": "9",
+          "controlRevision": "13",
+          "kind": "CONTROL_KIND_RUN_TERMINAL",
+          "committedAt": "2030-01-01T00:00:05Z",
+          "runTerminal": {
+            "terminalState": "RUN_STATE_FAILED",
+            "failureReason": "cleanup_failed",
+            "cancellationIntentId": "intent-cancel-1",
+            "cancellationDisposition": "CANCELLATION_DISPOSITION_SUPERSEDED_BY_TERMINAL",
+            "safetyBarrierId": "",
+            "finishedAt": "2030-01-01T00:02:45Z"
+          }
+        }
+      },
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-ready-checkpoint-exceeds-head",
+      "type": "ReceiveControlResponse",
+      "transport": "protojson",
+      "payload": {
+        "ready": {
+          "controlProfile": "runtime-control/1",
+          "tenantId": "tenant-alpha",
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "deviceId": "device-workstation-1",
+          "connectionEpoch": "3",
+          "retainedFloorSequence": "4",
+          "headSequence": "2",
+          "committedCheckpoint": {
+            "runtimeId": "runtime-desktop-1",
+            "runtimeGeneration": "1",
+            "checkpointSequence": "3"
+          }
+        }
+      },
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    }
+  ]
+}

@@ -28,6 +28,8 @@ export const registeredVerifiers = [
   { path: tool(join("authored-field-wire", "verify.test.mjs")), existence: "Slice A authored-field wire mutation tests must exist" },
   { path: tool("verify-task-command-wire.mjs"), existence: "Slice A Task command wire verifier must exist" },
   { path: tool(join("task-command-wire", "verify.test.mjs")), existence: "Slice A Task command wire mutation tests must exist" },
+  { path: tool("verify-runtime-control-wire.mjs"), existence: "Slice A Runtime control wire verifier must exist" },
+  { path: tool(join("runtime-control-wire", "verify.test.mjs")), existence: "Slice A Runtime control wire mutation tests must exist" },
   { path: tool("verify-capability-grant-contracts.mjs"), existence: "P03-06B Capability Grant signature verifier must exist" },
   { path: tool("verify-audit-retention-contracts.mjs"), existence: "P03-07A Audit/Retention metadata verifier must exist" },
   { path: tool("verify-crypto-contracts.mjs"), existence: "T019 crypto/recovery behavior verifier must exist" },

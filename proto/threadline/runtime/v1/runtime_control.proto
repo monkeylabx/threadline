@@ -1,0 +1,268 @@
+syntax = "proto3";
+
+// Trusted Core-to-Runtime control stream, reference-only C2 hint envelopes, and
+// cumulative handled-notification ACK contracts (`runtime-control/1`).
+//
+// Core owns ordering, admission, action consumption, cancellation and terminal
+// outcomes; threadline-runtime-gateway relays authenticated streams without
+// domain storage. Neither ControlStreamReady, ControlEnvelope nor
+// AcknowledgeControlResponse grants execution authority, renews a lease,
+// approves/consumes an action or confirms terminal cleanup.
+//
+// Positive sequence, version, generation, fence, revision, floor and connection
+// epoch fields declared as uint64 use the positive signed-bigint domain
+// [1, 9223372036854775807]. ControlCheckpoint.checkpoint_sequence and
+// ControlStreamReady.head_sequence allow 0 only before sequence 1 is committed
+// or acknowledged for that `(tenant_id, runtime_id, runtime_generation)`.
+//
+// Canonical ACK receipt identity (`AcknowledgeControl`):
+// - Namespace: `threadline.runtime-control-ack-ns/1\0 || STR(tenant_id) ||
+//   U32BE(operator_actor_type) || STR(operator_actor_id) ||
+//   STR(authenticated_device_id) || STR(runtime_id) ||
+//   U64BE(runtime_generation) || STR(full_rpc) || STR(operation_id)`,
+//   excluding transient `connection_epoch`, bearer tokens, transport headers
+//   and `x-threadline-authored-profile-binding` handles.
+// - Request projection: `threadline.runtime-control-ack/1\0 || STR(full_rpc) ||
+//   STR(operation_id) || STR(control_profile) || STR(runtime_id) ||
+//   U64BE(runtime_generation) || STR(device_id) || STR(delivery_id) ||
+//   U64BE(sequence) || U32BE(handling_outcome)`.
+package threadline.runtime.v1;
+
+import "google/protobuf/timestamp.proto";
+import "threadline/task/v1/control.proto";
+import "threadline/task/v1/run.proto";
+import "threadline/task/v1/task.proto";
+import "threadline/type/v1/common.proto";
+
+// ControlKind classifies an ordered Core-committed C2 control notification.
+//
+// Zero is malformed (`INVALID_ARGUMENT`); unknown positive values fail closed
+// with `UNIMPLEMENTED` / `ERROR_CODE_ENVELOPE_VERSION_UNSUPPORTED` rather than
+// falling back to legacy initial dispatch or advancing a checkpoint.
+enum ControlKind {
+  CONTROL_KIND_UNSPECIFIED = 0;
+  CONTROL_KIND_DISPATCH_AVAILABLE = 1;
+  CONTROL_KIND_APPROVAL_CHANGED = 2;
+  CONTROL_KIND_AUTHORITY_INVALIDATED = 3;
+  CONTROL_KIND_CANCEL_REQUESTED = 4;
+  CONTROL_KIND_RUN_TERMINAL = 5;
+}
+
+// AuthorityInvalidationReason identifies why Core narrowed or withdrew active
+// Run authority. Further narrowing changes require live Core reads.
+enum AuthorityInvalidationReason {
+  AUTHORITY_INVALIDATION_REASON_UNSPECIFIED = 0;
+  AUTHORITY_INVALIDATION_REASON_GRANT_REVOKED = 1;
+  AUTHORITY_INVALIDATION_REASON_GRANT_EXPIRED = 2;
+  AUTHORITY_INVALIDATION_REASON_APPROVAL_REVOKED = 3;
+  AUTHORITY_INVALIDATION_REASON_APPROVAL_EXPIRED = 4;
+  AUTHORITY_INVALIDATION_REASON_EXECUTION_LEASE_EXPIRED = 5;
+  AUTHORITY_INVALIDATION_REASON_PRINCIPAL_OR_POLICY_REVOKED = 6;
+  AUTHORITY_INVALIDATION_REASON_ROUTE_INVALIDATED = 7;
+}
+
+// ControlHandlingOutcome records how a Runtime reconciled a delivered control
+// notification before acknowledging it. No value implies Run admission,
+// protected-action execution, approval permission or confirmed cleanup.
+enum ControlHandlingOutcome {
+  CONTROL_HANDLING_OUTCOME_UNSPECIFIED = 0;
+  // Hint identities verified and current Core facts reconciled.
+  CONTROL_HANDLING_OUTCOME_RECONCILED_CURRENT = 1;
+  // Hint verified and reconciled to a superseded, stale or no-op local state.
+  CONTROL_HANDLING_OUTCOME_STALE_OR_NOOP = 2;
+  // Local supervisor interruption signaled for invalidation, cancel or terminal
+  // notice; durable terminal confirmation still requires verified cleanup.
+  CONTROL_HANDLING_OUTCOME_SUPERVISOR_STOP_SIGNALED = 3;
+}
+
+// ControlCheckpoint is Core's cumulative handled-notification cursor for one
+// `(tenant_id, runtime_id, runtime_generation)` control stream.
+//
+// Distinct from canonical `RunEvent.sequence`,
+// `RunProducerEvent.producer_position`, device-local C1 `WatchRunActivity`
+// cursors and Channel `SyncCursor`; cross-namespace or cross-generation cursors
+// fail closed with `ERROR_CODE_CURSOR_INVALID`.
+message ControlCheckpoint {
+  string runtime_id = 1;
+  uint64 runtime_generation = 2;
+  // 0 before any ControlEnvelope is acknowledged for this Runtime generation;
+  // otherwise positive in [1, 9223372036854775807].
+  uint64 checkpoint_sequence = 3;
+}
+
+// ControlStreamReady is the mandatory first server frame on `ReceiveControl`.
+//
+// Binds the Core-issued `connection_epoch` (fencing any earlier stream epoch
+// for delivery and ACK without transferring Run ownership), retained sequence
+// window and durable checkpoint. Confers no execution or lease authority.
+message ControlStreamReady {
+  // Exact profile identifier `"runtime-control/1"`.
+  string control_profile = 1;
+  string tenant_id = 2;
+  string runtime_id = 3;
+  uint64 runtime_generation = 4;
+  string device_id = 5;
+  // Monotonic Core-issued connection epoch for this stream session.
+  uint64 connection_epoch = 6;
+  // First retained per-recipient sequence available for replay (1 before any
+  // checkpointed prefix purge; at most `head_sequence + 1`).
+  uint64 retained_floor_sequence = 7;
+  // Highest committed per-recipient control sequence at stream open (0 when no
+  // control record has been committed for this Runtime generation).
+  uint64 head_sequence = 8;
+  // Core's durable cumulative handled checkpoint (`<= head_sequence`).
+  ControlCheckpoint committed_checkpoint = 9;
+}
+
+// DispatchAvailableHint announces a queued Run dispatch issuance by C2
+// reference only. Starting work still requires live Core authority read and
+// serialized Run admission.
+message DispatchAvailableHint {
+  string dispatch_id = 1;
+  string context_manifest_id = 2;
+  uint64 context_manifest_version = 3;
+  google.protobuf.Timestamp expires_at = 4;
+}
+
+// ApprovalChangedHint reports C2 Approval, prepared-action and decision
+// revisions plus expiry. Carries no authored text, action commitment, raw
+// arguments or reusable Grant bytes, and never authorizes execution directly.
+message ApprovalChangedHint {
+  string approval_id = 1;
+  threadline.task.v1.ApprovalState approval_state = 2;
+  string action_id = 3;
+  uint64 action_version = 4;
+  // Absent while `APPROVAL_STATE_PENDING`; required positive signed-bigint once
+  // decided, expired or revoked.
+  optional uint64 decision_revision = 5;
+  // Non-empty only after serialized ONCE action consumption commits.
+  string consumption_id = 6;
+  google.protobuf.Timestamp expires_at = 7;
+}
+
+// AuthorityInvalidatedHint wakes immediate local effect stop and current Core
+// re-read after grant, approval, lease, principal, policy or route loss.
+message AuthorityInvalidatedHint {
+  AuthorityInvalidationReason reason = 1;
+  string subject_id = 2;
+  string policy_version = 3;
+}
+
+// CancelRequestedHint carries Core-committed immutable stop intent metadata.
+// Local supervisor stop may act immediately even across a gap, without
+// advancing a missing checkpoint or claiming confirmed `RUN_STATE_CANCELLED`.
+message CancelRequestedHint {
+  string cancellation_intent_id = 1;
+  uint64 intent_version = 2;
+  threadline.task.v1.CancellationIntentCause cause = 3;
+  // Required when `cause` is `APPROVAL_DENIED`; empty for `USER_CANCEL`.
+  string source_approval_id = 4;
+  google.protobuf.Timestamp requested_at = 5;
+}
+
+// RunTerminalHint reports an immutable terminal Run outcome committed by Core.
+message RunTerminalHint {
+  // Must be terminal (`COMPLETED`, `FAILED` or `CANCELLED`).
+  threadline.task.v1.RunState terminal_state = 1;
+  string failure_reason = 2;
+  string cancellation_intent_id = 3;
+  threadline.task.v1.CancellationDisposition cancellation_disposition = 4;
+  string safety_barrier_id = 5;
+  google.protobuf.Timestamp finished_at = 6;
+}
+
+// ControlEnvelope is one ordered, reference-only C2 control record assigned a
+// contiguous positive `sequence` per `(tenant_id, runtime_id, runtime_generation)`.
+//
+// Each encoded frame is bounded to 16,384 bytes (at most 32 unacknowledged
+// envelopes and 262,144 encoded bytes in flight per stream). Carries no C3
+// authored fields, action arguments/commitments, reusable Grant bytes,
+// credentials, filesystem paths or model/context plaintext.
+message ControlEnvelope {
+  // Exact profile identifier `"runtime-control/1"`.
+  string control_profile = 1;
+  string tenant_id = 2;
+  string runtime_id = 3;
+  uint64 runtime_generation = 4;
+  string delivery_id = 5;
+  // Positive per-recipient control sequence, distinct from `control_revision`,
+  // `RunEvent.sequence`, `producer_position` and C1 local activity cursors.
+  uint64 sequence = 6;
+  string task_id = 7;
+  string run_id = 8;
+  // Assigned Agent Actor (`ACTOR_TYPE_AGENT`).
+  threadline.type.v1.ActorRef agent = 9;
+  string device_id = 10;
+  uint64 owner_generation = 11;
+  uint64 run_fence = 12;
+  // Positive Core aggregate control revision for this Run mutation.
+  uint64 control_revision = 13;
+  ControlKind kind = 14;
+  google.protobuf.Timestamp committed_at = 15;
+
+  // Must match `kind` 1:1.
+  oneof hint {
+    DispatchAvailableHint dispatch_available = 16;
+    ApprovalChangedHint approval_changed = 17;
+    AuthorityInvalidatedHint authority_invalidated = 18;
+    CancelRequestedHint cancel_requested = 19;
+    RunTerminalHint run_terminal = 20;
+  }
+}
+
+// ReceiveControlRequest opens or resumes the single active `runtime-control/1`
+// stream for an enrolled `(runtime_id, runtime_generation)` on `device_id`.
+//
+// Request fields are equality assertions against verified Runtime credentials
+// and enrollment state, never an authority selector. Omitting `last_checkpoint`
+// after a volatile restart replays from Core's durable `committed_checkpoint`.
+message ReceiveControlRequest {
+  // Exact profile identifier `"runtime-control/1"`.
+  string control_profile = 1;
+  string runtime_id = 2;
+  uint64 runtime_generation = 3;
+  string device_id = 4;
+  // Optional last known Core checkpoint for `(runtime_id, runtime_generation)`.
+  // Future or foreign checkpoints fail with `ERROR_CODE_CURSOR_INVALID`; a
+  // purged required segment fails with `ERROR_CODE_SEQUENCE_GAP`.
+  ControlCheckpoint last_checkpoint = 5;
+}
+
+// ReceiveControlResponse streams `ready` first, followed by contiguous
+// `ControlEnvelope` records strictly after the effective resume checkpoint.
+message ReceiveControlResponse {
+  oneof frame {
+    ControlStreamReady ready = 1;
+    ControlEnvelope envelope = 2;
+  }
+}
+
+// AcknowledgeControlRequest records that one exact delivered `ControlEnvelope`
+// and all predecessors were handled in the active `connection_epoch`.
+message AcknowledgeControlRequest {
+  // Exact profile identifier `"runtime-control/1"`.
+  string control_profile = 1;
+  string runtime_id = 2;
+  uint64 runtime_generation = 3;
+  string device_id = 4;
+  uint64 connection_epoch = 5;
+  string delivery_id = 6;
+  uint64 sequence = 7;
+  // Stable Runtime-persisted receipt identity (1-128 printable non-space ASCII).
+  string operation_id = 8;
+  ControlHandlingOutcome handling_outcome = 9;
+}
+
+// AcknowledgeControlResponse returns Core's monotonic cumulative checkpoint
+// receipt. Means handled notification only, never execution or admission.
+message AcknowledgeControlResponse {
+  string control_profile = 1;
+  uint64 connection_epoch = 2;
+  string acknowledged_delivery_id = 3;
+  uint64 acknowledged_sequence = 4;
+  ControlCheckpoint committed_checkpoint = 5;
+  // True when recovered from an existing committed ACK receipt for the same
+  // `operation_id` without advancing or re-writing durable state.
+  bool receipt_replayed = 6;
+  google.protobuf.Timestamp acknowledged_at = 7;
+}
