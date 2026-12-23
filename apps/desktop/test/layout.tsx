@@ -40,8 +40,8 @@ function viewportChecks(shell: HTMLElement, composer: HTMLElement): readonly Che
 function canScroll(timeline: HTMLElement) {
   const allowed = ["auto", "scroll"].includes(getComputedStyle(timeline).overflowY);
   const previous = timeline.scrollTop;
-  timeline.scrollTop = 40;
-  const moved = timeline.scrollTop > 0;
+  timeline.scrollTop = previous > 40 ? 40 : 120;
+  const moved = timeline.scrollTop !== previous;
   timeline.scrollTop = previous;
   return allowed && moved;
 }
@@ -49,12 +49,17 @@ function timelineChecks(timeline: HTMLElement, composer: HTMLElement): readonly 
   const list = timeline.getBoundingClientRect();
   const overflow = timeline.scrollHeight > timeline.clientHeight + 1;
   const scaled = document.querySelector('[data-layout-text-scale="true"]') !== null;
-  return [
+  const checks: Check[] = [
     [Math.abs(list.bottom - composer.getBoundingClientRect().top) <= 1, "timeline must precede composer"],
     [list.height > 1, "timeline needs flexible space"],
     [scenario === "long" ? overflow : scaled || !overflow, "history overflow must stay in timeline"],
     [!overflow || canScroll(timeline), "long timeline must be independently scrollable"],
   ];
+  if (scenario === "long") {
+    const distance = timeline.scrollHeight - (timeline.scrollTop + timeline.clientHeight);
+    checks.push([distance <= 24, "long timeline must open pinned at the newest message"]);
+  }
+  return checks;
 }
 function textReflowChecks(): readonly Check[] {
   const heading = document.querySelector<HTMLElement>(".tl-workspace-header");
@@ -78,6 +83,10 @@ async function checkLayout() {
     checks.push([banner !== null && banner.getBoundingClientRect().bottom <= timeline.getBoundingClientRect().top + 1, "offline banner must precede timeline"]);
   }
   checks.push(...await composerGrowthChecks());
+  if (scenario === "long") {
+    const distanceAfterGrowth = timeline.scrollHeight - (timeline.scrollTop + timeline.clientHeight);
+    checks.push([distanceAfterGrowth <= 24, "pinned timeline must stay at bottom across composer growth"]);
+  }
   const errors = violations(checks);
   return `${errors.length ? "FAIL" : "PASS"} ${scenario}: ${errors.join("; ") || "composer at conversation bottom; timeline flexes; viewport contained"}`;
 }

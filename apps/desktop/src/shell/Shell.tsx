@@ -71,7 +71,7 @@ export function Shell({ repository, organization = "北辰科技", clock = Date.
       <section className="tl-workspace" aria-label="当前会话">
         <ConversationHeading selected={selected} sidebarCollapsed={sidebarCollapsed} onExpandSidebar={() => setSidebarCollapsed(false)} />
         <DirectoryBanner status={directory.status} connection={connection} />
-        <Timeline channelName={selected?.name ?? ""} messages={selected ? messages : []} now={clock()} />
+        <Timeline channelId={activeChannel} channelName={selected?.name ?? ""} messages={selected ? messages : []} now={clock()} />
         <Composer channelName={selected?.name ?? ""} disabled={selected === null} onSend={send} />
       </section>
     </MessagingLayout>
