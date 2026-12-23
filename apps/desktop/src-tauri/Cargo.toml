@@ -9,12 +9,43 @@ publish.workspace = true
 tauri-build = { version = "=2.6.3", features = [] }
 
 [dependencies]
+base64.workspace = true
+bytes.workspace = true
+getrandom.workspace = true
+h2.workspace = true
+http.workspace = true
+prost.workspace = true
 prost-types.workspace = true
+rcgen.workspace = true
+ring.workspace = true
+rustls.workspace = true
+rustls-pki-types.workspace = true
+rustls-webpki.workspace = true
 serde = { version = "=1.0.229", features = ["derive"] }
+sha2.workspace = true
+subtle.workspace = true
 tauri = { version = "=2.11.5", features = [] }
 threadline-client-core = { path = "../../../crates/client-core" }
+threadline-client-proto = { path = "../../../crates/client-proto" }
 threadline-core-client = { path = "../../../crates/core-client" }
 threadline-locald = { path = "../../../crates/locald" }
+tokio = { workspace = true, features = ["io-util", "net", "process", "rt", "sync", "time"] }
+tokio-rustls.workspace = true
+zeroize.workspace = true
+
+[target.'cfg(unix)'.dependencies]
+libc.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { workspace = true, features = [
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_Security_Authorization",
+    "Win32_Storage_FileSystem",
+    "Win32_System_Pipes",
+    "Win32_System_SystemServices",
+    "Win32_System_Threading",
+] }
 
 [dev-dependencies]
 # Exercise the actual command adapters without an OS window server.
