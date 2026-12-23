@@ -4,7 +4,10 @@
 //! **NOT PRODUCTION.** Codec or subprojection success never confers authorization,
 //! Runtime identity, Capability Grants, or dev-mode enablement.
 
+mod base64;
+mod json_scan;
 mod projection;
+mod protojson;
 mod text;
 mod wire;
 
@@ -14,7 +17,9 @@ use threadline_client_proto::threadline::r#type::v1::ErrorCode;
 
 use crate::ConnectCode;
 
+pub use base64::*;
 pub use projection::*;
+pub use protojson::*;
 pub use text::*;
 pub use wire::*;
 
