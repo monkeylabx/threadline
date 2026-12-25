@@ -1,0 +1,960 @@
+{
+  "schemaVersion": 1,
+  "validChain": {
+    "tenantId": "tenant-task-audit-01",
+    "events": [
+      {
+        "contractVersion": "1",
+        "auditEventId": "audit-tc-01",
+        "tenantId": "tenant-task-audit-01",
+        "tenantSequence": "1",
+        "recordedAt": "2026-10-18T08:00:00.000000000Z",
+        "principal": {
+          "actorId": "human-owner-01",
+          "actorType": "1"
+        },
+        "action": "task.create",
+        "outcome": "succeeded",
+        "reason": "authorized",
+        "target": {
+          "targetType": "task",
+          "targetId": "task-tc-01",
+          "targetVersion": "1"
+        },
+        "policyVersion": "policy-task-control-v1",
+        "requestId": "req-tc-01",
+        "approvalId": null,
+        "recoveryCaseId": null,
+        "evidenceDigestHex": "eb51f6d10d7e1a7c386cf78d0db007787f2823fe58db351fabb40557be6046bb",
+        "previousEventHashHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "eventHashHex": "c0931330e309e6b61d9edc64aa35681ec1c721d9081defec49cc4bc11d598f8f"
+      },
+      {
+        "contractVersion": "1",
+        "auditEventId": "audit-tc-02",
+        "tenantId": "tenant-task-audit-01",
+        "tenantSequence": "2",
+        "recordedAt": "2026-10-18T08:01:00.000000000Z",
+        "principal": {
+          "actorId": "human-owner-01",
+          "actorType": "1"
+        },
+        "action": "run.start",
+        "outcome": "succeeded",
+        "reason": "authorized",
+        "target": {
+          "targetType": "run",
+          "targetId": "run-tc-01",
+          "targetVersion": "1"
+        },
+        "policyVersion": "policy-task-control-v1",
+        "requestId": "req-tc-02",
+        "approvalId": null,
+        "recoveryCaseId": null,
+        "evidenceDigestHex": "b1d12e1341fab2094ed86aa08da7b7a05368caf2cc493b660c5d804c292ca529",
+        "previousEventHashHex": "c0931330e309e6b61d9edc64aa35681ec1c721d9081defec49cc4bc11d598f8f",
+        "eventHashHex": "08c7c1b83c4b062ccf411beee8e602f5a0c01a6b81b35171488d799e452202ff"
+      },
+      {
+        "contractVersion": "1",
+        "auditEventId": "audit-tc-03",
+        "tenantId": "tenant-task-audit-01",
+        "tenantSequence": "3",
+        "recordedAt": "2026-10-18T08:02:00.000000000Z",
+        "principal": {
+          "actorId": "agent-assignee-01",
+          "actorType": "2"
+        },
+        "action": "run.report",
+        "outcome": "succeeded",
+        "reason": "authorized",
+        "target": {
+          "targetType": "run",
+          "targetId": "run-tc-01",
+          "targetVersion": "2"
+        },
+        "policyVersion": "policy-task-control-v1",
+        "requestId": "req-tc-03",
+        "approvalId": null,
+        "recoveryCaseId": null,
+        "evidenceDigestHex": "977671b4b4124104ca36bd2090a0360f6948afda18b177349aeff28ed59caa49",
+        "previousEventHashHex": "08c7c1b83c4b062ccf411beee8e602f5a0c01a6b81b35171488d799e452202ff",
+        "eventHashHex": "e679e702dd1bffa886d0a9ed1548121af9c8537497b6a31aeb1752b5da1b7ae9"
+      },
+      {
+        "contractVersion": "1",
+        "auditEventId": "audit-tc-04",
+        "tenantId": "tenant-task-audit-01",
+        "tenantSequence": "4",
+        "recordedAt": "2026-10-18T08:03:00.000000000Z",
+        "principal": {
+          "actorId": "agent-assignee-01",
+          "actorType": "2"
+        },
+        "action": "approval.request",
+        "outcome": "succeeded",
+        "reason": "authorized",
+        "target": {
+          "targetType": "approval",
+          "targetId": "approval-tc-01",
+          "targetVersion": "1"
+        },
+        "policyVersion": "policy-task-control-v1",
+        "requestId": "req-tc-04",
+        "approvalId": "approval-tc-01",
+        "recoveryCaseId": null,
+        "evidenceDigestHex": "0f08b1eebd4a3247a87566278824c648e0ca554c7d884ef012e8f8e10f45b55d",
+        "previousEventHashHex": "e679e702dd1bffa886d0a9ed1548121af9c8537497b6a31aeb1752b5da1b7ae9",
+        "eventHashHex": "0e6b74cea989ce5c568847726f43d022d03a0e684936329dd238fdf50fa1cf24"
+      },
+      {
+        "contractVersion": "1",
+        "auditEventId": "audit-tc-05",
+        "tenantId": "tenant-task-audit-01",
+        "tenantSequence": "5",
+        "recordedAt": "2026-10-18T08:04:00.000000000Z",
+        "principal": {
+          "actorId": "human-approver-01",
+          "actorType": "1"
+        },
+        "action": "approval.decide",
+        "outcome": "succeeded",
+        "reason": "authorized",
+        "target": {
+          "targetType": "approval",
+          "targetId": "approval-tc-01",
+          "targetVersion": "2"
+        },
+        "policyVersion": "policy-task-control-v1",
+        "requestId": "req-tc-05",
+        "approvalId": "approval-tc-01",
+        "recoveryCaseId": null,
+        "evidenceDigestHex": "30c3cae14ca9f9cf2a8cd7c27eb8b2f9f4d6df9ade6448352020007a2697bfc4",
+        "previousEventHashHex": "0e6b74cea989ce5c568847726f43d022d03a0e684936329dd238fdf50fa1cf24",
+        "eventHashHex": "5dae47b547deed5279765f693f56dd440f3044b2914ead5908405d1f604c5ba4"
+      },
+      {
+        "contractVersion": "1",
+        "auditEventId": "audit-tc-06",
+        "tenantId": "tenant-task-audit-01",
+        "tenantSequence": "6",
+        "recordedAt": "2026-10-18T08:05:00.000000000Z",
+        "principal": {
+          "actorId": "agent-assignee-01",
+          "actorType": "2"
+        },
+        "action": "approval.consume",
+        "outcome": "succeeded",
+        "reason": "authorized",
+        "target": {
+          "targetType": "approval",
+          "targetId": "approval-tc-01",
+          "targetVersion": "2"
+        },
+        "policyVersion": "policy-task-control-v1",
+        "requestId": "req-tc-06",
+        "approvalId": "approval-tc-01",
+        "recoveryCaseId": null,
+        "evidenceDigestHex": "8399b85190c5bff6eef9ea33f0eb1c04c2d04eb1589a00626459a3ff872d0a6d",
+        "previousEventHashHex": "5dae47b547deed5279765f693f56dd440f3044b2914ead5908405d1f604c5ba4",
+        "eventHashHex": "ae740a2fd43b3df047614349ac0f080c2056acbfc7b68fa3a876b2ac34fcbd58"
+      },
+      {
+        "contractVersion": "1",
+        "auditEventId": "audit-tc-07",
+        "tenantId": "tenant-task-audit-01",
+        "tenantSequence": "7",
+        "recordedAt": "2026-10-18T08:06:00.000000000Z",
+        "principal": {
+          "actorId": "human-approver-01",
+          "actorType": "1"
+        },
+        "action": "approval.revoke",
+        "outcome": "succeeded",
+        "reason": "authorized",
+        "target": {
+          "targetType": "approval",
+          "targetId": "approval-tc-02",
+          "targetVersion": "3"
+        },
+        "policyVersion": "policy-task-control-v1",
+        "requestId": "req-tc-07",
+        "approvalId": "approval-tc-02",
+        "recoveryCaseId": null,
+        "evidenceDigestHex": "bfdafb6b971f0c9d5bfcbc7b24e8fdb1c9b6e38e1bffe3a27fa791bd1a8e0eae",
+        "previousEventHashHex": "ae740a2fd43b3df047614349ac0f080c2056acbfc7b68fa3a876b2ac34fcbd58",
+        "eventHashHex": "3f62fd292d7a3a0df23aebe0640664afa251ec026383b5187437b3b44834a948"
+      },
+      {
+        "contractVersion": "1",
+        "auditEventId": "audit-tc-08",
+        "tenantId": "tenant-task-audit-01",
+        "tenantSequence": "8",
+        "recordedAt": "2026-10-18T08:07:00.000000000Z",
+        "principal": {
+          "actorId": "human-owner-01",
+          "actorType": "1"
+        },
+        "action": "run.cancel.request",
+        "outcome": "succeeded",
+        "reason": "authorized",
+        "target": {
+          "targetType": "run",
+          "targetId": "run-tc-01",
+          "targetVersion": "7"
+        },
+        "policyVersion": "policy-task-control-v1",
+        "requestId": "req-tc-08",
+        "approvalId": null,
+        "recoveryCaseId": null,
+        "evidenceDigestHex": "416c8a05819cb6d08bd11bd730accd631c7e636f2f5b7e47e06c0844425ef305",
+        "previousEventHashHex": "3f62fd292d7a3a0df23aebe0640664afa251ec026383b5187437b3b44834a948",
+        "eventHashHex": "fe2c79081640850b8c964f9ac7dc19681c0c2c2a2385a4be4c6dadb468558ecf"
+      },
+      {
+        "contractVersion": "1",
+        "auditEventId": "audit-tc-09",
+        "tenantId": "tenant-task-audit-01",
+        "tenantSequence": "9",
+        "recordedAt": "2026-10-18T08:08:00.000000000Z",
+        "principal": {
+          "actorId": "human-guest-01",
+          "actorType": "1"
+        },
+        "action": "task.create",
+        "outcome": "denied",
+        "reason": "policy_denied",
+        "target": {
+          "targetType": "task",
+          "targetId": "unallocated",
+          "targetVersion": null
+        },
+        "policyVersion": "policy-task-control-v1",
+        "requestId": "req-tc-09",
+        "approvalId": null,
+        "recoveryCaseId": null,
+        "evidenceDigestHex": "a596830487d7b6d7846489be179a52fed58a7e1f68b7c0ac5e11184eed982244",
+        "previousEventHashHex": "fe2c79081640850b8c964f9ac7dc19681c0c2c2a2385a4be4c6dadb468558ecf",
+        "eventHashHex": "7648824eef7e9b4714795b93c2bbf55214abeb337b186de68cf896496e4a6290"
+      },
+      {
+        "contractVersion": "1",
+        "auditEventId": "audit-tc-10",
+        "tenantId": "tenant-task-audit-01",
+        "tenantSequence": "10",
+        "recordedAt": "2026-10-18T08:09:00.000000000Z",
+        "principal": {
+          "actorId": "agent-assignee-01",
+          "actorType": "2"
+        },
+        "action": "approval.decide",
+        "outcome": "denied",
+        "reason": "authorization_denied",
+        "target": {
+          "targetType": "approval",
+          "targetId": "unresolved",
+          "targetVersion": null
+        },
+        "policyVersion": "policy-task-control-v1",
+        "requestId": "req-tc-10",
+        "approvalId": null,
+        "recoveryCaseId": null,
+        "evidenceDigestHex": "fef8bb84517d747934989b7f15b9a94807d3aa16ace7e7e6c64809b11dd85ff0",
+        "previousEventHashHex": "7648824eef7e9b4714795b93c2bbf55214abeb337b186de68cf896496e4a6290",
+        "eventHashHex": "966f46c198b186097a04534d00139dcf16b7e0afa7ffed3b7e132be014529ceb"
+      },
+      {
+        "contractVersion": "1",
+        "auditEventId": "audit-tc-11",
+        "tenantId": "tenant-task-audit-01",
+        "tenantSequence": "11",
+        "recordedAt": "2026-10-18T08:10:00.000000000Z",
+        "principal": {
+          "actorId": "human-owner-01",
+          "actorType": "1"
+        },
+        "action": "run.cancel.request",
+        "outcome": "failed",
+        "reason": "state_conflict",
+        "target": {
+          "targetType": "run",
+          "targetId": "run-tc-01",
+          "targetVersion": "7"
+        },
+        "policyVersion": "policy-task-control-v1",
+        "requestId": "req-tc-11",
+        "approvalId": null,
+        "recoveryCaseId": null,
+        "evidenceDigestHex": "0ef5a4eabaa4f1d9a3404f2fabe28b228dd0c2f949e4cc9d39c06036b774f987",
+        "previousEventHashHex": "966f46c198b186097a04534d00139dcf16b7e0afa7ffed3b7e132be014529ceb",
+        "eventHashHex": "80ab62d25344a475f155c60570a4b35753946cb3c1780a69fbce647bcde73437"
+      }
+    ],
+    "evidences": {
+      "audit-tc-01": {
+        "evidenceSchemaVersion": "1",
+        "auditEventId": "audit-tc-01",
+        "tenantId": "tenant-task-audit-01",
+        "action": "task.create",
+        "outcome": "succeeded",
+        "taskId": "task-tc-01",
+        "runId": null,
+        "approvalId": null,
+        "domainEventId": "evt-task-created-01",
+        "operationId": "op-create-01",
+        "controlRevision": null,
+        "ownerGeneration": null,
+        "runFence": null,
+        "policyVersion": "policy-task-control-v1"
+      },
+      "audit-tc-02": {
+        "evidenceSchemaVersion": "1",
+        "auditEventId": "audit-tc-02",
+        "tenantId": "tenant-task-audit-01",
+        "action": "run.start",
+        "outcome": "succeeded",
+        "taskId": "task-tc-01",
+        "runId": "run-tc-01",
+        "approvalId": null,
+        "domainEventId": "evt-run-queued-01",
+        "operationId": "op-start-01",
+        "controlRevision": "1",
+        "ownerGeneration": null,
+        "runFence": null,
+        "policyVersion": "policy-task-control-v1"
+      },
+      "audit-tc-03": {
+        "evidenceSchemaVersion": "1",
+        "auditEventId": "audit-tc-03",
+        "tenantId": "tenant-task-audit-01",
+        "action": "run.report",
+        "outcome": "succeeded",
+        "taskId": "task-tc-01",
+        "runId": "run-tc-01",
+        "approvalId": null,
+        "domainEventId": "evt-run-started-01",
+        "operationId": "op-report-01",
+        "controlRevision": "2",
+        "ownerGeneration": "1",
+        "runFence": "1",
+        "policyVersion": "policy-task-control-v1"
+      },
+      "audit-tc-04": {
+        "evidenceSchemaVersion": "1",
+        "auditEventId": "audit-tc-04",
+        "tenantId": "tenant-task-audit-01",
+        "action": "approval.request",
+        "outcome": "succeeded",
+        "taskId": "task-tc-01",
+        "runId": "run-tc-01",
+        "approvalId": "approval-tc-01",
+        "domainEventId": "evt-approval-req-01",
+        "operationId": "op-req-app-01",
+        "controlRevision": "3",
+        "ownerGeneration": "1",
+        "runFence": "1",
+        "policyVersion": "policy-task-control-v1"
+      },
+      "audit-tc-05": {
+        "evidenceSchemaVersion": "1",
+        "auditEventId": "audit-tc-05",
+        "tenantId": "tenant-task-audit-01",
+        "action": "approval.decide",
+        "outcome": "succeeded",
+        "taskId": "task-tc-01",
+        "runId": "run-tc-01",
+        "approvalId": "approval-tc-01",
+        "domainEventId": "evt-approval-dec-01",
+        "operationId": "op-dec-app-01",
+        "controlRevision": "4",
+        "ownerGeneration": null,
+        "runFence": null,
+        "policyVersion": "policy-task-control-v1"
+      },
+      "audit-tc-06": {
+        "evidenceSchemaVersion": "1",
+        "auditEventId": "audit-tc-06",
+        "tenantId": "tenant-task-audit-01",
+        "action": "approval.consume",
+        "outcome": "succeeded",
+        "taskId": "task-tc-01",
+        "runId": "run-tc-01",
+        "approvalId": "approval-tc-01",
+        "domainEventId": "evt-approval-cons-01",
+        "operationId": "op-cons-app-01",
+        "controlRevision": "5",
+        "ownerGeneration": "1",
+        "runFence": "1",
+        "policyVersion": "policy-task-control-v1"
+      },
+      "audit-tc-07": {
+        "evidenceSchemaVersion": "1",
+        "auditEventId": "audit-tc-07",
+        "tenantId": "tenant-task-audit-01",
+        "action": "approval.revoke",
+        "outcome": "succeeded",
+        "taskId": "task-tc-01",
+        "runId": "run-tc-01",
+        "approvalId": "approval-tc-02",
+        "domainEventId": "evt-approval-rev-01",
+        "operationId": "op-rev-app-01",
+        "controlRevision": "6",
+        "ownerGeneration": null,
+        "runFence": null,
+        "policyVersion": "policy-task-control-v1"
+      },
+      "audit-tc-08": {
+        "evidenceSchemaVersion": "1",
+        "auditEventId": "audit-tc-08",
+        "tenantId": "tenant-task-audit-01",
+        "action": "run.cancel.request",
+        "outcome": "succeeded",
+        "taskId": "task-tc-01",
+        "runId": "run-tc-01",
+        "approvalId": null,
+        "domainEventId": "evt-cancel-req-01",
+        "operationId": "op-cancel-01",
+        "controlRevision": "7",
+        "ownerGeneration": null,
+        "runFence": null,
+        "policyVersion": "policy-task-control-v1"
+      },
+      "audit-tc-09": {
+        "evidenceSchemaVersion": "1",
+        "auditEventId": "audit-tc-09",
+        "tenantId": "tenant-task-audit-01",
+        "action": "task.create",
+        "outcome": "denied",
+        "taskId": null,
+        "runId": null,
+        "approvalId": null,
+        "domainEventId": null,
+        "operationId": "op-create-denied-01",
+        "controlRevision": null,
+        "ownerGeneration": null,
+        "runFence": null,
+        "policyVersion": "policy-task-control-v1"
+      },
+      "audit-tc-10": {
+        "evidenceSchemaVersion": "1",
+        "auditEventId": "audit-tc-10",
+        "tenantId": "tenant-task-audit-01",
+        "action": "approval.decide",
+        "outcome": "denied",
+        "taskId": null,
+        "runId": null,
+        "approvalId": null,
+        "domainEventId": null,
+        "operationId": "op-decide-foreign-01",
+        "controlRevision": null,
+        "ownerGeneration": null,
+        "runFence": null,
+        "policyVersion": "policy-task-control-v1"
+      },
+      "audit-tc-11": {
+        "evidenceSchemaVersion": "1",
+        "auditEventId": "audit-tc-11",
+        "tenantId": "tenant-task-audit-01",
+        "action": "run.cancel.request",
+        "outcome": "failed",
+        "taskId": "task-tc-01",
+        "runId": "run-tc-01",
+        "approvalId": null,
+        "domainEventId": null,
+        "operationId": "op-cancel-conflict-01",
+        "controlRevision": "7",
+        "ownerGeneration": null,
+        "runFence": null,
+        "policyVersion": "policy-task-control-v1"
+      }
+    },
+    "head": {
+      "tenantId": "tenant-task-audit-01",
+      "lastSequence": "11",
+      "lastAuditEventId": "audit-tc-11",
+      "lastEventHashHex": "80ab62d25344a475f155c60570a4b35753946cb3c1780a69fbce647bcde73437"
+    }
+  },
+  "duplicateCases": [
+    {
+      "id": "audit-dup-exact",
+      "existing": {
+        "contractVersion": "1",
+        "auditEventId": "audit-tc-01",
+        "tenantId": "tenant-task-audit-01",
+        "tenantSequence": "1",
+        "recordedAt": "2026-10-18T08:00:00.000000000Z",
+        "principal": {
+          "actorId": "human-owner-01",
+          "actorType": "1"
+        },
+        "action": "task.create",
+        "outcome": "succeeded",
+        "reason": "authorized",
+        "target": {
+          "targetType": "task",
+          "targetId": "task-tc-01",
+          "targetVersion": "1"
+        },
+        "policyVersion": "policy-task-control-v1",
+        "requestId": "req-tc-01",
+        "approvalId": null,
+        "recoveryCaseId": null,
+        "evidenceDigestHex": "eb51f6d10d7e1a7c386cf78d0db007787f2823fe58db351fabb40557be6046bb",
+        "previousEventHashHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "eventHashHex": "c0931330e309e6b61d9edc64aa35681ec1c721d9081defec49cc4bc11d598f8f"
+      },
+      "candidate": {
+        "contractVersion": "1",
+        "auditEventId": "audit-tc-01",
+        "tenantId": "tenant-task-audit-01",
+        "tenantSequence": "99",
+        "recordedAt": "2026-10-18T09:00:00.000000000Z",
+        "principal": {
+          "actorId": "human-owner-01",
+          "actorType": "1"
+        },
+        "action": "task.create",
+        "outcome": "succeeded",
+        "reason": "authorized",
+        "target": {
+          "targetType": "task",
+          "targetId": "task-tc-01",
+          "targetVersion": "1"
+        },
+        "policyVersion": "policy-task-control-v1",
+        "requestId": "req-tc-01",
+        "approvalId": null,
+        "recoveryCaseId": null,
+        "evidenceDigestHex": "eb51f6d10d7e1a7c386cf78d0db007787f2823fe58db351fabb40557be6046bb",
+        "previousEventHashHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "eventHashHex": "c0931330e309e6b61d9edc64aa35681ec1c721d9081defec49cc4bc11d598f8f"
+      },
+      "expected": "duplicate-exact"
+    },
+    {
+      "id": "audit-dup-distinct-tenant",
+      "existing": {
+        "contractVersion": "1",
+        "auditEventId": "audit-tc-01",
+        "tenantId": "tenant-task-audit-01",
+        "tenantSequence": "1",
+        "recordedAt": "2026-10-18T08:00:00.000000000Z",
+        "principal": {
+          "actorId": "human-owner-01",
+          "actorType": "1"
+        },
+        "action": "task.create",
+        "outcome": "succeeded",
+        "reason": "authorized",
+        "target": {
+          "targetType": "task",
+          "targetId": "task-tc-01",
+          "targetVersion": "1"
+        },
+        "policyVersion": "policy-task-control-v1",
+        "requestId": "req-tc-01",
+        "approvalId": null,
+        "recoveryCaseId": null,
+        "evidenceDigestHex": "eb51f6d10d7e1a7c386cf78d0db007787f2823fe58db351fabb40557be6046bb",
+        "previousEventHashHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "eventHashHex": "c0931330e309e6b61d9edc64aa35681ec1c721d9081defec49cc4bc11d598f8f"
+      },
+      "candidate": {
+        "contractVersion": "1",
+        "auditEventId": "audit-tc-01",
+        "tenantId": "tenant-task-audit-02",
+        "tenantSequence": "1",
+        "recordedAt": "2026-10-18T08:00:00.000000000Z",
+        "principal": {
+          "actorId": "human-owner-01",
+          "actorType": "1"
+        },
+        "action": "task.create",
+        "outcome": "succeeded",
+        "reason": "authorized",
+        "target": {
+          "targetType": "task",
+          "targetId": "task-tc-01",
+          "targetVersion": "1"
+        },
+        "policyVersion": "policy-task-control-v1",
+        "requestId": "req-tc-01",
+        "approvalId": null,
+        "recoveryCaseId": null,
+        "evidenceDigestHex": "eb51f6d10d7e1a7c386cf78d0db007787f2823fe58db351fabb40557be6046bb",
+        "previousEventHashHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "eventHashHex": "c0931330e309e6b61d9edc64aa35681ec1c721d9081defec49cc4bc11d598f8f"
+      },
+      "expected": "distinct-tenant"
+    },
+    {
+      "id": "audit-dup-changed-reason",
+      "existing": {
+        "contractVersion": "1",
+        "auditEventId": "audit-tc-01",
+        "tenantId": "tenant-task-audit-01",
+        "tenantSequence": "1",
+        "recordedAt": "2026-10-18T08:00:00.000000000Z",
+        "principal": {
+          "actorId": "human-owner-01",
+          "actorType": "1"
+        },
+        "action": "task.create",
+        "outcome": "succeeded",
+        "reason": "authorized",
+        "target": {
+          "targetType": "task",
+          "targetId": "task-tc-01",
+          "targetVersion": "1"
+        },
+        "policyVersion": "policy-task-control-v1",
+        "requestId": "req-tc-01",
+        "approvalId": null,
+        "recoveryCaseId": null,
+        "evidenceDigestHex": "eb51f6d10d7e1a7c386cf78d0db007787f2823fe58db351fabb40557be6046bb",
+        "previousEventHashHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "eventHashHex": "c0931330e309e6b61d9edc64aa35681ec1c721d9081defec49cc4bc11d598f8f"
+      },
+      "candidate": {
+        "contractVersion": "1",
+        "auditEventId": "audit-tc-01",
+        "tenantId": "tenant-task-audit-01",
+        "tenantSequence": "1",
+        "recordedAt": "2026-10-18T08:00:00.000000000Z",
+        "principal": {
+          "actorId": "human-owner-01",
+          "actorType": "1"
+        },
+        "action": "task.create",
+        "outcome": "succeeded",
+        "reason": "policy_denied",
+        "target": {
+          "targetType": "task",
+          "targetId": "task-tc-01",
+          "targetVersion": "1"
+        },
+        "policyVersion": "policy-task-control-v1",
+        "requestId": "req-tc-01",
+        "approvalId": null,
+        "recoveryCaseId": null,
+        "evidenceDigestHex": "eb51f6d10d7e1a7c386cf78d0db007787f2823fe58db351fabb40557be6046bb",
+        "previousEventHashHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "eventHashHex": "c0931330e309e6b61d9edc64aa35681ec1c721d9081defec49cc4bc11d598f8f"
+      },
+      "expected": "idempotency-conflict"
+    },
+    {
+      "id": "audit-dup-changed-evidence",
+      "existing": {
+        "contractVersion": "1",
+        "auditEventId": "audit-tc-01",
+        "tenantId": "tenant-task-audit-01",
+        "tenantSequence": "1",
+        "recordedAt": "2026-10-18T08:00:00.000000000Z",
+        "principal": {
+          "actorId": "human-owner-01",
+          "actorType": "1"
+        },
+        "action": "task.create",
+        "outcome": "succeeded",
+        "reason": "authorized",
+        "target": {
+          "targetType": "task",
+          "targetId": "task-tc-01",
+          "targetVersion": "1"
+        },
+        "policyVersion": "policy-task-control-v1",
+        "requestId": "req-tc-01",
+        "approvalId": null,
+        "recoveryCaseId": null,
+        "evidenceDigestHex": "eb51f6d10d7e1a7c386cf78d0db007787f2823fe58db351fabb40557be6046bb",
+        "previousEventHashHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "eventHashHex": "c0931330e309e6b61d9edc64aa35681ec1c721d9081defec49cc4bc11d598f8f"
+      },
+      "candidate": {
+        "contractVersion": "1",
+        "auditEventId": "audit-tc-01",
+        "tenantId": "tenant-task-audit-01",
+        "tenantSequence": "1",
+        "recordedAt": "2026-10-18T08:00:00.000000000Z",
+        "principal": {
+          "actorId": "human-owner-01",
+          "actorType": "1"
+        },
+        "action": "task.create",
+        "outcome": "succeeded",
+        "reason": "authorized",
+        "target": {
+          "targetType": "task",
+          "targetId": "task-tc-01",
+          "targetVersion": "1"
+        },
+        "policyVersion": "policy-task-control-v1",
+        "requestId": "req-tc-01",
+        "approvalId": null,
+        "recoveryCaseId": null,
+        "evidenceDigestHex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "previousEventHashHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "eventHashHex": "c0931330e309e6b61d9edc64aa35681ec1c721d9081defec49cc4bc11d598f8f"
+      },
+      "expected": "idempotency-conflict"
+    }
+  ],
+  "rejectedMutations": [
+    {
+      "id": "unknown-action",
+      "operation": "set",
+      "path": "events.0.action",
+      "value": "task.delete",
+      "expectedCode": "registry-unknown"
+    },
+    {
+      "id": "unknown-target-type",
+      "operation": "set",
+      "path": "events.0.target.targetType",
+      "value": "workspace",
+      "expectedCode": "registry-unknown"
+    },
+    {
+      "id": "unknown-outcome",
+      "operation": "set",
+      "path": "events.0.outcome",
+      "value": "partial",
+      "expectedCode": "registry-unknown"
+    },
+    {
+      "id": "unknown-reason",
+      "operation": "set",
+      "path": "events.0.reason",
+      "value": "caller_override",
+      "expectedCode": "registry-unknown"
+    },
+    {
+      "id": "wrong-action-target-task-on-run",
+      "operation": "set",
+      "path": "events.0.target.targetType",
+      "value": "run",
+      "expectedCode": "invalid-value"
+    },
+    {
+      "id": "wrong-action-target-approval-on-task",
+      "operation": "set",
+      "path": "events.4.target.targetType",
+      "value": "task",
+      "expectedCode": "invalid-value"
+    },
+    {
+      "id": "wrong-actor-type-on-succeeded",
+      "operation": "set",
+      "path": "events.0.principal.actorType",
+      "value": "2",
+      "expectedCode": "invalid-value"
+    },
+    {
+      "id": "wrong-outcome-reason-authorized-denied",
+      "operation": "set",
+      "path": "events.8.reason",
+      "value": "authorized",
+      "expectedCode": "invalid-value"
+    },
+    {
+      "id": "succeeded-with-sentinel-target",
+      "operation": "set",
+      "path": "events.0.target.targetId",
+      "value": "unallocated",
+      "expectedCode": "invalid-value"
+    },
+    {
+      "id": "denied-create-leaks-target-id",
+      "operation": "set",
+      "path": "events.8.target.targetId",
+      "value": "task-invented-99",
+      "expectedCode": "invalid-value"
+    },
+    {
+      "id": "denied-unresolved-with-version",
+      "operation": "set",
+      "path": "events.9.target.targetVersion",
+      "value": "1",
+      "expectedCode": "invalid-value"
+    },
+    {
+      "id": "denied-unresolved-with-approval-id",
+      "operation": "set",
+      "path": "events.9.approvalId",
+      "value": "approval-foreign-99",
+      "expectedCode": "invalid-value"
+    },
+    {
+      "id": "denied-attempt-bound-to-domain-event",
+      "operation": "set",
+      "path": "evidences.audit-tc-09.domainEventId",
+      "value": "evt-fake-01",
+      "expectedCode": "invalid-value"
+    },
+    {
+      "id": "sentinel-evidence-leaks-task-id",
+      "operation": "set",
+      "path": "evidences.audit-tc-09.taskId",
+      "value": "task-foreign-99",
+      "expectedCode": "invalid-value"
+    },
+    {
+      "id": "extra-property-event",
+      "operation": "add-field",
+      "path": "events.0",
+      "field": "extraField",
+      "value": "x",
+      "expectedCode": "invalid-shape"
+    },
+    {
+      "id": "extra-property-evidence",
+      "operation": "add-field",
+      "path": "evidences.audit-tc-01",
+      "field": "extraEvidence",
+      "value": "x",
+      "expectedCode": "invalid-shape"
+    },
+    {
+      "id": "forbidden-encrypted-field-ciphertext",
+      "operation": "add-field",
+      "path": "events.0",
+      "field": "encryptedFieldCiphertext",
+      "value": "deadbeef",
+      "expectedCode": "minimized-data-violation"
+    },
+    {
+      "id": "forbidden-dev-authored-payload",
+      "operation": "add-field",
+      "path": "events.0",
+      "field": "devAuthoredPayload",
+      "value": "plain-title",
+      "expectedCode": "minimized-data-violation"
+    },
+    {
+      "id": "forbidden-prompt",
+      "operation": "add-field",
+      "path": "events.0",
+      "field": "prompt",
+      "value": "secret-prompt",
+      "expectedCode": "minimized-data-violation"
+    },
+    {
+      "id": "forbidden-raw-action-arguments",
+      "operation": "add-field",
+      "path": "evidences.audit-tc-04",
+      "field": "rawActionArguments",
+      "value": "rm -rf",
+      "expectedCode": "minimized-data-violation"
+    },
+    {
+      "id": "forbidden-unreviewed-sensitive-hash",
+      "operation": "add-field",
+      "path": "evidences.audit-tc-04",
+      "field": "unreviewedSensitiveHash",
+      "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "expectedCode": "minimized-data-violation"
+    },
+    {
+      "id": "forbidden-capability-grant",
+      "operation": "add-field",
+      "path": "evidences.audit-tc-05",
+      "field": "capabilityGrant",
+      "value": "grant-bytes",
+      "expectedCode": "minimized-data-violation"
+    },
+    {
+      "id": "forbidden-file-path",
+      "operation": "add-field",
+      "path": "events.2",
+      "field": "filePath",
+      "value": "/etc/hosts",
+      "expectedCode": "minimized-data-violation"
+    },
+    {
+      "id": "forbidden-diagnostic-text",
+      "operation": "add-field",
+      "path": "events.10",
+      "field": "diagnosticText",
+      "value": "sql err",
+      "expectedCode": "minimized-data-violation"
+    },
+    {
+      "id": "cross-tenant-event",
+      "operation": "set",
+      "path": "events.0.tenantId",
+      "value": "tenant-foreign-02",
+      "expectedCode": "tenant-mismatch"
+    },
+    {
+      "id": "cross-tenant-head",
+      "operation": "set",
+      "path": "head.tenantId",
+      "value": "tenant-foreign-02",
+      "expectedCode": "tenant-mismatch"
+    },
+    {
+      "id": "hash-tamper-event",
+      "operation": "set",
+      "path": "events.0.eventHashHex",
+      "value": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "expectedCode": "hash-mismatch"
+    },
+    {
+      "id": "hash-tamper-evidence",
+      "operation": "set",
+      "path": "evidences.audit-tc-01.operationId",
+      "value": "op-tampered-99",
+      "expectedCode": "hash-mismatch"
+    },
+    {
+      "id": "sequence-gap",
+      "operation": "set",
+      "path": "events.1.tenantSequence",
+      "value": "9",
+      "expectedCode": "chain-mismatch"
+    },
+    {
+      "id": "sequence-overflow",
+      "operation": "set",
+      "path": "events.1.tenantSequence",
+      "value": "9223372036854775808",
+      "expectedCode": "invalid-value"
+    },
+    {
+      "id": "timestamp-regression",
+      "operation": "set",
+      "path": "events.1.recordedAt",
+      "value": "2026-10-18T07:59:59.000000000Z",
+      "expectedCode": "chain-mismatch"
+    },
+    {
+      "id": "previous-hash-tamper",
+      "operation": "set",
+      "path": "events.1.previousEventHashHex",
+      "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "expectedCode": "chain-mismatch"
+    },
+    {
+      "id": "delete-middle-event",
+      "operation": "delete-event",
+      "index": 1,
+      "expectedCode": "chain-mismatch"
+    },
+    {
+      "id": "swap-events",
+      "operation": "swap-events",
+      "left": 0,
+      "right": 1,
+      "expectedCode": "chain-mismatch"
+    },
+    {
+      "id": "head-hash-tamper",
+      "operation": "set",
+      "path": "head.lastEventHashHex",
+      "value": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "expectedCode": "chain-mismatch"
+    }
+  ]
+}

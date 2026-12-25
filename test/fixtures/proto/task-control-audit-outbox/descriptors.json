@@ -1,0 +1,216 @@
+{
+  "schemaVersion": 1,
+  "auditTargetTypes": [
+    "task",
+    "run",
+    "approval"
+  ],
+  "auditActions": [
+    {
+      "action": "task.create",
+      "targetType": "task",
+      "succeededActorTypes": [
+        "1"
+      ],
+      "approvalRule": "null",
+      "requiresEvidence": false,
+      "sentinel": "unallocated"
+    },
+    {
+      "action": "run.start",
+      "targetType": "run",
+      "succeededActorTypes": [
+        "1"
+      ],
+      "approvalRule": "null",
+      "requiresEvidence": false,
+      "sentinel": "unallocated"
+    },
+    {
+      "action": "run.cancel.request",
+      "targetType": "run",
+      "succeededActorTypes": [
+        "1"
+      ],
+      "approvalRule": "optional",
+      "requiresEvidence": true,
+      "sentinel": "unresolved"
+    },
+    {
+      "action": "approval.request",
+      "targetType": "approval",
+      "succeededActorTypes": [
+        "2"
+      ],
+      "approvalRule": "target",
+      "requiresEvidence": false,
+      "sentinel": "unallocated"
+    },
+    {
+      "action": "approval.decide",
+      "targetType": "approval",
+      "succeededActorTypes": [
+        "1"
+      ],
+      "approvalRule": "target",
+      "requiresEvidence": true,
+      "sentinel": "unresolved"
+    },
+    {
+      "action": "approval.revoke",
+      "targetType": "approval",
+      "succeededActorTypes": [
+        "1",
+        "3"
+      ],
+      "approvalRule": "target",
+      "requiresEvidence": true,
+      "sentinel": "unresolved"
+    },
+    {
+      "action": "approval.consume",
+      "targetType": "approval",
+      "succeededActorTypes": [
+        "2"
+      ],
+      "approvalRule": "target",
+      "requiresEvidence": true,
+      "sentinel": "unresolved"
+    },
+    {
+      "action": "run.report",
+      "targetType": "run",
+      "succeededActorTypes": [
+        "2"
+      ],
+      "approvalRule": "null",
+      "requiresEvidence": true,
+      "sentinel": "unresolved"
+    }
+  ],
+  "destinations": [
+    "domain-events"
+  ],
+  "domainEvents": [
+    {
+      "eventType": "task.created",
+      "schemaVersion": 1,
+      "aggregateKind": "task",
+      "destinations": [
+        "domain-events"
+      ],
+      "payloadKindHex": "0x10",
+      "maxPayloadBytes": 1024
+    },
+    {
+      "eventType": "run.queued",
+      "schemaVersion": 1,
+      "aggregateKind": "run",
+      "destinations": [
+        "domain-events"
+      ],
+      "payloadKindHex": "0x11",
+      "maxPayloadBytes": 1024
+    },
+    {
+      "eventType": "run.started",
+      "schemaVersion": 1,
+      "aggregateKind": "run",
+      "destinations": [
+        "domain-events"
+      ],
+      "payloadKindHex": "0x12",
+      "maxPayloadBytes": 1024
+    },
+    {
+      "eventType": "run.approval_required",
+      "schemaVersion": 1,
+      "aggregateKind": "run",
+      "destinations": [
+        "domain-events"
+      ],
+      "payloadKindHex": "0x13",
+      "maxPayloadBytes": 2048
+    },
+    {
+      "eventType": "approval.decided",
+      "schemaVersion": 1,
+      "aggregateKind": "approval",
+      "destinations": [
+        "domain-events"
+      ],
+      "payloadKindHex": "0x14",
+      "maxPayloadBytes": 1536
+    },
+    {
+      "eventType": "approval.revoked",
+      "schemaVersion": 1,
+      "aggregateKind": "approval",
+      "destinations": [
+        "domain-events"
+      ],
+      "payloadKindHex": "0x15",
+      "maxPayloadBytes": 1024
+    },
+    {
+      "eventType": "approval.consumed",
+      "schemaVersion": 1,
+      "aggregateKind": "approval",
+      "destinations": [
+        "domain-events"
+      ],
+      "payloadKindHex": "0x16",
+      "maxPayloadBytes": 1024
+    },
+    {
+      "eventType": "run.cancel_requested",
+      "schemaVersion": 1,
+      "aggregateKind": "run",
+      "destinations": [
+        "domain-events"
+      ],
+      "payloadKindHex": "0x17",
+      "maxPayloadBytes": 1024
+    },
+    {
+      "eventType": "run.blocked",
+      "schemaVersion": 1,
+      "aggregateKind": "run",
+      "destinations": [
+        "domain-events"
+      ],
+      "payloadKindHex": "0x18",
+      "maxPayloadBytes": 1024
+    },
+    {
+      "eventType": "run.completed",
+      "schemaVersion": 1,
+      "aggregateKind": "run",
+      "destinations": [
+        "domain-events"
+      ],
+      "payloadKindHex": "0x19",
+      "maxPayloadBytes": 1024
+    },
+    {
+      "eventType": "run.failed",
+      "schemaVersion": 1,
+      "aggregateKind": "run",
+      "destinations": [
+        "domain-events"
+      ],
+      "payloadKindHex": "0x1a",
+      "maxPayloadBytes": 1536
+    },
+    {
+      "eventType": "run.cancelled",
+      "schemaVersion": 1,
+      "aggregateKind": "run",
+      "destinations": [
+        "domain-events"
+      ],
+      "payloadKindHex": "0x1b",
+      "maxPayloadBytes": 1024
+    }
+  ]
+}

@@ -81,6 +81,8 @@ The initial Target type registry is `channel`, `capability_grant`,
 registry value is a Contract change. Code does not synthesize values from RPC
 or database names, and unknown values fail closed.
 
+> **Slice A Task control extension (G3, `#356`):** The closed Task/Run/Approval audit action and target-type extension registry (`task.create`, `run.start`, `run.cancel.request`, `approval.request`, `approval.decide`, `approval.revoke`, `approval.consume`, `run.report`; targets `task`, `run`, `approval`) and its minimized evidence and denied/failed-attempt rules are specified separately in [Task control audit and delivery descriptors](../contracts/task-control-audit-outbox.md). All P03-07A initial registries and fixtures above remain unchanged.
+
 ## 3. Canonical integrity chain
 
 The v1 Event hash is SHA-256 over these exact bytes:
