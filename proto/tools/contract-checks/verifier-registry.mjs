@@ -34,6 +34,8 @@ export const registeredVerifiers = [
   { path: tool(join("runtime-authority-wire", "verify.test.mjs")), existence: "Slice A Runtime authority wire mutation tests must exist" },
   { path: tool("verify-task-control-audit-outbox.mjs"), existence: "Slice A Task control audit/outbox descriptor verifier must exist" },
   { path: tool(join("task-control-audit-outbox", "verify.test.mjs")), existence: "Slice A Task control audit/outbox mutation tests must exist" },
+  { path: tool("verify-local-binding-wire.mjs"), existence: "Slice A local binding wire verifier must exist" },
+  { path: tool(join("local-binding-wire", "verify.test.mjs")), existence: "Slice A local binding wire mutation tests must exist" },
   { path: tool("verify-capability-grant-contracts.mjs"), existence: "P03-06B Capability Grant signature verifier must exist" },
   { path: tool("verify-audit-retention-contracts.mjs"), existence: "P03-07A Audit/Retention metadata verifier must exist" },
   { path: tool("verify-crypto-contracts.mjs"), existence: "T019 crypto/recovery behavior verifier must exist" },

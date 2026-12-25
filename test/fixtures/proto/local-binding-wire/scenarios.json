@@ -1,0 +1,711 @@
+{
+  "schemaVersion": 1,
+  "profile": "desktop-agentd-binding/1",
+  "classification": "synthetic-no-secrets",
+  "defaults": {
+    "state": {
+      "hostIncarnationId": "host-inc-01",
+      "agentdIncarnationId": "agentd-inc-01",
+      "launchChallengeHex": "9e008948c144679929301ab30bb3286c3d6f8bee50c93b339340c5b4e3ceaa23",
+      "expectedSequence": {
+        "hostToAgentd": "2",
+        "agentdToHost": "2"
+      },
+      "liveWindows": 1,
+      "tombstones": 1,
+      "unackedFrames": 0,
+      "unackedBytes": 0,
+      "revokedBindings": [],
+      "receipts": {},
+      "registeredPin": {
+        "spkiSha256Hex": "4ad8a50427f774e6ea47bb796a2716e55537b345fa13122c4b12d24aa26491d4",
+        "leafDerHex": "3081a230560201020c2573796e7468657469632d6c6561663a6465736b746f702d77696e646f772d612d67656e2d31302a300506032b657003210043b9cc62cbe186f34253912cd30b0cbe4aed68f9d2507f70a2c446ef6707e059300506032b657003410005a32126b093754290dd13cff1fbc15ab6065ba8e9e845ad1d6a8985199488b0293fdf86494a053f34e79689c403e31dfb92e6f0c075988b77b91be40e772138"
+      }
+    }
+  },
+  "scenarios": [
+    {
+      "id": "ready-initial-accepted",
+      "when": "control.frame",
+      "transport": "binary",
+      "state": {
+        "hostIncarnationId": "",
+        "expectedSequence": {
+          "agentdToHost": "1"
+        }
+      },
+      "payload": "0000018e0a186465736b746f702d6167656e74642d62696e64696e672f31100218012a0d6167656e74642d696e632d3031320b6f702d72656164792d3031380242060880b1ef860752c7020a186465736b746f702d6167656e74642d62696e64696e672f31120d6167656e74642d696e632d30311a209e008948c144679929301ab30bb3286c3d6f8bee50c93b339340c5b4e3ceaa2322c501080112208f9f64c07f1ed88b69e348b784212449c7ba5fca4b6f5af8b7de1e08241a461c1a9e0130819b304f0201020c1e73796e7468657469632d6c6561663a6167656e74642d7365727665722d31302a300506032b6570032100a6980e248c6e466f4f70a531a015dde0136606a22e3c30fea105360737aec71f300506032b6570034100c115448a5342dab82dd740f59de102b0b57f425a50344753f1f2d383ae91554c981ad606b46f708b8ac7c884372908665c772a2d5af7a62ec09e47f9dae38e272a2a080112262f7661722f666f6c646572732f746c2f6167656e74642d696e632d30312f6970632e736f636b32060888bfef8607",
+      "expect": {
+        "status": "OK",
+        "code": null,
+        "allBindingsFenced": false,
+        "runLookups": 0,
+        "newEffects": 0
+      }
+    },
+    {
+      "id": "hello-exact-challenge-accepted",
+      "when": "control.frame",
+      "transport": "binary",
+      "state": {
+        "expectedSequence": {
+          "hostToAgentd": "1"
+        }
+      },
+      "payload": "000000ab0a186465736b746f702d6167656e74642d62696e64696e672f3110011801220b686f73742d696e632d30312a0d6167656e74642d696e632d3031320b6f702d68656c6c6f2d3031380142060881b1ef86074a580a186465736b746f702d6167656e74642d62696e64696e672f31120b686f73742d696e632d30311a0d6167656e74642d696e632d303122209e008948c144679929301ab30bb3286c3d6f8bee50c93b339340c5b4e3ceaa23",
+      "expect": {
+        "status": "OK",
+        "code": null,
+        "disposition": "BOOTSTRAP_RECEIPT_DISPOSITION_ACCEPTED",
+        "allBindingsFenced": false,
+        "runLookups": 0,
+        "newEffects": 0
+      }
+    },
+    {
+      "id": "register-binding-fresh-accepted",
+      "when": "control.frame",
+      "transport": "binary",
+      "state": {
+        "expectedSequence": {
+          "hostToAgentd": "2"
+        },
+        "liveWindows": 1,
+        "tombstones": 1
+      },
+      "payload": "000001b30a186465736b746f702d6167656e74642d62696e64696e672f3110011802220b686f73742d696e632d30312a0d6167656e74642d696e632d3031320b6f702d7265672d612d3031380342060882b1ef86075adf020a8d010a0d62696e642d77696e2d612d3031120c74656e616e742d616c7068611a0d6163746f722d68756d616e2d31220c6465766963652d6d61632d312a0a73657373696f6e2d303130013a0a77696e2d696e73742d61420c646f632d67656e2d612d30314801520f63616c6c65722d7265662d612d30315a0e6167656e74642d6c6f63616c2f31620608acb3ef860712cc01080112204ad8a50427f774e6ea47bb796a2716e55537b345fa13122c4b12d24aa26491d41aa5013081a230560201020c2573796e7468657469632d6c6561663a6465736b746f702d77696e646f772d612d67656e2d31302a300506032b657003210043b9cc62cbe186f34253912cd30b0cbe4aed68f9d2507f70a2c446ef6707e059300506032b657003410005a32126b093754290dd13cff1fbc15ab6065ba8e9e845ad1d6a8985199488b0293fdf86494a053f34e79689c403e31dfb92e6f0c075988b77b91be40e772138",
+      "expect": {
+        "status": "OK",
+        "code": null,
+        "disposition": "BOOTSTRAP_RECEIPT_DISPOSITION_ACCEPTED",
+        "sameReceipt": false,
+        "registrationsAdded": 1,
+        "bindingActive": true,
+        "allBindingsFenced": false,
+        "runLookups": 0,
+        "newEffects": 0
+      }
+    },
+    {
+      "id": "revoke-binding-fresh-accepted",
+      "when": "control.frame",
+      "transport": "binary",
+      "state": {
+        "expectedSequence": {
+          "hostToAgentd": "5"
+        }
+      },
+      "payload": "000000740a186465736b746f702d6167656e74642d62696e64696e672f3110011805220b686f73742d696e632d30312a0d6167656e74642d696e632d3031320b6f702d7265762d612d30313804420608bcb1ef860762210a0d62696e642d77696e2d612d3031120a77696e2d696e73742d61180120012801",
+      "expect": {
+        "status": "OK",
+        "code": null,
+        "disposition": "BOOTSTRAP_RECEIPT_DISPOSITION_ACCEPTED",
+        "bindingActive": false,
+        "registrationsAdded": 0,
+        "tombstonesIncremented": 1,
+        "allBindingsFenced": false,
+        "runLookups": 0,
+        "newEffects": 0
+      }
+    },
+    {
+      "id": "heartbeat-ok-does-not-extend-binding-expiry",
+      "when": "control.frame",
+      "transport": "binary",
+      "state": {
+        "expectedSequence": {
+          "hostToAgentd": "7"
+        }
+      },
+      "payload": "0000005c0a186465736b746f702d6167656e74642d62696e64696e672f3110011807220b686f73742d696e632d30312a0d6167656e74642d696e632d303132086f702d68622d30313805420608beb1ef86076a0c080210031a0608beb1ef8607",
+      "expect": {
+        "status": "OK",
+        "code": null,
+        "allBindingsFenced": false,
+        "bindingExpiryExtended": false,
+        "runLookups": 0,
+        "newEffects": 0
+      }
+    },
+    {
+      "id": "sequence-gap-fences-all-bindings",
+      "when": "control.frame",
+      "transport": "binary",
+      "state": {
+        "expectedSequence": {
+          "hostToAgentd": "2"
+        }
+      },
+      "payload": "000001b30a186465736b746f702d6167656e74642d62696e64696e672f3110011803220b686f73742d696e632d30312a0d6167656e74642d696e632d3031320b6f702d7265672d612d3031380342060883b1ef86075adf020a8d010a0d62696e642d77696e2d612d3031120c74656e616e742d616c7068611a0d6163746f722d68756d616e2d31220c6465766963652d6d61632d312a0a73657373696f6e2d303130013a0a77696e2d696e73742d61420c646f632d67656e2d612d30314801520f63616c6c65722d7265662d612d30315a0e6167656e74642d6c6f63616c2f31620608acb3ef860712cc01080112204ad8a50427f774e6ea47bb796a2716e55537b345fa13122c4b12d24aa26491d41aa5013081a230560201020c2573796e7468657469632d6c6561663a6465736b746f702d77696e646f772d612d67656e2d31302a300506032b657003210043b9cc62cbe186f34253912cd30b0cbe4aed68f9d2507f70a2c446ef6707e059300506032b657003410005a32126b093754290dd13cff1fbc15ab6065ba8e9e845ad1d6a8985199488b0293fdf86494a053f34e79689c403e31dfb92e6f0c075988b77b91be40e772138",
+      "expect": {
+        "status": "FAILED_PRECONDITION",
+        "code": "SEQUENCE_GAP",
+        "allBindingsFenced": true,
+        "controlClosed": true,
+        "registrationsAdded": 0,
+        "runLookups": 0,
+        "newEffects": 0
+      }
+    },
+    {
+      "id": "sequence-reorder-replay-fences-all-bindings",
+      "when": "control.frame",
+      "transport": "binary",
+      "state": {
+        "expectedSequence": {
+          "hostToAgentd": "3"
+        }
+      },
+      "payload": "000001b30a186465736b746f702d6167656e74642d62696e64696e672f3110011802220b686f73742d696e632d30312a0d6167656e74642d696e632d3031320b6f702d7265672d612d3031380342060882b1ef86075adf020a8d010a0d62696e642d77696e2d612d3031120c74656e616e742d616c7068611a0d6163746f722d68756d616e2d31220c6465766963652d6d61632d312a0a73657373696f6e2d303130013a0a77696e2d696e73742d61420c646f632d67656e2d612d30314801520f63616c6c65722d7265662d612d30315a0e6167656e74642d6c6f63616c2f31620608acb3ef860712cc01080112204ad8a50427f774e6ea47bb796a2716e55537b345fa13122c4b12d24aa26491d41aa5013081a230560201020c2573796e7468657469632d6c6561663a6465736b746f702d77696e646f772d612d67656e2d31302a300506032b657003210043b9cc62cbe186f34253912cd30b0cbe4aed68f9d2507f70a2c446ef6707e059300506032b657003410005a32126b093754290dd13cff1fbc15ab6065ba8e9e845ad1d6a8985199488b0293fdf86494a053f34e79689c403e31dfb92e6f0c075988b77b91be40e772138",
+      "expect": {
+        "status": "FAILED_PRECONDITION",
+        "code": "SEQUENCE_GAP",
+        "allBindingsFenced": true,
+        "controlClosed": true,
+        "registrationsAdded": 0,
+        "runLookups": 0,
+        "newEffects": 0
+      }
+    },
+    {
+      "id": "host-incarnation-change-fences-all-bindings",
+      "when": "control.frame",
+      "transport": "protojson",
+      "state": {
+        "hostIncarnationId": "host-inc-previous",
+        "expectedSequence": {
+          "hostToAgentd": "2"
+        }
+      },
+      "payload": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "direction": "BOOTSTRAP_DIRECTION_HOST_TO_AGENTD",
+        "sequence": "2",
+        "hostIncarnationId": "host-inc-01",
+        "agentdIncarnationId": "agentd-inc-01",
+        "operationId": "op-reg-a-01",
+        "kind": "BOOTSTRAP_RECORD_KIND_REGISTER_BINDING",
+        "sentAt": "2030-01-01T00:00:02Z",
+        "registerBinding": {
+          "linkage": {
+            "bindingId": "bind-win-a-01",
+            "tenantId": "tenant-alpha",
+            "actorId": "actor-human-1",
+            "deviceId": "device-mac-1",
+            "sessionId": "session-01",
+            "sessionEpoch": "1",
+            "windowInstanceId": "win-inst-a",
+            "documentGeneration": "doc-gen-a-01",
+            "bindingGeneration": "1",
+            "callerReference": "caller-ref-a-01",
+            "purpose": "agentd-local/1",
+            "expiresAt": "2030-01-01T00:05:00Z"
+          },
+          "clientKeyPin": {
+            "algorithm": "PIN_KEY_ALGORITHM_ED25519",
+            "spkiSha256": "StilBCf3dObqR7t5aicW5VU3s0X6ExIsSxLSSqJkkdQ=",
+            "leafCertificateDer": "MIGiMFYCAQIMJXN5bnRoZXRpYy1sZWFmOmRlc2t0b3Atd2luZG93LWEtZ2VuLTEwKjAFBgMrZXADIQBDucxiy+GG80JTkSzTCwy+Su1o+dJQf3CixEbvZwfgWTAFBgMrZXADQQAFoyEmsJN1QpDdE8/x+8FatgZbqOnoRa0daomFGZSIsCk/34ZJSgU/NOeWicQD4x37kubwwHWYi3e5G+QOdyE4"
+          }
+        }
+      },
+      "expect": {
+        "status": "UNAUTHENTICATED",
+        "code": null,
+        "allBindingsFenced": true,
+        "controlClosed": true,
+        "registrationsAdded": 0,
+        "runLookups": 0,
+        "newEffects": 0
+      }
+    },
+    {
+      "id": "agentd-incarnation-change-fences-all-bindings",
+      "when": "control.frame",
+      "transport": "protojson",
+      "state": {
+        "agentdIncarnationId": "agentd-inc-previous",
+        "expectedSequence": {
+          "hostToAgentd": "2"
+        }
+      },
+      "payload": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "direction": "BOOTSTRAP_DIRECTION_HOST_TO_AGENTD",
+        "sequence": "2",
+        "hostIncarnationId": "host-inc-01",
+        "agentdIncarnationId": "agentd-inc-01",
+        "operationId": "op-reg-a-01",
+        "kind": "BOOTSTRAP_RECORD_KIND_REGISTER_BINDING",
+        "sentAt": "2030-01-01T00:00:02Z",
+        "registerBinding": {
+          "linkage": {
+            "bindingId": "bind-win-a-01",
+            "tenantId": "tenant-alpha",
+            "actorId": "actor-human-1",
+            "deviceId": "device-mac-1",
+            "sessionId": "session-01",
+            "sessionEpoch": "1",
+            "windowInstanceId": "win-inst-a",
+            "documentGeneration": "doc-gen-a-01",
+            "bindingGeneration": "1",
+            "callerReference": "caller-ref-a-01",
+            "purpose": "agentd-local/1",
+            "expiresAt": "2030-01-01T00:05:00Z"
+          },
+          "clientKeyPin": {
+            "algorithm": "PIN_KEY_ALGORITHM_ED25519",
+            "spkiSha256": "StilBCf3dObqR7t5aicW5VU3s0X6ExIsSxLSSqJkkdQ=",
+            "leafCertificateDer": "MIGiMFYCAQIMJXN5bnRoZXRpYy1sZWFmOmRlc2t0b3Atd2luZG93LWEtZ2VuLTEwKjAFBgMrZXADIQBDucxiy+GG80JTkSzTCwy+Su1o+dJQf3CixEbvZwfgWTAFBgMrZXADQQAFoyEmsJN1QpDdE8/x+8FatgZbqOnoRa0daomFGZSIsCk/34ZJSgU/NOeWicQD4x37kubwwHWYi3e5G+QOdyE4"
+          }
+        }
+      },
+      "expect": {
+        "status": "UNAUTHENTICATED",
+        "code": null,
+        "allBindingsFenced": true,
+        "controlClosed": true,
+        "registrationsAdded": 0,
+        "runLookups": 0,
+        "newEffects": 0
+      }
+    },
+    {
+      "id": "hello-challenge-echo-mismatch-fences",
+      "when": "control.frame",
+      "transport": "binary",
+      "state": {
+        "launchChallengeHex": "9236157d53b1c93948d199588f3ffb7b4ae2648212bb1a6e968a42ff307f3637",
+        "expectedSequence": {
+          "hostToAgentd": "1"
+        }
+      },
+      "payload": "000000ab0a186465736b746f702d6167656e74642d62696e64696e672f3110011801220b686f73742d696e632d30312a0d6167656e74642d696e632d3031320b6f702d68656c6c6f2d3031380142060881b1ef86074a580a186465736b746f702d6167656e74642d62696e64696e672f31120b686f73742d696e632d30311a0d6167656e74642d696e632d303122209e008948c144679929301ab30bb3286c3d6f8bee50c93b339340c5b4e3ceaa23",
+      "expect": {
+        "status": "UNAUTHENTICATED",
+        "code": null,
+        "allBindingsFenced": true,
+        "controlClosed": true,
+        "registrationsAdded": 0,
+        "runLookups": 0,
+        "newEffects": 0
+      }
+    },
+    {
+      "id": "register-identical-retry-recovers-exact-receipt",
+      "when": "control.frame",
+      "transport": "binary",
+      "state": {
+        "expectedSequence": {
+          "hostToAgentd": "3"
+        },
+        "receipts": {
+          "7468726561646c696e652e6c6f63616c2d62696e64696e672d6f702d6e732f3100000000010000000b686f73742d696e632d30310000000d6167656e74642d696e632d30310000000b6f702d7265672d612d3031": {
+            "projectionSha256": "e1a1b952cd44e57fc15e9a3fa9b6c28e892554a4abe7083200987df3127adaf6",
+            "ackedSequence": "2"
+          }
+        }
+      },
+      "payload": "000001b30a186465736b746f702d6167656e74642d62696e64696e672f3110011803220b686f73742d696e632d30312a0d6167656e74642d696e632d3031320b6f702d7265672d612d3031380342060883b1ef86075adf020a8d010a0d62696e642d77696e2d612d3031120c74656e616e742d616c7068611a0d6163746f722d68756d616e2d31220c6465766963652d6d61632d312a0a73657373696f6e2d303130013a0a77696e2d696e73742d61420c646f632d67656e2d612d30314801520f63616c6c65722d7265662d612d30315a0e6167656e74642d6c6f63616c2f31620608acb3ef860712cc01080112204ad8a50427f774e6ea47bb796a2716e55537b345fa13122c4b12d24aa26491d41aa5013081a230560201020c2573796e7468657469632d6c6561663a6465736b746f702d77696e646f772d612d67656e2d31302a300506032b657003210043b9cc62cbe186f34253912cd30b0cbe4aed68f9d2507f70a2c446ef6707e059300506032b657003410005a32126b093754290dd13cff1fbc15ab6065ba8e9e845ad1d6a8985199488b0293fdf86494a053f34e79689c403e31dfb92e6f0c075988b77b91be40e772138",
+      "expect": {
+        "status": "OK",
+        "code": null,
+        "disposition": "BOOTSTRAP_RECEIPT_DISPOSITION_DUPLICATE_REPLAYED",
+        "sameReceipt": true,
+        "receiptAckedSequence": "2",
+        "registrationsAdded": 0,
+        "bindingActive": true,
+        "allBindingsFenced": false,
+        "runLookups": 0,
+        "newEffects": 0
+      }
+    },
+    {
+      "id": "register-changed-key-conflicts-and-fences",
+      "when": "control.frame",
+      "transport": "binary",
+      "state": {
+        "expectedSequence": {
+          "hostToAgentd": "3"
+        },
+        "receipts": {
+          "7468726561646c696e652e6c6f63616c2d62696e64696e672d6f702d6e732f3100000000010000000b686f73742d696e632d30310000000d6167656e74642d696e632d30310000000b6f702d7265672d612d3031": {
+            "projectionSha256": "e1a1b952cd44e57fc15e9a3fa9b6c28e892554a4abe7083200987df3127adaf6",
+            "ackedSequence": "2"
+          }
+        }
+      },
+      "payload": "000001bc0a186465736b746f702d6167656e74642d62696e64696e672f3110011803220b686f73742d696e632d30312a0d6167656e74642d696e632d3031320b6f702d7265672d612d3031380342060883b1ef86075ae8020a8d010a0d62696e642d77696e2d612d3031120c74656e616e742d616c7068611a0d6163746f722d68756d616e2d31220c6465766963652d6d61632d312a0a73657373696f6e2d303130013a0a77696e2d696e73742d61420c646f632d67656e2d612d30314801520f63616c6c65722d7265662d612d30315a0e6167656e74642d6c6f63616c2f31620608acb3ef860712d501080112203590b51597c233c15c5d98555cd357c807e1e7d8716f6f02f13f10daf1e057161aae013081ab305f0201020c2e73796e7468657469632d6c6561663a6465736b746f702d77696e646f772d612d67656e2d312d636f6e666c696374302a300506032b6570032100a5f05fa0b94512fc6b8b1059e7155fa99145ecdfd70e7553b987684c12d190fb300506032b6570034100d0ee000db4890640618a877f0ffeec21b1b8f03975f0436c6c3632bd94a15711cdacb59f728caca15f97634f313fb922243ac8f39e954774112cb674062f2503",
+      "expect": {
+        "status": "ALREADY_EXISTS",
+        "code": "IDEMPOTENCY_CONFLICT",
+        "disposition": "BOOTSTRAP_RECEIPT_DISPOSITION_REJECTED_CONFLICT",
+        "allBindingsFenced": true,
+        "controlClosed": true,
+        "registrationsAdded": 0,
+        "runLookups": 0,
+        "newEffects": 0
+      }
+    },
+    {
+      "id": "register-changed-caller-ref-conflicts-and-fences",
+      "when": "control.frame",
+      "transport": "protojson",
+      "state": {
+        "expectedSequence": {
+          "hostToAgentd": "3"
+        },
+        "receipts": {
+          "7468726561646c696e652e6c6f63616c2d62696e64696e672d6f702d6e732f3100000000010000000b686f73742d696e632d30310000000d6167656e74642d696e632d30310000000b6f702d7265672d612d3031": {
+            "projectionSha256": "e1a1b952cd44e57fc15e9a3fa9b6c28e892554a4abe7083200987df3127adaf6",
+            "ackedSequence": "2"
+          }
+        }
+      },
+      "payload": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "direction": "BOOTSTRAP_DIRECTION_HOST_TO_AGENTD",
+        "sequence": "3",
+        "hostIncarnationId": "host-inc-01",
+        "agentdIncarnationId": "agentd-inc-01",
+        "operationId": "op-reg-a-01",
+        "kind": "BOOTSTRAP_RECORD_KIND_REGISTER_BINDING",
+        "sentAt": "2030-01-01T00:00:03Z",
+        "registerBinding": {
+          "linkage": {
+            "bindingId": "bind-win-a-01",
+            "tenantId": "tenant-alpha",
+            "actorId": "actor-human-1",
+            "deviceId": "device-mac-1",
+            "sessionId": "session-01",
+            "sessionEpoch": "1",
+            "windowInstanceId": "win-inst-a",
+            "documentGeneration": "doc-gen-a-01",
+            "bindingGeneration": "1",
+            "callerReference": "caller-ref-a-changed",
+            "purpose": "agentd-local/1",
+            "expiresAt": "2030-01-01T00:05:00Z"
+          },
+          "clientKeyPin": {
+            "algorithm": "PIN_KEY_ALGORITHM_ED25519",
+            "spkiSha256": "StilBCf3dObqR7t5aicW5VU3s0X6ExIsSxLSSqJkkdQ=",
+            "leafCertificateDer": "MIGiMFYCAQIMJXN5bnRoZXRpYy1sZWFmOmRlc2t0b3Atd2luZG93LWEtZ2VuLTEwKjAFBgMrZXADIQBDucxiy+GG80JTkSzTCwy+Su1o+dJQf3CixEbvZwfgWTAFBgMrZXADQQAFoyEmsJN1QpDdE8/x+8FatgZbqOnoRa0daomFGZSIsCk/34ZJSgU/NOeWicQD4x37kubwwHWYi3e5G+QOdyE4"
+          }
+        }
+      },
+      "expect": {
+        "status": "ALREADY_EXISTS",
+        "code": "IDEMPOTENCY_CONFLICT",
+        "disposition": "BOOTSTRAP_RECEIPT_DISPOSITION_REJECTED_CONFLICT",
+        "allBindingsFenced": true,
+        "controlClosed": true,
+        "registrationsAdded": 0,
+        "runLookups": 0,
+        "newEffects": 0
+      }
+    },
+    {
+      "id": "revoke-exact-retry-idempotent-stays-disabled",
+      "when": "control.frame",
+      "transport": "binary",
+      "state": {
+        "expectedSequence": {
+          "hostToAgentd": "6"
+        },
+        "revokedBindings": [
+          "bind-win-a-01"
+        ],
+        "receipts": {
+          "7468726561646c696e652e6c6f63616c2d62696e64696e672d6f702d6e732f3100000000010000000b686f73742d696e632d30310000000d6167656e74642d696e632d30310000000b6f702d7265762d612d3031": {
+            "projectionSha256": "ae111f9a81d1d67c6c2782ede2fc2b6d6cdfaf5c4a0840b7ef4c32411fcc631a",
+            "ackedSequence": "5"
+          }
+        }
+      },
+      "payload": "000000740a186465736b746f702d6167656e74642d62696e64696e672f3110011806220b686f73742d696e632d30312a0d6167656e74642d696e632d3031320b6f702d7265762d612d30313804420608bdb1ef860762210a0d62696e642d77696e2d612d3031120a77696e2d696e73742d61180120012801",
+      "expect": {
+        "status": "OK",
+        "code": null,
+        "disposition": "BOOTSTRAP_RECEIPT_DISPOSITION_DUPLICATE_REPLAYED",
+        "bindingActive": false,
+        "registrationsAdded": 0,
+        "tombstonesIncremented": 0,
+        "allBindingsFenced": false,
+        "runLookups": 0,
+        "newEffects": 0
+      }
+    },
+    {
+      "id": "revoke-already-revoked-new-op-never-reenables",
+      "when": "control.frame",
+      "transport": "protojson",
+      "state": {
+        "expectedSequence": {
+          "hostToAgentd": "5"
+        },
+        "revokedBindings": [
+          "bind-win-a-01"
+        ]
+      },
+      "payload": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "direction": "BOOTSTRAP_DIRECTION_HOST_TO_AGENTD",
+        "sequence": "5",
+        "hostIncarnationId": "host-inc-01",
+        "agentdIncarnationId": "agentd-inc-01",
+        "operationId": "op-rev-a-01",
+        "kind": "BOOTSTRAP_RECORD_KIND_REVOKE_BINDING",
+        "sentAt": "2030-01-01T00:01:00Z",
+        "revokeBinding": {
+          "bindingId": "bind-win-a-01",
+          "windowInstanceId": "win-inst-a",
+          "sessionEpoch": "1",
+          "bindingGeneration": "1",
+          "reason": "BINDING_REVOCATION_REASON_WINDOW_CLOSED"
+        }
+      },
+      "expect": {
+        "status": "OK",
+        "code": null,
+        "disposition": "BOOTSTRAP_RECEIPT_DISPOSITION_DUPLICATE_REPLAYED",
+        "bindingActive": false,
+        "registrationsAdded": 0,
+        "tombstonesIncremented": 0,
+        "allBindingsFenced": false,
+        "runLookups": 0,
+        "newEffects": 0
+      }
+    },
+    {
+      "id": "capacity-8-live-windows-refuses-9th-without-eviction",
+      "when": "control.frame",
+      "transport": "binary",
+      "state": {
+        "expectedSequence": {
+          "hostToAgentd": "4"
+        },
+        "liveWindows": 8,
+        "tombstones": 8
+      },
+      "payload": "000001b20a186465736b746f702d6167656e74642d62696e64696e672f3110011804220b686f73742d696e632d30312a0d6167656e74642d696e632d3031320b6f702d7265672d622d3031380342060884b1ef86075ade020a8d010a0d62696e642d77696e2d622d3031120c74656e616e742d616c7068611a0d6163746f722d68756d616e2d31220c6465766963652d6d61632d312a0a73657373696f6e2d303130013a0a77696e2d696e73742d62420c646f632d67656e2d622d30314801520f63616c6c65722d7265662d622d30315a0e6167656e74642d6c6f63616c2f31620608b0b3ef860712cb01080212200a1279329a55bf8a3cb3a3feee23fea8ab50e7ad3f02e30cf01c5caf7b4bd3431aa4013081a130550201020c2473796e7468657469632d6c6561663a6465736b746f702d77696e646f772d632d70323536302a300506032b6570032100648fd4a005b9e104c8fb638e3ff28c15180e4f21b4879ae3073e98fe7d70d1fc300506032b6570034100851ef913a8cca879b91e7f23533093a1cb764a47b0ec67d22894a99c7592bfead197a2463f1170e1e6a041f2b2c9953700dcb4aa728b4a5677bec14a94090756",
+      "expect": {
+        "status": "RESOURCE_EXHAUSTED",
+        "code": "RATE_LIMITED",
+        "disposition": "BOOTSTRAP_RECEIPT_DISPOSITION_REJECTED_CAPACITY",
+        "registrationsAdded": 0,
+        "oldBindingsEvicted": false,
+        "allBindingsFenced": false,
+        "runLookups": 0,
+        "newEffects": 0
+      }
+    },
+    {
+      "id": "capacity-64-tombstones-refuses-65th-without-eviction",
+      "when": "control.frame",
+      "transport": "binary",
+      "state": {
+        "expectedSequence": {
+          "hostToAgentd": "4"
+        },
+        "liveWindows": 2,
+        "tombstones": 64
+      },
+      "payload": "000001b20a186465736b746f702d6167656e74642d62696e64696e672f3110011804220b686f73742d696e632d30312a0d6167656e74642d696e632d3031320b6f702d7265672d622d3031380342060884b1ef86075ade020a8d010a0d62696e642d77696e2d622d3031120c74656e616e742d616c7068611a0d6163746f722d68756d616e2d31220c6465766963652d6d61632d312a0a73657373696f6e2d303130013a0a77696e2d696e73742d62420c646f632d67656e2d622d30314801520f63616c6c65722d7265662d622d30315a0e6167656e74642d6c6f63616c2f31620608b0b3ef860712cb01080212200a1279329a55bf8a3cb3a3feee23fea8ab50e7ad3f02e30cf01c5caf7b4bd3431aa4013081a130550201020c2473796e7468657469632d6c6561663a6465736b746f702d77696e646f772d632d70323536302a300506032b6570032100648fd4a005b9e104c8fb638e3ff28c15180e4f21b4879ae3073e98fe7d70d1fc300506032b6570034100851ef913a8cca879b91e7f23533093a1cb764a47b0ec67d22894a99c7592bfead197a2463f1170e1e6a041f2b2c9953700dcb4aa728b4a5677bec14a94090756",
+      "expect": {
+        "status": "RESOURCE_EXHAUSTED",
+        "code": "RATE_LIMITED",
+        "disposition": "BOOTSTRAP_RECEIPT_DISPOSITION_REJECTED_CAPACITY",
+        "registrationsAdded": 0,
+        "oldBindingsEvicted": false,
+        "allBindingsFenced": false,
+        "runLookups": 0,
+        "newEffects": 0
+      }
+    },
+    {
+      "id": "backpressure-within-32-frames-and-256kib",
+      "when": "control.backpressure",
+      "state": {
+        "unackedFrames": 31,
+        "unackedBytes": 245760
+      },
+      "nextFrameBytes": 16384,
+      "expect": {
+        "status": "OK",
+        "code": null,
+        "frameAccepted": true,
+        "runLookups": 0,
+        "newEffects": 0
+      }
+    },
+    {
+      "id": "backpressure-33rd-unacked-frame-refused",
+      "when": "control.backpressure",
+      "state": {
+        "unackedFrames": 32,
+        "unackedBytes": 32768
+      },
+      "nextFrameBytes": 1024,
+      "expect": {
+        "status": "RESOURCE_EXHAUSTED",
+        "code": "RATE_LIMITED",
+        "frameAccepted": false,
+        "runLookups": 0,
+        "newEffects": 0
+      }
+    },
+    {
+      "id": "backpressure-unacked-bytes-over-262144-refused",
+      "when": "control.backpressure",
+      "state": {
+        "unackedFrames": 16,
+        "unackedBytes": 245761
+      },
+      "nextFrameBytes": 16384,
+      "expect": {
+        "status": "RESOURCE_EXHAUSTED",
+        "code": "RATE_LIMITED",
+        "frameAccepted": false,
+        "runLookups": 0,
+        "newEffects": 0
+      }
+    },
+    {
+      "id": "backpressure-frame-over-16384-refused",
+      "when": "control.backpressure",
+      "state": {
+        "unackedFrames": 0,
+        "unackedBytes": 0
+      },
+      "nextFrameBytes": 16385,
+      "expect": {
+        "status": "RESOURCE_EXHAUSTED",
+        "code": "PAYLOAD_TOO_LARGE",
+        "frameAccepted": false,
+        "runLookups": 0,
+        "newEffects": 0
+      }
+    },
+    {
+      "id": "pin-verify-exact-match-accepted",
+      "when": "control.pin_verify",
+      "presented": {
+        "spkiDerHex": "302a300506032b657003210043b9cc62cbe186f34253912cd30b0cbe4aed68f9d2507f70a2c446ef6707e059",
+        "spkiSha256Hex": "4ad8a50427f774e6ea47bb796a2716e55537b345fa13122c4b12d24aa26491d4",
+        "leafDerHex": "3081a230560201020c2573796e7468657469632d6c6561663a6465736b746f702d77696e646f772d612d67656e2d31302a300506032b657003210043b9cc62cbe186f34253912cd30b0cbe4aed68f9d2507f70a2c446ef6707e059300506032b657003410005a32126b093754290dd13cff1fbc15ab6065ba8e9e845ad1d6a8985199488b0293fdf86494a053f34e79689c403e31dfb92e6f0c075988b77b91be40e772138"
+      },
+      "expect": {
+        "status": "OK",
+        "code": null,
+        "pinMatched": true,
+        "runLookups": 0,
+        "newEffects": 0
+      }
+    },
+    {
+      "id": "pin-verify-spki-mismatch-rejected",
+      "when": "control.pin_verify",
+      "presented": {
+        "spkiDerHex": "302a300506032b6570032100c61f2bec546133d771b3efb3cd2076eb1f06f8e315770cf6705ac7768c74d7a5",
+        "spkiSha256Hex": "6bc02fd1a4d41cd9df04e03435eb59393f6f96c50ef6e302ae88b31bde8399d8",
+        "leafDerHex": "3081a230560201020c2573796e7468657469632d6c6561663a6465736b746f702d77696e646f772d622d67656e2d31302a300506032b6570032100c61f2bec546133d771b3efb3cd2076eb1f06f8e315770cf6705ac7768c74d7a5300506032b65700341003c7b95465379c7060e1f4bdcd3715215cef229c5eb288b698af18368b97fcb645ebcdbd78542545f32ff90fd64a2c9d2857c224005e70357900b1cb0d86117b5"
+      },
+      "expect": {
+        "status": "UNAUTHENTICATED",
+        "code": null,
+        "pinMatched": false,
+        "runLookups": 0,
+        "newEffects": 0
+      }
+    },
+    {
+      "id": "pin-verify-altered-der-same-spki-rejected",
+      "when": "control.pin_verify",
+      "presented": {
+        "spkiDerHex": "302a300506032b657003210043b9cc62cbe186f34253912cd30b0cbe4aed68f9d2507f70a2c446ef6707e059",
+        "spkiSha256Hex": "4ad8a50427f774e6ea47bb796a2716e55537b345fa13122c4b12d24aa26491d4",
+        "leafDerHex": "3081a230560201020c2573796e7468657469632d6c6561663a6465736b746f702d77696e646f772d612d67656e2d31302a300506032b657003210043b9cc62cbe186f34253912cd30b0cbe4aed68f9d2507f70a2c446ef6707e059300506032b657003410005a32126b093754290dd13cff1fbc15ab6065ba8e9e845ad1d6a8985199488b0293fdf86494a053f34e79689c403e31dfb92e6f0c075988b77b91be40e7721ff"
+      },
+      "expect": {
+        "status": "UNAUTHENTICATED",
+        "code": null,
+        "pinMatched": false,
+        "runLookups": 0,
+        "newEffects": 0
+      }
+    },
+    {
+      "id": "pin-verify-unregistered-key-rejected",
+      "when": "control.pin_verify",
+      "state": {
+        "registeredPin": null
+      },
+      "presented": {
+        "spkiDerHex": "302a300506032b657003210043b9cc62cbe186f34253912cd30b0cbe4aed68f9d2507f70a2c446ef6707e059",
+        "spkiSha256Hex": "4ad8a50427f774e6ea47bb796a2716e55537b345fa13122c4b12d24aa26491d4",
+        "leafDerHex": "3081a230560201020c2573796e7468657469632d6c6561663a6465736b746f702d77696e646f772d612d67656e2d31302a300506032b657003210043b9cc62cbe186f34253912cd30b0cbe4aed68f9d2507f70a2c446ef6707e059300506032b657003410005a32126b093754290dd13cff1fbc15ab6065ba8e9e845ad1d6a8985199488b0293fdf86494a053f34e79689c403e31dfb92e6f0c075988b77b91be40e772138"
+      },
+      "expect": {
+        "status": "UNAUTHENTICATED",
+        "code": null,
+        "pinMatched": false,
+        "runLookups": 0,
+        "newEffects": 0
+      }
+    },
+    {
+      "id": "heartbeat-2999ms-still-live-no-expiry-extension",
+      "when": "control.heartbeat_check",
+      "elapsedMs": 2999,
+      "expect": {
+        "status": "OK",
+        "code": null,
+        "allBindingsFenced": false,
+        "bindingExpiryExtended": false,
+        "runLookups": 0,
+        "newEffects": 0
+      }
+    },
+    {
+      "id": "heartbeat-3000ms-boundary-fences-all-bindings",
+      "when": "control.heartbeat_check",
+      "elapsedMs": 3000,
+      "expect": {
+        "status": "UNAUTHENTICATED",
+        "code": null,
+        "allBindingsFenced": true,
+        "controlClosed": true,
+        "confirmedCancelled": false,
+        "runLookups": 0,
+        "newEffects": 0
+      }
+    },
+    {
+      "id": "heartbeat-3500ms-loss-fences-all-bindings",
+      "when": "control.heartbeat_check",
+      "elapsedMs": 3500,
+      "expect": {
+        "status": "UNAUTHENTICATED",
+        "code": null,
+        "allBindingsFenced": true,
+        "controlClosed": true,
+        "confirmedCancelled": false,
+        "runLookups": 0,
+        "newEffects": 0
+      }
+    },
+    {
+      "id": "revoke-ack-1000ms-deadline-fences-pair",
+      "when": "control.revoke_ack_timeout",
+      "elapsedMs": 1000,
+      "expect": {
+        "status": "UNAUTHENTICATED",
+        "code": null,
+        "allBindingsFenced": true,
+        "controlClosed": true,
+        "replacementEnabled": false,
+        "runLookups": 0,
+        "newEffects": 0
+      }
+    }
+  ]
+}
