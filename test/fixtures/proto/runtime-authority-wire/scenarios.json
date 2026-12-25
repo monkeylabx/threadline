@@ -1,0 +1,2373 @@
+{
+  "schemaVersion": 1,
+  "profile": "runtime-control/1",
+  "classification": "synthetic-no-secrets",
+  "defaults": {
+    "runtimePrincipal": {
+      "tenantId": "tenant-alpha",
+      "operatorActorType": 1,
+      "operatorId": "actor-operator-1",
+      "deviceId": "device-workstation-1",
+      "runtimeId": "runtime-desktop-1",
+      "runtimeGeneration": "1",
+      "boundRunId": "run-001",
+      "boundOwnerGeneration": "1",
+      "authenticated": true,
+      "tlsVerified": true,
+      "profileEnabled": true,
+      "runtimeEvidencePresent": true,
+      "audience": "runtime",
+      "enrolled": true,
+      "deviceRevoked": false,
+      "runtimeRevoked": false,
+      "permissionCurrent": true
+    },
+    "cleanupPrincipal": {
+      "tenantId": "tenant-alpha",
+      "reconciliationAssignmentId": "recon-assign-1",
+      "assignmentRevision": "1",
+      "assignmentIssuedAt": "2030-01-01T00:00:00Z",
+      "assignmentExpiresAt": "2030-01-01T00:30:00Z",
+      "deviceId": "device-workstation-1",
+      "runtimeId": "runtime-desktop-1",
+      "runtimeGeneration": "1",
+      "boundRunId": "run-001",
+      "boundOwnerGeneration": "1",
+      "runFence": "9",
+      "workerIncarnationId": "worker-inc-1",
+      "authenticated": true,
+      "tlsVerified": true,
+      "profileEnabled": true,
+      "audience": "cleanup",
+      "credentialCurrent": true
+    },
+    "state": {
+      "now": "2030-01-01T00:05:00Z",
+      "commitState": "confirmed",
+      "namespaceRetired": false,
+      "reconciliationTtlSeconds": 1800,
+      "receipts": {},
+      "run": {
+        "id": "run-001",
+        "tenantId": "tenant-alpha",
+        "state": "RUNNING",
+        "everAdmitted": true,
+        "ownerGeneration": "1",
+        "fence": "9",
+        "controlRevision": "7",
+        "manifestId": "manifest-001",
+        "manifestVersion": "1",
+        "executionLeaseId": "lease-run-001",
+        "leaseCurrent": true,
+        "workerIncarnationId": "worker-inc-1",
+        "cancellationIntentId": null,
+        "safetyBarrierActive": false,
+        "terminalState": null,
+        "terminalProjectionSha256": null
+      },
+      "dispatch": {
+        "id": "dispatch-001",
+        "expiresAt": "2030-01-01T00:10:00Z"
+      },
+      "authority": {
+        "available": true,
+        "linearizable": true,
+        "permission": true,
+        "approverCurrent": true,
+        "grantState": "ACTIVE",
+        "grantExpiresAt": "2030-01-01T00:20:00Z",
+        "scopeFits": true,
+        "routeAvailable": true,
+        "routeId": "route-synth-1",
+        "routeRevision": "3",
+        "budgetAvailable": true
+      },
+      "action": {
+        "approvalState": 2,
+        "decisionRevision": "2",
+        "expiresAt": "2030-01-01T00:10:00Z",
+        "consumed": false,
+        "keyPresent": true,
+        "localClaim": "absent",
+        "storedCommitmentHex": "32afe427ee47bacca6891dc958c4642da326d4f3b8eaf8f494d4c6010eeb6ea3"
+      },
+      "cleanup": {
+        "evidenceVerified": true,
+        "workerProfile": "native"
+      }
+    }
+  },
+  "scenarios": [
+    {
+      "id": "read-linearizable-ok",
+      "when": "ReadRunAuthority",
+      "transport": "protojson",
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "1",
+        "deviceId": "device-workstation-1",
+        "runId": "run-001",
+        "minimumControlRevision": "7"
+      },
+      "expect": {
+        "status": "OK",
+        "discloseRun": true,
+        "controlRevision": "7",
+        "explanatoryOnly": true,
+        "newEffects": 0
+      }
+    },
+    {
+      "id": "read-unauthenticated-missing-evidence",
+      "when": "ReadRunAuthority",
+      "transport": "protojson",
+      "principal": {
+        "runtimeEvidencePresent": false
+      },
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "1",
+        "deviceId": "device-workstation-1",
+        "runId": "run-001",
+        "minimumControlRevision": "7"
+      },
+      "expect": {
+        "status": "UNAUTHENTICATED",
+        "code": null
+      }
+    },
+    {
+      "id": "read-tls-failed",
+      "when": "ReadRunAuthority",
+      "transport": "protojson",
+      "principal": {
+        "tlsVerified": false
+      },
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "1",
+        "deviceId": "device-workstation-1",
+        "runId": "run-001",
+        "minimumControlRevision": "7"
+      },
+      "expect": {
+        "status": "UNAUTHENTICATED",
+        "code": null
+      }
+    },
+    {
+      "id": "read-cleanup-audience-rejected",
+      "when": "ReadRunAuthority",
+      "transport": "protojson",
+      "principal": {
+        "audience": "cleanup"
+      },
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "1",
+        "deviceId": "device-workstation-1",
+        "runId": "run-001",
+        "minimumControlRevision": "7"
+      },
+      "expect": {
+        "status": "UNAUTHENTICATED",
+        "code": null
+      }
+    },
+    {
+      "id": "read-human-audience-rejected",
+      "when": "ReadRunAuthority",
+      "transport": "protojson",
+      "principal": {
+        "audience": "human"
+      },
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "1",
+        "deviceId": "device-workstation-1",
+        "runId": "run-001",
+        "minimumControlRevision": "7"
+      },
+      "expect": {
+        "status": "UNAUTHENTICATED",
+        "code": null
+      }
+    },
+    {
+      "id": "read-device-revoked",
+      "when": "ReadRunAuthority",
+      "transport": "protojson",
+      "principal": {
+        "deviceRevoked": true
+      },
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "1",
+        "deviceId": "device-workstation-1",
+        "runId": "run-001",
+        "minimumControlRevision": "7"
+      },
+      "expect": {
+        "status": "PERMISSION_DENIED",
+        "code": "DEVICE_REVOKED"
+      }
+    },
+    {
+      "id": "read-not-enrolled",
+      "when": "ReadRunAuthority",
+      "transport": "protojson",
+      "principal": {
+        "enrolled": false
+      },
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "1",
+        "deviceId": "device-workstation-1",
+        "runId": "run-001",
+        "minimumControlRevision": "7"
+      },
+      "expect": {
+        "status": "PERMISSION_DENIED",
+        "code": "DEVICE_NOT_ENROLLED"
+      }
+    },
+    {
+      "id": "read-wrong-recipient-runtime",
+      "when": "ReadRunAuthority",
+      "transport": "protojson",
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "runtimeId": "runtime-other",
+        "runtimeGeneration": "1",
+        "deviceId": "device-workstation-1",
+        "runId": "run-001",
+        "minimumControlRevision": "7"
+      },
+      "expect": {
+        "status": "PERMISSION_DENIED",
+        "code": "PERMISSION_DENIED"
+      }
+    },
+    {
+      "id": "read-foreign-tenant-not-found",
+      "when": "ReadRunAuthority",
+      "transport": "protojson",
+      "state": {
+        "run": {
+          "tenantId": "tenant-other"
+        }
+      },
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "1",
+        "deviceId": "device-workstation-1",
+        "runId": "run-001",
+        "minimumControlRevision": "7"
+      },
+      "expect": {
+        "status": "NOT_FOUND",
+        "code": null
+      }
+    },
+    {
+      "id": "read-stale-revision-unavailable",
+      "when": "ReadRunAuthority",
+      "transport": "protojson",
+      "state": {
+        "run": {
+          "controlRevision": "6"
+        }
+      },
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "1",
+        "deviceId": "device-workstation-1",
+        "runId": "run-001",
+        "minimumControlRevision": "7"
+      },
+      "expect": {
+        "status": "UNAVAILABLE",
+        "code": null
+      }
+    },
+    {
+      "id": "read-non-linearizable-unavailable",
+      "when": "ReadRunAuthority",
+      "transport": "protojson",
+      "state": {
+        "authority": {
+          "linearizable": false
+        }
+      },
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "1",
+        "deviceId": "device-workstation-1",
+        "runId": "run-001",
+        "minimumControlRevision": "7"
+      },
+      "expect": {
+        "status": "UNAVAILABLE",
+        "code": null
+      }
+    },
+    {
+      "id": "admit-run-fresh-ok",
+      "when": "AdmitRun",
+      "transport": "protojson",
+      "state": {
+        "run": {
+          "state": "QUEUED",
+          "everAdmitted": false,
+          "controlRevision": "4"
+        }
+      },
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "operationId": "op-admit-run-001",
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "1",
+        "deviceId": "device-workstation-1",
+        "runId": "run-001",
+        "dispatchId": "dispatch-001",
+        "expectedOwnerGeneration": "1",
+        "expectedRunFence": "9",
+        "expectedControlRevision": "4",
+        "expectedContextManifestId": "manifest-001",
+        "expectedContextManifestVersion": "1",
+        "expectedRouteId": "route-synth-1",
+        "expectedRouteRevision": "3",
+        "workerIncarnationId": "worker-inc-1"
+      },
+      "expect": {
+        "status": "OK",
+        "receiptReplayed": false,
+        "everAdmitted": true,
+        "reconciliationTtlSeconds": 1800,
+        "newEffects": 1
+      }
+    },
+    {
+      "id": "admit-run-exact-replay",
+      "when": "AdmitRun",
+      "transport": "protojson",
+      "state": {
+        "receipts": {
+          "7468726561646c696e652e72756e74696d652d617574686f726974792d6e732f72756e74696d652f31000000000c74656e616e742d616c70686100000001000000106163746f722d6f70657261746f722d31000000146465766963652d776f726b73746174696f6e2d310000001172756e74696d652d6465736b746f702d3100000000000000010000000772756e2d3030310000000000000001000000347468726561646c696e652e72756e74696d652e76312e52756e74696d6547617465776179536572766963652f41646d697452756e000000106f702d61646d69742d72756e2d303031": {
+            "projectionSha256": "46de94aeeb09243b559755893bcf9aaacf62c4f2b0b9a4559d5e8c2b569ae243",
+            "admissionId": "adm-001"
+          }
+        }
+      },
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "operationId": "op-admit-run-001",
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "1",
+        "deviceId": "device-workstation-1",
+        "runId": "run-001",
+        "dispatchId": "dispatch-001",
+        "expectedOwnerGeneration": "1",
+        "expectedRunFence": "9",
+        "expectedControlRevision": "4",
+        "expectedContextManifestId": "manifest-001",
+        "expectedContextManifestVersion": "1",
+        "expectedRouteId": "route-synth-1",
+        "expectedRouteRevision": "3",
+        "workerIncarnationId": "worker-inc-1"
+      },
+      "expect": {
+        "status": "OK",
+        "receiptReplayed": true,
+        "everAdmitted": true,
+        "admissionId": "adm-001",
+        "newEffects": 0
+      }
+    },
+    {
+      "id": "admit-run-same-op-altered-worker-conflict",
+      "when": "AdmitRun",
+      "transport": "protojson",
+      "state": {
+        "receipts": {
+          "7468726561646c696e652e72756e74696d652d617574686f726974792d6e732f72756e74696d652f31000000000c74656e616e742d616c70686100000001000000106163746f722d6f70657261746f722d31000000146465766963652d776f726b73746174696f6e2d310000001172756e74696d652d6465736b746f702d3100000000000000010000000772756e2d3030310000000000000001000000347468726561646c696e652e72756e74696d652e76312e52756e74696d6547617465776179536572766963652f41646d697452756e000000106f702d61646d69742d72756e2d303031": {
+            "projectionSha256": "46de94aeeb09243b559755893bcf9aaacf62c4f2b0b9a4559d5e8c2b569ae243",
+            "admissionId": "adm-001"
+          }
+        }
+      },
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "operationId": "op-admit-run-001",
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "1",
+        "deviceId": "device-workstation-1",
+        "runId": "run-001",
+        "dispatchId": "dispatch-001",
+        "expectedOwnerGeneration": "1",
+        "expectedRunFence": "9",
+        "expectedControlRevision": "4",
+        "expectedContextManifestId": "manifest-001",
+        "expectedContextManifestVersion": "1",
+        "expectedRouteId": "route-synth-1",
+        "expectedRouteRevision": "3",
+        "workerIncarnationId": "worker-inc-2"
+      },
+      "expect": {
+        "status": "ALREADY_EXISTS",
+        "code": "IDEMPOTENCY_CONFLICT"
+      }
+    },
+    {
+      "id": "admit-run-replacement-incarnation-uncertain",
+      "when": "AdmitRun",
+      "transport": "protojson",
+      "state": {
+        "run": {
+          "state": "RUNNING",
+          "everAdmitted": true,
+          "workerIncarnationId": "worker-inc-1"
+        }
+      },
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "operationId": "op-admit-run-fresh",
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "1",
+        "deviceId": "device-workstation-1",
+        "runId": "run-001",
+        "dispatchId": "dispatch-001",
+        "expectedOwnerGeneration": "1",
+        "expectedRunFence": "9",
+        "expectedControlRevision": "4",
+        "expectedContextManifestId": "manifest-001",
+        "expectedContextManifestVersion": "1",
+        "expectedRouteId": "route-synth-1",
+        "expectedRouteRevision": "3",
+        "workerIncarnationId": "worker-inc-2"
+      },
+      "expect": {
+        "status": "FAILED_PRECONDITION",
+        "code": "RUN_INPUT_OUTCOME_UNCERTAIN"
+      }
+    },
+    {
+      "id": "admit-run-cleanup-audience-denied",
+      "when": "AdmitRun",
+      "transport": "protojson",
+      "principal": {
+        "audience": "cleanup"
+      },
+      "state": {
+        "run": {
+          "state": "QUEUED",
+          "everAdmitted": false,
+          "controlRevision": "4"
+        }
+      },
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "operationId": "op-admit-run-001",
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "1",
+        "deviceId": "device-workstation-1",
+        "runId": "run-001",
+        "dispatchId": "dispatch-001",
+        "expectedOwnerGeneration": "1",
+        "expectedRunFence": "9",
+        "expectedControlRevision": "4",
+        "expectedContextManifestId": "manifest-001",
+        "expectedContextManifestVersion": "1",
+        "expectedRouteId": "route-synth-1",
+        "expectedRouteRevision": "3",
+        "workerIncarnationId": "worker-inc-1"
+      },
+      "expect": {
+        "status": "UNAUTHENTICATED",
+        "code": null
+      }
+    },
+    {
+      "id": "admit-run-dispatch-expired-boundary",
+      "when": "AdmitRun",
+      "transport": "protojson",
+      "state": {
+        "now": "2030-01-01T00:10:00Z",
+        "run": {
+          "state": "QUEUED",
+          "everAdmitted": false,
+          "controlRevision": "4"
+        }
+      },
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "operationId": "op-admit-run-001",
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "1",
+        "deviceId": "device-workstation-1",
+        "runId": "run-001",
+        "dispatchId": "dispatch-001",
+        "expectedOwnerGeneration": "1",
+        "expectedRunFence": "9",
+        "expectedControlRevision": "4",
+        "expectedContextManifestId": "manifest-001",
+        "expectedContextManifestVersion": "1",
+        "expectedRouteId": "route-synth-1",
+        "expectedRouteRevision": "3",
+        "workerIncarnationId": "worker-inc-1"
+      },
+      "expect": {
+        "status": "FAILED_PRECONDITION",
+        "code": "INVALID_STATE_TRANSITION"
+      }
+    },
+    {
+      "id": "admit-run-safety-barrier-blocks",
+      "when": "AdmitRun",
+      "transport": "protojson",
+      "state": {
+        "run": {
+          "state": "QUEUED",
+          "everAdmitted": false,
+          "controlRevision": "4",
+          "safetyBarrierActive": true
+        }
+      },
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "operationId": "op-admit-run-001",
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "1",
+        "deviceId": "device-workstation-1",
+        "runId": "run-001",
+        "dispatchId": "dispatch-001",
+        "expectedOwnerGeneration": "1",
+        "expectedRunFence": "9",
+        "expectedControlRevision": "4",
+        "expectedContextManifestId": "manifest-001",
+        "expectedContextManifestVersion": "1",
+        "expectedRouteId": "route-synth-1",
+        "expectedRouteRevision": "3",
+        "workerIncarnationId": "worker-inc-1"
+      },
+      "expect": {
+        "status": "FAILED_PRECONDITION",
+        "code": "INVALID_STATE_TRANSITION"
+      }
+    },
+    {
+      "id": "admit-run-cancel-intent-blocks",
+      "when": "AdmitRun",
+      "transport": "protojson",
+      "state": {
+        "run": {
+          "state": "QUEUED",
+          "everAdmitted": false,
+          "controlRevision": "4",
+          "cancellationIntentId": "cancel-1"
+        }
+      },
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "operationId": "op-admit-run-001",
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "1",
+        "deviceId": "device-workstation-1",
+        "runId": "run-001",
+        "dispatchId": "dispatch-001",
+        "expectedOwnerGeneration": "1",
+        "expectedRunFence": "9",
+        "expectedControlRevision": "4",
+        "expectedContextManifestId": "manifest-001",
+        "expectedContextManifestVersion": "1",
+        "expectedRouteId": "route-synth-1",
+        "expectedRouteRevision": "3",
+        "workerIncarnationId": "worker-inc-1"
+      },
+      "expect": {
+        "status": "FAILED_PRECONDITION",
+        "code": "INVALID_STATE_TRANSITION"
+      }
+    },
+    {
+      "id": "admit-run-stale-manifest-version",
+      "when": "AdmitRun",
+      "transport": "protojson",
+      "state": {
+        "run": {
+          "state": "QUEUED",
+          "everAdmitted": false,
+          "controlRevision": "4",
+          "manifestVersion": "2"
+        }
+      },
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "operationId": "op-admit-run-001",
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "1",
+        "deviceId": "device-workstation-1",
+        "runId": "run-001",
+        "dispatchId": "dispatch-001",
+        "expectedOwnerGeneration": "1",
+        "expectedRunFence": "9",
+        "expectedControlRevision": "4",
+        "expectedContextManifestId": "manifest-001",
+        "expectedContextManifestVersion": "1",
+        "expectedRouteId": "route-synth-1",
+        "expectedRouteRevision": "3",
+        "workerIncarnationId": "worker-inc-1"
+      },
+      "expect": {
+        "status": "FAILED_PRECONDITION",
+        "code": "INVALID_STATE_TRANSITION"
+      }
+    },
+    {
+      "id": "admit-run-route-unavailable",
+      "when": "AdmitRun",
+      "transport": "protojson",
+      "state": {
+        "run": {
+          "state": "QUEUED",
+          "everAdmitted": false,
+          "controlRevision": "4"
+        },
+        "authority": {
+          "routeAvailable": false
+        }
+      },
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "operationId": "op-admit-run-001",
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "1",
+        "deviceId": "device-workstation-1",
+        "runId": "run-001",
+        "dispatchId": "dispatch-001",
+        "expectedOwnerGeneration": "1",
+        "expectedRunFence": "9",
+        "expectedControlRevision": "4",
+        "expectedContextManifestId": "manifest-001",
+        "expectedContextManifestVersion": "1",
+        "expectedRouteId": "route-synth-1",
+        "expectedRouteRevision": "3",
+        "workerIncarnationId": "worker-inc-1"
+      },
+      "expect": {
+        "status": "UNAVAILABLE",
+        "code": null
+      }
+    },
+    {
+      "id": "admit-run-commit-unconfirmed",
+      "when": "AdmitRun",
+      "transport": "protojson",
+      "state": {
+        "commitState": "unconfirmed",
+        "run": {
+          "state": "QUEUED",
+          "everAdmitted": false,
+          "controlRevision": "4"
+        }
+      },
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "operationId": "op-admit-run-001",
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "1",
+        "deviceId": "device-workstation-1",
+        "runId": "run-001",
+        "dispatchId": "dispatch-001",
+        "expectedOwnerGeneration": "1",
+        "expectedRunFence": "9",
+        "expectedControlRevision": "4",
+        "expectedContextManifestId": "manifest-001",
+        "expectedContextManifestVersion": "1",
+        "expectedRouteId": "route-synth-1",
+        "expectedRouteRevision": "3",
+        "workerIncarnationId": "worker-inc-1"
+      },
+      "expect": {
+        "status": "UNAVAILABLE",
+        "code": "NOT_DURABLE"
+      }
+    },
+    {
+      "id": "admit-run-retired-namespace",
+      "when": "AdmitRun",
+      "transport": "protojson",
+      "state": {
+        "namespaceRetired": true
+      },
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "operationId": "op-admit-run-001",
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "1",
+        "deviceId": "device-workstation-1",
+        "runId": "run-001",
+        "dispatchId": "dispatch-001",
+        "expectedOwnerGeneration": "1",
+        "expectedRunFence": "9",
+        "expectedControlRevision": "4",
+        "expectedContextManifestId": "manifest-001",
+        "expectedContextManifestVersion": "1",
+        "expectedRouteId": "route-synth-1",
+        "expectedRouteRevision": "3",
+        "workerIncarnationId": "worker-inc-1"
+      },
+      "expect": {
+        "status": "FAILED_PRECONDITION",
+        "code": "RETENTION_EXPIRED"
+      }
+    },
+    {
+      "id": "admit-run-ttl-exceeds-30m",
+      "when": "AdmitRun",
+      "transport": "protojson",
+      "state": {
+        "reconciliationTtlSeconds": 1801,
+        "run": {
+          "state": "QUEUED",
+          "everAdmitted": false,
+          "controlRevision": "4"
+        }
+      },
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "operationId": "op-admit-run-001",
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "1",
+        "deviceId": "device-workstation-1",
+        "runId": "run-001",
+        "dispatchId": "dispatch-001",
+        "expectedOwnerGeneration": "1",
+        "expectedRunFence": "9",
+        "expectedControlRevision": "4",
+        "expectedContextManifestId": "manifest-001",
+        "expectedContextManifestVersion": "1",
+        "expectedRouteId": "route-synth-1",
+        "expectedRouteRevision": "3",
+        "workerIncarnationId": "worker-inc-1"
+      },
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "admit-action-noop-once-ok",
+      "when": "AdmitAction",
+      "transport": "protojson",
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "operationId": "op-admit-action-001",
+        "runId": "run-001",
+        "approvalId": "approval-001",
+        "decisionRevision": "2",
+        "ownerProof": {
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "deviceId": "device-workstation-1",
+          "ownerGeneration": "1",
+          "runFence": "9",
+          "executionLeaseId": "lease-run-001"
+        },
+        "actionBinding": {
+          "action": {
+            "actionId": "action-noop-1",
+            "actionVersion": "1",
+            "adapterId": "noop",
+            "adapterVersion": "1",
+            "operation": "synthetic.noop",
+            "argumentEncoding": "empty",
+            "bindingProfile": "PREPARED_ACTION_BINDING_PROFILE_HMAC_SHA256_V1"
+          },
+          "commitment": "Mq/kJ+5HusymiR3JWMRkLaMm1PO46vj0lNTGAQ7rbqM="
+        },
+        "requestedCapabilities": [
+          "CAPABILITY_TOOL_INVOKE",
+          "CAPABILITY_ACTION_EXECUTE"
+        ],
+        "requestedScope": {
+          "toolIds": [
+            "synthetic-noop-tool-1"
+          ]
+        }
+      },
+      "expect": {
+        "status": "OK",
+        "disposition": "ACTION_ADMISSION_DISPOSITION_ADMITTED_ONCE",
+        "receiptReplayed": false,
+        "newConsumptions": 1,
+        "newEffects": 1
+      }
+    },
+    {
+      "id": "admit-action-exact-replay-already-consumed",
+      "when": "AdmitAction",
+      "transport": "protojson",
+      "state": {
+        "action": {
+          "consumed": true
+        },
+        "receipts": {
+          "7468726561646c696e652e72756e74696d652d617574686f726974792d6e732f72756e74696d652f31000000000c74656e616e742d616c70686100000001000000106163746f722d6f70657261746f722d31000000146465766963652d776f726b73746174696f6e2d310000001172756e74696d652d6465736b746f702d3100000000000000010000000772756e2d3030310000000000000001000000377468726561646c696e652e72756e74696d652e76312e52756e74696d6547617465776179536572766963652f41646d6974416374696f6e000000136f702d61646d69742d616374696f6e2d303031": {
+            "projectionSha256": "b4934a06e1d9d0af1220ef78e96eeaba485c2c545aedbbf4136949fb907d42a1"
+          }
+        }
+      },
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "operationId": "op-admit-action-001",
+        "runId": "run-001",
+        "approvalId": "approval-001",
+        "decisionRevision": "2",
+        "ownerProof": {
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "deviceId": "device-workstation-1",
+          "ownerGeneration": "1",
+          "runFence": "9",
+          "executionLeaseId": "lease-run-001"
+        },
+        "actionBinding": {
+          "action": {
+            "actionId": "action-noop-1",
+            "actionVersion": "1",
+            "adapterId": "noop",
+            "adapterVersion": "1",
+            "operation": "synthetic.noop",
+            "argumentEncoding": "empty",
+            "bindingProfile": "PREPARED_ACTION_BINDING_PROFILE_HMAC_SHA256_V1"
+          },
+          "commitment": "Mq/kJ+5HusymiR3JWMRkLaMm1PO46vj0lNTGAQ7rbqM="
+        },
+        "requestedCapabilities": [
+          "CAPABILITY_TOOL_INVOKE",
+          "CAPABILITY_ACTION_EXECUTE"
+        ],
+        "requestedScope": {
+          "toolIds": [
+            "synthetic-noop-tool-1"
+          ]
+        }
+      },
+      "expect": {
+        "status": "OK",
+        "disposition": "ACTION_ADMISSION_DISPOSITION_ALREADY_CONSUMED",
+        "receiptReplayed": true,
+        "newConsumptions": 0,
+        "newEffects": 0
+      }
+    },
+    {
+      "id": "admit-action-fresh-op-cannot-reconsume",
+      "when": "AdmitAction",
+      "transport": "protojson",
+      "state": {
+        "action": {
+          "consumed": true
+        }
+      },
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "operationId": "op-admit-action-fresh",
+        "runId": "run-001",
+        "approvalId": "approval-001",
+        "decisionRevision": "2",
+        "ownerProof": {
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "deviceId": "device-workstation-1",
+          "ownerGeneration": "1",
+          "runFence": "9",
+          "executionLeaseId": "lease-run-001"
+        },
+        "actionBinding": {
+          "action": {
+            "actionId": "action-noop-1",
+            "actionVersion": "1",
+            "adapterId": "noop",
+            "adapterVersion": "1",
+            "operation": "synthetic.noop",
+            "argumentEncoding": "empty",
+            "bindingProfile": "PREPARED_ACTION_BINDING_PROFILE_HMAC_SHA256_V1"
+          },
+          "commitment": "Mq/kJ+5HusymiR3JWMRkLaMm1PO46vj0lNTGAQ7rbqM="
+        },
+        "requestedCapabilities": [
+          "CAPABILITY_TOOL_INVOKE",
+          "CAPABILITY_ACTION_EXECUTE"
+        ],
+        "requestedScope": {
+          "toolIds": [
+            "synthetic-noop-tool-1"
+          ]
+        }
+      },
+      "expect": {
+        "status": "FAILED_PRECONDITION",
+        "code": "INVALID_STATE_TRANSITION"
+      }
+    },
+    {
+      "id": "admit-action-same-op-changed-commit-conflict",
+      "when": "AdmitAction",
+      "transport": "protojson",
+      "state": {
+        "receipts": {
+          "7468726561646c696e652e72756e74696d652d617574686f726974792d6e732f72756e74696d652f31000000000c74656e616e742d616c70686100000001000000106163746f722d6f70657261746f722d31000000146465766963652d776f726b73746174696f6e2d310000001172756e74696d652d6465736b746f702d3100000000000000010000000772756e2d3030310000000000000001000000377468726561646c696e652e72756e74696d652e76312e52756e74696d6547617465776179536572766963652f41646d6974416374696f6e000000136f702d61646d69742d616374696f6e2d303031": {
+            "projectionSha256": "b4934a06e1d9d0af1220ef78e96eeaba485c2c545aedbbf4136949fb907d42a1"
+          }
+        }
+      },
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "operationId": "op-admit-action-001",
+        "runId": "run-001",
+        "approvalId": "approval-001",
+        "decisionRevision": "2",
+        "ownerProof": {
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "deviceId": "device-workstation-1",
+          "ownerGeneration": "1",
+          "runFence": "9",
+          "executionLeaseId": "lease-run-001"
+        },
+        "actionBinding": {
+          "action": {
+            "actionId": "action-noop-1",
+            "actionVersion": "1",
+            "adapterId": "noop",
+            "adapterVersion": "1",
+            "operation": "synthetic.noop",
+            "argumentEncoding": "empty",
+            "bindingProfile": "PREPARED_ACTION_BINDING_PROFILE_HMAC_SHA256_V1"
+          },
+          "commitment": "M6/kJ+5HusymiR3JWMRkLaMm1PO46vj0lNTGAQ7rbqM="
+        },
+        "requestedCapabilities": [
+          "CAPABILITY_TOOL_INVOKE",
+          "CAPABILITY_ACTION_EXECUTE"
+        ],
+        "requestedScope": {
+          "toolIds": [
+            "synthetic-noop-tool-1"
+          ]
+        }
+      },
+      "expect": {
+        "status": "ALREADY_EXISTS",
+        "code": "IDEMPOTENCY_CONFLICT"
+      }
+    },
+    {
+      "id": "admit-action-fresh-op-stored-commit-mismatch",
+      "when": "AdmitAction",
+      "transport": "protojson",
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "operationId": "op-admit-action-diff",
+        "runId": "run-001",
+        "approvalId": "approval-001",
+        "decisionRevision": "2",
+        "ownerProof": {
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "deviceId": "device-workstation-1",
+          "ownerGeneration": "1",
+          "runFence": "9",
+          "executionLeaseId": "lease-run-001"
+        },
+        "actionBinding": {
+          "action": {
+            "actionId": "action-noop-1",
+            "actionVersion": "1",
+            "adapterId": "noop",
+            "adapterVersion": "1",
+            "operation": "synthetic.noop",
+            "argumentEncoding": "empty",
+            "bindingProfile": "PREPARED_ACTION_BINDING_PROFILE_HMAC_SHA256_V1"
+          },
+          "commitment": "M6/kJ+5HusymiR3JWMRkLaMm1PO46vj0lNTGAQ7rbqM="
+        },
+        "requestedCapabilities": [
+          "CAPABILITY_TOOL_INVOKE",
+          "CAPABILITY_ACTION_EXECUTE"
+        ],
+        "requestedScope": {
+          "toolIds": [
+            "synthetic-noop-tool-1"
+          ]
+        }
+      },
+      "expect": {
+        "status": "ALREADY_EXISTS",
+        "code": "IDEMPOTENCY_CONFLICT"
+      }
+    },
+    {
+      "id": "admit-action-approval-expiry-boundary",
+      "when": "AdmitAction",
+      "transport": "protojson",
+      "state": {
+        "now": "2030-01-01T00:10:00Z"
+      },
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "operationId": "op-admit-action-001",
+        "runId": "run-001",
+        "approvalId": "approval-001",
+        "decisionRevision": "2",
+        "ownerProof": {
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "deviceId": "device-workstation-1",
+          "ownerGeneration": "1",
+          "runFence": "9",
+          "executionLeaseId": "lease-run-001"
+        },
+        "actionBinding": {
+          "action": {
+            "actionId": "action-noop-1",
+            "actionVersion": "1",
+            "adapterId": "noop",
+            "adapterVersion": "1",
+            "operation": "synthetic.noop",
+            "argumentEncoding": "empty",
+            "bindingProfile": "PREPARED_ACTION_BINDING_PROFILE_HMAC_SHA256_V1"
+          },
+          "commitment": "Mq/kJ+5HusymiR3JWMRkLaMm1PO46vj0lNTGAQ7rbqM="
+        },
+        "requestedCapabilities": [
+          "CAPABILITY_TOOL_INVOKE",
+          "CAPABILITY_ACTION_EXECUTE"
+        ],
+        "requestedScope": {
+          "toolIds": [
+            "synthetic-noop-tool-1"
+          ]
+        }
+      },
+      "expect": {
+        "status": "FAILED_PRECONDITION",
+        "code": "INVALID_STATE_TRANSITION"
+      }
+    },
+    {
+      "id": "admit-action-approval-pending",
+      "when": "AdmitAction",
+      "transport": "protojson",
+      "state": {
+        "action": {
+          "approvalState": 1
+        }
+      },
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "operationId": "op-admit-action-001",
+        "runId": "run-001",
+        "approvalId": "approval-001",
+        "decisionRevision": "2",
+        "ownerProof": {
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "deviceId": "device-workstation-1",
+          "ownerGeneration": "1",
+          "runFence": "9",
+          "executionLeaseId": "lease-run-001"
+        },
+        "actionBinding": {
+          "action": {
+            "actionId": "action-noop-1",
+            "actionVersion": "1",
+            "adapterId": "noop",
+            "adapterVersion": "1",
+            "operation": "synthetic.noop",
+            "argumentEncoding": "empty",
+            "bindingProfile": "PREPARED_ACTION_BINDING_PROFILE_HMAC_SHA256_V1"
+          },
+          "commitment": "Mq/kJ+5HusymiR3JWMRkLaMm1PO46vj0lNTGAQ7rbqM="
+        },
+        "requestedCapabilities": [
+          "CAPABILITY_TOOL_INVOKE",
+          "CAPABILITY_ACTION_EXECUTE"
+        ],
+        "requestedScope": {
+          "toolIds": [
+            "synthetic-noop-tool-1"
+          ]
+        }
+      },
+      "expect": {
+        "status": "FAILED_PRECONDITION",
+        "code": "APPROVAL_REQUIRED"
+      }
+    },
+    {
+      "id": "admit-action-approval-denied",
+      "when": "AdmitAction",
+      "transport": "protojson",
+      "state": {
+        "action": {
+          "approvalState": 3
+        }
+      },
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "operationId": "op-admit-action-001",
+        "runId": "run-001",
+        "approvalId": "approval-001",
+        "decisionRevision": "2",
+        "ownerProof": {
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "deviceId": "device-workstation-1",
+          "ownerGeneration": "1",
+          "runFence": "9",
+          "executionLeaseId": "lease-run-001"
+        },
+        "actionBinding": {
+          "action": {
+            "actionId": "action-noop-1",
+            "actionVersion": "1",
+            "adapterId": "noop",
+            "adapterVersion": "1",
+            "operation": "synthetic.noop",
+            "argumentEncoding": "empty",
+            "bindingProfile": "PREPARED_ACTION_BINDING_PROFILE_HMAC_SHA256_V1"
+          },
+          "commitment": "Mq/kJ+5HusymiR3JWMRkLaMm1PO46vj0lNTGAQ7rbqM="
+        },
+        "requestedCapabilities": [
+          "CAPABILITY_TOOL_INVOKE",
+          "CAPABILITY_ACTION_EXECUTE"
+        ],
+        "requestedScope": {
+          "toolIds": [
+            "synthetic-noop-tool-1"
+          ]
+        }
+      },
+      "expect": {
+        "status": "FAILED_PRECONDITION",
+        "code": "APPROVAL_DENIED"
+      }
+    },
+    {
+      "id": "admit-action-decision-revision-mismatch",
+      "when": "AdmitAction",
+      "transport": "protojson",
+      "state": {
+        "action": {
+          "decisionRevision": "3"
+        }
+      },
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "operationId": "op-admit-action-001",
+        "runId": "run-001",
+        "approvalId": "approval-001",
+        "decisionRevision": "2",
+        "ownerProof": {
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "deviceId": "device-workstation-1",
+          "ownerGeneration": "1",
+          "runFence": "9",
+          "executionLeaseId": "lease-run-001"
+        },
+        "actionBinding": {
+          "action": {
+            "actionId": "action-noop-1",
+            "actionVersion": "1",
+            "adapterId": "noop",
+            "adapterVersion": "1",
+            "operation": "synthetic.noop",
+            "argumentEncoding": "empty",
+            "bindingProfile": "PREPARED_ACTION_BINDING_PROFILE_HMAC_SHA256_V1"
+          },
+          "commitment": "Mq/kJ+5HusymiR3JWMRkLaMm1PO46vj0lNTGAQ7rbqM="
+        },
+        "requestedCapabilities": [
+          "CAPABILITY_TOOL_INVOKE",
+          "CAPABILITY_ACTION_EXECUTE"
+        ],
+        "requestedScope": {
+          "toolIds": [
+            "synthetic-noop-tool-1"
+          ]
+        }
+      },
+      "expect": {
+        "status": "FAILED_PRECONDITION",
+        "code": "INVALID_STATE_TRANSITION"
+      }
+    },
+    {
+      "id": "admit-action-approver-lost-authority",
+      "when": "AdmitAction",
+      "transport": "protojson",
+      "state": {
+        "authority": {
+          "approverCurrent": false
+        }
+      },
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "operationId": "op-admit-action-001",
+        "runId": "run-001",
+        "approvalId": "approval-001",
+        "decisionRevision": "2",
+        "ownerProof": {
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "deviceId": "device-workstation-1",
+          "ownerGeneration": "1",
+          "runFence": "9",
+          "executionLeaseId": "lease-run-001"
+        },
+        "actionBinding": {
+          "action": {
+            "actionId": "action-noop-1",
+            "actionVersion": "1",
+            "adapterId": "noop",
+            "adapterVersion": "1",
+            "operation": "synthetic.noop",
+            "argumentEncoding": "empty",
+            "bindingProfile": "PREPARED_ACTION_BINDING_PROFILE_HMAC_SHA256_V1"
+          },
+          "commitment": "Mq/kJ+5HusymiR3JWMRkLaMm1PO46vj0lNTGAQ7rbqM="
+        },
+        "requestedCapabilities": [
+          "CAPABILITY_TOOL_INVOKE",
+          "CAPABILITY_ACTION_EXECUTE"
+        ],
+        "requestedScope": {
+          "toolIds": [
+            "synthetic-noop-tool-1"
+          ]
+        }
+      },
+      "expect": {
+        "status": "PERMISSION_DENIED",
+        "code": "PERMISSION_DENIED"
+      }
+    },
+    {
+      "id": "admit-action-grant-revoked",
+      "when": "AdmitAction",
+      "transport": "protojson",
+      "state": {
+        "authority": {
+          "grantState": "REVOKED"
+        }
+      },
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "operationId": "op-admit-action-001",
+        "runId": "run-001",
+        "approvalId": "approval-001",
+        "decisionRevision": "2",
+        "ownerProof": {
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "deviceId": "device-workstation-1",
+          "ownerGeneration": "1",
+          "runFence": "9",
+          "executionLeaseId": "lease-run-001"
+        },
+        "actionBinding": {
+          "action": {
+            "actionId": "action-noop-1",
+            "actionVersion": "1",
+            "adapterId": "noop",
+            "adapterVersion": "1",
+            "operation": "synthetic.noop",
+            "argumentEncoding": "empty",
+            "bindingProfile": "PREPARED_ACTION_BINDING_PROFILE_HMAC_SHA256_V1"
+          },
+          "commitment": "Mq/kJ+5HusymiR3JWMRkLaMm1PO46vj0lNTGAQ7rbqM="
+        },
+        "requestedCapabilities": [
+          "CAPABILITY_TOOL_INVOKE",
+          "CAPABILITY_ACTION_EXECUTE"
+        ],
+        "requestedScope": {
+          "toolIds": [
+            "synthetic-noop-tool-1"
+          ]
+        }
+      },
+      "expect": {
+        "status": "PERMISSION_DENIED",
+        "code": "GRANT_REVOKED"
+      }
+    },
+    {
+      "id": "admit-action-grant-expired-boundary",
+      "when": "AdmitAction",
+      "transport": "protojson",
+      "state": {
+        "now": "2030-01-01T00:20:00Z",
+        "action": {
+          "expiresAt": "2030-01-01T00:25:00Z"
+        }
+      },
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "operationId": "op-admit-action-001",
+        "runId": "run-001",
+        "approvalId": "approval-001",
+        "decisionRevision": "2",
+        "ownerProof": {
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "deviceId": "device-workstation-1",
+          "ownerGeneration": "1",
+          "runFence": "9",
+          "executionLeaseId": "lease-run-001"
+        },
+        "actionBinding": {
+          "action": {
+            "actionId": "action-noop-1",
+            "actionVersion": "1",
+            "adapterId": "noop",
+            "adapterVersion": "1",
+            "operation": "synthetic.noop",
+            "argumentEncoding": "empty",
+            "bindingProfile": "PREPARED_ACTION_BINDING_PROFILE_HMAC_SHA256_V1"
+          },
+          "commitment": "Mq/kJ+5HusymiR3JWMRkLaMm1PO46vj0lNTGAQ7rbqM="
+        },
+        "requestedCapabilities": [
+          "CAPABILITY_TOOL_INVOKE",
+          "CAPABILITY_ACTION_EXECUTE"
+        ],
+        "requestedScope": {
+          "toolIds": [
+            "synthetic-noop-tool-1"
+          ]
+        }
+      },
+      "expect": {
+        "status": "PERMISSION_DENIED",
+        "code": "GRANT_EXPIRED"
+      }
+    },
+    {
+      "id": "admit-action-scope-expansion",
+      "when": "AdmitAction",
+      "transport": "protojson",
+      "state": {
+        "authority": {
+          "scopeFits": false
+        }
+      },
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "operationId": "op-admit-action-001",
+        "runId": "run-001",
+        "approvalId": "approval-001",
+        "decisionRevision": "2",
+        "ownerProof": {
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "deviceId": "device-workstation-1",
+          "ownerGeneration": "1",
+          "runFence": "9",
+          "executionLeaseId": "lease-run-001"
+        },
+        "actionBinding": {
+          "action": {
+            "actionId": "action-noop-1",
+            "actionVersion": "1",
+            "adapterId": "noop",
+            "adapterVersion": "1",
+            "operation": "synthetic.noop",
+            "argumentEncoding": "empty",
+            "bindingProfile": "PREPARED_ACTION_BINDING_PROFILE_HMAC_SHA256_V1"
+          },
+          "commitment": "Mq/kJ+5HusymiR3JWMRkLaMm1PO46vj0lNTGAQ7rbqM="
+        },
+        "requestedCapabilities": [
+          "CAPABILITY_TOOL_INVOKE",
+          "CAPABILITY_ACTION_EXECUTE"
+        ],
+        "requestedScope": {
+          "toolIds": [
+            "synthetic-noop-tool-1"
+          ]
+        }
+      },
+      "expect": {
+        "status": "PERMISSION_DENIED",
+        "code": "GRANT_OUT_OF_SCOPE"
+      }
+    },
+    {
+      "id": "admit-action-wrong-owner-generation",
+      "when": "AdmitAction",
+      "transport": "protojson",
+      "state": {
+        "run": {
+          "ownerGeneration": "2"
+        }
+      },
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "operationId": "op-admit-action-001",
+        "runId": "run-001",
+        "approvalId": "approval-001",
+        "decisionRevision": "2",
+        "ownerProof": {
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "deviceId": "device-workstation-1",
+          "ownerGeneration": "1",
+          "runFence": "9",
+          "executionLeaseId": "lease-run-001"
+        },
+        "actionBinding": {
+          "action": {
+            "actionId": "action-noop-1",
+            "actionVersion": "1",
+            "adapterId": "noop",
+            "adapterVersion": "1",
+            "operation": "synthetic.noop",
+            "argumentEncoding": "empty",
+            "bindingProfile": "PREPARED_ACTION_BINDING_PROFILE_HMAC_SHA256_V1"
+          },
+          "commitment": "Mq/kJ+5HusymiR3JWMRkLaMm1PO46vj0lNTGAQ7rbqM="
+        },
+        "requestedCapabilities": [
+          "CAPABILITY_TOOL_INVOKE",
+          "CAPABILITY_ACTION_EXECUTE"
+        ],
+        "requestedScope": {
+          "toolIds": [
+            "synthetic-noop-tool-1"
+          ]
+        }
+      },
+      "expect": {
+        "status": "FAILED_PRECONDITION",
+        "code": "NOT_EXECUTION_OWNER"
+      }
+    },
+    {
+      "id": "admit-action-lease-lost",
+      "when": "AdmitAction",
+      "transport": "protojson",
+      "state": {
+        "run": {
+          "leaseCurrent": false
+        }
+      },
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "operationId": "op-admit-action-001",
+        "runId": "run-001",
+        "approvalId": "approval-001",
+        "decisionRevision": "2",
+        "ownerProof": {
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "deviceId": "device-workstation-1",
+          "ownerGeneration": "1",
+          "runFence": "9",
+          "executionLeaseId": "lease-run-001"
+        },
+        "actionBinding": {
+          "action": {
+            "actionId": "action-noop-1",
+            "actionVersion": "1",
+            "adapterId": "noop",
+            "adapterVersion": "1",
+            "operation": "synthetic.noop",
+            "argumentEncoding": "empty",
+            "bindingProfile": "PREPARED_ACTION_BINDING_PROFILE_HMAC_SHA256_V1"
+          },
+          "commitment": "Mq/kJ+5HusymiR3JWMRkLaMm1PO46vj0lNTGAQ7rbqM="
+        },
+        "requestedCapabilities": [
+          "CAPABILITY_TOOL_INVOKE",
+          "CAPABILITY_ACTION_EXECUTE"
+        ],
+        "requestedScope": {
+          "toolIds": [
+            "synthetic-noop-tool-1"
+          ]
+        }
+      },
+      "expect": {
+        "status": "FAILED_PRECONDITION",
+        "code": "LEASE_LOST"
+      }
+    },
+    {
+      "id": "admit-action-stale-fence",
+      "when": "AdmitAction",
+      "transport": "protojson",
+      "state": {
+        "run": {
+          "fence": "10"
+        }
+      },
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "operationId": "op-admit-action-001",
+        "runId": "run-001",
+        "approvalId": "approval-001",
+        "decisionRevision": "2",
+        "ownerProof": {
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "deviceId": "device-workstation-1",
+          "ownerGeneration": "1",
+          "runFence": "9",
+          "executionLeaseId": "lease-run-001"
+        },
+        "actionBinding": {
+          "action": {
+            "actionId": "action-noop-1",
+            "actionVersion": "1",
+            "adapterId": "noop",
+            "adapterVersion": "1",
+            "operation": "synthetic.noop",
+            "argumentEncoding": "empty",
+            "bindingProfile": "PREPARED_ACTION_BINDING_PROFILE_HMAC_SHA256_V1"
+          },
+          "commitment": "Mq/kJ+5HusymiR3JWMRkLaMm1PO46vj0lNTGAQ7rbqM="
+        },
+        "requestedCapabilities": [
+          "CAPABILITY_TOOL_INVOKE",
+          "CAPABILITY_ACTION_EXECUTE"
+        ],
+        "requestedScope": {
+          "toolIds": [
+            "synthetic-noop-tool-1"
+          ]
+        }
+      },
+      "expect": {
+        "status": "FAILED_PRECONDITION",
+        "code": "FENCING_TOKEN_STALE"
+      }
+    },
+    {
+      "id": "admit-action-cancel-intent-active",
+      "when": "AdmitAction",
+      "transport": "protojson",
+      "state": {
+        "run": {
+          "cancellationIntentId": "cancel-1"
+        }
+      },
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "operationId": "op-admit-action-001",
+        "runId": "run-001",
+        "approvalId": "approval-001",
+        "decisionRevision": "2",
+        "ownerProof": {
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "deviceId": "device-workstation-1",
+          "ownerGeneration": "1",
+          "runFence": "9",
+          "executionLeaseId": "lease-run-001"
+        },
+        "actionBinding": {
+          "action": {
+            "actionId": "action-noop-1",
+            "actionVersion": "1",
+            "adapterId": "noop",
+            "adapterVersion": "1",
+            "operation": "synthetic.noop",
+            "argumentEncoding": "empty",
+            "bindingProfile": "PREPARED_ACTION_BINDING_PROFILE_HMAC_SHA256_V1"
+          },
+          "commitment": "Mq/kJ+5HusymiR3JWMRkLaMm1PO46vj0lNTGAQ7rbqM="
+        },
+        "requestedCapabilities": [
+          "CAPABILITY_TOOL_INVOKE",
+          "CAPABILITY_ACTION_EXECUTE"
+        ],
+        "requestedScope": {
+          "toolIds": [
+            "synthetic-noop-tool-1"
+          ]
+        }
+      },
+      "expect": {
+        "status": "FAILED_PRECONDITION",
+        "code": "INVALID_STATE_TRANSITION"
+      }
+    },
+    {
+      "id": "admit-action-budget-exhausted",
+      "when": "AdmitAction",
+      "transport": "protojson",
+      "state": {
+        "authority": {
+          "budgetAvailable": false
+        }
+      },
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "operationId": "op-admit-action-001",
+        "runId": "run-001",
+        "approvalId": "approval-001",
+        "decisionRevision": "2",
+        "ownerProof": {
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "deviceId": "device-workstation-1",
+          "ownerGeneration": "1",
+          "runFence": "9",
+          "executionLeaseId": "lease-run-001"
+        },
+        "actionBinding": {
+          "action": {
+            "actionId": "action-noop-1",
+            "actionVersion": "1",
+            "adapterId": "noop",
+            "adapterVersion": "1",
+            "operation": "synthetic.noop",
+            "argumentEncoding": "empty",
+            "bindingProfile": "PREPARED_ACTION_BINDING_PROFILE_HMAC_SHA256_V1"
+          },
+          "commitment": "Mq/kJ+5HusymiR3JWMRkLaMm1PO46vj0lNTGAQ7rbqM="
+        },
+        "requestedCapabilities": [
+          "CAPABILITY_TOOL_INVOKE",
+          "CAPABILITY_ACTION_EXECUTE"
+        ],
+        "requestedScope": {
+          "toolIds": [
+            "synthetic-noop-tool-1"
+          ]
+        }
+      },
+      "expect": {
+        "status": "RESOURCE_EXHAUSTED",
+        "code": null
+      }
+    },
+    {
+      "id": "admit-action-uncertain-local-claim",
+      "when": "AdmitAction",
+      "transport": "protojson",
+      "state": {
+        "action": {
+          "localClaim": "uncertain"
+        }
+      },
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "operationId": "op-admit-action-001",
+        "runId": "run-001",
+        "approvalId": "approval-001",
+        "decisionRevision": "2",
+        "ownerProof": {
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "deviceId": "device-workstation-1",
+          "ownerGeneration": "1",
+          "runFence": "9",
+          "executionLeaseId": "lease-run-001"
+        },
+        "actionBinding": {
+          "action": {
+            "actionId": "action-noop-1",
+            "actionVersion": "1",
+            "adapterId": "noop",
+            "adapterVersion": "1",
+            "operation": "synthetic.noop",
+            "argumentEncoding": "empty",
+            "bindingProfile": "PREPARED_ACTION_BINDING_PROFILE_HMAC_SHA256_V1"
+          },
+          "commitment": "Mq/kJ+5HusymiR3JWMRkLaMm1PO46vj0lNTGAQ7rbqM="
+        },
+        "requestedCapabilities": [
+          "CAPABILITY_TOOL_INVOKE",
+          "CAPABILITY_ACTION_EXECUTE"
+        ],
+        "requestedScope": {
+          "toolIds": [
+            "synthetic-noop-tool-1"
+          ]
+        }
+      },
+      "expect": {
+        "status": "FAILED_PRECONDITION",
+        "code": "RUN_INPUT_OUTCOME_UNCERTAIN"
+      }
+    },
+    {
+      "id": "admit-action-cached-snapshot-cannot-bypass",
+      "when": "AdmitAction",
+      "transport": "protojson",
+      "state": {
+        "authority": {
+          "linearizable": false
+        }
+      },
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "operationId": "op-admit-action-001",
+        "runId": "run-001",
+        "approvalId": "approval-001",
+        "decisionRevision": "2",
+        "ownerProof": {
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "deviceId": "device-workstation-1",
+          "ownerGeneration": "1",
+          "runFence": "9",
+          "executionLeaseId": "lease-run-001"
+        },
+        "actionBinding": {
+          "action": {
+            "actionId": "action-noop-1",
+            "actionVersion": "1",
+            "adapterId": "noop",
+            "adapterVersion": "1",
+            "operation": "synthetic.noop",
+            "argumentEncoding": "empty",
+            "bindingProfile": "PREPARED_ACTION_BINDING_PROFILE_HMAC_SHA256_V1"
+          },
+          "commitment": "Mq/kJ+5HusymiR3JWMRkLaMm1PO46vj0lNTGAQ7rbqM="
+        },
+        "requestedCapabilities": [
+          "CAPABILITY_TOOL_INVOKE",
+          "CAPABILITY_ACTION_EXECUTE"
+        ],
+        "requestedScope": {
+          "toolIds": [
+            "synthetic-noop-tool-1"
+          ]
+        }
+      },
+      "expect": {
+        "status": "UNAVAILABLE",
+        "code": null
+      }
+    },
+    {
+      "id": "admit-action-commit-unconfirmed",
+      "when": "AdmitAction",
+      "transport": "protojson",
+      "state": {
+        "commitState": "unconfirmed"
+      },
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "operationId": "op-admit-action-001",
+        "runId": "run-001",
+        "approvalId": "approval-001",
+        "decisionRevision": "2",
+        "ownerProof": {
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "deviceId": "device-workstation-1",
+          "ownerGeneration": "1",
+          "runFence": "9",
+          "executionLeaseId": "lease-run-001"
+        },
+        "actionBinding": {
+          "action": {
+            "actionId": "action-noop-1",
+            "actionVersion": "1",
+            "adapterId": "noop",
+            "adapterVersion": "1",
+            "operation": "synthetic.noop",
+            "argumentEncoding": "empty",
+            "bindingProfile": "PREPARED_ACTION_BINDING_PROFILE_HMAC_SHA256_V1"
+          },
+          "commitment": "Mq/kJ+5HusymiR3JWMRkLaMm1PO46vj0lNTGAQ7rbqM="
+        },
+        "requestedCapabilities": [
+          "CAPABILITY_TOOL_INVOKE",
+          "CAPABILITY_ACTION_EXECUTE"
+        ],
+        "requestedScope": {
+          "toolIds": [
+            "synthetic-noop-tool-1"
+          ]
+        }
+      },
+      "expect": {
+        "status": "UNAVAILABLE",
+        "code": "NOT_DURABLE"
+      }
+    },
+    {
+      "id": "cleanup-sealed-confirmed-cancelled",
+      "when": "ReportCleanup",
+      "transport": "protojson",
+      "principalKind": "cleanup",
+      "state": {
+        "run": {
+          "cancellationIntentId": "cancel-intent-001"
+        }
+      },
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "operationId": "op-cleanup-001",
+        "reconciliationAssignmentId": "recon-assign-1",
+        "reconciliationAssignmentRevision": "1",
+        "runId": "run-001",
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "1",
+        "deviceId": "device-workstation-1",
+        "ownerGeneration": "1",
+        "runFence": "9",
+        "workerIncarnationId": "worker-inc-1",
+        "cancellationIntentId": "cancel-intent-001",
+        "cleanupEvidence": {
+          "evidenceId": "ev-cleanup-001",
+          "workerIncarnationId": "worker-inc-1",
+          "containmentProfileId": "linux-cgroup2-strict/1",
+          "evidenceFormatVersion": 1,
+          "verdict": "CLEANUP_VERDICT_SEALED_AND_EMPTY"
+        }
+      },
+      "expect": {
+        "status": "OK",
+        "receiptReplayed": false,
+        "committedTerminalState": "RUN_STATE_CANCELLED",
+        "cancellationDisposition": "CANCELLATION_DISPOSITION_CONFIRMED_OWNER_CLEANUP",
+        "confirmedCancelled": true,
+        "barrierRetained": false,
+        "generalReadAllowed": false,
+        "newWrites": 1,
+        "newEffects": 0
+      }
+    },
+    {
+      "id": "cleanup-succeeds-after-exec-lease-and-grant-revocation",
+      "when": "ReportCleanup",
+      "transport": "protojson",
+      "principalKind": "cleanup",
+      "state": {
+        "run": {
+          "leaseCurrent": false,
+          "cancellationIntentId": "cancel-intent-001"
+        },
+        "authority": {
+          "grantState": "REVOKED",
+          "permission": false
+        }
+      },
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "operationId": "op-cleanup-001",
+        "reconciliationAssignmentId": "recon-assign-1",
+        "reconciliationAssignmentRevision": "1",
+        "runId": "run-001",
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "1",
+        "deviceId": "device-workstation-1",
+        "ownerGeneration": "1",
+        "runFence": "9",
+        "workerIncarnationId": "worker-inc-1",
+        "cancellationIntentId": "cancel-intent-001",
+        "cleanupEvidence": {
+          "evidenceId": "ev-cleanup-001",
+          "workerIncarnationId": "worker-inc-1",
+          "containmentProfileId": "linux-cgroup2-strict/1",
+          "evidenceFormatVersion": 1,
+          "verdict": "CLEANUP_VERDICT_SEALED_AND_EMPTY"
+        }
+      },
+      "expect": {
+        "status": "OK",
+        "committedTerminalState": "RUN_STATE_CANCELLED",
+        "confirmedCancelled": true,
+        "generalReadAllowed": false,
+        "newEffects": 0
+      }
+    },
+    {
+      "id": "cleanup-exact-replay-after-assignment-rotation",
+      "when": "ReportCleanup",
+      "transport": "protojson",
+      "principalKind": "cleanup",
+      "principal": {
+        "assignmentRevision": "2"
+      },
+      "state": {
+        "receipts": {
+          "7468726561646c696e652e72756e74696d652d617574686f726974792d6e732f636c65616e75702f31000000000c74656e616e742d616c7068610000000e7265636f6e2d61737369676e2d31000000146465766963652d776f726b73746174696f6e2d310000001172756e74696d652d6465736b746f702d3100000000000000010000000772756e2d30303100000000000000010000000c776f726b65722d696e632d31000000397468726561646c696e652e72756e74696d652e76312e52756e74696d6547617465776179536572766963652f5265706f7274436c65616e75700000000e6f702d636c65616e75702d303031": {
+            "projectionSha256": "0effd6b3ead2cf4e690a8b049ee20e8d6e55ff6cc3959039292bb81b61093fc1",
+            "terminalState": "RUN_STATE_CANCELLED"
+          }
+        }
+      },
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "operationId": "op-cleanup-001",
+        "reconciliationAssignmentId": "recon-assign-1",
+        "reconciliationAssignmentRevision": "2",
+        "runId": "run-001",
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "1",
+        "deviceId": "device-workstation-1",
+        "ownerGeneration": "1",
+        "runFence": "9",
+        "workerIncarnationId": "worker-inc-1",
+        "cancellationIntentId": "cancel-intent-001",
+        "cleanupEvidence": {
+          "evidenceId": "ev-cleanup-001",
+          "workerIncarnationId": "worker-inc-1",
+          "containmentProfileId": "linux-cgroup2-strict/1",
+          "evidenceFormatVersion": 1,
+          "verdict": "CLEANUP_VERDICT_SEALED_AND_EMPTY"
+        }
+      },
+      "expect": {
+        "status": "OK",
+        "receiptReplayed": true,
+        "committedTerminalState": "RUN_STATE_CANCELLED",
+        "confirmedCancelled": true,
+        "generalReadAllowed": false,
+        "newWrites": 0,
+        "newEffects": 0
+      }
+    },
+    {
+      "id": "cleanup-failed-commits-active-barrier",
+      "when": "ReportCleanup",
+      "transport": "protojson",
+      "principalKind": "cleanup",
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "operationId": "op-cleanup-001",
+        "reconciliationAssignmentId": "recon-assign-1",
+        "reconciliationAssignmentRevision": "1",
+        "runId": "run-001",
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "1",
+        "deviceId": "device-workstation-1",
+        "ownerGeneration": "1",
+        "runFence": "9",
+        "workerIncarnationId": "worker-inc-1",
+        "cancellationIntentId": "",
+        "cleanupEvidence": {
+          "evidenceId": "ev-cleanup-fail-001",
+          "workerIncarnationId": "worker-inc-1",
+          "containmentProfileId": "linux-cgroup2-strict/1",
+          "evidenceFormatVersion": 1,
+          "verdict": "CLEANUP_VERDICT_CLEANUP_FAILED",
+          "minimizedReason": "cleanup_failed"
+        },
+        "safetyBarrierId": "barrier-001"
+      },
+      "expect": {
+        "status": "OK",
+        "receiptReplayed": false,
+        "committedTerminalState": "RUN_STATE_FAILED",
+        "safetyBarrierState": "SAFETY_BARRIER_STATE_ACTIVE",
+        "confirmedCancelled": false,
+        "barrierRetained": true,
+        "generalReadAllowed": false,
+        "newWrites": 1,
+        "newEffects": 0
+      }
+    },
+    {
+      "id": "cleanup-conflict-fresh-op-on-terminal-run",
+      "when": "ReportCleanup",
+      "transport": "protojson",
+      "principalKind": "cleanup",
+      "state": {
+        "run": {
+          "terminalState": "RUN_STATE_CANCELLED",
+          "terminalProjectionSha256": "0effd6b3ead2cf4e690a8b049ee20e8d6e55ff6cc3959039292bb81b61093fc1"
+        }
+      },
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "operationId": "op-cleanup-other",
+        "reconciliationAssignmentId": "recon-assign-1",
+        "reconciliationAssignmentRevision": "1",
+        "runId": "run-001",
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "1",
+        "deviceId": "device-workstation-1",
+        "ownerGeneration": "1",
+        "runFence": "9",
+        "workerIncarnationId": "worker-inc-1",
+        "cancellationIntentId": "",
+        "cleanupEvidence": {
+          "evidenceId": "ev-cleanup-fail-001",
+          "workerIncarnationId": "worker-inc-1",
+          "containmentProfileId": "linux-cgroup2-strict/1",
+          "evidenceFormatVersion": 1,
+          "verdict": "CLEANUP_VERDICT_CLEANUP_FAILED",
+          "minimizedReason": "cleanup_failed"
+        },
+        "safetyBarrierId": "barrier-001"
+      },
+      "expect": {
+        "status": "ALREADY_EXISTS",
+        "code": "IDEMPOTENCY_CONFLICT"
+      }
+    },
+    {
+      "id": "cleanup-ordinary-runtime-audience-rejected",
+      "when": "ReportCleanup",
+      "transport": "protojson",
+      "principalKind": "cleanup",
+      "principal": {
+        "audience": "runtime"
+      },
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "operationId": "op-cleanup-001",
+        "reconciliationAssignmentId": "recon-assign-1",
+        "reconciliationAssignmentRevision": "1",
+        "runId": "run-001",
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "1",
+        "deviceId": "device-workstation-1",
+        "ownerGeneration": "1",
+        "runFence": "9",
+        "workerIncarnationId": "worker-inc-1",
+        "cancellationIntentId": "cancel-intent-001",
+        "cleanupEvidence": {
+          "evidenceId": "ev-cleanup-001",
+          "workerIncarnationId": "worker-inc-1",
+          "containmentProfileId": "linux-cgroup2-strict/1",
+          "evidenceFormatVersion": 1,
+          "verdict": "CLEANUP_VERDICT_SEALED_AND_EMPTY"
+        }
+      },
+      "expect": {
+        "status": "UNAUTHENTICATED",
+        "code": null
+      }
+    },
+    {
+      "id": "cleanup-assignment-expired-boundary",
+      "when": "ReportCleanup",
+      "transport": "protojson",
+      "principalKind": "cleanup",
+      "state": {
+        "now": "2030-01-01T00:30:00Z"
+      },
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "operationId": "op-cleanup-001",
+        "reconciliationAssignmentId": "recon-assign-1",
+        "reconciliationAssignmentRevision": "1",
+        "runId": "run-001",
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "1",
+        "deviceId": "device-workstation-1",
+        "ownerGeneration": "1",
+        "runFence": "9",
+        "workerIncarnationId": "worker-inc-1",
+        "cancellationIntentId": "cancel-intent-001",
+        "cleanupEvidence": {
+          "evidenceId": "ev-cleanup-001",
+          "workerIncarnationId": "worker-inc-1",
+          "containmentProfileId": "linux-cgroup2-strict/1",
+          "evidenceFormatVersion": 1,
+          "verdict": "CLEANUP_VERDICT_SEALED_AND_EMPTY"
+        }
+      },
+      "expect": {
+        "status": "UNAUTHENTICATED",
+        "code": null
+      }
+    },
+    {
+      "id": "cleanup-assignment-ttl-over-30m",
+      "when": "ReportCleanup",
+      "transport": "protojson",
+      "principalKind": "cleanup",
+      "principal": {
+        "assignmentExpiresAt": "2030-01-01T00:30:01Z"
+      },
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "operationId": "op-cleanup-001",
+        "reconciliationAssignmentId": "recon-assign-1",
+        "reconciliationAssignmentRevision": "1",
+        "runId": "run-001",
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "1",
+        "deviceId": "device-workstation-1",
+        "ownerGeneration": "1",
+        "runFence": "9",
+        "workerIncarnationId": "worker-inc-1",
+        "cancellationIntentId": "cancel-intent-001",
+        "cleanupEvidence": {
+          "evidenceId": "ev-cleanup-001",
+          "workerIncarnationId": "worker-inc-1",
+          "containmentProfileId": "linux-cgroup2-strict/1",
+          "evidenceFormatVersion": 1,
+          "verdict": "CLEANUP_VERDICT_SEALED_AND_EMPTY"
+        }
+      },
+      "expect": {
+        "status": "UNAUTHENTICATED",
+        "code": null
+      }
+    },
+    {
+      "id": "cleanup-revoked-credential",
+      "when": "ReportCleanup",
+      "transport": "protojson",
+      "principalKind": "cleanup",
+      "principal": {
+        "credentialCurrent": false
+      },
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "operationId": "op-cleanup-001",
+        "reconciliationAssignmentId": "recon-assign-1",
+        "reconciliationAssignmentRevision": "1",
+        "runId": "run-001",
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "1",
+        "deviceId": "device-workstation-1",
+        "ownerGeneration": "1",
+        "runFence": "9",
+        "workerIncarnationId": "worker-inc-1",
+        "cancellationIntentId": "cancel-intent-001",
+        "cleanupEvidence": {
+          "evidenceId": "ev-cleanup-001",
+          "workerIncarnationId": "worker-inc-1",
+          "containmentProfileId": "linux-cgroup2-strict/1",
+          "evidenceFormatVersion": 1,
+          "verdict": "CLEANUP_VERDICT_SEALED_AND_EMPTY"
+        }
+      },
+      "expect": {
+        "status": "UNAUTHENTICATED",
+        "code": null
+      }
+    },
+    {
+      "id": "cleanup-wrong-owner-generation",
+      "when": "ReportCleanup",
+      "transport": "protojson",
+      "principalKind": "cleanup",
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "operationId": "op-cleanup-001",
+        "reconciliationAssignmentId": "recon-assign-1",
+        "reconciliationAssignmentRevision": "1",
+        "runId": "run-001",
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "1",
+        "deviceId": "device-workstation-1",
+        "ownerGeneration": "2",
+        "runFence": "9",
+        "workerIncarnationId": "worker-inc-1",
+        "cancellationIntentId": "cancel-intent-001",
+        "cleanupEvidence": {
+          "evidenceId": "ev-cleanup-001",
+          "workerIncarnationId": "worker-inc-1",
+          "containmentProfileId": "linux-cgroup2-strict/1",
+          "evidenceFormatVersion": 1,
+          "verdict": "CLEANUP_VERDICT_SEALED_AND_EMPTY"
+        }
+      },
+      "expect": {
+        "status": "FAILED_PRECONDITION",
+        "code": "NOT_EXECUTION_OWNER"
+      }
+    },
+    {
+      "id": "cleanup-wrong-worker-incarnation",
+      "when": "ReportCleanup",
+      "transport": "protojson",
+      "principalKind": "cleanup",
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "operationId": "op-cleanup-001",
+        "reconciliationAssignmentId": "recon-assign-1",
+        "reconciliationAssignmentRevision": "1",
+        "runId": "run-001",
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "1",
+        "deviceId": "device-workstation-1",
+        "ownerGeneration": "1",
+        "runFence": "9",
+        "workerIncarnationId": "worker-other",
+        "cancellationIntentId": "cancel-intent-001",
+        "cleanupEvidence": {
+          "evidenceId": "ev-cleanup-001",
+          "workerIncarnationId": "worker-other",
+          "containmentProfileId": "linux-cgroup2-strict/1",
+          "evidenceFormatVersion": 1,
+          "verdict": "CLEANUP_VERDICT_SEALED_AND_EMPTY"
+        }
+      },
+      "expect": {
+        "status": "FAILED_PRECONDITION",
+        "code": "NOT_EXECUTION_OWNER"
+      }
+    },
+    {
+      "id": "cleanup-unverified-acp-evidence-rejected",
+      "when": "ReportCleanup",
+      "transport": "protojson",
+      "principalKind": "cleanup",
+      "state": {
+        "cleanup": {
+          "evidenceVerified": false
+        }
+      },
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "operationId": "op-cleanup-001",
+        "reconciliationAssignmentId": "recon-assign-1",
+        "reconciliationAssignmentRevision": "1",
+        "runId": "run-001",
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "1",
+        "deviceId": "device-workstation-1",
+        "ownerGeneration": "1",
+        "runFence": "9",
+        "workerIncarnationId": "worker-inc-1",
+        "cancellationIntentId": "cancel-intent-001",
+        "cleanupEvidence": {
+          "evidenceId": "ev-cleanup-001",
+          "workerIncarnationId": "worker-inc-1",
+          "containmentProfileId": "linux-cgroup2-strict/1",
+          "evidenceFormatVersion": 1,
+          "verdict": "CLEANUP_VERDICT_SEALED_AND_EMPTY"
+        }
+      },
+      "expect": {
+        "status": "FAILED_PRECONDITION",
+        "code": "INVALID_STATE_TRANSITION"
+      }
+    },
+    {
+      "id": "cleanup-synthetic-cannot-certify-native",
+      "when": "ReportCleanup",
+      "transport": "protojson",
+      "principalKind": "cleanup",
+      "state": {
+        "cleanup": {
+          "workerProfile": "native"
+        }
+      },
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "operationId": "op-cleanup-001",
+        "reconciliationAssignmentId": "recon-assign-1",
+        "reconciliationAssignmentRevision": "1",
+        "runId": "run-001",
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "1",
+        "deviceId": "device-workstation-1",
+        "ownerGeneration": "1",
+        "runFence": "9",
+        "workerIncarnationId": "worker-inc-1",
+        "cancellationIntentId": "cancel-intent-001",
+        "cleanupEvidence": {
+          "evidenceId": "ev-cleanup-001",
+          "workerIncarnationId": "worker-inc-1",
+          "containmentProfileId": "synthetic-no-worker/1",
+          "evidenceFormatVersion": 1,
+          "verdict": "CLEANUP_VERDICT_SYNTHETIC_NO_WORKER"
+        }
+      },
+      "expect": {
+        "status": "FAILED_PRECONDITION",
+        "code": "INVALID_STATE_TRANSITION"
+      }
+    },
+    {
+      "id": "cleanup-commit-unconfirmed-not-durable",
+      "when": "ReportCleanup",
+      "transport": "protojson",
+      "principalKind": "cleanup",
+      "state": {
+        "commitState": "unconfirmed"
+      },
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "operationId": "op-cleanup-001",
+        "reconciliationAssignmentId": "recon-assign-1",
+        "reconciliationAssignmentRevision": "1",
+        "runId": "run-001",
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "1",
+        "deviceId": "device-workstation-1",
+        "ownerGeneration": "1",
+        "runFence": "9",
+        "workerIncarnationId": "worker-inc-1",
+        "cancellationIntentId": "cancel-intent-001",
+        "cleanupEvidence": {
+          "evidenceId": "ev-cleanup-001",
+          "workerIncarnationId": "worker-inc-1",
+          "containmentProfileId": "linux-cgroup2-strict/1",
+          "evidenceFormatVersion": 1,
+          "verdict": "CLEANUP_VERDICT_SEALED_AND_EMPTY"
+        }
+      },
+      "expect": {
+        "status": "UNAVAILABLE",
+        "code": "NOT_DURABLE"
+      }
+    },
+    {
+      "id": "cleanup-core-unavailable",
+      "when": "ReportCleanup",
+      "transport": "protojson",
+      "principalKind": "cleanup",
+      "state": {
+        "authority": {
+          "available": false
+        }
+      },
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "operationId": "op-cleanup-001",
+        "reconciliationAssignmentId": "recon-assign-1",
+        "reconciliationAssignmentRevision": "1",
+        "runId": "run-001",
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "1",
+        "deviceId": "device-workstation-1",
+        "ownerGeneration": "1",
+        "runFence": "9",
+        "workerIncarnationId": "worker-inc-1",
+        "cancellationIntentId": "cancel-intent-001",
+        "cleanupEvidence": {
+          "evidenceId": "ev-cleanup-001",
+          "workerIncarnationId": "worker-inc-1",
+          "containmentProfileId": "linux-cgroup2-strict/1",
+          "evidenceFormatVersion": 1,
+          "verdict": "CLEANUP_VERDICT_SEALED_AND_EMPTY"
+        }
+      },
+      "expect": {
+        "status": "UNAVAILABLE",
+        "code": null
+      }
+    }
+  ]
+}

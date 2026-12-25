@@ -11,6 +11,7 @@ package threadline.runtime.v1;
 import "google/protobuf/timestamp.proto";
 import "threadline/capability/v1/capability.proto";
 import "threadline/runtime/v1/runtime.proto";
+import "threadline/runtime/v1/runtime_authority.proto";
 import "threadline/runtime/v1/runtime_control.proto";
 import "threadline/task/v1/control.proto";
 import "threadline/task/v1/run.proto";
@@ -30,6 +31,16 @@ import "threadline/type/v1/common.proto";
 // `threadline.runtime-control-ack-ns/1` over `(tenant, operator_actor_type,
 // operator_actor_id, authenticated_device_id, runtime_id, runtime_generation,
 // rpc, operation_id)`.
+// `AdmitRun` and `AdmitAction` bind `operation_id` in
+// `threadline.runtime-authority-ns/runtime/1` over `(tenant,
+// operator_actor_type, operator_actor_id, authenticated_device_id, runtime_id,
+// runtime_generation, bound_run_id, bound_owner_generation, rpc, operation_id)`.
+// `ReportCleanup` requires the audience-restricted `cleanup` reconciliation
+// credential and binds `operation_id` in
+// `threadline.runtime-authority-ns/cleanup/1` over `(tenant,
+// reconciliation_assignment_id, authenticated_device_id, runtime_id,
+// runtime_generation, bound_run_id, bound_owner_generation,
+// worker_incarnation_id, rpc, operation_id)`.
 service RuntimeGatewayService {
   // Registers an `agentd` on an already-authorized Device. Enrollment fails if
   // the Device is not AUTHORIZED: Runtime authority is derived from Device
@@ -65,6 +76,32 @@ service RuntimeGatewayService {
   // receipt; altered, future, gap or fenced-epoch ACKs fail closed. Means
   // handled notification only, never admission, action execution or cleanup.
   rpc AcknowledgeControl(AcknowledgeControlRequest) returns (AcknowledgeControlResponse);
+
+  // Performs a linearizable Core authority read for one Run at or above
+  // `minimum_control_revision`. Returns a C2-only `RunAuthoritySnapshot`
+  // containing explanatory evidence only, never a reusable authorization
+  // ticket; stale replicas and Gateway caches cannot satisfy this RPC.
+  rpc ReadRunAuthority(ReadRunAuthorityRequest) returns (ReadRunAuthorityResponse);
+
+  // Atomically verifies current authority, unexpired dispatch and pinned
+  // Run/owner/manifest/route revisions before marking a queued Run
+  // ever-admitted and issuing an explicit `RunExecutionLease` plus an
+  // audience-restricted cleanup reconciliation assignment (`<= 30 minutes`).
+  rpc AdmitRun(AdmitRunRequest) returns (AdmitRunResponse);
+
+  // Atomically verifies current authority, exact `threadline.action-binding/1`
+  // 32-byte commitment, narrowing scope, live owner/lease/fence, route and
+  // budget before consuming an APPROVED `ONCE` prepared action once. Duplicate
+  // authorized same-`operation_id` retries return `ALREADY_CONSUMED` without
+  // issuing another execution ticket.
+  rpc AdmitAction(AdmitActionRequest) returns (AdmitActionResponse);
+
+  // Accepts independently verified supervisor containment cleanup evidence
+  // under an audience-restricted `cleanup` reconciliation assignment (`<= 30
+  // minutes`), committing terminal `CANCELLED` or `FAILED` (`cleanup_failed`
+  // with an ACTIVE safety barrier). Ordinary Runtime credentials and caller
+  // `sealed` booleans are rejected; permits no execution or general reads.
+  rpc ReportCleanup(ReportCleanupRequest) returns (ReportCleanupResponse);
 
   // Reports Run activity. Events carry the fencing token they were produced
   // under; Core rejects any whose token is below the current one, so a resumed
