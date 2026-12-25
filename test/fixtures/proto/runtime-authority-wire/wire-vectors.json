@@ -1,0 +1,2848 @@
+{
+  "schemaVersion": 1,
+  "profile": "runtime-control/1",
+  "classification": "synthetic-no-secrets",
+  "defaultPrincipals": {
+    "runtime": {
+      "tenantId": "tenant-alpha",
+      "operatorActorType": 1,
+      "operatorId": "actor-operator-1",
+      "deviceId": "device-workstation-1",
+      "runtimeId": "runtime-desktop-1",
+      "runtimeGeneration": "1",
+      "boundRunId": "run-001",
+      "boundOwnerGeneration": "1",
+      "authenticated": true,
+      "tlsVerified": true,
+      "profileEnabled": true,
+      "runtimeEvidencePresent": true,
+      "audience": "runtime",
+      "enrolled": true,
+      "deviceRevoked": false,
+      "runtimeRevoked": false,
+      "permissionCurrent": true
+    },
+    "cleanup": {
+      "tenantId": "tenant-alpha",
+      "reconciliationAssignmentId": "recon-assign-1",
+      "assignmentRevision": "1",
+      "assignmentIssuedAt": "2030-01-01T00:00:00Z",
+      "assignmentExpiresAt": "2030-01-01T00:30:00Z",
+      "deviceId": "device-workstation-1",
+      "runtimeId": "runtime-desktop-1",
+      "runtimeGeneration": "1",
+      "boundRunId": "run-001",
+      "boundOwnerGeneration": "1",
+      "runFence": "9",
+      "workerIncarnationId": "worker-inc-1",
+      "authenticated": true,
+      "tlsVerified": true,
+      "profileEnabled": true,
+      "audience": "cleanup",
+      "credentialCurrent": true
+    }
+  },
+  "positiveFrames": [
+    {
+      "id": "snap-queued-pre-admission",
+      "type": "RunAuthoritySnapshot",
+      "binaryHex": "0a1172756e74696d652d636f6e74726f6c2f31120c74656e616e742d616c7068611a087461736b2d303031220772756e2d3030312a110a0d6163746f722d6167656e742d311002321172756e74696d652d6465736b746f702d31380142146465766963652d776f726b73746174696f6e2d3148015009580160046a0c6d616e69666573742d3030317001a20106706f6c2d7634aa01077065726d2d7639b201550a0d726f7574652d73796e74682d3110031a14656e64706f696e742d73796e74682d6c6f63616c220f6d6f64656c2d73796e74682d6465762a07323033302e3031320a6c6f63616c5f6f6e6c793a060890cdef8607ba01240a0d6275646765742d706f6c2d763110c0b80218c03e20f4032a0355534430c0cf24380fc20106088ab1ef8607",
+      "protoJson": {
+        "controlProfile": "runtime-control/1",
+        "tenantId": "tenant-alpha",
+        "taskId": "task-001",
+        "runId": "run-001",
+        "agent": {
+          "actorId": "actor-agent-1",
+          "actorType": "ACTOR_TYPE_AGENT"
+        },
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "1",
+        "deviceId": "device-workstation-1",
+        "ownerGeneration": "1",
+        "runFence": "9",
+        "runState": "RUN_STATE_QUEUED",
+        "controlRevision": "4",
+        "contextManifestId": "manifest-001",
+        "contextManifestVersion": "1",
+        "policyVersion": "pol-v4",
+        "permissionVersion": "perm-v9",
+        "modelRoute": {
+          "routeId": "route-synth-1",
+          "routeRevision": "3",
+          "endpointId": "endpoint-synth-local",
+          "modelId": "model-synth-dev",
+          "modelVersion": "2030.01",
+          "dataPolicy": "local_only",
+          "expiresAt": "2030-01-01T01:00:00Z"
+        },
+        "remainingBudget": {
+          "budgetPolicyVersion": "budget-pol-v1",
+          "remainingInputTokens": "40000",
+          "remainingOutputTokens": "8000",
+          "remainingCostMinorUnits": "500",
+          "currencyCode": "USD",
+          "remainingWallClockMillis": "600000",
+          "remainingActions": 15
+        },
+        "snapshotAt": "2030-01-01T00:00:10Z"
+      },
+      "frameSha256": "469b6c0891e00559539da4eafab26afce62742814d271e59db4ff83bf55e0e43"
+    },
+    {
+      "id": "snap-running-admitted",
+      "type": "RunAuthoritySnapshot",
+      "binaryHex": "0a1172756e74696d652d636f6e74726f6c2f31120c74656e616e742d616c7068611a087461736b2d303031220772756e2d3030312a110a0d6163746f722d6167656e742d311002321172756e74696d652d6465736b746f702d31380142146465766963652d776f726b73746174696f6e2d3148015009580260076a0c6d616e69666573742d30303170017a6a0a0d6c656173652d72756e2d303031120772756e2d3030311a1172756e74696d652d6465736b746f702d3120012a146465766963652d776f726b73746174696f6e2d3132110a0d6163746f722d6167656e742d311002380140094a060880b1ef860752060884b8ef86079201290a0d6772616e742d72756e2d30303110011a06706f6c2d763422060880b1ef86072a0608b0baef8607a20106706f6c2d7634aa01077065726d2d7639b201550a0d726f7574652d73796e74682d3110031a14656e64706f696e742d73796e74682d6c6f63616c220f6d6f64656c2d73796e74682d6465762a07323033302e3031320a6c6f63616c5f6f6e6c793a060890cdef8607ba01240a0d6275646765742d706f6c2d763110c0b80218c03e20f4032a0355534430c0cf24380fc2010608bcb1ef8607",
+      "protoJson": {
+        "controlProfile": "runtime-control/1",
+        "tenantId": "tenant-alpha",
+        "taskId": "task-001",
+        "runId": "run-001",
+        "agent": {
+          "actorId": "actor-agent-1",
+          "actorType": "ACTOR_TYPE_AGENT"
+        },
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "1",
+        "deviceId": "device-workstation-1",
+        "ownerGeneration": "1",
+        "runFence": "9",
+        "runState": "RUN_STATE_RUNNING",
+        "controlRevision": "7",
+        "contextManifestId": "manifest-001",
+        "contextManifestVersion": "1",
+        "executionLease": {
+          "leaseId": "lease-run-001",
+          "runId": "run-001",
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "deviceId": "device-workstation-1",
+          "agent": {
+            "actorId": "actor-agent-1",
+            "actorType": "ACTOR_TYPE_AGENT"
+          },
+          "ownerGeneration": "1",
+          "runFence": "9",
+          "issuedAt": "2030-01-01T00:00:00Z",
+          "expiresAt": "2030-01-01T00:15:00Z"
+        },
+        "runGrant": {
+          "capabilityGrantId": "grant-run-001",
+          "state": "GRANT_STATE_ACTIVE",
+          "policyVersion": "pol-v4",
+          "issuedAt": "2030-01-01T00:00:00Z",
+          "expiresAt": "2030-01-01T00:20:00Z"
+        },
+        "policyVersion": "pol-v4",
+        "permissionVersion": "perm-v9",
+        "modelRoute": {
+          "routeId": "route-synth-1",
+          "routeRevision": "3",
+          "endpointId": "endpoint-synth-local",
+          "modelId": "model-synth-dev",
+          "modelVersion": "2030.01",
+          "dataPolicy": "local_only",
+          "expiresAt": "2030-01-01T01:00:00Z"
+        },
+        "remainingBudget": {
+          "budgetPolicyVersion": "budget-pol-v1",
+          "remainingInputTokens": "40000",
+          "remainingOutputTokens": "8000",
+          "remainingCostMinorUnits": "500",
+          "currencyCode": "USD",
+          "remainingWallClockMillis": "600000",
+          "remainingActions": 15
+        },
+        "snapshotAt": "2030-01-01T00:01:00Z"
+      },
+      "frameSha256": "fc3dfc8544a7012f7589084558ae8314d65b4d56055d56da5da4c01f3238791b"
+    },
+    {
+      "id": "snap-waiting-approval",
+      "type": "RunAuthoritySnapshot",
+      "binaryHex": "0a1172756e74696d652d636f6e74726f6c2f31120c74656e616e742d616c7068611a087461736b2d303031220772756e2d3030312a110a0d6163746f722d6167656e742d311002321172756e74696d652d6465736b746f702d31380142146465766963652d776f726b73746174696f6e2d3148015009580360086a0c6d616e69666573742d30303170017a6a0a0d6c656173652d72756e2d303031120772756e2d3030311a1172756e74696d652d6465736b746f702d3120012a146465766963652d776f726b73746174696f6e2d3132110a0d6163746f722d6167656e742d311002380140094a060880b1ef860752060884b8ef86079201290a0d6772616e742d72756e2d30303110011a06706f6c2d763422060880b1ef86072a0608b0baef86079a01560a0c617070726f76616c2d3030311001180122320a0d616374696f6e2d6e6f6f702d3110011a046e6f6f7020012a0e73796e7468657469632e6e6f6f703205656d70747938014206706f6c2d76344a0608d8b5ef8607a20106706f6c2d7634aa01077065726d2d7639b201550a0d726f7574652d73796e74682d3110031a14656e64706f696e742d73796e74682d6c6f63616c220f6d6f64656c2d73796e74682d6465762a07323033302e3031320a6c6f63616c5f6f6e6c793a060890cdef8607ba01240a0d6275646765742d706f6c2d763110c0b80218c03e20f4032a0355534430c0cf24380fc2010608bcb1ef8607",
+      "protoJson": {
+        "controlProfile": "runtime-control/1",
+        "tenantId": "tenant-alpha",
+        "taskId": "task-001",
+        "runId": "run-001",
+        "agent": {
+          "actorId": "actor-agent-1",
+          "actorType": "ACTOR_TYPE_AGENT"
+        },
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "1",
+        "deviceId": "device-workstation-1",
+        "ownerGeneration": "1",
+        "runFence": "9",
+        "runState": "RUN_STATE_WAITING_APPROVAL",
+        "controlRevision": "8",
+        "contextManifestId": "manifest-001",
+        "contextManifestVersion": "1",
+        "executionLease": {
+          "leaseId": "lease-run-001",
+          "runId": "run-001",
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "deviceId": "device-workstation-1",
+          "agent": {
+            "actorId": "actor-agent-1",
+            "actorType": "ACTOR_TYPE_AGENT"
+          },
+          "ownerGeneration": "1",
+          "runFence": "9",
+          "issuedAt": "2030-01-01T00:00:00Z",
+          "expiresAt": "2030-01-01T00:15:00Z"
+        },
+        "runGrant": {
+          "capabilityGrantId": "grant-run-001",
+          "state": "GRANT_STATE_ACTIVE",
+          "policyVersion": "pol-v4",
+          "issuedAt": "2030-01-01T00:00:00Z",
+          "expiresAt": "2030-01-01T00:20:00Z"
+        },
+        "policyVersion": "pol-v4",
+        "permissionVersion": "perm-v9",
+        "modelRoute": {
+          "routeId": "route-synth-1",
+          "routeRevision": "3",
+          "endpointId": "endpoint-synth-local",
+          "modelId": "model-synth-dev",
+          "modelVersion": "2030.01",
+          "dataPolicy": "local_only",
+          "expiresAt": "2030-01-01T01:00:00Z"
+        },
+        "remainingBudget": {
+          "budgetPolicyVersion": "budget-pol-v1",
+          "remainingInputTokens": "40000",
+          "remainingOutputTokens": "8000",
+          "remainingCostMinorUnits": "500",
+          "currencyCode": "USD",
+          "remainingWallClockMillis": "600000",
+          "remainingActions": 15
+        },
+        "snapshotAt": "2030-01-01T00:01:00Z",
+        "activeApproval": {
+          "approvalId": "approval-001",
+          "state": "APPROVAL_STATE_PENDING",
+          "scope": "APPROVAL_SCOPE_ONCE",
+          "preparedAction": {
+            "actionId": "action-noop-1",
+            "actionVersion": "1",
+            "adapterId": "noop",
+            "adapterVersion": "1",
+            "operation": "synthetic.noop",
+            "argumentEncoding": "empty",
+            "bindingProfile": "PREPARED_ACTION_BINDING_PROFILE_HMAC_SHA256_V1"
+          },
+          "policyVersion": "pol-v4",
+          "expiresAt": "2030-01-01T00:10:00Z"
+        }
+      },
+      "frameSha256": "91024ff068cea15a36b5b96250bd3b86f1de87bc4e617d844f7ac5399a36a3eb"
+    },
+    {
+      "id": "snap-approved-consumed",
+      "type": "RunAuthoritySnapshot",
+      "binaryHex": "0a1172756e74696d652d636f6e74726f6c2f31120c74656e616e742d616c7068611a087461736b2d303031220772756e2d3030312a110a0d6163746f722d6167656e742d311002321172756e74696d652d6465736b746f702d31380142146465766963652d776f726b73746174696f6e2d31480150095802600a6a0c6d616e69666573742d30303170017a6a0a0d6c656173652d72756e2d303031120772756e2d3030311a1172756e74696d652d6465736b746f702d3120012a146465766963652d776f726b73746174696f6e2d3132110a0d6163746f722d6167656e742d311002380140094a060880b1ef860752060884b8ef86079201290a0d6772616e742d72756e2d30303110011a06706f6c2d763422060880b1ef86072a0608b0baef86079a017a0a0c617070726f76616c2d3030311002180122320a0d616374696f6e2d6e6f6f702d3110011a046e6f6f7020012a0e73796e7468657469632e6e6f6f703205656d707479380128023208636f6e732d3030313a0e6772616e742d6f6e63652d3030314206706f6c2d76344a0608d8b5ef8607520608f8b1ef8607a20106706f6c2d7634aa01077065726d2d7639b201550a0d726f7574652d73796e74682d3110031a14656e64706f696e742d73796e74682d6c6f63616c220f6d6f64656c2d73796e74682d6465762a07323033302e3031320a6c6f63616c5f6f6e6c793a060890cdef8607ba01240a0d6275646765742d706f6c2d763110c0b80218c03e20f4032a0355534430c0cf24380fc2010608bcb1ef8607",
+      "protoJson": {
+        "controlProfile": "runtime-control/1",
+        "tenantId": "tenant-alpha",
+        "taskId": "task-001",
+        "runId": "run-001",
+        "agent": {
+          "actorId": "actor-agent-1",
+          "actorType": "ACTOR_TYPE_AGENT"
+        },
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "1",
+        "deviceId": "device-workstation-1",
+        "ownerGeneration": "1",
+        "runFence": "9",
+        "runState": "RUN_STATE_RUNNING",
+        "controlRevision": "10",
+        "contextManifestId": "manifest-001",
+        "contextManifestVersion": "1",
+        "executionLease": {
+          "leaseId": "lease-run-001",
+          "runId": "run-001",
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "deviceId": "device-workstation-1",
+          "agent": {
+            "actorId": "actor-agent-1",
+            "actorType": "ACTOR_TYPE_AGENT"
+          },
+          "ownerGeneration": "1",
+          "runFence": "9",
+          "issuedAt": "2030-01-01T00:00:00Z",
+          "expiresAt": "2030-01-01T00:15:00Z"
+        },
+        "runGrant": {
+          "capabilityGrantId": "grant-run-001",
+          "state": "GRANT_STATE_ACTIVE",
+          "policyVersion": "pol-v4",
+          "issuedAt": "2030-01-01T00:00:00Z",
+          "expiresAt": "2030-01-01T00:20:00Z"
+        },
+        "policyVersion": "pol-v4",
+        "permissionVersion": "perm-v9",
+        "modelRoute": {
+          "routeId": "route-synth-1",
+          "routeRevision": "3",
+          "endpointId": "endpoint-synth-local",
+          "modelId": "model-synth-dev",
+          "modelVersion": "2030.01",
+          "dataPolicy": "local_only",
+          "expiresAt": "2030-01-01T01:00:00Z"
+        },
+        "remainingBudget": {
+          "budgetPolicyVersion": "budget-pol-v1",
+          "remainingInputTokens": "40000",
+          "remainingOutputTokens": "8000",
+          "remainingCostMinorUnits": "500",
+          "currencyCode": "USD",
+          "remainingWallClockMillis": "600000",
+          "remainingActions": 15
+        },
+        "snapshotAt": "2030-01-01T00:01:00Z",
+        "activeApproval": {
+          "approvalId": "approval-001",
+          "state": "APPROVAL_STATE_APPROVED",
+          "scope": "APPROVAL_SCOPE_ONCE",
+          "preparedAction": {
+            "actionId": "action-noop-1",
+            "actionVersion": "1",
+            "adapterId": "noop",
+            "adapterVersion": "1",
+            "operation": "synthetic.noop",
+            "argumentEncoding": "empty",
+            "bindingProfile": "PREPARED_ACTION_BINDING_PROFILE_HMAC_SHA256_V1"
+          },
+          "decisionRevision": "2",
+          "consumptionId": "cons-001",
+          "issuedCapabilityGrantId": "grant-once-001",
+          "policyVersion": "pol-v4",
+          "expiresAt": "2030-01-01T00:10:00Z",
+          "consumedAt": "2030-01-01T00:02:00Z"
+        }
+      },
+      "frameSha256": "5ab332a42bad619ffc5d965346d33a916ba7bcedad8f9d7e18aa511c5dd296fd"
+    },
+    {
+      "id": "snap-blocked-cancel-and-barrier",
+      "type": "RunAuthoritySnapshot",
+      "binaryHex": "0a1172756e74696d652d636f6e74726f6c2f31120c74656e616e742d616c7068611a087461736b2d303031220772756e2d3030312a110a0d6163746f722d6167656e742d311002321172756e74696d652d6465736b746f702d31380142146465766963652d776f726b73746174696f6e2d31480150095804600b6a0c6d616e69666573742d30303170017a6a0a0d6c656173652d72756e2d303031120772756e2d3030311a1172756e74696d652d6465736b746f702d3120012a146465766963652d776f726b73746174696f6e2d3132110a0d6163746f722d6167656e742d311002380140094a060880b1ef860752060884b8ef86078201400a1163616e63656c2d696e74656e742d303031120772756e2d30303118012001280132140a106163746f722d6f70657261746f722d311001420608b4b2ef86078a013e0a0b626172726965722d30303112087461736b2d3030311a0772756e2d30303120012802300138014a0c617070726f76616c2d303031620608b9b2ef86079201310a0d6772616e742d72756e2d30303110031a06706f6c2d763422060880b1ef86072a0608b0baef8607320608b4b2ef8607a20106706f6c2d7634aa01077065726d2d7639b201550a0d726f7574652d73796e74682d3110031a14656e64706f696e742d73796e74682d6c6f63616c220f6d6f64656c2d73796e74682d6465762a07323033302e3031320a6c6f63616c5f6f6e6c793a060890cdef8607ba01240a0d6275646765742d706f6c2d763110c0b80218c03e20f4032a0355534430c0cf24380fc2010608bcb1ef8607",
+      "protoJson": {
+        "controlProfile": "runtime-control/1",
+        "tenantId": "tenant-alpha",
+        "taskId": "task-001",
+        "runId": "run-001",
+        "agent": {
+          "actorId": "actor-agent-1",
+          "actorType": "ACTOR_TYPE_AGENT"
+        },
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "1",
+        "deviceId": "device-workstation-1",
+        "ownerGeneration": "1",
+        "runFence": "9",
+        "runState": "RUN_STATE_BLOCKED",
+        "controlRevision": "11",
+        "contextManifestId": "manifest-001",
+        "contextManifestVersion": "1",
+        "executionLease": {
+          "leaseId": "lease-run-001",
+          "runId": "run-001",
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "deviceId": "device-workstation-1",
+          "agent": {
+            "actorId": "actor-agent-1",
+            "actorType": "ACTOR_TYPE_AGENT"
+          },
+          "ownerGeneration": "1",
+          "runFence": "9",
+          "issuedAt": "2030-01-01T00:00:00Z",
+          "expiresAt": "2030-01-01T00:15:00Z"
+        },
+        "runGrant": {
+          "capabilityGrantId": "grant-run-001",
+          "state": "GRANT_STATE_REVOKED",
+          "policyVersion": "pol-v4",
+          "issuedAt": "2030-01-01T00:00:00Z",
+          "expiresAt": "2030-01-01T00:20:00Z",
+          "revokedAt": "2030-01-01T00:03:00Z"
+        },
+        "policyVersion": "pol-v4",
+        "permissionVersion": "perm-v9",
+        "modelRoute": {
+          "routeId": "route-synth-1",
+          "routeRevision": "3",
+          "endpointId": "endpoint-synth-local",
+          "modelId": "model-synth-dev",
+          "modelVersion": "2030.01",
+          "dataPolicy": "local_only",
+          "expiresAt": "2030-01-01T01:00:00Z"
+        },
+        "remainingBudget": {
+          "budgetPolicyVersion": "budget-pol-v1",
+          "remainingInputTokens": "40000",
+          "remainingOutputTokens": "8000",
+          "remainingCostMinorUnits": "500",
+          "currencyCode": "USD",
+          "remainingWallClockMillis": "600000",
+          "remainingActions": 15
+        },
+        "snapshotAt": "2030-01-01T00:01:00Z",
+        "cancellationIntent": {
+          "cancellationIntentId": "cancel-intent-001",
+          "runId": "run-001",
+          "cause": "CANCELLATION_INTENT_CAUSE_USER_CANCEL",
+          "intentVersion": "1",
+          "disposition": "CANCELLATION_DISPOSITION_PENDING_OWNER_CONFIRMATION",
+          "requestedBy": {
+            "actorId": "actor-operator-1",
+            "actorType": "ACTOR_TYPE_HUMAN"
+          },
+          "requestedAt": "2030-01-01T00:03:00Z"
+        },
+        "safetyBarrier": {
+          "safetyBarrierId": "barrier-001",
+          "taskId": "task-001",
+          "runId": "run-001",
+          "ownerGeneration": "1",
+          "reason": "SAFETY_BARRIER_REASON_UNCERTAIN_ACTION_OUTCOME",
+          "state": "SAFETY_BARRIER_STATE_ACTIVE",
+          "barrierVersion": "1",
+          "sourceApprovalId": "approval-001",
+          "recordedAt": "2030-01-01T00:03:05Z"
+        }
+      },
+      "frameSha256": "efe2c458d024a682109db5c1f6e282e49c37916da01fbd5b71f7904e4c2d2fb4"
+    },
+    {
+      "id": "snap-cleared-barrier-denial-cancel",
+      "type": "RunAuthoritySnapshot",
+      "binaryHex": "0a1172756e74696d652d636f6e74726f6c2f31120c74656e616e742d616c7068611a087461736b2d303031220772756e2d3030312a110a0d6163746f722d6167656e742d311002321172756e74696d652d6465736b746f702d31380142146465766963652d776f726b73746174696f6e2d31480150095807600c6a0c6d616e69666573742d30303170017a6a0a0d6c656173652d72756e2d303031120772756e2d3030311a1172756e74696d652d6465736b746f702d3120012a146465766963652d776f726b73746174696f6e2d3132110a0d6163746f722d6167656e742d311002380140094a060880b1ef860752060884b8ef86078201560a1163616e63656c2d696e74656e742d303032120772756e2d30303118022001280232140a106163746f722d6f70657261746f722d3110013a0c617070726f76616c2d303031420608b4b2ef86074a0608f0b2ef86078a01650a0b626172726965722d30303112087461736b2d3030311a0772756e2d3030312001280130023802421163616e63656c2d696e74656e742d303032520965762d6661696c2d315a0d7265636f6e2d636c6561722d31620608b9b2ef86076a0608f0b2ef86079201290a0d6772616e742d72756e2d30303110011a06706f6c2d763422060880b1ef86072a0608b0baef8607a20106706f6c2d7634aa01077065726d2d7639b201550a0d726f7574652d73796e74682d3110031a14656e64706f696e742d73796e74682d6c6f63616c220f6d6f64656c2d73796e74682d6465762a07323033302e3031320a6c6f63616c5f6f6e6c793a060890cdef8607ba01240a0d6275646765742d706f6c2d763110c0b80218c03e20f4032a0355534430c0cf24380fc2010608bcb1ef8607",
+      "protoJson": {
+        "controlProfile": "runtime-control/1",
+        "tenantId": "tenant-alpha",
+        "taskId": "task-001",
+        "runId": "run-001",
+        "agent": {
+          "actorId": "actor-agent-1",
+          "actorType": "ACTOR_TYPE_AGENT"
+        },
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "1",
+        "deviceId": "device-workstation-1",
+        "ownerGeneration": "1",
+        "runFence": "9",
+        "runState": "RUN_STATE_CANCELLED",
+        "controlRevision": "12",
+        "contextManifestId": "manifest-001",
+        "contextManifestVersion": "1",
+        "executionLease": {
+          "leaseId": "lease-run-001",
+          "runId": "run-001",
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "deviceId": "device-workstation-1",
+          "agent": {
+            "actorId": "actor-agent-1",
+            "actorType": "ACTOR_TYPE_AGENT"
+          },
+          "ownerGeneration": "1",
+          "runFence": "9",
+          "issuedAt": "2030-01-01T00:00:00Z",
+          "expiresAt": "2030-01-01T00:15:00Z"
+        },
+        "runGrant": {
+          "capabilityGrantId": "grant-run-001",
+          "state": "GRANT_STATE_ACTIVE",
+          "policyVersion": "pol-v4",
+          "issuedAt": "2030-01-01T00:00:00Z",
+          "expiresAt": "2030-01-01T00:20:00Z"
+        },
+        "policyVersion": "pol-v4",
+        "permissionVersion": "perm-v9",
+        "modelRoute": {
+          "routeId": "route-synth-1",
+          "routeRevision": "3",
+          "endpointId": "endpoint-synth-local",
+          "modelId": "model-synth-dev",
+          "modelVersion": "2030.01",
+          "dataPolicy": "local_only",
+          "expiresAt": "2030-01-01T01:00:00Z"
+        },
+        "remainingBudget": {
+          "budgetPolicyVersion": "budget-pol-v1",
+          "remainingInputTokens": "40000",
+          "remainingOutputTokens": "8000",
+          "remainingCostMinorUnits": "500",
+          "currencyCode": "USD",
+          "remainingWallClockMillis": "600000",
+          "remainingActions": 15
+        },
+        "snapshotAt": "2030-01-01T00:01:00Z",
+        "cancellationIntent": {
+          "cancellationIntentId": "cancel-intent-002",
+          "runId": "run-001",
+          "cause": "CANCELLATION_INTENT_CAUSE_APPROVAL_DENIED",
+          "intentVersion": "1",
+          "disposition": "CANCELLATION_DISPOSITION_CONFIRMED_OWNER_CLEANUP",
+          "requestedBy": {
+            "actorId": "actor-operator-1",
+            "actorType": "ACTOR_TYPE_HUMAN"
+          },
+          "sourceApprovalId": "approval-001",
+          "requestedAt": "2030-01-01T00:03:00Z",
+          "confirmedAt": "2030-01-01T00:04:00Z"
+        },
+        "safetyBarrier": {
+          "safetyBarrierId": "barrier-001",
+          "taskId": "task-001",
+          "runId": "run-001",
+          "ownerGeneration": "1",
+          "reason": "SAFETY_BARRIER_REASON_CLEANUP_FAILED",
+          "state": "SAFETY_BARRIER_STATE_CLEARED",
+          "barrierVersion": "2",
+          "sourceCancellationIntentId": "cancel-intent-002",
+          "triggeringEvidenceId": "ev-fail-1",
+          "clearanceReconciliationId": "recon-clear-1",
+          "recordedAt": "2030-01-01T00:03:05Z",
+          "clearedAt": "2030-01-01T00:04:00Z"
+        }
+      },
+      "frameSha256": "b82bea2ec072375b8ef0b624caacc2102e0f30210f40b5a5d28ca43fd660f88e"
+    },
+    {
+      "id": "snap-high-bigint-precision",
+      "type": "RunAuthoritySnapshot",
+      "binaryHex": "0a1172756e74696d652d636f6e74726f6c2f31120c74656e616e742d616c7068611a087461736b2d303031220772756e2d3030312a110a0d6163746f722d6167656e742d311002321172756e74696d652d6465736b746f702d3138818080808080801042146465766963652d776f726b73746174696f6e2d3148ffffffffffffffff7f50feffffffffffffff7f58026083808080808080106a0c6d616e69666573742d3030317082808080808080107a81010a0d6c656173652d72756e2d303031120772756e2d3030311a1172756e74696d652d6465736b746f702d312081808080808080102a146465766963652d776f726b73746174696f6e2d3132110a0d6163746f722d6167656e742d31100238ffffffffffffffff7f40feffffffffffffff7f4a060880b1ef860752060884b8ef86079201290a0d6772616e742d72756e2d30303110011a06706f6c2d763422060880b1ef86072a0608b0baef8607a20106706f6c2d7634aa01077065726d2d7639b201550a0d726f7574652d73796e74682d3110031a14656e64706f696e742d73796e74682d6c6f63616c220f6d6f64656c2d73796e74682d6465762a07323033302e3031320a6c6f63616c5f6f6e6c793a060890cdef8607ba01270a0d6275646765742d706f6c2d763110ffffffffffffffff7f18c03e2a0355534430c0cf24380fc2010608bcb1ef8607",
+      "protoJson": {
+        "controlProfile": "runtime-control/1",
+        "tenantId": "tenant-alpha",
+        "taskId": "task-001",
+        "runId": "run-001",
+        "agent": {
+          "actorId": "actor-agent-1",
+          "actorType": "ACTOR_TYPE_AGENT"
+        },
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "9007199254740993",
+        "deviceId": "device-workstation-1",
+        "ownerGeneration": "9223372036854775807",
+        "runFence": "9223372036854775806",
+        "runState": "RUN_STATE_RUNNING",
+        "controlRevision": "9007199254740995",
+        "contextManifestId": "manifest-001",
+        "contextManifestVersion": "9007199254740994",
+        "executionLease": {
+          "leaseId": "lease-run-001",
+          "runId": "run-001",
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "9007199254740993",
+          "deviceId": "device-workstation-1",
+          "agent": {
+            "actorId": "actor-agent-1",
+            "actorType": "ACTOR_TYPE_AGENT"
+          },
+          "ownerGeneration": "9223372036854775807",
+          "runFence": "9223372036854775806",
+          "issuedAt": "2030-01-01T00:00:00Z",
+          "expiresAt": "2030-01-01T00:15:00Z"
+        },
+        "runGrant": {
+          "capabilityGrantId": "grant-run-001",
+          "state": "GRANT_STATE_ACTIVE",
+          "policyVersion": "pol-v4",
+          "issuedAt": "2030-01-01T00:00:00Z",
+          "expiresAt": "2030-01-01T00:20:00Z"
+        },
+        "policyVersion": "pol-v4",
+        "permissionVersion": "perm-v9",
+        "modelRoute": {
+          "routeId": "route-synth-1",
+          "routeRevision": "3",
+          "endpointId": "endpoint-synth-local",
+          "modelId": "model-synth-dev",
+          "modelVersion": "2030.01",
+          "dataPolicy": "local_only",
+          "expiresAt": "2030-01-01T01:00:00Z"
+        },
+        "remainingBudget": {
+          "budgetPolicyVersion": "budget-pol-v1",
+          "remainingInputTokens": "9223372036854775807",
+          "remainingOutputTokens": "8000",
+          "remainingCostMinorUnits": "0",
+          "currencyCode": "USD",
+          "remainingWallClockMillis": "600000",
+          "remainingActions": 15
+        },
+        "snapshotAt": "2030-01-01T00:01:00Z"
+      },
+      "frameSha256": "33474967ad1c594f415b521f274839688305ce1bae24dccd7b0525dc5ff5a4fc"
+    },
+    {
+      "id": "req-read-authority-any",
+      "type": "ReadRunAuthorityRequest",
+      "binaryHex": "0a1172756e74696d652d636f6e74726f6c2f31121172756e74696d652d6465736b746f702d31180122146465766963652d776f726b73746174696f6e2d312a0772756e2d303031",
+      "protoJson": {
+        "controlProfile": "runtime-control/1",
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "1",
+        "deviceId": "device-workstation-1",
+        "runId": "run-001"
+      },
+      "altProtoJson": {
+        "control_profile": "runtime-control/1",
+        "runtime_id": "runtime-desktop-1",
+        "runtime_generation": "1",
+        "device_id": "device-workstation-1",
+        "run_id": "run-001",
+        "minimum_control_revision": "0"
+      },
+      "frameSha256": "84a29bdb8210180875eee8043f5844372dba191876621ba50584a182c6e1c7a5"
+    },
+    {
+      "id": "req-read-authority-min-rev",
+      "type": "ReadRunAuthorityRequest",
+      "binaryHex": "0a1172756e74696d652d636f6e74726f6c2f31121172756e74696d652d6465736b746f702d31180122146465766963652d776f726b73746174696f6e2d312a0772756e2d3030313007",
+      "protoJson": {
+        "controlProfile": "runtime-control/1",
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "1",
+        "deviceId": "device-workstation-1",
+        "runId": "run-001",
+        "minimumControlRevision": "7"
+      },
+      "frameSha256": "bfe2e609c32d8be0bf91539c4c5a047f1811c02cd779969852885432b061ca4e"
+    },
+    {
+      "id": "req-read-authority-16k-boundary",
+      "type": "ReadRunAuthorityRequest",
+      "padJsonToBytes": 16384,
+      "binaryHex": "0a1172756e74696d652d636f6e74726f6c2f31121172756e74696d652d6465736b746f702d31180122146465766963652d776f726b73746174696f6e2d312a0772756e2d3030313007",
+      "protoJson": {
+        "controlProfile": "runtime-control/1",
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "1",
+        "deviceId": "device-workstation-1",
+        "runId": "run-001",
+        "minimumControlRevision": "7"
+      },
+      "frameSha256": "bfe2e609c32d8be0bf91539c4c5a047f1811c02cd779969852885432b061ca4e"
+    },
+    {
+      "id": "resp-read-authority",
+      "type": "ReadRunAuthorityResponse",
+      "binaryHex": "0abd030a1172756e74696d652d636f6e74726f6c2f31120c74656e616e742d616c7068611a087461736b2d303031220772756e2d3030312a110a0d6163746f722d6167656e742d311002321172756e74696d652d6465736b746f702d31380142146465766963652d776f726b73746174696f6e2d3148015009580260076a0c6d616e69666573742d30303170017a6a0a0d6c656173652d72756e2d303031120772756e2d3030311a1172756e74696d652d6465736b746f702d3120012a146465766963652d776f726b73746174696f6e2d3132110a0d6163746f722d6167656e742d311002380140094a060880b1ef860752060884b8ef86079201290a0d6772616e742d72756e2d30303110011a06706f6c2d763422060880b1ef86072a0608b0baef8607a20106706f6c2d7634aa01077065726d2d7639b201550a0d726f7574652d73796e74682d3110031a14656e64706f696e742d73796e74682d6c6f63616c220f6d6f64656c2d73796e74682d6465762a07323033302e3031320a6c6f63616c5f6f6e6c793a060890cdef8607ba01240a0d6275646765742d706f6c2d763110c0b80218c03e20f4032a0355534430c0cf24380fc2010608bcb1ef8607",
+      "protoJson": {
+        "snapshot": {
+          "controlProfile": "runtime-control/1",
+          "tenantId": "tenant-alpha",
+          "taskId": "task-001",
+          "runId": "run-001",
+          "agent": {
+            "actorId": "actor-agent-1",
+            "actorType": "ACTOR_TYPE_AGENT"
+          },
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "deviceId": "device-workstation-1",
+          "ownerGeneration": "1",
+          "runFence": "9",
+          "runState": "RUN_STATE_RUNNING",
+          "controlRevision": "7",
+          "contextManifestId": "manifest-001",
+          "contextManifestVersion": "1",
+          "executionLease": {
+            "leaseId": "lease-run-001",
+            "runId": "run-001",
+            "runtimeId": "runtime-desktop-1",
+            "runtimeGeneration": "1",
+            "deviceId": "device-workstation-1",
+            "agent": {
+              "actorId": "actor-agent-1",
+              "actorType": "ACTOR_TYPE_AGENT"
+            },
+            "ownerGeneration": "1",
+            "runFence": "9",
+            "issuedAt": "2030-01-01T00:00:00Z",
+            "expiresAt": "2030-01-01T00:15:00Z"
+          },
+          "runGrant": {
+            "capabilityGrantId": "grant-run-001",
+            "state": "GRANT_STATE_ACTIVE",
+            "policyVersion": "pol-v4",
+            "issuedAt": "2030-01-01T00:00:00Z",
+            "expiresAt": "2030-01-01T00:20:00Z"
+          },
+          "policyVersion": "pol-v4",
+          "permissionVersion": "perm-v9",
+          "modelRoute": {
+            "routeId": "route-synth-1",
+            "routeRevision": "3",
+            "endpointId": "endpoint-synth-local",
+            "modelId": "model-synth-dev",
+            "modelVersion": "2030.01",
+            "dataPolicy": "local_only",
+            "expiresAt": "2030-01-01T01:00:00Z"
+          },
+          "remainingBudget": {
+            "budgetPolicyVersion": "budget-pol-v1",
+            "remainingInputTokens": "40000",
+            "remainingOutputTokens": "8000",
+            "remainingCostMinorUnits": "500",
+            "currencyCode": "USD",
+            "remainingWallClockMillis": "600000",
+            "remainingActions": 15
+          },
+          "snapshotAt": "2030-01-01T00:01:00Z"
+        }
+      },
+      "frameSha256": "9c5a9cc5f882d6318fb31d18c5781482f9e077576893d2622950b72eac36ec39"
+    },
+    {
+      "id": "req-admit-run-base",
+      "type": "AdmitRunRequest",
+      "binaryHex": "0a1172756e74696d652d636f6e74726f6c2f3112106f702d61646d69742d72756e2d3030311a1172756e74696d652d6465736b746f702d3120012a146465766963652d776f726b73746174696f6e2d31320772756e2d3030313a0c64697370617463682d3030314001480950045a0c6d616e69666573742d30303160016a0d726f7574652d73796e74682d3170037a0c776f726b65722d696e632d31",
+      "protoJson": {
+        "controlProfile": "runtime-control/1",
+        "operationId": "op-admit-run-001",
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "1",
+        "deviceId": "device-workstation-1",
+        "runId": "run-001",
+        "dispatchId": "dispatch-001",
+        "expectedOwnerGeneration": "1",
+        "expectedRunFence": "9",
+        "expectedControlRevision": "4",
+        "expectedContextManifestId": "manifest-001",
+        "expectedContextManifestVersion": "1",
+        "expectedRouteId": "route-synth-1",
+        "expectedRouteRevision": "3",
+        "workerIncarnationId": "worker-inc-1"
+      },
+      "altProtoJson": {
+        "control_profile": "runtime-control/1",
+        "operation_id": "op-admit-run-001",
+        "runtime_id": "runtime-desktop-1",
+        "runtime_generation": "1",
+        "device_id": "device-workstation-1",
+        "run_id": "run-001",
+        "dispatch_id": "dispatch-001",
+        "expected_owner_generation": "1",
+        "expected_run_fence": "9",
+        "expected_control_revision": "4",
+        "expected_context_manifest_id": "manifest-001",
+        "expected_context_manifest_version": "1",
+        "expected_route_id": "route-synth-1",
+        "expected_route_revision": "3",
+        "worker_incarnation_id": "worker-inc-1"
+      },
+      "frameSha256": "fa559bfd834b8a1cd9a2e169b3f8408dedb4c8b57f4750d7d1e5c9f1da04df82",
+      "projectionHex": "7468726561646c696e652e72756e74696d652d617574686f726974792d636d642f3100000000347468726561646c696e652e72756e74696d652e76312e52756e74696d6547617465776179536572766963652f41646d697452756e000000106f702d61646d69742d72756e2d3030310000001172756e74696d652d636f6e74726f6c2f310000001172756e74696d652d6465736b746f702d310000000000000001000000146465766963652d776f726b73746174696f6e2d310000000772756e2d3030310000000c64697370617463682d3030310000000000000001000000000000000900000000000000040000000c6d616e69666573742d30303100000000000000010000000d726f7574652d73796e74682d3100000000000000030000000c776f726b65722d696e632d31",
+      "projectionSha256": "46de94aeeb09243b559755893bcf9aaacf62c4f2b0b9a4559d5e8c2b569ae243",
+      "namespaceHex": "7468726561646c696e652e72756e74696d652d617574686f726974792d6e732f72756e74696d652f31000000000c74656e616e742d616c70686100000001000000106163746f722d6f70657261746f722d31000000146465766963652d776f726b73746174696f6e2d310000001172756e74696d652d6465736b746f702d3100000000000000010000000772756e2d3030310000000000000001000000347468726561646c696e652e72756e74696d652e76312e52756e74696d6547617465776179536572766963652f41646d697452756e000000106f702d61646d69742d72756e2d303031"
+    },
+    {
+      "id": "req-admit-run-diff-worker",
+      "type": "AdmitRunRequest",
+      "binaryHex": "0a1172756e74696d652d636f6e74726f6c2f3112106f702d61646d69742d72756e2d3030311a1172756e74696d652d6465736b746f702d3120012a146465766963652d776f726b73746174696f6e2d31320772756e2d3030313a0c64697370617463682d3030314001480950045a0c6d616e69666573742d30303160016a0d726f7574652d73796e74682d3170037a0c776f726b65722d696e632d32",
+      "protoJson": {
+        "controlProfile": "runtime-control/1",
+        "operationId": "op-admit-run-001",
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "1",
+        "deviceId": "device-workstation-1",
+        "runId": "run-001",
+        "dispatchId": "dispatch-001",
+        "expectedOwnerGeneration": "1",
+        "expectedRunFence": "9",
+        "expectedControlRevision": "4",
+        "expectedContextManifestId": "manifest-001",
+        "expectedContextManifestVersion": "1",
+        "expectedRouteId": "route-synth-1",
+        "expectedRouteRevision": "3",
+        "workerIncarnationId": "worker-inc-2"
+      },
+      "frameSha256": "3f81b0a4994204f8acaa02ba59a2081f77e9469ad7e56d9174aeb2d372e2a95e",
+      "projectionHex": "7468726561646c696e652e72756e74696d652d617574686f726974792d636d642f3100000000347468726561646c696e652e72756e74696d652e76312e52756e74696d6547617465776179536572766963652f41646d697452756e000000106f702d61646d69742d72756e2d3030310000001172756e74696d652d636f6e74726f6c2f310000001172756e74696d652d6465736b746f702d310000000000000001000000146465766963652d776f726b73746174696f6e2d310000000772756e2d3030310000000c64697370617463682d3030310000000000000001000000000000000900000000000000040000000c6d616e69666573742d30303100000000000000010000000d726f7574652d73796e74682d3100000000000000030000000c776f726b65722d696e632d32",
+      "projectionSha256": "4b0f12483334561bde4fdeea36cc77bc0b5683ac6ee7f276101100b34f504b87",
+      "namespaceHex": "7468726561646c696e652e72756e74696d652d617574686f726974792d6e732f72756e74696d652f31000000000c74656e616e742d616c70686100000001000000106163746f722d6f70657261746f722d31000000146465766963652d776f726b73746174696f6e2d310000001172756e74696d652d6465736b746f702d3100000000000000010000000772756e2d3030310000000000000001000000347468726561646c696e652e72756e74696d652e76312e52756e74696d6547617465776179536572766963652f41646d697452756e000000106f702d61646d69742d72756e2d303031"
+    },
+    {
+      "id": "req-admit-run-other-tenant",
+      "type": "AdmitRunRequest",
+      "principal": {
+        "tenantId": "tenant-beta",
+        "operatorActorType": 1,
+        "operatorId": "actor-operator-1",
+        "deviceId": "device-workstation-1",
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "1",
+        "boundRunId": "run-001",
+        "boundOwnerGeneration": "1",
+        "authenticated": true,
+        "tlsVerified": true,
+        "profileEnabled": true,
+        "runtimeEvidencePresent": true,
+        "audience": "runtime",
+        "enrolled": true,
+        "deviceRevoked": false,
+        "runtimeRevoked": false,
+        "permissionCurrent": true
+      },
+      "binaryHex": "0a1172756e74696d652d636f6e74726f6c2f3112106f702d61646d69742d72756e2d3030311a1172756e74696d652d6465736b746f702d3120012a146465766963652d776f726b73746174696f6e2d31320772756e2d3030313a0c64697370617463682d3030314001480950045a0c6d616e69666573742d30303160016a0d726f7574652d73796e74682d3170037a0c776f726b65722d696e632d31",
+      "protoJson": {
+        "controlProfile": "runtime-control/1",
+        "operationId": "op-admit-run-001",
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "1",
+        "deviceId": "device-workstation-1",
+        "runId": "run-001",
+        "dispatchId": "dispatch-001",
+        "expectedOwnerGeneration": "1",
+        "expectedRunFence": "9",
+        "expectedControlRevision": "4",
+        "expectedContextManifestId": "manifest-001",
+        "expectedContextManifestVersion": "1",
+        "expectedRouteId": "route-synth-1",
+        "expectedRouteRevision": "3",
+        "workerIncarnationId": "worker-inc-1"
+      },
+      "frameSha256": "fa559bfd834b8a1cd9a2e169b3f8408dedb4c8b57f4750d7d1e5c9f1da04df82",
+      "projectionHex": "7468726561646c696e652e72756e74696d652d617574686f726974792d636d642f3100000000347468726561646c696e652e72756e74696d652e76312e52756e74696d6547617465776179536572766963652f41646d697452756e000000106f702d61646d69742d72756e2d3030310000001172756e74696d652d636f6e74726f6c2f310000001172756e74696d652d6465736b746f702d310000000000000001000000146465766963652d776f726b73746174696f6e2d310000000772756e2d3030310000000c64697370617463682d3030310000000000000001000000000000000900000000000000040000000c6d616e69666573742d30303100000000000000010000000d726f7574652d73796e74682d3100000000000000030000000c776f726b65722d696e632d31",
+      "projectionSha256": "46de94aeeb09243b559755893bcf9aaacf62c4f2b0b9a4559d5e8c2b569ae243",
+      "namespaceHex": "7468726561646c696e652e72756e74696d652d617574686f726974792d6e732f72756e74696d652f31000000000b74656e616e742d6265746100000001000000106163746f722d6f70657261746f722d31000000146465766963652d776f726b73746174696f6e2d310000001172756e74696d652d6465736b746f702d3100000000000000010000000772756e2d3030310000000000000001000000347468726561646c696e652e72756e74696d652e76312e52756e74696d6547617465776179536572766963652f41646d697452756e000000106f702d61646d69742d72756e2d303031"
+    },
+    {
+      "id": "resp-admit-run-fresh-30m-boundary",
+      "type": "AdmitRunResponse",
+      "binaryHex": "0a1172756e74696d652d636f6e74726f6c2f31120761646d2d3030311a0772756e2d303031220c64697370617463682d3030312805326a0a0d6c656173652d72756e2d303031120772756e2d3030311a1172756e74696d652d6465736b746f702d3120012a146465766963652d776f726b73746174696f6e2d3132110a0d6163746f722d6167656e742d311002380140094a060880b1ef860752060884b8ef86073a550a0d726f7574652d73796e74682d3110031a14656e64706f696e742d73796e74682d6c6f63616c220f6d6f64656c2d73796e74682d6465762a07323033302e3031320a6c6f63616c5f6f6e6c793a060890cdef860742680a0e7265636f6e2d61737369676e2d3110011a0772756e2d303031221172756e74696d652d6465736b746f702d31280132146465766963652d776f726b73746174696f6e2d31380140094a0c776f726b65722d696e632d3152060880b1ef86075a060888bfef86074a060880b1ef8607",
+      "protoJson": {
+        "controlProfile": "runtime-control/1",
+        "admissionId": "adm-001",
+        "runId": "run-001",
+        "dispatchId": "dispatch-001",
+        "controlRevision": "5",
+        "executionLease": {
+          "leaseId": "lease-run-001",
+          "runId": "run-001",
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "deviceId": "device-workstation-1",
+          "agent": {
+            "actorId": "actor-agent-1",
+            "actorType": "ACTOR_TYPE_AGENT"
+          },
+          "ownerGeneration": "1",
+          "runFence": "9",
+          "issuedAt": "2030-01-01T00:00:00Z",
+          "expiresAt": "2030-01-01T00:15:00Z"
+        },
+        "pinnedRoute": {
+          "routeId": "route-synth-1",
+          "routeRevision": "3",
+          "endpointId": "endpoint-synth-local",
+          "modelId": "model-synth-dev",
+          "modelVersion": "2030.01",
+          "dataPolicy": "local_only",
+          "expiresAt": "2030-01-01T01:00:00Z"
+        },
+        "reconciliationAssignment": {
+          "assignmentId": "recon-assign-1",
+          "assignmentRevision": "1",
+          "runId": "run-001",
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "deviceId": "device-workstation-1",
+          "ownerGeneration": "1",
+          "runFence": "9",
+          "workerIncarnationId": "worker-inc-1",
+          "issuedAt": "2030-01-01T00:00:00Z",
+          "expiresAt": "2030-01-01T00:30:00Z"
+        },
+        "admittedAt": "2030-01-01T00:00:00Z"
+      },
+      "frameSha256": "d4bb8fdae029a884c28c796e5fca0173c5ed4c456c21cf6d90f21a6f0e325c65"
+    },
+    {
+      "id": "resp-admit-run-replayed",
+      "type": "AdmitRunResponse",
+      "binaryHex": "0a1172756e74696d652d636f6e74726f6c2f31120761646d2d3030311a0772756e2d303031220c64697370617463682d3030312805326a0a0d6c656173652d72756e2d303031120772756e2d3030311a1172756e74696d652d6465736b746f702d3120012a146465766963652d776f726b73746174696f6e2d3132110a0d6163746f722d6167656e742d311002380140094a060880b1ef860752060884b8ef86073a550a0d726f7574652d73796e74682d3110031a14656e64706f696e742d73796e74682d6c6f63616c220f6d6f64656c2d73796e74682d6465762a07323033302e3031320a6c6f63616c5f6f6e6c793a060890cdef860742680a0e7265636f6e2d61737369676e2d3110011a0772756e2d303031221172756e74696d652d6465736b746f702d31280132146465766963652d776f726b73746174696f6e2d31380140094a0c776f726b65722d696e632d3152060880b1ef86075a0608d8b5ef86074a060880b1ef86075001",
+      "protoJson": {
+        "controlProfile": "runtime-control/1",
+        "admissionId": "adm-001",
+        "runId": "run-001",
+        "dispatchId": "dispatch-001",
+        "controlRevision": "5",
+        "executionLease": {
+          "leaseId": "lease-run-001",
+          "runId": "run-001",
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "deviceId": "device-workstation-1",
+          "agent": {
+            "actorId": "actor-agent-1",
+            "actorType": "ACTOR_TYPE_AGENT"
+          },
+          "ownerGeneration": "1",
+          "runFence": "9",
+          "issuedAt": "2030-01-01T00:00:00Z",
+          "expiresAt": "2030-01-01T00:15:00Z"
+        },
+        "pinnedRoute": {
+          "routeId": "route-synth-1",
+          "routeRevision": "3",
+          "endpointId": "endpoint-synth-local",
+          "modelId": "model-synth-dev",
+          "modelVersion": "2030.01",
+          "dataPolicy": "local_only",
+          "expiresAt": "2030-01-01T01:00:00Z"
+        },
+        "reconciliationAssignment": {
+          "assignmentId": "recon-assign-1",
+          "assignmentRevision": "1",
+          "runId": "run-001",
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "deviceId": "device-workstation-1",
+          "ownerGeneration": "1",
+          "runFence": "9",
+          "workerIncarnationId": "worker-inc-1",
+          "issuedAt": "2030-01-01T00:00:00Z",
+          "expiresAt": "2030-01-01T00:10:00Z"
+        },
+        "admittedAt": "2030-01-01T00:00:00Z",
+        "receiptReplayed": true
+      },
+      "frameSha256": "629bcc03708c19905b6ded48655c72b34fd9a3dd1647d3a96f81239fad279c71"
+    },
+    {
+      "id": "req-admit-action-noop",
+      "type": "AdmitActionRequest",
+      "binaryHex": "0a1172756e74696d652d636f6e74726f6c2f3112136f702d61646d69742d616374696f6e2d3030311a0772756e2d303031220c617070726f76616c2d3030312802323e0a1172756e74696d652d6465736b746f702d3110011a146465766963652d776f726b73746174696f6e2d3120012809320d6c656173652d72756e2d3030313a560a320a0d616374696f6e2d6e6f6f702d3110011a046e6f6f7020012a0e73796e7468657469632e6e6f6f703205656d7074793801122032afe427ee47bacca6891dc958c4642da326d4f3b8eaf8f494d4c6010eeb6ea34202090a4a17421573796e7468657469632d6e6f6f702d746f6f6c2d31",
+      "protoJson": {
+        "controlProfile": "runtime-control/1",
+        "operationId": "op-admit-action-001",
+        "runId": "run-001",
+        "approvalId": "approval-001",
+        "decisionRevision": "2",
+        "ownerProof": {
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "deviceId": "device-workstation-1",
+          "ownerGeneration": "1",
+          "runFence": "9",
+          "executionLeaseId": "lease-run-001"
+        },
+        "actionBinding": {
+          "action": {
+            "actionId": "action-noop-1",
+            "actionVersion": "1",
+            "adapterId": "noop",
+            "adapterVersion": "1",
+            "operation": "synthetic.noop",
+            "argumentEncoding": "empty",
+            "bindingProfile": "PREPARED_ACTION_BINDING_PROFILE_HMAC_SHA256_V1"
+          },
+          "commitment": "Mq/kJ+5HusymiR3JWMRkLaMm1PO46vj0lNTGAQ7rbqM="
+        },
+        "requestedCapabilities": [
+          "CAPABILITY_TOOL_INVOKE",
+          "CAPABILITY_ACTION_EXECUTE"
+        ],
+        "requestedScope": {
+          "toolIds": [
+            "synthetic-noop-tool-1"
+          ]
+        }
+      },
+      "frameSha256": "dc1a0fe149deae234610d8dbc12a02517756ebe8d044600722ab14311f28911a",
+      "projectionHex": "7468726561646c696e652e72756e74696d652d617574686f726974792d636d642f3100000000377468726561646c696e652e72756e74696d652e76312e52756e74696d6547617465776179536572766963652f41646d6974416374696f6e000000136f702d61646d69742d616374696f6e2d3030310000001172756e74696d652d636f6e74726f6c2f310000000772756e2d3030310000000c617070726f76616c2d30303100000000000000020000001172756e74696d652d6465736b746f702d310000000000000001000000146465766963652d776f726b73746174696f6e2d31000000000000000100000000000000090000000d6c656173652d72756e2d3030310000000d616374696f6e2d6e6f6f702d310000000000000001000000046e6f6f7000000000000000010000000e73796e7468657469632e6e6f6f7000000005656d707479000000010000002032afe427ee47bacca6891dc958c4642da326d4f3b8eaf8f494d4c6010eeb6ea300000002000000090000000a00000000000000000000000000000000000000000000000000000000000000010000001573796e7468657469632d6e6f6f702d746f6f6c2d31",
+      "projectionSha256": "b4934a06e1d9d0af1220ef78e96eeaba485c2c545aedbbf4136949fb907d42a1",
+      "namespaceHex": "7468726561646c696e652e72756e74696d652d617574686f726974792d6e732f72756e74696d652f31000000000c74656e616e742d616c70686100000001000000106163746f722d6f70657261746f722d31000000146465766963652d776f726b73746174696f6e2d310000001172756e74696d652d6465736b746f702d3100000000000000010000000772756e2d3030310000000000000001000000377468726561646c696e652e72756e74696d652e76312e52756e74696d6547617465776179536572766963652f41646d6974416374696f6e000000136f702d61646d69742d616374696f6e2d303031"
+    },
+    {
+      "id": "req-admit-action-reordered-caps",
+      "type": "AdmitActionRequest",
+      "binaryHex": "0a1172756e74696d652d636f6e74726f6c2f3112136f702d61646d69742d616374696f6e2d3030311a0772756e2d303031220c617070726f76616c2d3030312802323e0a1172756e74696d652d6465736b746f702d3110011a146465766963652d776f726b73746174696f6e2d3120012809320d6c656173652d72756e2d3030313a560a320a0d616374696f6e2d6e6f6f702d3110011a046e6f6f7020012a0e73796e7468657469632e6e6f6f703205656d7074793801122032afe427ee47bacca6891dc958c4642da326d4f3b8eaf8f494d4c6010eeb6ea342020a094a17421573796e7468657469632d6e6f6f702d746f6f6c2d31",
+      "protoJson": {
+        "controlProfile": "runtime-control/1",
+        "operationId": "op-admit-action-001",
+        "runId": "run-001",
+        "approvalId": "approval-001",
+        "decisionRevision": "2",
+        "ownerProof": {
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "deviceId": "device-workstation-1",
+          "ownerGeneration": "1",
+          "runFence": "9",
+          "executionLeaseId": "lease-run-001"
+        },
+        "actionBinding": {
+          "action": {
+            "actionId": "action-noop-1",
+            "actionVersion": "1",
+            "adapterId": "noop",
+            "adapterVersion": "1",
+            "operation": "synthetic.noop",
+            "argumentEncoding": "empty",
+            "bindingProfile": "PREPARED_ACTION_BINDING_PROFILE_HMAC_SHA256_V1"
+          },
+          "commitment": "Mq/kJ+5HusymiR3JWMRkLaMm1PO46vj0lNTGAQ7rbqM="
+        },
+        "requestedCapabilities": [
+          "CAPABILITY_ACTION_EXECUTE",
+          "CAPABILITY_TOOL_INVOKE"
+        ],
+        "requestedScope": {
+          "toolIds": [
+            "synthetic-noop-tool-1"
+          ]
+        }
+      },
+      "frameSha256": "dc1a0fe149deae234610d8dbc12a02517756ebe8d044600722ab14311f28911a",
+      "projectionHex": "7468726561646c696e652e72756e74696d652d617574686f726974792d636d642f3100000000377468726561646c696e652e72756e74696d652e76312e52756e74696d6547617465776179536572766963652f41646d6974416374696f6e000000136f702d61646d69742d616374696f6e2d3030310000001172756e74696d652d636f6e74726f6c2f310000000772756e2d3030310000000c617070726f76616c2d30303100000000000000020000001172756e74696d652d6465736b746f702d310000000000000001000000146465766963652d776f726b73746174696f6e2d31000000000000000100000000000000090000000d6c656173652d72756e2d3030310000000d616374696f6e2d6e6f6f702d310000000000000001000000046e6f6f7000000000000000010000000e73796e7468657469632e6e6f6f7000000005656d707479000000010000002032afe427ee47bacca6891dc958c4642da326d4f3b8eaf8f494d4c6010eeb6ea300000002000000090000000a00000000000000000000000000000000000000000000000000000000000000010000001573796e7468657469632d6e6f6f702d746f6f6c2d31",
+      "projectionSha256": "b4934a06e1d9d0af1220ef78e96eeaba485c2c545aedbbf4136949fb907d42a1",
+      "namespaceHex": "7468726561646c696e652e72756e74696d652d617574686f726974792d6e732f72756e74696d652f31000000000c74656e616e742d616c70686100000001000000106163746f722d6f70657261746f722d31000000146465766963652d776f726b73746174696f6e2d310000001172756e74696d652d6465736b746f702d3100000000000000010000000772756e2d3030310000000000000001000000377468726561646c696e652e72756e74696d652e76312e52756e74696d6547617465776179536572766963652f41646d6974416374696f6e000000136f702d61646d69742d616374696f6e2d303031"
+    },
+    {
+      "id": "req-admit-action-changed-commit",
+      "type": "AdmitActionRequest",
+      "binaryHex": "0a1172756e74696d652d636f6e74726f6c2f3112136f702d61646d69742d616374696f6e2d3030311a0772756e2d303031220c617070726f76616c2d3030312802323e0a1172756e74696d652d6465736b746f702d3110011a146465766963652d776f726b73746174696f6e2d3120012809320d6c656173652d72756e2d3030313a560a320a0d616374696f6e2d6e6f6f702d3110011a046e6f6f7020012a0e73796e7468657469632e6e6f6f703205656d7074793801122033afe427ee47bacca6891dc958c4642da326d4f3b8eaf8f494d4c6010eeb6ea34202090a4a17421573796e7468657469632d6e6f6f702d746f6f6c2d31",
+      "protoJson": {
+        "controlProfile": "runtime-control/1",
+        "operationId": "op-admit-action-001",
+        "runId": "run-001",
+        "approvalId": "approval-001",
+        "decisionRevision": "2",
+        "ownerProof": {
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "deviceId": "device-workstation-1",
+          "ownerGeneration": "1",
+          "runFence": "9",
+          "executionLeaseId": "lease-run-001"
+        },
+        "actionBinding": {
+          "action": {
+            "actionId": "action-noop-1",
+            "actionVersion": "1",
+            "adapterId": "noop",
+            "adapterVersion": "1",
+            "operation": "synthetic.noop",
+            "argumentEncoding": "empty",
+            "bindingProfile": "PREPARED_ACTION_BINDING_PROFILE_HMAC_SHA256_V1"
+          },
+          "commitment": "M6/kJ+5HusymiR3JWMRkLaMm1PO46vj0lNTGAQ7rbqM="
+        },
+        "requestedCapabilities": [
+          "CAPABILITY_TOOL_INVOKE",
+          "CAPABILITY_ACTION_EXECUTE"
+        ],
+        "requestedScope": {
+          "toolIds": [
+            "synthetic-noop-tool-1"
+          ]
+        }
+      },
+      "frameSha256": "6c3693e2dad59dc0c1c26ca089f950a8d0919658593341a0a79d93d4ffe88d9d",
+      "projectionHex": "7468726561646c696e652e72756e74696d652d617574686f726974792d636d642f3100000000377468726561646c696e652e72756e74696d652e76312e52756e74696d6547617465776179536572766963652f41646d6974416374696f6e000000136f702d61646d69742d616374696f6e2d3030310000001172756e74696d652d636f6e74726f6c2f310000000772756e2d3030310000000c617070726f76616c2d30303100000000000000020000001172756e74696d652d6465736b746f702d310000000000000001000000146465766963652d776f726b73746174696f6e2d31000000000000000100000000000000090000000d6c656173652d72756e2d3030310000000d616374696f6e2d6e6f6f702d310000000000000001000000046e6f6f7000000000000000010000000e73796e7468657469632e6e6f6f7000000005656d707479000000010000002033afe427ee47bacca6891dc958c4642da326d4f3b8eaf8f494d4c6010eeb6ea300000002000000090000000a00000000000000000000000000000000000000000000000000000000000000010000001573796e7468657469632d6e6f6f702d746f6f6c2d31",
+      "projectionSha256": "0bafc067972d5d91d8f7a384a6faa312aec808550342439ac3f92bfeab331e18",
+      "namespaceHex": "7468726561646c696e652e72756e74696d652d617574686f726974792d6e732f72756e74696d652f31000000000c74656e616e742d616c70686100000001000000106163746f722d6f70657261746f722d31000000146465766963652d776f726b73746174696f6e2d310000001172756e74696d652d6465736b746f702d3100000000000000010000000772756e2d3030310000000000000001000000377468726561646c696e652e72756e74696d652e76312e52756e74696d6547617465776179536572766963652f41646d6974416374696f6e000000136f702d61646d69742d616374696f6e2d303031"
+    },
+    {
+      "id": "req-admit-action-same-op-as-admit-run",
+      "type": "AdmitActionRequest",
+      "binaryHex": "0a1172756e74696d652d636f6e74726f6c2f3112106f702d61646d69742d72756e2d3030311a0772756e2d303031220c617070726f76616c2d3030312802323e0a1172756e74696d652d6465736b746f702d3110011a146465766963652d776f726b73746174696f6e2d3120012809320d6c656173652d72756e2d3030313a560a320a0d616374696f6e2d6e6f6f702d3110011a046e6f6f7020012a0e73796e7468657469632e6e6f6f703205656d7074793801122032afe427ee47bacca6891dc958c4642da326d4f3b8eaf8f494d4c6010eeb6ea34202090a4a17421573796e7468657469632d6e6f6f702d746f6f6c2d31",
+      "protoJson": {
+        "controlProfile": "runtime-control/1",
+        "operationId": "op-admit-run-001",
+        "runId": "run-001",
+        "approvalId": "approval-001",
+        "decisionRevision": "2",
+        "ownerProof": {
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "deviceId": "device-workstation-1",
+          "ownerGeneration": "1",
+          "runFence": "9",
+          "executionLeaseId": "lease-run-001"
+        },
+        "actionBinding": {
+          "action": {
+            "actionId": "action-noop-1",
+            "actionVersion": "1",
+            "adapterId": "noop",
+            "adapterVersion": "1",
+            "operation": "synthetic.noop",
+            "argumentEncoding": "empty",
+            "bindingProfile": "PREPARED_ACTION_BINDING_PROFILE_HMAC_SHA256_V1"
+          },
+          "commitment": "Mq/kJ+5HusymiR3JWMRkLaMm1PO46vj0lNTGAQ7rbqM="
+        },
+        "requestedCapabilities": [
+          "CAPABILITY_TOOL_INVOKE",
+          "CAPABILITY_ACTION_EXECUTE"
+        ],
+        "requestedScope": {
+          "toolIds": [
+            "synthetic-noop-tool-1"
+          ]
+        }
+      },
+      "frameSha256": "f6252bc181fb871d563f33313c490ac3d94c0d92a69989df0af25cb48fd8a9fe",
+      "projectionHex": "7468726561646c696e652e72756e74696d652d617574686f726974792d636d642f3100000000377468726561646c696e652e72756e74696d652e76312e52756e74696d6547617465776179536572766963652f41646d6974416374696f6e000000106f702d61646d69742d72756e2d3030310000001172756e74696d652d636f6e74726f6c2f310000000772756e2d3030310000000c617070726f76616c2d30303100000000000000020000001172756e74696d652d6465736b746f702d310000000000000001000000146465766963652d776f726b73746174696f6e2d31000000000000000100000000000000090000000d6c656173652d72756e2d3030310000000d616374696f6e2d6e6f6f702d310000000000000001000000046e6f6f7000000000000000010000000e73796e7468657469632e6e6f6f7000000005656d707479000000010000002032afe427ee47bacca6891dc958c4642da326d4f3b8eaf8f494d4c6010eeb6ea300000002000000090000000a00000000000000000000000000000000000000000000000000000000000000010000001573796e7468657469632d6e6f6f702d746f6f6c2d31",
+      "projectionSha256": "623c25fbfea388dd9f129eafe75161b4468a97c387df7c15e679caca6975ac5b",
+      "namespaceHex": "7468726561646c696e652e72756e74696d652d617574686f726974792d6e732f72756e74696d652f31000000000c74656e616e742d616c70686100000001000000106163746f722d6f70657261746f722d31000000146465766963652d776f726b73746174696f6e2d310000001172756e74696d652d6465736b746f702d3100000000000000010000000772756e2d3030310000000000000001000000377468726561646c696e652e72756e74696d652e76312e52756e74696d6547617465776179536572766963652f41646d6974416374696f6e000000106f702d61646d69742d72756e2d303031"
+    },
+    {
+      "id": "resp-admit-action-once",
+      "type": "AdmitActionResponse",
+      "binaryHex": "0a1172756e74696d652d636f6e74726f6c2f311208636f6e732d3030311a0772756e2d303031220c617070726f76616c2d3030312802320d616374696f6e2d6e6f6f702d3138014001480a520608f8b1ef8607",
+      "protoJson": {
+        "controlProfile": "runtime-control/1",
+        "consumptionId": "cons-001",
+        "runId": "run-001",
+        "approvalId": "approval-001",
+        "decisionRevision": "2",
+        "actionId": "action-noop-1",
+        "actionVersion": "1",
+        "disposition": "ACTION_ADMISSION_DISPOSITION_ADMITTED_ONCE",
+        "controlRevision": "10",
+        "consumedAt": "2030-01-01T00:02:00Z"
+      },
+      "frameSha256": "19ed7a03fea58d5d49ede718aeaa066ce12580670e5b9bbbaa64b70f0365743a"
+    },
+    {
+      "id": "resp-admit-action-replayed",
+      "type": "AdmitActionResponse",
+      "binaryHex": "0a1172756e74696d652d636f6e74726f6c2f311208636f6e732d3030311a0772756e2d303031220c617070726f76616c2d3030312802320d616374696f6e2d6e6f6f702d3138014002480a520608f8b1ef86075801",
+      "protoJson": {
+        "controlProfile": "runtime-control/1",
+        "consumptionId": "cons-001",
+        "runId": "run-001",
+        "approvalId": "approval-001",
+        "decisionRevision": "2",
+        "actionId": "action-noop-1",
+        "actionVersion": "1",
+        "disposition": "ACTION_ADMISSION_DISPOSITION_ALREADY_CONSUMED",
+        "controlRevision": "10",
+        "consumedAt": "2030-01-01T00:02:00Z",
+        "receiptReplayed": true
+      },
+      "frameSha256": "eff1261190b98a5e0c4528488599329b5add9f23cec476e8ecb62293cc79f0ac"
+    },
+    {
+      "id": "req-report-cleanup-sealed",
+      "type": "ReportCleanupRequest",
+      "principalKind": "cleanup",
+      "binaryHex": "0a1172756e74696d652d636f6e74726f6c2f31120e6f702d636c65616e75702d3030311a0e7265636f6e2d61737369676e2d3120012a0772756e2d303031321172756e74696d652d6465736b746f702d31380142146465766963652d776f726b73746174696f6e2d31480150095a0c776f726b65722d696e632d31621163616e63656c2d696e74656e742d303031723a0a0e65762d636c65616e75702d303031120c776f726b65722d696e632d311a166c696e75782d6367726f7570322d7374726963742f3120012801",
+      "protoJson": {
+        "controlProfile": "runtime-control/1",
+        "operationId": "op-cleanup-001",
+        "reconciliationAssignmentId": "recon-assign-1",
+        "reconciliationAssignmentRevision": "1",
+        "runId": "run-001",
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "1",
+        "deviceId": "device-workstation-1",
+        "ownerGeneration": "1",
+        "runFence": "9",
+        "workerIncarnationId": "worker-inc-1",
+        "cancellationIntentId": "cancel-intent-001",
+        "cleanupEvidence": {
+          "evidenceId": "ev-cleanup-001",
+          "workerIncarnationId": "worker-inc-1",
+          "containmentProfileId": "linux-cgroup2-strict/1",
+          "evidenceFormatVersion": 1,
+          "verdict": "CLEANUP_VERDICT_SEALED_AND_EMPTY"
+        }
+      },
+      "frameSha256": "182411414786fab3b07dd95d792d5aa5a0bf279dddc025f2042304301afd148c",
+      "projectionHex": "7468726561646c696e652e72756e74696d652d617574686f726974792d636d642f3100000000397468726561646c696e652e72756e74696d652e76312e52756e74696d6547617465776179536572766963652f5265706f7274436c65616e75700000000e6f702d636c65616e75702d3030310000001172756e74696d652d636f6e74726f6c2f310000000e7265636f6e2d61737369676e2d310000000772756e2d3030310000001172756e74696d652d6465736b746f702d310000000000000001000000146465766963652d776f726b73746174696f6e2d31000000000000000100000000000000090000000c776f726b65722d696e632d310000001163616e63656c2d696e74656e742d303031000000000000000e65762d636c65616e75702d3030310000000c776f726b65722d696e632d31000000166c696e75782d6367726f7570322d7374726963742f31000000010000000100000000",
+      "projectionSha256": "0effd6b3ead2cf4e690a8b049ee20e8d6e55ff6cc3959039292bb81b61093fc1",
+      "namespaceHex": "7468726561646c696e652e72756e74696d652d617574686f726974792d6e732f636c65616e75702f31000000000c74656e616e742d616c7068610000000e7265636f6e2d61737369676e2d31000000146465766963652d776f726b73746174696f6e2d310000001172756e74696d652d6465736b746f702d3100000000000000010000000772756e2d30303100000000000000010000000c776f726b65722d696e632d31000000397468726561646c696e652e72756e74696d652e76312e52756e74696d6547617465776179536572766963652f5265706f7274436c65616e75700000000e6f702d636c65616e75702d303031"
+    },
+    {
+      "id": "req-report-cleanup-rotated-rev2",
+      "type": "ReportCleanupRequest",
+      "principalKind": "cleanup",
+      "binaryHex": "0a1172756e74696d652d636f6e74726f6c2f31120e6f702d636c65616e75702d3030311a0e7265636f6e2d61737369676e2d3120022a0772756e2d303031321172756e74696d652d6465736b746f702d31380142146465766963652d776f726b73746174696f6e2d31480150095a0c776f726b65722d696e632d31621163616e63656c2d696e74656e742d303031723a0a0e65762d636c65616e75702d303031120c776f726b65722d696e632d311a166c696e75782d6367726f7570322d7374726963742f3120012801",
+      "protoJson": {
+        "controlProfile": "runtime-control/1",
+        "operationId": "op-cleanup-001",
+        "reconciliationAssignmentId": "recon-assign-1",
+        "reconciliationAssignmentRevision": "2",
+        "runId": "run-001",
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "1",
+        "deviceId": "device-workstation-1",
+        "ownerGeneration": "1",
+        "runFence": "9",
+        "workerIncarnationId": "worker-inc-1",
+        "cancellationIntentId": "cancel-intent-001",
+        "cleanupEvidence": {
+          "evidenceId": "ev-cleanup-001",
+          "workerIncarnationId": "worker-inc-1",
+          "containmentProfileId": "linux-cgroup2-strict/1",
+          "evidenceFormatVersion": 1,
+          "verdict": "CLEANUP_VERDICT_SEALED_AND_EMPTY"
+        }
+      },
+      "frameSha256": "4ec3003670fc56f342ed9b0f7b234479d0a7e761534c20109b93d4363c955be1",
+      "projectionHex": "7468726561646c696e652e72756e74696d652d617574686f726974792d636d642f3100000000397468726561646c696e652e72756e74696d652e76312e52756e74696d6547617465776179536572766963652f5265706f7274436c65616e75700000000e6f702d636c65616e75702d3030310000001172756e74696d652d636f6e74726f6c2f310000000e7265636f6e2d61737369676e2d310000000772756e2d3030310000001172756e74696d652d6465736b746f702d310000000000000001000000146465766963652d776f726b73746174696f6e2d31000000000000000100000000000000090000000c776f726b65722d696e632d310000001163616e63656c2d696e74656e742d303031000000000000000e65762d636c65616e75702d3030310000000c776f726b65722d696e632d31000000166c696e75782d6367726f7570322d7374726963742f31000000010000000100000000",
+      "projectionSha256": "0effd6b3ead2cf4e690a8b049ee20e8d6e55ff6cc3959039292bb81b61093fc1",
+      "namespaceHex": "7468726561646c696e652e72756e74696d652d617574686f726974792d6e732f636c65616e75702f31000000000c74656e616e742d616c7068610000000e7265636f6e2d61737369676e2d31000000146465766963652d776f726b73746174696f6e2d310000001172756e74696d652d6465736b746f702d3100000000000000010000000772756e2d30303100000000000000010000000c776f726b65722d696e632d31000000397468726561646c696e652e72756e74696d652e76312e52756e74696d6547617465776179536572766963652f5265706f7274436c65616e75700000000e6f702d636c65616e75702d303031"
+    },
+    {
+      "id": "req-report-cleanup-failed-barrier",
+      "type": "ReportCleanupRequest",
+      "principalKind": "cleanup",
+      "binaryHex": "0a1172756e74696d652d636f6e74726f6c2f31120e6f702d636c65616e75702d3030311a0e7265636f6e2d61737369676e2d3120012a0772756e2d303031321172756e74696d652d6465736b746f702d31380142146465766963652d776f726b73746174696f6e2d31480150095a0c776f726b65722d696e632d316a0b626172726965722d303031724f0a1365762d636c65616e75702d6661696c2d303031120c776f726b65722d696e632d311a166c696e75782d6367726f7570322d7374726963742f3120012803320e636c65616e75705f6661696c6564",
+      "protoJson": {
+        "controlProfile": "runtime-control/1",
+        "operationId": "op-cleanup-001",
+        "reconciliationAssignmentId": "recon-assign-1",
+        "reconciliationAssignmentRevision": "1",
+        "runId": "run-001",
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "1",
+        "deviceId": "device-workstation-1",
+        "ownerGeneration": "1",
+        "runFence": "9",
+        "workerIncarnationId": "worker-inc-1",
+        "cancellationIntentId": "",
+        "cleanupEvidence": {
+          "evidenceId": "ev-cleanup-fail-001",
+          "workerIncarnationId": "worker-inc-1",
+          "containmentProfileId": "linux-cgroup2-strict/1",
+          "evidenceFormatVersion": 1,
+          "verdict": "CLEANUP_VERDICT_CLEANUP_FAILED",
+          "minimizedReason": "cleanup_failed"
+        },
+        "safetyBarrierId": "barrier-001"
+      },
+      "frameSha256": "d45c0dda9e1cb41da2d2459d1540071cfb0f9bf0bb3cb807e7ab36d7ca1707ba",
+      "projectionHex": "7468726561646c696e652e72756e74696d652d617574686f726974792d636d642f3100000000397468726561646c696e652e72756e74696d652e76312e52756e74696d6547617465776179536572766963652f5265706f7274436c65616e75700000000e6f702d636c65616e75702d3030310000001172756e74696d652d636f6e74726f6c2f310000000e7265636f6e2d61737369676e2d310000000772756e2d3030310000001172756e74696d652d6465736b746f702d310000000000000001000000146465766963652d776f726b73746174696f6e2d31000000000000000100000000000000090000000c776f726b65722d696e632d31000000000000000b626172726965722d3030310000001365762d636c65616e75702d6661696c2d3030310000000c776f726b65722d696e632d31000000166c696e75782d6367726f7570322d7374726963742f3100000001000000030000000e636c65616e75705f6661696c6564",
+      "projectionSha256": "120690e5e59b7707bfe6cb4e3876d1c9ff2ed56ffa4518a35ede214ff6d5937d",
+      "namespaceHex": "7468726561646c696e652e72756e74696d652d617574686f726974792d6e732f636c65616e75702f31000000000c74656e616e742d616c7068610000000e7265636f6e2d61737369676e2d31000000146465766963652d776f726b73746174696f6e2d310000001172756e74696d652d6465736b746f702d3100000000000000010000000772756e2d30303100000000000000010000000c776f726b65722d696e632d31000000397468726561646c696e652e72756e74696d652e76312e52756e74696d6547617465776179536572766963652f5265706f7274436c65616e75700000000e6f702d636c65616e75702d303031"
+    },
+    {
+      "id": "resp-report-cleanup-cancelled",
+      "type": "ReportCleanupResponse",
+      "binaryHex": "0a1172756e74696d652d636f6e74726f6c2f31120e7265636f6e2d726370742d3030311a0772756e2d30303120072802400c4a0608f0b2ef8607",
+      "protoJson": {
+        "controlProfile": "runtime-control/1",
+        "reconciliationReceiptId": "recon-rcpt-001",
+        "runId": "run-001",
+        "committedTerminalState": "RUN_STATE_CANCELLED",
+        "cancellationDisposition": "CANCELLATION_DISPOSITION_CONFIRMED_OWNER_CLEANUP",
+        "controlRevision": "12",
+        "committedAt": "2030-01-01T00:04:00Z"
+      },
+      "frameSha256": "14283203b72145ed823600c2b3395ee30ea7fbe5f059006e8f0a1b8cc5eac8d5"
+    },
+    {
+      "id": "resp-report-cleanup-failed-barrier",
+      "type": "ReportCleanupResponse",
+      "binaryHex": "0a1172756e74696d652d636f6e74726f6c2f31120e7265636f6e2d726370742d3030321a0772756e2d30303120062804320b626172726965722d3030313801400c4a0608f0b2ef86075001",
+      "protoJson": {
+        "controlProfile": "runtime-control/1",
+        "reconciliationReceiptId": "recon-rcpt-002",
+        "runId": "run-001",
+        "committedTerminalState": "RUN_STATE_FAILED",
+        "cancellationDisposition": "CANCELLATION_DISPOSITION_SUPERSEDED_BY_TERMINAL",
+        "safetyBarrierId": "barrier-001",
+        "safetyBarrierState": "SAFETY_BARRIER_STATE_ACTIVE",
+        "controlRevision": "12",
+        "committedAt": "2030-01-01T00:04:00Z",
+        "receiptReplayed": true
+      },
+      "frameSha256": "dd8f327849e8de585b099c91b3895255b7f6de947187661c937a1dcee3afff48"
+    }
+  ],
+  "comparisonPairs": [
+    {
+      "id": "admit-run-altered-worker-conflict",
+      "left": "req-admit-run-base",
+      "right": "req-admit-run-diff-worker",
+      "sameNamespace": true,
+      "sameProjection": false
+    },
+    {
+      "id": "admit-run-tenant-isolation",
+      "left": "req-admit-run-base",
+      "right": "req-admit-run-other-tenant",
+      "sameNamespace": false,
+      "sameProjection": true
+    },
+    {
+      "id": "admit-action-reordered-caps-same-proj",
+      "left": "req-admit-action-noop",
+      "right": "req-admit-action-reordered-caps",
+      "sameNamespace": true,
+      "sameProjection": true
+    },
+    {
+      "id": "admit-action-altered-commit-conflict",
+      "left": "req-admit-action-noop",
+      "right": "req-admit-action-changed-commit",
+      "sameNamespace": true,
+      "sameProjection": false
+    },
+    {
+      "id": "cleanup-rotated-rev-same-proj",
+      "left": "req-report-cleanup-sealed",
+      "right": "req-report-cleanup-rotated-rev2",
+      "sameNamespace": true,
+      "sameProjection": true
+    },
+    {
+      "id": "cleanup-altered-evidence-conflict",
+      "left": "req-report-cleanup-sealed",
+      "right": "req-report-cleanup-failed-barrier",
+      "sameNamespace": true,
+      "sameProjection": false
+    },
+    {
+      "id": "cross-rpc-namespace-isolation",
+      "left": "req-admit-run-base",
+      "right": "req-admit-action-same-op-as-admit-run",
+      "sameNamespace": false,
+      "sameProjection": false
+    }
+  ],
+  "negativeWireCases": [
+    {
+      "id": "neg-unknown-profile-json",
+      "type": "ReadRunAuthorityRequest",
+      "transport": "protojson",
+      "payload": {
+        "controlProfile": "runtime-control/2",
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "1",
+        "deviceId": "device-workstation-1",
+        "runId": "run-001",
+        "minimumControlRevision": "7"
+      },
+      "expect": {
+        "status": "UNIMPLEMENTED",
+        "code": "ENVELOPE_VERSION_UNSUPPORTED"
+      }
+    },
+    {
+      "id": "neg-unknown-profile-bin",
+      "type": "ReadRunAuthorityRequest",
+      "transport": "binary",
+      "payload": "0a1172756e74696d652d636f6e74726f6c2f32121172756e74696d652d6465736b746f702d31180122146465766963652d776f726b73746174696f6e2d312a0772756e2d3030313007",
+      "expect": {
+        "status": "UNIMPLEMENTED",
+        "code": "ENVELOPE_VERSION_UNSUPPORTED"
+      }
+    },
+    {
+      "id": "neg-unknown-binding-profile-json",
+      "type": "AdmitActionRequest",
+      "transport": "protojson",
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "operationId": "op-admit-action-001",
+        "runId": "run-001",
+        "approvalId": "approval-001",
+        "decisionRevision": "2",
+        "ownerProof": {
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "deviceId": "device-workstation-1",
+          "ownerGeneration": "1",
+          "runFence": "9",
+          "executionLeaseId": "lease-run-001"
+        },
+        "actionBinding": {
+          "action": {
+            "actionId": "action-noop-1",
+            "actionVersion": "1",
+            "adapterId": "noop",
+            "adapterVersion": "1",
+            "operation": "synthetic.noop",
+            "argumentEncoding": "empty",
+            "bindingProfile": "PREPARED_ACTION_BINDING_PROFILE_V99"
+          },
+          "commitment": "Mq/kJ+5HusymiR3JWMRkLaMm1PO46vj0lNTGAQ7rbqM="
+        },
+        "requestedCapabilities": [
+          "CAPABILITY_TOOL_INVOKE",
+          "CAPABILITY_ACTION_EXECUTE"
+        ],
+        "requestedScope": {
+          "toolIds": [
+            "synthetic-noop-tool-1"
+          ]
+        }
+      },
+      "expect": {
+        "status": "UNIMPLEMENTED",
+        "code": "ENVELOPE_VERSION_UNSUPPORTED"
+      }
+    },
+    {
+      "id": "neg-unknown-binding-profile-bin",
+      "type": "AdmitActionRequest",
+      "transport": "binary",
+      "payload": "0a1172756e74696d652d636f6e74726f6c2f3112136f702d61646d69742d616374696f6e2d3030311a0772756e2d303031220c617070726f76616c2d3030312802323e0a1172756e74696d652d6465736b746f702d3110011a146465766963652d776f726b73746174696f6e2d3120012809320d6c656173652d72756e2d3030313a560a320a0d616374696f6e2d6e6f6f702d3110011a046e6f6f7020012a0e73796e7468657469632e6e6f6f703205656d7074793863122032afe427ee47bacca6891dc958c4642da326d4f3b8eaf8f494d4c6010eeb6ea34202090a4a17421573796e7468657469632d6e6f6f702d746f6f6c2d31",
+      "expect": {
+        "status": "UNIMPLEMENTED",
+        "code": "ENVELOPE_VERSION_UNSUPPORTED"
+      }
+    },
+    {
+      "id": "neg-zero-binding-profile",
+      "type": "AdmitActionRequest",
+      "transport": "protojson",
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "operationId": "op-admit-action-001",
+        "runId": "run-001",
+        "approvalId": "approval-001",
+        "decisionRevision": "2",
+        "ownerProof": {
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "deviceId": "device-workstation-1",
+          "ownerGeneration": "1",
+          "runFence": "9",
+          "executionLeaseId": "lease-run-001"
+        },
+        "actionBinding": {
+          "action": {
+            "actionId": "action-noop-1",
+            "actionVersion": "1",
+            "adapterId": "noop",
+            "adapterVersion": "1",
+            "operation": "synthetic.noop",
+            "argumentEncoding": "empty",
+            "bindingProfile": "PREPARED_ACTION_BINDING_PROFILE_UNSPECIFIED"
+          },
+          "commitment": "Mq/kJ+5HusymiR3JWMRkLaMm1PO46vj0lNTGAQ7rbqM="
+        },
+        "requestedCapabilities": [
+          "CAPABILITY_TOOL_INVOKE",
+          "CAPABILITY_ACTION_EXECUTE"
+        ],
+        "requestedScope": {
+          "toolIds": [
+            "synthetic-noop-tool-1"
+          ]
+        }
+      },
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-zero-gen-bin",
+      "type": "ReadRunAuthorityRequest",
+      "transport": "binary",
+      "payload": "0a1172756e74696d652d636f6e74726f6c2f31121172756e74696d652d6465736b746f702d3122146465766963652d776f726b73746174696f6e2d312a0772756e2d303031",
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-zero-gen-json",
+      "type": "ReadRunAuthorityRequest",
+      "transport": "protojson",
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "0",
+        "deviceId": "device-workstation-1",
+        "runId": "run-001",
+        "minimumControlRevision": "7"
+      },
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-overflow-int64-bin",
+      "type": "ReadRunAuthorityRequest",
+      "transport": "binary",
+      "payload": "0a1172756e74696d652d636f6e74726f6c2f31121172756e74696d652d6465736b746f702d3122146465766963652d776f726b73746174696f6e2d312a0772756e2d3030311880808080808080808001",
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-overflow-int64-json",
+      "type": "ReadRunAuthorityRequest",
+      "transport": "protojson",
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "9223372036854775808",
+        "deviceId": "device-workstation-1",
+        "runId": "run-001",
+        "minimumControlRevision": "7"
+      },
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-json-number-not-decimal-string",
+      "type": "ReadRunAuthorityRequest",
+      "transport": "protojson",
+      "payload": "{\"controlProfile\":\"runtime-control/1\",\"runtimeId\":\"runtime-desktop-1\",\"runtimeGeneration\":1,\"deviceId\":\"device-workstation-1\",\"runId\":\"run-001\"}",
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-dup-binary-tag",
+      "type": "ReadRunAuthorityRequest",
+      "transport": "binary",
+      "payload": "0a1172756e74696d652d636f6e74726f6c2f31121172756e74696d652d6465736b746f702d31180122146465766963652d776f726b73746174696f6e2d312a0772756e2d30303130072a0772756e2d303031",
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-unknown-binary-tag",
+      "type": "ReadRunAuthorityRequest",
+      "transport": "binary",
+      "payload": "0a1172756e74696d652d636f6e74726f6c2f31121172756e74696d652d6465736b746f702d31180122146465766963652d776f726b73746174696f6e2d312a0772756e2d3030313007980601",
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-invalid-utf8-bin",
+      "type": "ReadRunAuthorityRequest",
+      "transport": "binary",
+      "payload": "0a1172756e74696d652d636f6e74726f6c2f31121172756e74696d652d6465736b746f702d31180122146465766963652d776f726b73746174696f6e2d312a0372c0af",
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-truncated-varint-bin",
+      "type": "ReadRunAuthorityRequest",
+      "transport": "binary",
+      "payload": "0a1172756e74696d652d636f6e74726f6c2f31121172756e74696d652d6465736b746f702d31180122146465766963652d776f726b73746174696f6e2d312a0772756e2d30303130073080",
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-wrong-wire-type-bin",
+      "type": "ReadRunAuthorityRequest",
+      "transport": "binary",
+      "payload": "0a1172756e74696d652d636f6e74726f6c2f31121172756e74696d652d6465736b746f702d3122146465766963652d776f726b73746174696f6e2d312a0772756e2d3030311a0131",
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-dup-json-key",
+      "type": "ReadRunAuthorityRequest",
+      "transport": "protojson",
+      "payload": "{\"controlProfile\":\"runtime-control/1\",\"runtimeId\":\"runtime-desktop-1\",\"runtimeGeneration\":\"1\",\"deviceId\":\"device-workstation-1\",\"runId\":\"run-001\",\"runId\":\"run-002\"}",
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-dup-json-snake-camel",
+      "type": "ReadRunAuthorityRequest",
+      "transport": "protojson",
+      "payload": "{\"controlProfile\":\"runtime-control/1\",\"runtimeId\":\"runtime-desktop-1\",\"runtimeGeneration\":\"1\",\"deviceId\":\"device-workstation-1\",\"runId\":\"run-001\",\"run_id\":\"run-001\"}",
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-escaped-json-key-single",
+      "type": "ReadRunAuthorityRequest",
+      "transport": "protojson",
+      "payload": "{\"controlProfile\":\"runtime-control/1\",\"runtimeId\":\"runtime-desktop-1\",\"runtimeGeneration\":\"1\",\"deviceId\":\"device-workstation-1\",\"run\\u0049d\":\"run-001\"}",
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-escaped-json-key-dup",
+      "type": "ReadRunAuthorityRequest",
+      "transport": "protojson",
+      "payload": "{\"controlProfile\":\"runtime-control/1\",\"runtimeId\":\"runtime-desktop-1\",\"runtimeGeneration\":\"1\",\"deviceId\":\"device-workstation-1\",\"run\\u0049d\":\"run-001\",\"runId\":\"run-001\"}",
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-null-json-key",
+      "type": "ReadRunAuthorityRequest",
+      "transport": "protojson",
+      "payload": "{\"controlProfile\":\"runtime-control/1\",\"runtimeId\":\"runtime-desktop-1\",\"runtimeGeneration\":\"1\",\"deviceId\":\"device-workstation-1\",\"runId\":null}",
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-over-16k-bin",
+      "type": "ReadRunAuthorityRequest",
+      "transport": "binary",
+      "rawBinaryBytes": 16385,
+      "expect": {
+        "status": "RESOURCE_EXHAUSTED",
+        "code": "PAYLOAD_TOO_LARGE"
+      }
+    },
+    {
+      "id": "neg-over-16k-json",
+      "type": "ReadRunAuthorityRequest",
+      "transport": "protojson",
+      "baseJson": {
+        "controlProfile": "runtime-control/1",
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "1",
+        "deviceId": "device-workstation-1",
+        "runId": "run-001",
+        "minimumControlRevision": "7"
+      },
+      "padJsonToBytes": 16385,
+      "expect": {
+        "status": "RESOURCE_EXHAUSTED",
+        "code": "PAYLOAD_TOO_LARGE"
+      }
+    },
+    {
+      "id": "neg-leak-grant-signature",
+      "type": "RunAuthoritySnapshot",
+      "transport": "protojson",
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "tenantId": "tenant-alpha",
+        "taskId": "task-001",
+        "runId": "run-001",
+        "agent": {
+          "actorId": "actor-agent-1",
+          "actorType": "ACTOR_TYPE_AGENT"
+        },
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "1",
+        "deviceId": "device-workstation-1",
+        "ownerGeneration": "1",
+        "runFence": "9",
+        "runState": "RUN_STATE_RUNNING",
+        "controlRevision": "7",
+        "contextManifestId": "manifest-001",
+        "contextManifestVersion": "1",
+        "executionLease": {
+          "leaseId": "lease-run-001",
+          "runId": "run-001",
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "deviceId": "device-workstation-1",
+          "agent": {
+            "actorId": "actor-agent-1",
+            "actorType": "ACTOR_TYPE_AGENT"
+          },
+          "ownerGeneration": "1",
+          "runFence": "9",
+          "issuedAt": "2030-01-01T00:00:00Z",
+          "expiresAt": "2030-01-01T00:15:00Z"
+        },
+        "runGrant": {
+          "capabilityGrantId": "grant-run-001",
+          "state": "GRANT_STATE_ACTIVE",
+          "policyVersion": "pol-v4",
+          "issuedAt": "2030-01-01T00:00:00Z",
+          "expiresAt": "2030-01-01T00:20:00Z",
+          "signature": "AAAA"
+        },
+        "policyVersion": "pol-v4",
+        "permissionVersion": "perm-v9",
+        "modelRoute": {
+          "routeId": "route-synth-1",
+          "routeRevision": "3",
+          "endpointId": "endpoint-synth-local",
+          "modelId": "model-synth-dev",
+          "modelVersion": "2030.01",
+          "dataPolicy": "local_only",
+          "expiresAt": "2030-01-01T01:00:00Z"
+        },
+        "remainingBudget": {
+          "budgetPolicyVersion": "budget-pol-v1",
+          "remainingInputTokens": "40000",
+          "remainingOutputTokens": "8000",
+          "remainingCostMinorUnits": "500",
+          "currencyCode": "USD",
+          "remainingWallClockMillis": "600000",
+          "remainingActions": 15
+        },
+        "snapshotAt": "2030-01-01T00:01:00Z"
+      },
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-leak-grant-nonce",
+      "type": "RunAuthoritySnapshot",
+      "transport": "protojson",
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "tenantId": "tenant-alpha",
+        "taskId": "task-001",
+        "runId": "run-001",
+        "agent": {
+          "actorId": "actor-agent-1",
+          "actorType": "ACTOR_TYPE_AGENT"
+        },
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "1",
+        "deviceId": "device-workstation-1",
+        "ownerGeneration": "1",
+        "runFence": "9",
+        "runState": "RUN_STATE_RUNNING",
+        "controlRevision": "7",
+        "contextManifestId": "manifest-001",
+        "contextManifestVersion": "1",
+        "executionLease": {
+          "leaseId": "lease-run-001",
+          "runId": "run-001",
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "deviceId": "device-workstation-1",
+          "agent": {
+            "actorId": "actor-agent-1",
+            "actorType": "ACTOR_TYPE_AGENT"
+          },
+          "ownerGeneration": "1",
+          "runFence": "9",
+          "issuedAt": "2030-01-01T00:00:00Z",
+          "expiresAt": "2030-01-01T00:15:00Z"
+        },
+        "runGrant": {
+          "capabilityGrantId": "grant-run-001",
+          "state": "GRANT_STATE_ACTIVE",
+          "policyVersion": "pol-v4",
+          "issuedAt": "2030-01-01T00:00:00Z",
+          "expiresAt": "2030-01-01T00:20:00Z",
+          "nonce": "AAAA"
+        },
+        "policyVersion": "pol-v4",
+        "permissionVersion": "perm-v9",
+        "modelRoute": {
+          "routeId": "route-synth-1",
+          "routeRevision": "3",
+          "endpointId": "endpoint-synth-local",
+          "modelId": "model-synth-dev",
+          "modelVersion": "2030.01",
+          "dataPolicy": "local_only",
+          "expiresAt": "2030-01-01T01:00:00Z"
+        },
+        "remainingBudget": {
+          "budgetPolicyVersion": "budget-pol-v1",
+          "remainingInputTokens": "40000",
+          "remainingOutputTokens": "8000",
+          "remainingCostMinorUnits": "500",
+          "currencyCode": "USD",
+          "remainingWallClockMillis": "600000",
+          "remainingActions": 15
+        },
+        "snapshotAt": "2030-01-01T00:01:00Z"
+      },
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-leak-approval-commitment",
+      "type": "RunAuthoritySnapshot",
+      "transport": "protojson",
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "tenantId": "tenant-alpha",
+        "taskId": "task-001",
+        "runId": "run-001",
+        "agent": {
+          "actorId": "actor-agent-1",
+          "actorType": "ACTOR_TYPE_AGENT"
+        },
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "1",
+        "deviceId": "device-workstation-1",
+        "ownerGeneration": "1",
+        "runFence": "9",
+        "runState": "RUN_STATE_RUNNING",
+        "controlRevision": "7",
+        "contextManifestId": "manifest-001",
+        "contextManifestVersion": "1",
+        "executionLease": {
+          "leaseId": "lease-run-001",
+          "runId": "run-001",
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "deviceId": "device-workstation-1",
+          "agent": {
+            "actorId": "actor-agent-1",
+            "actorType": "ACTOR_TYPE_AGENT"
+          },
+          "ownerGeneration": "1",
+          "runFence": "9",
+          "issuedAt": "2030-01-01T00:00:00Z",
+          "expiresAt": "2030-01-01T00:15:00Z"
+        },
+        "runGrant": {
+          "capabilityGrantId": "grant-run-001",
+          "state": "GRANT_STATE_ACTIVE",
+          "policyVersion": "pol-v4",
+          "issuedAt": "2030-01-01T00:00:00Z",
+          "expiresAt": "2030-01-01T00:20:00Z"
+        },
+        "policyVersion": "pol-v4",
+        "permissionVersion": "perm-v9",
+        "modelRoute": {
+          "routeId": "route-synth-1",
+          "routeRevision": "3",
+          "endpointId": "endpoint-synth-local",
+          "modelId": "model-synth-dev",
+          "modelVersion": "2030.01",
+          "dataPolicy": "local_only",
+          "expiresAt": "2030-01-01T01:00:00Z"
+        },
+        "remainingBudget": {
+          "budgetPolicyVersion": "budget-pol-v1",
+          "remainingInputTokens": "40000",
+          "remainingOutputTokens": "8000",
+          "remainingCostMinorUnits": "500",
+          "currencyCode": "USD",
+          "remainingWallClockMillis": "600000",
+          "remainingActions": 15
+        },
+        "snapshotAt": "2030-01-01T00:01:00Z",
+        "activeApproval": {
+          "approvalId": "approval-001",
+          "state": "APPROVAL_STATE_PENDING",
+          "scope": "APPROVAL_SCOPE_ONCE",
+          "preparedAction": {
+            "actionId": "action-noop-1",
+            "actionVersion": "1",
+            "adapterId": "noop",
+            "adapterVersion": "1",
+            "operation": "synthetic.noop",
+            "argumentEncoding": "empty",
+            "bindingProfile": "PREPARED_ACTION_BINDING_PROFILE_HMAC_SHA256_V1"
+          },
+          "policyVersion": "pol-v4",
+          "expiresAt": "2030-01-01T00:10:00Z",
+          "commitment": "Mq/kJ+5HusymiR3JWMRkLaMm1PO46vj0lNTGAQ7rbqM="
+        }
+      },
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-leak-route-grant-id",
+      "type": "RunAuthoritySnapshot",
+      "transport": "protojson",
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "tenantId": "tenant-alpha",
+        "taskId": "task-001",
+        "runId": "run-001",
+        "agent": {
+          "actorId": "actor-agent-1",
+          "actorType": "ACTOR_TYPE_AGENT"
+        },
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "1",
+        "deviceId": "device-workstation-1",
+        "ownerGeneration": "1",
+        "runFence": "9",
+        "runState": "RUN_STATE_RUNNING",
+        "controlRevision": "7",
+        "contextManifestId": "manifest-001",
+        "contextManifestVersion": "1",
+        "executionLease": {
+          "leaseId": "lease-run-001",
+          "runId": "run-001",
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "deviceId": "device-workstation-1",
+          "agent": {
+            "actorId": "actor-agent-1",
+            "actorType": "ACTOR_TYPE_AGENT"
+          },
+          "ownerGeneration": "1",
+          "runFence": "9",
+          "issuedAt": "2030-01-01T00:00:00Z",
+          "expiresAt": "2030-01-01T00:15:00Z"
+        },
+        "runGrant": {
+          "capabilityGrantId": "grant-run-001",
+          "state": "GRANT_STATE_ACTIVE",
+          "policyVersion": "pol-v4",
+          "issuedAt": "2030-01-01T00:00:00Z",
+          "expiresAt": "2030-01-01T00:20:00Z"
+        },
+        "policyVersion": "pol-v4",
+        "permissionVersion": "perm-v9",
+        "modelRoute": {
+          "routeId": "route-synth-1",
+          "routeRevision": "3",
+          "endpointId": "endpoint-synth-local",
+          "modelId": "model-synth-dev",
+          "modelVersion": "2030.01",
+          "dataPolicy": "local_only",
+          "expiresAt": "2030-01-01T01:00:00Z",
+          "routeGrantId": "secret-route-grant"
+        },
+        "remainingBudget": {
+          "budgetPolicyVersion": "budget-pol-v1",
+          "remainingInputTokens": "40000",
+          "remainingOutputTokens": "8000",
+          "remainingCostMinorUnits": "500",
+          "currencyCode": "USD",
+          "remainingWallClockMillis": "600000",
+          "remainingActions": 15
+        },
+        "snapshotAt": "2030-01-01T00:01:00Z"
+      },
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-leak-workspace-lease-on-snapshot",
+      "type": "RunAuthoritySnapshot",
+      "transport": "protojson",
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "tenantId": "tenant-alpha",
+        "taskId": "task-001",
+        "runId": "run-001",
+        "agent": {
+          "actorId": "actor-agent-1",
+          "actorType": "ACTOR_TYPE_AGENT"
+        },
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "1",
+        "deviceId": "device-workstation-1",
+        "ownerGeneration": "1",
+        "runFence": "9",
+        "runState": "RUN_STATE_RUNNING",
+        "controlRevision": "7",
+        "contextManifestId": "manifest-001",
+        "contextManifestVersion": "1",
+        "executionLease": {
+          "leaseId": "lease-run-001",
+          "runId": "run-001",
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "deviceId": "device-workstation-1",
+          "agent": {
+            "actorId": "actor-agent-1",
+            "actorType": "ACTOR_TYPE_AGENT"
+          },
+          "ownerGeneration": "1",
+          "runFence": "9",
+          "issuedAt": "2030-01-01T00:00:00Z",
+          "expiresAt": "2030-01-01T00:15:00Z"
+        },
+        "runGrant": {
+          "capabilityGrantId": "grant-run-001",
+          "state": "GRANT_STATE_ACTIVE",
+          "policyVersion": "pol-v4",
+          "issuedAt": "2030-01-01T00:00:00Z",
+          "expiresAt": "2030-01-01T00:20:00Z"
+        },
+        "policyVersion": "pol-v4",
+        "permissionVersion": "perm-v9",
+        "modelRoute": {
+          "routeId": "route-synth-1",
+          "routeRevision": "3",
+          "endpointId": "endpoint-synth-local",
+          "modelId": "model-synth-dev",
+          "modelVersion": "2030.01",
+          "dataPolicy": "local_only",
+          "expiresAt": "2030-01-01T01:00:00Z"
+        },
+        "remainingBudget": {
+          "budgetPolicyVersion": "budget-pol-v1",
+          "remainingInputTokens": "40000",
+          "remainingOutputTokens": "8000",
+          "remainingCostMinorUnits": "500",
+          "currencyCode": "USD",
+          "remainingWallClockMillis": "600000",
+          "remainingActions": 15
+        },
+        "snapshotAt": "2030-01-01T00:01:00Z",
+        "workspaceLease": {
+          "leaseId": "wl-1"
+        }
+      },
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-leak-recon-credential-token",
+      "type": "AdmitRunResponse",
+      "transport": "protojson",
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "admissionId": "adm-001",
+        "runId": "run-001",
+        "dispatchId": "dispatch-001",
+        "controlRevision": "5",
+        "executionLease": {
+          "leaseId": "lease-run-001",
+          "runId": "run-001",
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "deviceId": "device-workstation-1",
+          "agent": {
+            "actorId": "actor-agent-1",
+            "actorType": "ACTOR_TYPE_AGENT"
+          },
+          "ownerGeneration": "1",
+          "runFence": "9",
+          "issuedAt": "2030-01-01T00:00:00Z",
+          "expiresAt": "2030-01-01T00:15:00Z"
+        },
+        "pinnedRoute": {
+          "routeId": "route-synth-1",
+          "routeRevision": "3",
+          "endpointId": "endpoint-synth-local",
+          "modelId": "model-synth-dev",
+          "modelVersion": "2030.01",
+          "dataPolicy": "local_only",
+          "expiresAt": "2030-01-01T01:00:00Z"
+        },
+        "reconciliationAssignment": {
+          "assignmentId": "recon-assign-1",
+          "assignmentRevision": "1",
+          "runId": "run-001",
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "deviceId": "device-workstation-1",
+          "ownerGeneration": "1",
+          "runFence": "9",
+          "workerIncarnationId": "worker-inc-1",
+          "issuedAt": "2030-01-01T00:00:00Z",
+          "expiresAt": "2030-01-01T00:30:00Z",
+          "bearerToken": "synthetic-forbid"
+        },
+        "admittedAt": "2030-01-01T00:00:00Z"
+      },
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-leak-cleanup-caller-sealed-bool",
+      "type": "ReportCleanupRequest",
+      "transport": "protojson",
+      "principalKind": "cleanup",
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "operationId": "op-cleanup-001",
+        "reconciliationAssignmentId": "recon-assign-1",
+        "reconciliationAssignmentRevision": "1",
+        "runId": "run-001",
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "1",
+        "deviceId": "device-workstation-1",
+        "ownerGeneration": "1",
+        "runFence": "9",
+        "workerIncarnationId": "worker-inc-1",
+        "cancellationIntentId": "cancel-intent-001",
+        "cleanupEvidence": {
+          "evidenceId": "ev-cleanup-001",
+          "workerIncarnationId": "worker-inc-1",
+          "containmentProfileId": "linux-cgroup2-strict/1",
+          "evidenceFormatVersion": 1,
+          "verdict": "CLEANUP_VERDICT_SEALED_AND_EMPTY"
+        },
+        "sealed": true
+      },
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-recon-ttl-over-30m",
+      "type": "AdmitRunResponse",
+      "transport": "protojson",
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "admissionId": "adm-001",
+        "runId": "run-001",
+        "dispatchId": "dispatch-001",
+        "controlRevision": "5",
+        "executionLease": {
+          "leaseId": "lease-run-001",
+          "runId": "run-001",
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "deviceId": "device-workstation-1",
+          "agent": {
+            "actorId": "actor-agent-1",
+            "actorType": "ACTOR_TYPE_AGENT"
+          },
+          "ownerGeneration": "1",
+          "runFence": "9",
+          "issuedAt": "2030-01-01T00:00:00Z",
+          "expiresAt": "2030-01-01T00:15:00Z"
+        },
+        "pinnedRoute": {
+          "routeId": "route-synth-1",
+          "routeRevision": "3",
+          "endpointId": "endpoint-synth-local",
+          "modelId": "model-synth-dev",
+          "modelVersion": "2030.01",
+          "dataPolicy": "local_only",
+          "expiresAt": "2030-01-01T01:00:00Z"
+        },
+        "reconciliationAssignment": {
+          "assignmentId": "recon-assign-1",
+          "assignmentRevision": "1",
+          "runId": "run-001",
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "deviceId": "device-workstation-1",
+          "ownerGeneration": "1",
+          "runFence": "9",
+          "workerIncarnationId": "worker-inc-1",
+          "issuedAt": "2030-01-01T00:00:00Z",
+          "expiresAt": "2030-01-01T00:30:01Z"
+        },
+        "admittedAt": "2030-01-01T00:00:00Z"
+      },
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-recon-ttl-zero",
+      "type": "AdmitRunResponse",
+      "transport": "protojson",
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "admissionId": "adm-001",
+        "runId": "run-001",
+        "dispatchId": "dispatch-001",
+        "controlRevision": "5",
+        "executionLease": {
+          "leaseId": "lease-run-001",
+          "runId": "run-001",
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "deviceId": "device-workstation-1",
+          "agent": {
+            "actorId": "actor-agent-1",
+            "actorType": "ACTOR_TYPE_AGENT"
+          },
+          "ownerGeneration": "1",
+          "runFence": "9",
+          "issuedAt": "2030-01-01T00:00:00Z",
+          "expiresAt": "2030-01-01T00:15:00Z"
+        },
+        "pinnedRoute": {
+          "routeId": "route-synth-1",
+          "routeRevision": "3",
+          "endpointId": "endpoint-synth-local",
+          "modelId": "model-synth-dev",
+          "modelVersion": "2030.01",
+          "dataPolicy": "local_only",
+          "expiresAt": "2030-01-01T01:00:00Z"
+        },
+        "reconciliationAssignment": {
+          "assignmentId": "recon-assign-1",
+          "assignmentRevision": "1",
+          "runId": "run-001",
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "deviceId": "device-workstation-1",
+          "ownerGeneration": "1",
+          "runFence": "9",
+          "workerIncarnationId": "worker-inc-1",
+          "issuedAt": "2030-01-01T00:00:00Z",
+          "expiresAt": "2030-01-01T00:00:00Z"
+        },
+        "admittedAt": "2030-01-01T00:00:00Z"
+      },
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-real-tool-unimplemented",
+      "type": "AdmitActionRequest",
+      "transport": "protojson",
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "operationId": "op-admit-action-001",
+        "runId": "run-001",
+        "approvalId": "approval-001",
+        "decisionRevision": "2",
+        "ownerProof": {
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "deviceId": "device-workstation-1",
+          "ownerGeneration": "1",
+          "runFence": "9",
+          "executionLeaseId": "lease-run-001"
+        },
+        "actionBinding": {
+          "action": {
+            "actionId": "action-noop-1",
+            "actionVersion": "1",
+            "adapterId": "shell",
+            "adapterVersion": "1",
+            "operation": "synthetic.noop",
+            "argumentEncoding": "empty",
+            "bindingProfile": "PREPARED_ACTION_BINDING_PROFILE_HMAC_SHA256_V1"
+          },
+          "commitment": "Mq/kJ+5HusymiR3JWMRkLaMm1PO46vj0lNTGAQ7rbqM="
+        },
+        "requestedCapabilities": [
+          "CAPABILITY_TOOL_INVOKE",
+          "CAPABILITY_ACTION_EXECUTE"
+        ],
+        "requestedScope": {
+          "toolIds": [
+            "synthetic-noop-tool-1"
+          ]
+        }
+      },
+      "expect": {
+        "status": "UNIMPLEMENTED",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-nonempty-arg-encoding-unimplemented",
+      "type": "AdmitActionRequest",
+      "transport": "protojson",
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "operationId": "op-admit-action-001",
+        "runId": "run-001",
+        "approvalId": "approval-001",
+        "decisionRevision": "2",
+        "ownerProof": {
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "deviceId": "device-workstation-1",
+          "ownerGeneration": "1",
+          "runFence": "9",
+          "executionLeaseId": "lease-run-001"
+        },
+        "actionBinding": {
+          "action": {
+            "actionId": "action-noop-1",
+            "actionVersion": "1",
+            "adapterId": "noop",
+            "adapterVersion": "1",
+            "operation": "synthetic.noop",
+            "argumentEncoding": "json",
+            "bindingProfile": "PREPARED_ACTION_BINDING_PROFILE_HMAC_SHA256_V1"
+          },
+          "commitment": "Mq/kJ+5HusymiR3JWMRkLaMm1PO46vj0lNTGAQ7rbqM="
+        },
+        "requestedCapabilities": [
+          "CAPABILITY_TOOL_INVOKE",
+          "CAPABILITY_ACTION_EXECUTE"
+        ],
+        "requestedScope": {
+          "toolIds": [
+            "synthetic-noop-tool-1"
+          ]
+        }
+      },
+      "expect": {
+        "status": "UNIMPLEMENTED",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-non-tool-scope-unimplemented",
+      "type": "AdmitActionRequest",
+      "transport": "protojson",
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "operationId": "op-admit-action-001",
+        "runId": "run-001",
+        "approvalId": "approval-001",
+        "decisionRevision": "2",
+        "ownerProof": {
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "deviceId": "device-workstation-1",
+          "ownerGeneration": "1",
+          "runFence": "9",
+          "executionLeaseId": "lease-run-001"
+        },
+        "actionBinding": {
+          "action": {
+            "actionId": "action-noop-1",
+            "actionVersion": "1",
+            "adapterId": "noop",
+            "adapterVersion": "1",
+            "operation": "synthetic.noop",
+            "argumentEncoding": "empty",
+            "bindingProfile": "PREPARED_ACTION_BINDING_PROFILE_HMAC_SHA256_V1"
+          },
+          "commitment": "Mq/kJ+5HusymiR3JWMRkLaMm1PO46vj0lNTGAQ7rbqM="
+        },
+        "requestedCapabilities": [
+          "CAPABILITY_TOOL_INVOKE",
+          "CAPABILITY_ACTION_EXECUTE"
+        ],
+        "requestedScope": {
+          "toolIds": [
+            "synthetic-noop-tool-1"
+          ],
+          "workspacePathPrefixes": [
+            "src"
+          ]
+        }
+      },
+      "expect": {
+        "status": "UNIMPLEMENTED",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-dup-capability-wire",
+      "type": "AdmitActionRequest",
+      "transport": "protojson",
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "operationId": "op-admit-action-001",
+        "runId": "run-001",
+        "approvalId": "approval-001",
+        "decisionRevision": "2",
+        "ownerProof": {
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "deviceId": "device-workstation-1",
+          "ownerGeneration": "1",
+          "runFence": "9",
+          "executionLeaseId": "lease-run-001"
+        },
+        "actionBinding": {
+          "action": {
+            "actionId": "action-noop-1",
+            "actionVersion": "1",
+            "adapterId": "noop",
+            "adapterVersion": "1",
+            "operation": "synthetic.noop",
+            "argumentEncoding": "empty",
+            "bindingProfile": "PREPARED_ACTION_BINDING_PROFILE_HMAC_SHA256_V1"
+          },
+          "commitment": "Mq/kJ+5HusymiR3JWMRkLaMm1PO46vj0lNTGAQ7rbqM="
+        },
+        "requestedCapabilities": [
+          "CAPABILITY_TOOL_INVOKE",
+          "CAPABILITY_TOOL_INVOKE"
+        ],
+        "requestedScope": {
+          "toolIds": [
+            "synthetic-noop-tool-1"
+          ]
+        }
+      },
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-action-commit-31-bytes",
+      "type": "AdmitActionRequest",
+      "transport": "protojson",
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "operationId": "op-admit-action-001",
+        "runId": "run-001",
+        "approvalId": "approval-001",
+        "decisionRevision": "2",
+        "ownerProof": {
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "deviceId": "device-workstation-1",
+          "ownerGeneration": "1",
+          "runFence": "9",
+          "executionLeaseId": "lease-run-001"
+        },
+        "actionBinding": {
+          "action": {
+            "actionId": "action-noop-1",
+            "actionVersion": "1",
+            "adapterId": "noop",
+            "adapterVersion": "1",
+            "operation": "synthetic.noop",
+            "argumentEncoding": "empty",
+            "bindingProfile": "PREPARED_ACTION_BINDING_PROFILE_HMAC_SHA256_V1"
+          },
+          "commitment": "EREREREREREREREREREREREREREREREREREREREREQ=="
+        },
+        "requestedCapabilities": [
+          "CAPABILITY_TOOL_INVOKE",
+          "CAPABILITY_ACTION_EXECUTE"
+        ],
+        "requestedScope": {
+          "toolIds": [
+            "synthetic-noop-tool-1"
+          ]
+        }
+      },
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-cleanup-missing-target",
+      "type": "ReportCleanupRequest",
+      "transport": "protojson",
+      "principalKind": "cleanup",
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "operationId": "op-cleanup-001",
+        "reconciliationAssignmentId": "recon-assign-1",
+        "reconciliationAssignmentRevision": "1",
+        "runId": "run-001",
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "1",
+        "deviceId": "device-workstation-1",
+        "ownerGeneration": "1",
+        "runFence": "9",
+        "workerIncarnationId": "worker-inc-1",
+        "cancellationIntentId": "",
+        "cleanupEvidence": {
+          "evidenceId": "ev-cleanup-001",
+          "workerIncarnationId": "worker-inc-1",
+          "containmentProfileId": "linux-cgroup2-strict/1",
+          "evidenceFormatVersion": 1,
+          "verdict": "CLEANUP_VERDICT_SEALED_AND_EMPTY"
+        },
+        "safetyBarrierId": ""
+      },
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-cleanup-worker-mismatch",
+      "type": "ReportCleanupRequest",
+      "transport": "protojson",
+      "principalKind": "cleanup",
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "operationId": "op-cleanup-001",
+        "reconciliationAssignmentId": "recon-assign-1",
+        "reconciliationAssignmentRevision": "1",
+        "runId": "run-001",
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "1",
+        "deviceId": "device-workstation-1",
+        "ownerGeneration": "1",
+        "runFence": "9",
+        "workerIncarnationId": "worker-inc-other",
+        "cancellationIntentId": "cancel-intent-001",
+        "cleanupEvidence": {
+          "evidenceId": "ev-cleanup-001",
+          "workerIncarnationId": "worker-inc-1",
+          "containmentProfileId": "linux-cgroup2-strict/1",
+          "evidenceFormatVersion": 1,
+          "verdict": "CLEANUP_VERDICT_SEALED_AND_EMPTY"
+        }
+      },
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-cleanup-resp-completed-forbidden",
+      "type": "ReportCleanupResponse",
+      "transport": "protojson",
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "reconciliationReceiptId": "recon-rcpt-001",
+        "runId": "run-001",
+        "committedTerminalState": "RUN_STATE_COMPLETED",
+        "cancellationDisposition": "CANCELLATION_DISPOSITION_CONFIRMED_OWNER_CLEANUP",
+        "controlRevision": "12",
+        "committedAt": "2030-01-01T00:04:00Z"
+      },
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-action-resp-disposition-mismatch",
+      "type": "AdmitActionResponse",
+      "transport": "protojson",
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "consumptionId": "cons-001",
+        "runId": "run-001",
+        "approvalId": "approval-001",
+        "decisionRevision": "2",
+        "actionId": "action-noop-1",
+        "actionVersion": "1",
+        "disposition": "ACTION_ADMISSION_DISPOSITION_ADMITTED_ONCE",
+        "controlRevision": "10",
+        "consumedAt": "2030-01-01T00:02:00Z",
+        "receiptReplayed": true
+      },
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-snap-lease-fence-mismatch",
+      "type": "RunAuthoritySnapshot",
+      "transport": "protojson",
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "tenantId": "tenant-alpha",
+        "taskId": "task-001",
+        "runId": "run-001",
+        "agent": {
+          "actorId": "actor-agent-1",
+          "actorType": "ACTOR_TYPE_AGENT"
+        },
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "1",
+        "deviceId": "device-workstation-1",
+        "ownerGeneration": "1",
+        "runFence": "9",
+        "runState": "RUN_STATE_RUNNING",
+        "controlRevision": "7",
+        "contextManifestId": "manifest-001",
+        "contextManifestVersion": "1",
+        "executionLease": {
+          "leaseId": "lease-run-001",
+          "runId": "run-001",
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "deviceId": "device-workstation-1",
+          "agent": {
+            "actorId": "actor-agent-1",
+            "actorType": "ACTOR_TYPE_AGENT"
+          },
+          "ownerGeneration": "1",
+          "runFence": "10",
+          "issuedAt": "2030-01-01T00:00:00Z",
+          "expiresAt": "2030-01-01T00:15:00Z"
+        },
+        "runGrant": {
+          "capabilityGrantId": "grant-run-001",
+          "state": "GRANT_STATE_ACTIVE",
+          "policyVersion": "pol-v4",
+          "issuedAt": "2030-01-01T00:00:00Z",
+          "expiresAt": "2030-01-01T00:20:00Z"
+        },
+        "policyVersion": "pol-v4",
+        "permissionVersion": "perm-v9",
+        "modelRoute": {
+          "routeId": "route-synth-1",
+          "routeRevision": "3",
+          "endpointId": "endpoint-synth-local",
+          "modelId": "model-synth-dev",
+          "modelVersion": "2030.01",
+          "dataPolicy": "local_only",
+          "expiresAt": "2030-01-01T01:00:00Z"
+        },
+        "remainingBudget": {
+          "budgetPolicyVersion": "budget-pol-v1",
+          "remainingInputTokens": "40000",
+          "remainingOutputTokens": "8000",
+          "remainingCostMinorUnits": "500",
+          "currencyCode": "USD",
+          "remainingWallClockMillis": "600000",
+          "remainingActions": 15
+        },
+        "snapshotAt": "2030-01-01T00:01:00Z"
+      },
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-snap-non-agent-actor",
+      "type": "RunAuthoritySnapshot",
+      "transport": "protojson",
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "tenantId": "tenant-alpha",
+        "taskId": "task-001",
+        "runId": "run-001",
+        "agent": {
+          "actorId": "actor-operator-1",
+          "actorType": "ACTOR_TYPE_HUMAN"
+        },
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "1",
+        "deviceId": "device-workstation-1",
+        "ownerGeneration": "1",
+        "runFence": "9",
+        "runState": "RUN_STATE_RUNNING",
+        "controlRevision": "7",
+        "contextManifestId": "manifest-001",
+        "contextManifestVersion": "1",
+        "executionLease": {
+          "leaseId": "lease-run-001",
+          "runId": "run-001",
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "deviceId": "device-workstation-1",
+          "agent": {
+            "actorId": "actor-agent-1",
+            "actorType": "ACTOR_TYPE_AGENT"
+          },
+          "ownerGeneration": "1",
+          "runFence": "9",
+          "issuedAt": "2030-01-01T00:00:00Z",
+          "expiresAt": "2030-01-01T00:15:00Z"
+        },
+        "runGrant": {
+          "capabilityGrantId": "grant-run-001",
+          "state": "GRANT_STATE_ACTIVE",
+          "policyVersion": "pol-v4",
+          "issuedAt": "2030-01-01T00:00:00Z",
+          "expiresAt": "2030-01-01T00:20:00Z"
+        },
+        "policyVersion": "pol-v4",
+        "permissionVersion": "perm-v9",
+        "modelRoute": {
+          "routeId": "route-synth-1",
+          "routeRevision": "3",
+          "endpointId": "endpoint-synth-local",
+          "modelId": "model-synth-dev",
+          "modelVersion": "2030.01",
+          "dataPolicy": "local_only",
+          "expiresAt": "2030-01-01T01:00:00Z"
+        },
+        "remainingBudget": {
+          "budgetPolicyVersion": "budget-pol-v1",
+          "remainingInputTokens": "40000",
+          "remainingOutputTokens": "8000",
+          "remainingCostMinorUnits": "500",
+          "currencyCode": "USD",
+          "remainingWallClockMillis": "600000",
+          "remainingActions": 15
+        },
+        "snapshotAt": "2030-01-01T00:01:00Z"
+      },
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-snap-pending-approval-with-rev",
+      "type": "RunAuthoritySnapshot",
+      "transport": "protojson",
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "tenantId": "tenant-alpha",
+        "taskId": "task-001",
+        "runId": "run-001",
+        "agent": {
+          "actorId": "actor-agent-1",
+          "actorType": "ACTOR_TYPE_AGENT"
+        },
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "1",
+        "deviceId": "device-workstation-1",
+        "ownerGeneration": "1",
+        "runFence": "9",
+        "runState": "RUN_STATE_RUNNING",
+        "controlRevision": "7",
+        "contextManifestId": "manifest-001",
+        "contextManifestVersion": "1",
+        "executionLease": {
+          "leaseId": "lease-run-001",
+          "runId": "run-001",
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "deviceId": "device-workstation-1",
+          "agent": {
+            "actorId": "actor-agent-1",
+            "actorType": "ACTOR_TYPE_AGENT"
+          },
+          "ownerGeneration": "1",
+          "runFence": "9",
+          "issuedAt": "2030-01-01T00:00:00Z",
+          "expiresAt": "2030-01-01T00:15:00Z"
+        },
+        "runGrant": {
+          "capabilityGrantId": "grant-run-001",
+          "state": "GRANT_STATE_ACTIVE",
+          "policyVersion": "pol-v4",
+          "issuedAt": "2030-01-01T00:00:00Z",
+          "expiresAt": "2030-01-01T00:20:00Z"
+        },
+        "policyVersion": "pol-v4",
+        "permissionVersion": "perm-v9",
+        "modelRoute": {
+          "routeId": "route-synth-1",
+          "routeRevision": "3",
+          "endpointId": "endpoint-synth-local",
+          "modelId": "model-synth-dev",
+          "modelVersion": "2030.01",
+          "dataPolicy": "local_only",
+          "expiresAt": "2030-01-01T01:00:00Z"
+        },
+        "remainingBudget": {
+          "budgetPolicyVersion": "budget-pol-v1",
+          "remainingInputTokens": "40000",
+          "remainingOutputTokens": "8000",
+          "remainingCostMinorUnits": "500",
+          "currencyCode": "USD",
+          "remainingWallClockMillis": "600000",
+          "remainingActions": 15
+        },
+        "snapshotAt": "2030-01-01T00:01:00Z",
+        "activeApproval": {
+          "approvalId": "approval-001",
+          "state": "APPROVAL_STATE_PENDING",
+          "scope": "APPROVAL_SCOPE_ONCE",
+          "preparedAction": {
+            "actionId": "action-noop-1",
+            "actionVersion": "1",
+            "adapterId": "noop",
+            "adapterVersion": "1",
+            "operation": "synthetic.noop",
+            "argumentEncoding": "empty",
+            "bindingProfile": "PREPARED_ACTION_BINDING_PROFILE_HMAC_SHA256_V1"
+          },
+          "decisionRevision": "1",
+          "policyVersion": "pol-v4",
+          "expiresAt": "2030-01-01T00:10:00Z"
+        }
+      },
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-snap-revoked-grant-no-revoked-at",
+      "type": "RunAuthoritySnapshot",
+      "transport": "protojson",
+      "payload": {
+        "controlProfile": "runtime-control/1",
+        "tenantId": "tenant-alpha",
+        "taskId": "task-001",
+        "runId": "run-001",
+        "agent": {
+          "actorId": "actor-agent-1",
+          "actorType": "ACTOR_TYPE_AGENT"
+        },
+        "runtimeId": "runtime-desktop-1",
+        "runtimeGeneration": "1",
+        "deviceId": "device-workstation-1",
+        "ownerGeneration": "1",
+        "runFence": "9",
+        "runState": "RUN_STATE_RUNNING",
+        "controlRevision": "7",
+        "contextManifestId": "manifest-001",
+        "contextManifestVersion": "1",
+        "executionLease": {
+          "leaseId": "lease-run-001",
+          "runId": "run-001",
+          "runtimeId": "runtime-desktop-1",
+          "runtimeGeneration": "1",
+          "deviceId": "device-workstation-1",
+          "agent": {
+            "actorId": "actor-agent-1",
+            "actorType": "ACTOR_TYPE_AGENT"
+          },
+          "ownerGeneration": "1",
+          "runFence": "9",
+          "issuedAt": "2030-01-01T00:00:00Z",
+          "expiresAt": "2030-01-01T00:15:00Z"
+        },
+        "runGrant": {
+          "capabilityGrantId": "grant-run-001",
+          "state": "GRANT_STATE_REVOKED",
+          "policyVersion": "pol-v4",
+          "issuedAt": "2030-01-01T00:00:00Z",
+          "expiresAt": "2030-01-01T00:20:00Z"
+        },
+        "policyVersion": "pol-v4",
+        "permissionVersion": "perm-v9",
+        "modelRoute": {
+          "routeId": "route-synth-1",
+          "routeRevision": "3",
+          "endpointId": "endpoint-synth-local",
+          "modelId": "model-synth-dev",
+          "modelVersion": "2030.01",
+          "dataPolicy": "local_only",
+          "expiresAt": "2030-01-01T01:00:00Z"
+        },
+        "remainingBudget": {
+          "budgetPolicyVersion": "budget-pol-v1",
+          "remainingInputTokens": "40000",
+          "remainingOutputTokens": "8000",
+          "remainingCostMinorUnits": "500",
+          "currencyCode": "USD",
+          "remainingWallClockMillis": "600000",
+          "remainingActions": 15
+        },
+        "snapshotAt": "2030-01-01T00:01:00Z"
+      },
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    }
+  ]
+}

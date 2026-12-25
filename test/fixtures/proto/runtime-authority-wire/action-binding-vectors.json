@@ -1,0 +1,1073 @@
+{
+  "schemaVersion": 1,
+  "domain": "threadline.action-binding/1",
+  "classification": "synthetic-no-secrets",
+  "positiveVectors": [
+    {
+      "id": "ab-noop-v1",
+      "input": {
+        "domain": "threadline.action-binding/1",
+        "tenant_id": "tenant-alpha",
+        "task_id": "task-001",
+        "run_id": "run-001",
+        "agent_id": "actor-agent-1",
+        "device_id": "device-workstation-1",
+        "runtime_id": "runtime-desktop-1",
+        "runtime_generation": "1",
+        "owner_generation": "1",
+        "run_fence": "9",
+        "action_id": "action-noop-1",
+        "action_version": "1",
+        "adapter_id": "noop",
+        "adapter_version": "1",
+        "operation": "synthetic.noop",
+        "capabilities": [
+          9,
+          10
+        ],
+        "scope": {
+          "channel_ids": [],
+          "dm_ids": [],
+          "event_ids": [],
+          "thread_ids": [],
+          "file_ids": [],
+          "workspace_binding_ids": [],
+          "workspace_path_prefixes": [],
+          "tool_ids": [
+            "synthetic-noop-tool-1"
+          ]
+        },
+        "argument_encoding": "empty",
+        "argumentsHex": "",
+        "keyHex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+      },
+      "transcriptHex": "0000001b7468726561646c696e652e616374696f6e2d62696e64696e672f310000000c74656e616e742d616c706861000000087461736b2d3030310000000772756e2d3030310000000d6163746f722d6167656e742d31000000146465766963652d776f726b73746174696f6e2d310000001172756e74696d652d6465736b746f702d310000000000000001000000000000000100000000000000090000000d616374696f6e2d6e6f6f702d310000000000000001000000046e6f6f7000000000000000010000000e73796e7468657469632e6e6f6f70000000020000000000000009000000000000000a00000000000000000000000000000000000000000000000000000000000000010000001573796e7468657469632d6e6f6f702d746f6f6c2d3100000005656d70747900000000",
+      "transcriptSha256": "4c3824239274485b7f94028b53d895ea545b41a0b85d80e648ea971dbca51ae0",
+      "commitmentHex": "32afe427ee47bacca6891dc958c4642da326d4f3b8eaf8f494d4c6010eeb6ea3",
+      "commitmentBase64": "Mq/kJ+5HusymiR3JWMRkLaMm1PO46vj0lNTGAQ7rbqM="
+    },
+    {
+      "id": "ab-all-eight-scope-utf8-order",
+      "input": {
+        "domain": "threadline.action-binding/1",
+        "tenant_id": "tenant-alpha",
+        "task_id": "task-002",
+        "run_id": "run-002",
+        "agent_id": "actor-agent-2",
+        "device_id": "device-workstation-2",
+        "runtime_id": "runtime-desktop-2",
+        "runtime_generation": "2",
+        "owner_generation": "3",
+        "run_fence": "14",
+        "action_id": "action-scope-order-1",
+        "action_version": "2",
+        "adapter_id": "synthetic-demo",
+        "adapter_version": "1",
+        "operation": "synthetic.inspect",
+        "capabilities": [
+          1,
+          9,
+          10
+        ],
+        "scope": {
+          "channel_ids": [
+            "ch-10",
+            "ch-2",
+            "ch-B",
+            "ch-a"
+          ],
+          "dm_ids": [
+            "dm-1"
+          ],
+          "event_ids": [
+            "ev-1",
+            "ev-2"
+          ],
+          "thread_ids": [
+            "th-1"
+          ],
+          "file_ids": [
+            "file-1",
+            "file-2"
+          ],
+          "workspace_binding_ids": [
+            "wb-1"
+          ],
+          "workspace_path_prefixes": [
+            "src/a",
+            "src/b"
+          ],
+          "tool_ids": [
+            "tool-B",
+            "tool-a",
+            "tool-",
+            "tool-𐀀"
+          ]
+        },
+        "argument_encoding": "synthetic-raw/1",
+        "argumentsHex": "deadbeef",
+        "keyHex": "101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f"
+      },
+      "transcriptHex": "0000001b7468726561646c696e652e616374696f6e2d62696e64696e672f310000000c74656e616e742d616c706861000000087461736b2d3030320000000772756e2d3030320000000d6163746f722d6167656e742d32000000146465766963652d776f726b73746174696f6e2d320000001172756e74696d652d6465736b746f702d3200000000000000020000000000000003000000000000000e00000014616374696f6e2d73636f70652d6f726465722d3100000000000000020000000e73796e7468657469632d64656d6f00000000000000010000001173796e7468657469632e696e73706563740000000300000000000000010000000000000009000000000000000a000000040000000563682d31300000000463682d320000000463682d420000000463682d610000000100000004646d2d31000000020000000465762d310000000465762d32000000010000000474682d31000000020000000666696c652d310000000666696c652d32000000010000000477622d3100000002000000057372632f61000000057372632f620000000400000006746f6f6c2d4200000006746f6f6c2d6100000008746f6f6c2dee808000000009746f6f6c2df09080800000000f73796e7468657469632d7261772f3100000004deadbeef",
+      "transcriptSha256": "b59a0333a06222453c876a964e1678f73375c69cfe93d09b24ed42d903a35266",
+      "commitmentHex": "6a387ae83697217e3485d07074a31ccf683cba41919ea98808afda1085c58f2a",
+      "commitmentBase64": "ajh66DaXIX40hdBwdKMcz2g8ukGRnqmICK/aEIXFjyo="
+    },
+    {
+      "id": "ab-high-bigint-precision",
+      "input": {
+        "domain": "threadline.action-binding/1",
+        "tenant_id": "tenant-alpha",
+        "task_id": "task-001",
+        "run_id": "run-bigint-1",
+        "agent_id": "actor-agent-1",
+        "device_id": "device-workstation-1",
+        "runtime_id": "runtime-desktop-1",
+        "runtime_generation": "9007199254740993",
+        "owner_generation": "9223372036854775807",
+        "run_fence": "9223372036854775806",
+        "action_id": "action-noop-1",
+        "action_version": "9007199254740995",
+        "adapter_id": "noop",
+        "adapter_version": "1",
+        "operation": "synthetic.noop",
+        "capabilities": [
+          9,
+          10
+        ],
+        "scope": {
+          "channel_ids": [],
+          "dm_ids": [],
+          "event_ids": [],
+          "thread_ids": [],
+          "file_ids": [],
+          "workspace_binding_ids": [],
+          "workspace_path_prefixes": [],
+          "tool_ids": [
+            "synthetic-noop-tool-1"
+          ]
+        },
+        "argument_encoding": "empty",
+        "argumentsHex": "",
+        "keyHex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+      },
+      "transcriptHex": "0000001b7468726561646c696e652e616374696f6e2d62696e64696e672f310000000c74656e616e742d616c706861000000087461736b2d3030310000000c72756e2d626967696e742d310000000d6163746f722d6167656e742d31000000146465766963652d776f726b73746174696f6e2d310000001172756e74696d652d6465736b746f702d3100200000000000017fffffffffffffff7ffffffffffffffe0000000d616374696f6e2d6e6f6f702d310020000000000003000000046e6f6f7000000000000000010000000e73796e7468657469632e6e6f6f70000000020000000000000009000000000000000a00000000000000000000000000000000000000000000000000000000000000010000001573796e7468657469632d6e6f6f702d746f6f6c2d3100000005656d70747900000000",
+      "transcriptSha256": "58c7f7382e6bbc36ef725fdb58b38671218f89a086b646a81dd3da2b2508ad90",
+      "commitmentHex": "b8f30b4c4bd02a26c8ec2d22601f37867017c272a0b19a0652ac6055ba12ff9e",
+      "commitmentBase64": "uPMLTEvQKibI7C0iYB83hnAXwnKgsZoGUqxgVboS/54="
+    }
+  ],
+  "mutationCases": [
+    {
+      "id": "mut-tenant-id",
+      "baseId": "ab-noop-v1",
+      "override": {
+        "tenant_id": "tenant-beta"
+      },
+      "commitmentHex": "3a32fe7f8ceb82806cbf7a34dd0212edb8f7d9d4075b7f10d3740183ab1ae3be"
+    },
+    {
+      "id": "mut-task-id",
+      "baseId": "ab-noop-v1",
+      "override": {
+        "task_id": "task-002"
+      },
+      "commitmentHex": "89048a3de4475ffd46544b12ea3a41b685ff88c6c8149e174cafc0957667f86a"
+    },
+    {
+      "id": "mut-run-id",
+      "baseId": "ab-noop-v1",
+      "override": {
+        "run_id": "run-002"
+      },
+      "commitmentHex": "2127409fc484439f6839053ec19f19af703c3b2218d61681ffd7b88f3637ded0"
+    },
+    {
+      "id": "mut-agent-id",
+      "baseId": "ab-noop-v1",
+      "override": {
+        "agent_id": "actor-agent-2"
+      },
+      "commitmentHex": "e7b780edeb5912d08d0f7a1cf82161531ac799769f331bdbb61296ad2123ca24"
+    },
+    {
+      "id": "mut-device-id",
+      "baseId": "ab-noop-v1",
+      "override": {
+        "device_id": "device-workstation-2"
+      },
+      "commitmentHex": "cef5630e864ad5457efaaeb42df63bb87d9251cd07ce43533c7e5263b13c9033"
+    },
+    {
+      "id": "mut-runtime-id",
+      "baseId": "ab-noop-v1",
+      "override": {
+        "runtime_id": "runtime-desktop-2"
+      },
+      "commitmentHex": "c14d038fd240dcab1b4f8bb9993f1d5846f7900669b9185166cfa3c1ecdb79a8"
+    },
+    {
+      "id": "mut-runtime-generation",
+      "baseId": "ab-noop-v1",
+      "override": {
+        "runtime_generation": "2"
+      },
+      "commitmentHex": "62232f75846c748e651cabb99ac7608c6adb760fda54ac8750ec17a8f8aacee8"
+    },
+    {
+      "id": "mut-owner-generation",
+      "baseId": "ab-noop-v1",
+      "override": {
+        "owner_generation": "2"
+      },
+      "commitmentHex": "d0fef665a58c6d73a79f52a5b4c6af7b11a5b01b63de742c1b3daaabf95c9f1a"
+    },
+    {
+      "id": "mut-run-fence",
+      "baseId": "ab-noop-v1",
+      "override": {
+        "run_fence": "10"
+      },
+      "commitmentHex": "366f1ae6328f10c875b2e2d6478db30eb671912d5754db35e53f6dee20c9a65b"
+    },
+    {
+      "id": "mut-action-id",
+      "baseId": "ab-noop-v1",
+      "override": {
+        "action_id": "action-noop-2"
+      },
+      "commitmentHex": "cffeb290ae6d160721f8c10b5ff36f4b372746a2e73a7be0bf06837b93b6b985"
+    },
+    {
+      "id": "mut-action-version",
+      "baseId": "ab-noop-v1",
+      "override": {
+        "action_version": "2"
+      },
+      "commitmentHex": "628a6246d34bb1e70b2255d8f9ccfc0cb93ffa50189fefc31fea439e7599ab75"
+    },
+    {
+      "id": "mut-adapter-id",
+      "baseId": "ab-noop-v1",
+      "override": {
+        "adapter_id": "noop-alt"
+      },
+      "commitmentHex": "f58fb1bd7280403ba8020eddf2c71970223d53363ad1e387dd81c0e65de59ba5"
+    },
+    {
+      "id": "mut-adapter-version",
+      "baseId": "ab-noop-v1",
+      "override": {
+        "adapter_version": "2"
+      },
+      "commitmentHex": "89164c51477fd825f29e00b2d719e3c0bb711b9dfeee90fc1b766c72eef9116f"
+    },
+    {
+      "id": "mut-operation",
+      "baseId": "ab-noop-v1",
+      "override": {
+        "operation": "synthetic.noop.v2"
+      },
+      "commitmentHex": "28258b12e5c7605e25495da453c71b1b16547329ac1bbeb45a62504eb26d67e9"
+    },
+    {
+      "id": "mut-capabilities",
+      "baseId": "ab-noop-v1",
+      "override": {
+        "capabilities": [
+          10
+        ]
+      },
+      "commitmentHex": "21f9b442f188baf5a2cda37c5dc7f3d9dcbb7332d5f2c3fe4af0f909b03e73ed"
+    },
+    {
+      "id": "mut-scope-tool-ids",
+      "baseId": "ab-noop-v1",
+      "override": {
+        "scope": {
+          "tool_ids": [
+            "synthetic-noop-tool-2"
+          ]
+        }
+      },
+      "commitmentHex": "1afe667c4be8247d947789ac10346d6b948a5dd933e653c26a760afd72b0acdf"
+    },
+    {
+      "id": "mut-scope-channel-ids",
+      "baseId": "ab-all-eight-scope-utf8-order",
+      "override": {
+        "scope": {
+          "channel_ids": [
+            "ch-10",
+            "ch-2",
+            "ch-B",
+            "ch-b"
+          ]
+        }
+      },
+      "commitmentHex": "3f0103546e6bd3006c79cd2e5e7ce6fcb9aa2615395b5839038634a392c29376"
+    },
+    {
+      "id": "mut-argument-encoding",
+      "baseId": "ab-noop-v1",
+      "override": {
+        "argument_encoding": "empty-v2"
+      },
+      "commitmentHex": "f44bb5da3a2a925fbacaad38f11bf476bcc484015ea6ab02da8608c0bf7a4908"
+    },
+    {
+      "id": "mut-arguments-bytes",
+      "baseId": "ab-noop-v1",
+      "override": {
+        "argumentsHex": "00"
+      },
+      "commitmentHex": "f59b2bb400960175dd6fda63bef4b9b2cebb9bc8df7537b52896190d5b9f2d0a"
+    },
+    {
+      "id": "mut-hmac-key",
+      "baseId": "ab-noop-v1",
+      "override": {
+        "keyHex": "101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f"
+      },
+      "commitmentHex": "72e5eb7319b842751a0682fd538be443c94dfeb80f018fff8ffb7618bcc64e8a"
+    }
+  ],
+  "negativeCases": [
+    {
+      "id": "neg-ab-unsorted-caps",
+      "input": {
+        "domain": "threadline.action-binding/1",
+        "tenant_id": "tenant-alpha",
+        "task_id": "task-001",
+        "run_id": "run-001",
+        "agent_id": "actor-agent-1",
+        "device_id": "device-workstation-1",
+        "runtime_id": "runtime-desktop-1",
+        "runtime_generation": "1",
+        "owner_generation": "1",
+        "run_fence": "9",
+        "action_id": "action-noop-1",
+        "action_version": "1",
+        "adapter_id": "noop",
+        "adapter_version": "1",
+        "operation": "synthetic.noop",
+        "capabilities": [
+          10,
+          9
+        ],
+        "scope": {
+          "channel_ids": [],
+          "dm_ids": [],
+          "event_ids": [],
+          "thread_ids": [],
+          "file_ids": [],
+          "workspace_binding_ids": [],
+          "workspace_path_prefixes": [],
+          "tool_ids": [
+            "synthetic-noop-tool-1"
+          ]
+        },
+        "argument_encoding": "empty",
+        "argumentsHex": "",
+        "keyHex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+      },
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-ab-dup-caps",
+      "input": {
+        "domain": "threadline.action-binding/1",
+        "tenant_id": "tenant-alpha",
+        "task_id": "task-001",
+        "run_id": "run-001",
+        "agent_id": "actor-agent-1",
+        "device_id": "device-workstation-1",
+        "runtime_id": "runtime-desktop-1",
+        "runtime_generation": "1",
+        "owner_generation": "1",
+        "run_fence": "9",
+        "action_id": "action-noop-1",
+        "action_version": "1",
+        "adapter_id": "noop",
+        "adapter_version": "1",
+        "operation": "synthetic.noop",
+        "capabilities": [
+          9,
+          9
+        ],
+        "scope": {
+          "channel_ids": [],
+          "dm_ids": [],
+          "event_ids": [],
+          "thread_ids": [],
+          "file_ids": [],
+          "workspace_binding_ids": [],
+          "workspace_path_prefixes": [],
+          "tool_ids": [
+            "synthetic-noop-tool-1"
+          ]
+        },
+        "argument_encoding": "empty",
+        "argumentsHex": "",
+        "keyHex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+      },
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-ab-zero-cap",
+      "input": {
+        "domain": "threadline.action-binding/1",
+        "tenant_id": "tenant-alpha",
+        "task_id": "task-001",
+        "run_id": "run-001",
+        "agent_id": "actor-agent-1",
+        "device_id": "device-workstation-1",
+        "runtime_id": "runtime-desktop-1",
+        "runtime_generation": "1",
+        "owner_generation": "1",
+        "run_fence": "9",
+        "action_id": "action-noop-1",
+        "action_version": "1",
+        "adapter_id": "noop",
+        "adapter_version": "1",
+        "operation": "synthetic.noop",
+        "capabilities": [
+          0
+        ],
+        "scope": {
+          "channel_ids": [],
+          "dm_ids": [],
+          "event_ids": [],
+          "thread_ids": [],
+          "file_ids": [],
+          "workspace_binding_ids": [],
+          "workspace_path_prefixes": [],
+          "tool_ids": [
+            "synthetic-noop-tool-1"
+          ]
+        },
+        "argument_encoding": "empty",
+        "argumentsHex": "",
+        "keyHex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+      },
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-ab-unknown-cap",
+      "input": {
+        "domain": "threadline.action-binding/1",
+        "tenant_id": "tenant-alpha",
+        "task_id": "task-001",
+        "run_id": "run-001",
+        "agent_id": "actor-agent-1",
+        "device_id": "device-workstation-1",
+        "runtime_id": "runtime-desktop-1",
+        "runtime_generation": "1",
+        "owner_generation": "1",
+        "run_fence": "9",
+        "action_id": "action-noop-1",
+        "action_version": "1",
+        "adapter_id": "noop",
+        "adapter_version": "1",
+        "operation": "synthetic.noop",
+        "capabilities": [
+          99
+        ],
+        "scope": {
+          "channel_ids": [],
+          "dm_ids": [],
+          "event_ids": [],
+          "thread_ids": [],
+          "file_ids": [],
+          "workspace_binding_ids": [],
+          "workspace_path_prefixes": [],
+          "tool_ids": [
+            "synthetic-noop-tool-1"
+          ]
+        },
+        "argument_encoding": "empty",
+        "argumentsHex": "",
+        "keyHex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+      },
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-ab-empty-caps",
+      "input": {
+        "domain": "threadline.action-binding/1",
+        "tenant_id": "tenant-alpha",
+        "task_id": "task-001",
+        "run_id": "run-001",
+        "agent_id": "actor-agent-1",
+        "device_id": "device-workstation-1",
+        "runtime_id": "runtime-desktop-1",
+        "runtime_generation": "1",
+        "owner_generation": "1",
+        "run_fence": "9",
+        "action_id": "action-noop-1",
+        "action_version": "1",
+        "adapter_id": "noop",
+        "adapter_version": "1",
+        "operation": "synthetic.noop",
+        "capabilities": [],
+        "scope": {
+          "channel_ids": [],
+          "dm_ids": [],
+          "event_ids": [],
+          "thread_ids": [],
+          "file_ids": [],
+          "workspace_binding_ids": [],
+          "workspace_path_prefixes": [],
+          "tool_ids": [
+            "synthetic-noop-tool-1"
+          ]
+        },
+        "argument_encoding": "empty",
+        "argumentsHex": "",
+        "keyHex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+      },
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-ab-unsorted-scope-ascii",
+      "input": {
+        "domain": "threadline.action-binding/1",
+        "tenant_id": "tenant-alpha",
+        "task_id": "task-001",
+        "run_id": "run-001",
+        "agent_id": "actor-agent-1",
+        "device_id": "device-workstation-1",
+        "runtime_id": "runtime-desktop-1",
+        "runtime_generation": "1",
+        "owner_generation": "1",
+        "run_fence": "9",
+        "action_id": "action-noop-1",
+        "action_version": "1",
+        "adapter_id": "noop",
+        "adapter_version": "1",
+        "operation": "synthetic.noop",
+        "capabilities": [
+          9,
+          10
+        ],
+        "scope": {
+          "channel_ids": [],
+          "dm_ids": [],
+          "event_ids": [],
+          "thread_ids": [],
+          "file_ids": [],
+          "workspace_binding_ids": [],
+          "workspace_path_prefixes": [],
+          "tool_ids": [
+            "tool-b",
+            "tool-a"
+          ]
+        },
+        "argument_encoding": "empty",
+        "argumentsHex": "",
+        "keyHex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+      },
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-ab-unsorted-scope-utf8-vs-utf16",
+      "input": {
+        "domain": "threadline.action-binding/1",
+        "tenant_id": "tenant-alpha",
+        "task_id": "task-001",
+        "run_id": "run-001",
+        "agent_id": "actor-agent-1",
+        "device_id": "device-workstation-1",
+        "runtime_id": "runtime-desktop-1",
+        "runtime_generation": "1",
+        "owner_generation": "1",
+        "run_fence": "9",
+        "action_id": "action-noop-1",
+        "action_version": "1",
+        "adapter_id": "noop",
+        "adapter_version": "1",
+        "operation": "synthetic.noop",
+        "capabilities": [
+          9,
+          10
+        ],
+        "scope": {
+          "channel_ids": [],
+          "dm_ids": [],
+          "event_ids": [],
+          "thread_ids": [],
+          "file_ids": [],
+          "workspace_binding_ids": [],
+          "workspace_path_prefixes": [],
+          "tool_ids": [
+            "tool-𐀀",
+            "tool-"
+          ]
+        },
+        "argument_encoding": "empty",
+        "argumentsHex": "",
+        "keyHex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+      },
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-ab-dup-scope",
+      "input": {
+        "domain": "threadline.action-binding/1",
+        "tenant_id": "tenant-alpha",
+        "task_id": "task-001",
+        "run_id": "run-001",
+        "agent_id": "actor-agent-1",
+        "device_id": "device-workstation-1",
+        "runtime_id": "runtime-desktop-1",
+        "runtime_generation": "1",
+        "owner_generation": "1",
+        "run_fence": "9",
+        "action_id": "action-noop-1",
+        "action_version": "1",
+        "adapter_id": "noop",
+        "adapter_version": "1",
+        "operation": "synthetic.noop",
+        "capabilities": [
+          9,
+          10
+        ],
+        "scope": {
+          "channel_ids": [],
+          "dm_ids": [],
+          "event_ids": [],
+          "thread_ids": [],
+          "file_ids": [],
+          "workspace_binding_ids": [],
+          "workspace_path_prefixes": [],
+          "tool_ids": [
+            "synthetic-noop-tool-1",
+            "synthetic-noop-tool-1"
+          ]
+        },
+        "argument_encoding": "empty",
+        "argumentsHex": "",
+        "keyHex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+      },
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-ab-invalid-utf8-scope",
+      "input": {
+        "domain": "threadline.action-binding/1",
+        "tenant_id": "tenant-alpha",
+        "task_id": "task-001",
+        "run_id": "run-001",
+        "agent_id": "actor-agent-1",
+        "device_id": "device-workstation-1",
+        "runtime_id": "runtime-desktop-1",
+        "runtime_generation": "1",
+        "owner_generation": "1",
+        "run_fence": "9",
+        "action_id": "action-noop-1",
+        "action_version": "1",
+        "adapter_id": "noop",
+        "adapter_version": "1",
+        "operation": "synthetic.noop",
+        "capabilities": [
+          9,
+          10
+        ],
+        "scope": {
+          "channel_ids": [],
+          "dm_ids": [],
+          "event_ids": [],
+          "thread_ids": [],
+          "file_ids": [],
+          "workspace_binding_ids": [],
+          "workspace_path_prefixes": [],
+          "tool_ids": [
+            {
+              "hexBytes": "746f6f6c2dc0af"
+            }
+          ]
+        },
+        "argument_encoding": "empty",
+        "argumentsHex": "",
+        "keyHex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+      },
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-ab-unknown-scope-field",
+      "input": {
+        "domain": "threadline.action-binding/1",
+        "tenant_id": "tenant-alpha",
+        "task_id": "task-001",
+        "run_id": "run-001",
+        "agent_id": "actor-agent-1",
+        "device_id": "device-workstation-1",
+        "runtime_id": "runtime-desktop-1",
+        "runtime_generation": "1",
+        "owner_generation": "1",
+        "run_fence": "9",
+        "action_id": "action-noop-1",
+        "action_version": "1",
+        "adapter_id": "noop",
+        "adapter_version": "1",
+        "operation": "synthetic.noop",
+        "capabilities": [
+          9,
+          10
+        ],
+        "scope": {
+          "channel_ids": [],
+          "dm_ids": [],
+          "event_ids": [],
+          "thread_ids": [],
+          "file_ids": [],
+          "workspace_binding_ids": [],
+          "workspace_path_prefixes": [],
+          "tool_ids": [
+            "synthetic-noop-tool-1"
+          ],
+          "extra_ids": [
+            "x"
+          ]
+        },
+        "argument_encoding": "empty",
+        "argumentsHex": "",
+        "keyHex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+      },
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-ab-key-31-bytes",
+      "input": {
+        "domain": "threadline.action-binding/1",
+        "tenant_id": "tenant-alpha",
+        "task_id": "task-001",
+        "run_id": "run-001",
+        "agent_id": "actor-agent-1",
+        "device_id": "device-workstation-1",
+        "runtime_id": "runtime-desktop-1",
+        "runtime_generation": "1",
+        "owner_generation": "1",
+        "run_fence": "9",
+        "action_id": "action-noop-1",
+        "action_version": "1",
+        "adapter_id": "noop",
+        "adapter_version": "1",
+        "operation": "synthetic.noop",
+        "capabilities": [
+          9,
+          10
+        ],
+        "scope": {
+          "channel_ids": [],
+          "dm_ids": [],
+          "event_ids": [],
+          "thread_ids": [],
+          "file_ids": [],
+          "workspace_binding_ids": [],
+          "workspace_path_prefixes": [],
+          "tool_ids": [
+            "synthetic-noop-tool-1"
+          ]
+        },
+        "argument_encoding": "empty",
+        "argumentsHex": "",
+        "keyHex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e"
+      },
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-ab-key-33-bytes",
+      "input": {
+        "domain": "threadline.action-binding/1",
+        "tenant_id": "tenant-alpha",
+        "task_id": "task-001",
+        "run_id": "run-001",
+        "agent_id": "actor-agent-1",
+        "device_id": "device-workstation-1",
+        "runtime_id": "runtime-desktop-1",
+        "runtime_generation": "1",
+        "owner_generation": "1",
+        "run_fence": "9",
+        "action_id": "action-noop-1",
+        "action_version": "1",
+        "adapter_id": "noop",
+        "adapter_version": "1",
+        "operation": "synthetic.noop",
+        "capabilities": [
+          9,
+          10
+        ],
+        "scope": {
+          "channel_ids": [],
+          "dm_ids": [],
+          "event_ids": [],
+          "thread_ids": [],
+          "file_ids": [],
+          "workspace_binding_ids": [],
+          "workspace_path_prefixes": [],
+          "tool_ids": [
+            "synthetic-noop-tool-1"
+          ]
+        },
+        "argument_encoding": "empty",
+        "argumentsHex": "",
+        "keyHex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1fff"
+      },
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-ab-commit-31-bytes",
+      "input": {
+        "domain": "threadline.action-binding/1",
+        "tenant_id": "tenant-alpha",
+        "task_id": "task-001",
+        "run_id": "run-001",
+        "agent_id": "actor-agent-1",
+        "device_id": "device-workstation-1",
+        "runtime_id": "runtime-desktop-1",
+        "runtime_generation": "1",
+        "owner_generation": "1",
+        "run_fence": "9",
+        "action_id": "action-noop-1",
+        "action_version": "1",
+        "adapter_id": "noop",
+        "adapter_version": "1",
+        "operation": "synthetic.noop",
+        "capabilities": [
+          9,
+          10
+        ],
+        "scope": {
+          "channel_ids": [],
+          "dm_ids": [],
+          "event_ids": [],
+          "thread_ids": [],
+          "file_ids": [],
+          "workspace_binding_ids": [],
+          "workspace_path_prefixes": [],
+          "tool_ids": [
+            "synthetic-noop-tool-1"
+          ]
+        },
+        "argument_encoding": "empty",
+        "argumentsHex": "",
+        "keyHex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "verifyCommitmentHex": "32afe427ee47bacca6891dc958c4642da326d4f3b8eaf8f494d4c6010eeb6e"
+      },
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-ab-commit-mismatch",
+      "input": {
+        "domain": "threadline.action-binding/1",
+        "tenant_id": "tenant-alpha",
+        "task_id": "task-001",
+        "run_id": "run-001",
+        "agent_id": "actor-agent-1",
+        "device_id": "device-workstation-1",
+        "runtime_id": "runtime-desktop-1",
+        "runtime_generation": "1",
+        "owner_generation": "1",
+        "run_fence": "9",
+        "action_id": "action-noop-1",
+        "action_version": "1",
+        "adapter_id": "noop",
+        "adapter_version": "1",
+        "operation": "synthetic.noop",
+        "capabilities": [
+          9,
+          10
+        ],
+        "scope": {
+          "channel_ids": [],
+          "dm_ids": [],
+          "event_ids": [],
+          "thread_ids": [],
+          "file_ids": [],
+          "workspace_binding_ids": [],
+          "workspace_path_prefixes": [],
+          "tool_ids": [
+            "synthetic-noop-tool-1"
+          ]
+        },
+        "argument_encoding": "empty",
+        "argumentsHex": "",
+        "keyHex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "verifyCommitmentHex": "33afe427ee47bacca6891dc958c4642da326d4f3b8eaf8f494d4c6010eeb6ea3"
+      },
+      "expect": {
+        "status": "ALREADY_EXISTS",
+        "code": "IDEMPOTENCY_CONFLICT"
+      }
+    },
+    {
+      "id": "neg-ab-zero-gen",
+      "input": {
+        "domain": "threadline.action-binding/1",
+        "tenant_id": "tenant-alpha",
+        "task_id": "task-001",
+        "run_id": "run-001",
+        "agent_id": "actor-agent-1",
+        "device_id": "device-workstation-1",
+        "runtime_id": "runtime-desktop-1",
+        "runtime_generation": "0",
+        "owner_generation": "1",
+        "run_fence": "9",
+        "action_id": "action-noop-1",
+        "action_version": "1",
+        "adapter_id": "noop",
+        "adapter_version": "1",
+        "operation": "synthetic.noop",
+        "capabilities": [
+          9,
+          10
+        ],
+        "scope": {
+          "channel_ids": [],
+          "dm_ids": [],
+          "event_ids": [],
+          "thread_ids": [],
+          "file_ids": [],
+          "workspace_binding_ids": [],
+          "workspace_path_prefixes": [],
+          "tool_ids": [
+            "synthetic-noop-tool-1"
+          ]
+        },
+        "argument_encoding": "empty",
+        "argumentsHex": "",
+        "keyHex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+      },
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-ab-overflow-fence",
+      "input": {
+        "domain": "threadline.action-binding/1",
+        "tenant_id": "tenant-alpha",
+        "task_id": "task-001",
+        "run_id": "run-001",
+        "agent_id": "actor-agent-1",
+        "device_id": "device-workstation-1",
+        "runtime_id": "runtime-desktop-1",
+        "runtime_generation": "1",
+        "owner_generation": "1",
+        "run_fence": "9223372036854775808",
+        "action_id": "action-noop-1",
+        "action_version": "1",
+        "adapter_id": "noop",
+        "adapter_version": "1",
+        "operation": "synthetic.noop",
+        "capabilities": [
+          9,
+          10
+        ],
+        "scope": {
+          "channel_ids": [],
+          "dm_ids": [],
+          "event_ids": [],
+          "thread_ids": [],
+          "file_ids": [],
+          "workspace_binding_ids": [],
+          "workspace_path_prefixes": [],
+          "tool_ids": [
+            "synthetic-noop-tool-1"
+          ]
+        },
+        "argument_encoding": "empty",
+        "argumentsHex": "",
+        "keyHex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+      },
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-ab-unsupported-domain",
+      "input": {
+        "domain": "threadline.action-binding/2",
+        "tenant_id": "tenant-alpha",
+        "task_id": "task-001",
+        "run_id": "run-001",
+        "agent_id": "actor-agent-1",
+        "device_id": "device-workstation-1",
+        "runtime_id": "runtime-desktop-1",
+        "runtime_generation": "1",
+        "owner_generation": "1",
+        "run_fence": "9",
+        "action_id": "action-noop-1",
+        "action_version": "1",
+        "adapter_id": "noop",
+        "adapter_version": "1",
+        "operation": "synthetic.noop",
+        "capabilities": [
+          9,
+          10
+        ],
+        "scope": {
+          "channel_ids": [],
+          "dm_ids": [],
+          "event_ids": [],
+          "thread_ids": [],
+          "file_ids": [],
+          "workspace_binding_ids": [],
+          "workspace_path_prefixes": [],
+          "tool_ids": [
+            "synthetic-noop-tool-1"
+          ]
+        },
+        "argument_encoding": "empty",
+        "argumentsHex": "",
+        "keyHex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+      },
+      "expect": {
+        "status": "UNIMPLEMENTED",
+        "code": "ENVELOPE_VERSION_UNSUPPORTED"
+      }
+    }
+  ]
+}

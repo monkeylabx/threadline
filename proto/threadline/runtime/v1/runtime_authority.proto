@@ -1,0 +1,391 @@
+syntax = "proto3";
+
+// Current Run authority snapshot, serialized Run/action admission, and
+// audience-restricted cleanup reconciliation wire contracts (`runtime-control/1`).
+//
+// Core owns linearizable authority reads, serialized admission, ONCE action
+// consumption, cancellation and terminal cleanup outcomes; Gateway relays
+// authenticated requests without domain storage. `RunAuthoritySnapshot` is
+// explanatory C2 evidence only, never a reusable authorization ticket or
+// offline allow cache. Slice A uses `threadline.task.v1.RunExecutionLease`
+// explicitly and never overloads `WorkspaceLease`, `CapabilityGrant`,
+// `EncryptedField`, `DevAuthoredField` or `ModelRoute`.
+//
+// Positive version, generation, fence, revision and assignment-revision fields
+// declared as uint64 use the positive signed-bigint domain
+// [1, 9223372036854775807]. `ReadRunAuthorityRequest.minimum_control_revision`
+// and remaining budget counters use [0, 9223372036854775807].
+//
+// Exact HMAC-SHA-256 `threadline.action-binding/1` transcript grammar:
+// - Commitment = `HMAC-SHA-256(key = 32-byte volatile local random key,
+//   message = transcript)` producing an exact 32-byte commitment stored only
+//   in Core's restricted action/receipt store (never in C2 snapshots, audit,
+//   outbox notifications or telemetry).
+// - Primitives: `STR(s) = U32BE(len(utf8(s))) || utf8(s)`,
+//   `BYTES(b) = U32BE(len(b)) || b`, integers = `U64BE(n)`,
+//   lists = `U32BE(count) || enc(entry_0) || ... || enc(entry_{count-1})`.
+// - Fixed 19-element ordered tuple:
+//   1. `STR("threadline.action-binding/1")`
+//   2. `STR(tenant_id)`
+//   3. `STR(task_id)`
+//   4. `STR(run_id)`
+//   5. `STR(agent_id)` (`ACTOR_TYPE_AGENT` ActorRef.actor_id)
+//   6. `STR(device_id)`
+//   7. `STR(runtime_id)`
+//   8. `U64BE(runtime_generation)`
+//   9. `U64BE(owner_generation)`
+//   10. `U64BE(run_fence)`
+//   11. `STR(action_id)`
+//   12. `U64BE(action_version)`
+//   13. `STR(adapter_id)`
+//   14. `U64BE(adapter_version)`
+//   15. `STR(operation)`
+//   16. `LIST_U64BE(sorted_capabilities)` (known positive `Capability` enum
+//       numbers strictly ascending; duplicates and empty sets rejected)
+//   17. `CANONICAL_RESOURCE_SCOPE(requested_scope)`: the eight `ResourceScope`
+//       fields in proto declaration order (`channel_ids`, `dm_ids`,
+//       `event_ids`, `thread_ids`, `file_ids`, `workspace_binding_ids`,
+//       `workspace_path_prefixes`, `tool_ids`), each encoded as
+//       `U32BE(count) || STR(v_0) || ...` with entries sorted strictly
+//       ascending by unsigned UTF-8 byte order; duplicates, unknown scope
+//       fields and invalid UTF-8 are rejected.
+//   18. `STR(argument_encoding)` (`"empty"` for Slice A `noop/1`)
+//   19. `BYTES(exact_argument_bytes)` (0 bytes for Slice A `noop/1`)
+//
+// Canonical retry projections and receipt namespaces:
+// - Runtime admission/action namespace (`AdmitRun`, `AdmitAction`):
+//   `threadline.runtime-authority-ns/runtime/1\0 || STR(tenant_id) ||
+//   U32BE(operator_actor_type) || STR(operator_actor_id) ||
+//   STR(authenticated_device_id) || STR(runtime_id) ||
+//   U64BE(runtime_generation) || STR(bound_run_id) ||
+//   U64BE(bound_owner_generation) || STR(full_rpc) || STR(operation_id)`
+// - Restricted cleanup namespace (`ReportCleanup`):
+//   `threadline.runtime-authority-ns/cleanup/1\0 || STR(tenant_id) ||
+//   STR(reconciliation_assignment_id) || STR(authenticated_device_id) ||
+//   STR(runtime_id) || U64BE(runtime_generation) || STR(bound_run_id) ||
+//   U64BE(bound_owner_generation) || STR(worker_incarnation_id) ||
+//   STR(full_rpc) || STR(operation_id)`
+// - Command retry projection (`threadline.runtime-authority-cmd/1\0 ||
+//   STR(full_rpc) || STR(operation_id) || body`):
+//   - `AdmitRun`: `STR(control_profile) || STR(runtime_id) ||
+//     U64BE(runtime_generation) || STR(device_id) || STR(run_id) ||
+//     STR(dispatch_id) || U64BE(expected_owner_generation) ||
+//     U64BE(expected_run_fence) || U64BE(expected_control_revision) ||
+//     STR(expected_context_manifest_id) ||
+//     U64BE(expected_context_manifest_version) || STR(expected_route_id) ||
+//     U64BE(expected_route_revision) || STR(worker_incarnation_id)`
+//   - `AdmitAction`: `STR(control_profile) || STR(run_id) ||
+//     STR(approval_id) || U64BE(decision_revision) ||
+//     OWNER_PROOF(owner_proof) || ACTION_BINDING(action_binding) ||
+//     SET_U32BE(requested_capabilities) || CANONICAL_RESOURCE_SCOPE(requested_scope)`
+//   - `ReportCleanup`: `STR(control_profile) ||
+//     STR(reconciliation_assignment_id) || STR(run_id) || STR(runtime_id) ||
+//     U64BE(runtime_generation) || STR(device_id) || U64BE(owner_generation) ||
+//     U64BE(run_fence) || STR(worker_incarnation_id) ||
+//     STR(cancellation_intent_id) || STR(safety_barrier_id) ||
+//     CLEANUP_EVIDENCE(cleanup_evidence)`
+//   Bearer credentials, stream connection epochs, rotated
+//   `reconciliation_assignment_revision` (verified live on every call),
+//   transport headers and `x-threadline-authored-profile-binding` handles are
+//   excluded from retry identity.
+package threadline.runtime.v1;
+
+import "google/protobuf/timestamp.proto";
+import "threadline/capability/v1/capability.proto";
+import "threadline/task/v1/control.proto";
+import "threadline/task/v1/run.proto";
+import "threadline/task/v1/task.proto";
+import "threadline/type/v1/common.proto";
+
+// ActionAdmissionDisposition distinguishes initial serialized ONCE consumption
+// from an authorized duplicate receipt replay that must never re-execute.
+enum ActionAdmissionDisposition {
+  ACTION_ADMISSION_DISPOSITION_UNSPECIFIED = 0;
+  // Core atomically consumed the ONCE Approval on this call.
+  ACTION_ADMISSION_DISPOSITION_ADMITTED_ONCE = 1;
+  // Authorized exact same-`operation_id` replay of an already-consumed action;
+  // callers must reconcile rather than execute a second time.
+  ACTION_ADMISSION_DISPOSITION_ALREADY_CONSUMED = 2;
+}
+
+// GrantAuthoritySummary is the C2 metadata summary of one Core-managed
+// CapabilityGrant. Carries no nonce, Ed25519 signature or reusable Grant
+// bytes; never substitutes for live Core admission or signed-Grant checks.
+message GrantAuthoritySummary {
+  string capability_grant_id = 1;
+  threadline.capability.v1.GrantState state = 2;
+  string policy_version = 3;
+  google.protobuf.Timestamp issued_at = 4;
+  google.protobuf.Timestamp expires_at = 5;
+  // Present only when `state` is `GRANT_STATE_REVOKED`.
+  google.protobuf.Timestamp revoked_at = 6;
+}
+
+// ApprovalAuthoritySummary is the C2 metadata summary of one Run Approval and
+// prepared-action consumption state. Carries no authored text, raw arguments,
+// volatile HMAC key or 32-byte commitment, and never authorizes execution.
+message ApprovalAuthoritySummary {
+  string approval_id = 1;
+  threadline.task.v1.ApprovalState state = 2;
+  threadline.task.v1.ApprovalScope scope = 3;
+  threadline.task.v1.PreparedActionRef prepared_action = 4;
+  // Absent while `APPROVAL_STATE_PENDING`; positive signed-bigint once decided,
+  // expired or revoked.
+  optional uint64 decision_revision = 5;
+  // Core-assigned ONCE consumption identity once AdmitAction commits; empty
+  // while unconsumed.
+  string consumption_id = 6;
+  string issued_capability_grant_id = 7;
+  string policy_version = 8;
+  google.protobuf.Timestamp expires_at = 9;
+  // Present only when `consumption_id` is non-empty.
+  google.protobuf.Timestamp consumed_at = 10;
+}
+
+// ModelRouteReference is the C2-only pinned routing policy reference for one
+// Run. Omits `route_grant_id` and endpoint credentials, which stay outside
+// control records and authority snapshots.
+message ModelRouteReference {
+  string route_id = 1;
+  uint64 route_revision = 2;
+  string endpoint_id = 3;
+  string model_id = 4;
+  string model_version = 5;
+  string data_policy = 6;
+  google.protobuf.Timestamp expires_at = 7;
+}
+
+// RemainingBudgetSummary reports Core's current remaining execution budget
+// counters for a Run without cached allow/deny booleans.
+message RemainingBudgetSummary {
+  string budget_policy_version = 1;
+  uint64 remaining_input_tokens = 2;
+  uint64 remaining_output_tokens = 3;
+  int64 remaining_cost_minor_units = 4;
+  string currency_code = 5;
+  uint64 remaining_wall_clock_millis = 6;
+  uint32 remaining_actions = 7;
+}
+
+// ReconciliationAssignmentRef is the C2-only reference to a Core-issued,
+// audience-restricted cleanup reporting assignment bound at AdmitRun.
+//
+// Confers no execution, Grant renewal, lease revival, general read or
+// completion-as-success authority. Lifetime (`expires_at - issued_at`) is
+// bounded to at most 1,800 seconds (30 minutes) checked at trusted Core time;
+// raw credentials and bearer secrets never appear here.
+message ReconciliationAssignmentRef {
+  string assignment_id = 1;
+  uint64 assignment_revision = 2;
+  string run_id = 3;
+  string runtime_id = 4;
+  uint64 runtime_generation = 5;
+  string device_id = 6;
+  uint64 owner_generation = 7;
+  uint64 run_fence = 8;
+  string worker_incarnation_id = 9;
+  google.protobuf.Timestamp issued_at = 10;
+  google.protobuf.Timestamp expires_at = 11;
+}
+
+// RunAuthoritySnapshot is Core's linearizable C2 authority view for one Run.
+//
+// Explanatory evidence only, never a reusable authorization ticket or offline
+// allow cache. Uses `threadline.task.v1.RunExecutionLease` explicitly and never
+// overloads `WorkspaceLease`. Any changed or missing fact denies the next use
+// under Core's serialized admission lock.
+message RunAuthoritySnapshot {
+  // Exact profile identifier `"runtime-control/1"`.
+  string control_profile = 1;
+  string tenant_id = 2;
+  string task_id = 3;
+  string run_id = 4;
+  // Assigned Agent Actor (`ACTOR_TYPE_AGENT`).
+  threadline.type.v1.ActorRef agent = 5;
+  string runtime_id = 6;
+  uint64 runtime_generation = 7;
+  string device_id = 8;
+  uint64 owner_generation = 9;
+  uint64 run_fence = 10;
+  threadline.task.v1.RunState run_state = 11;
+  // Positive Core aggregate control revision observed by this linearizable read.
+  uint64 control_revision = 12;
+  string context_manifest_id = 13;
+  uint64 context_manifest_version = 14;
+  // Explicit Core-owned Run execution lease (including for no-workspace Slice A
+  // Runs). Absent before initial admission or when no lease is held.
+  threadline.task.v1.RunExecutionLease execution_lease = 15;
+  // Explicit cancellation intent when committed; absent when none exists.
+  threadline.task.v1.RunCancellationIntent cancellation_intent = 16;
+  // Explicit safety barrier when recorded; absent when none exists.
+  threadline.task.v1.RunSafetyBarrier safety_barrier = 17;
+  // C2-only Grant summary (no nonce, signature or Grant bytes).
+  GrantAuthoritySummary run_grant = 18;
+  // C2-only Approval summary (no authored text, arguments or commitment).
+  ApprovalAuthoritySummary active_approval = 19;
+  string policy_version = 20;
+  string permission_version = 21;
+  // C2-only pinned route reference (no `route_grant_id` or credentials).
+  ModelRouteReference model_route = 22;
+  RemainingBudgetSummary remaining_budget = 23;
+  google.protobuf.Timestamp snapshot_at = 24;
+}
+
+// ReadRunAuthorityRequest requests a linearizable Core authority read for one
+// Run at or above `minimum_control_revision`.
+//
+// Request fields are equality checks against verified Runtime credentials and
+// enrollment state, never an authority source. Stale replicas or Gateway caches
+// cannot satisfy this read.
+message ReadRunAuthorityRequest {
+  // Exact profile identifier `"runtime-control/1"`.
+  string control_profile = 1;
+  string runtime_id = 2;
+  uint64 runtime_generation = 3;
+  string device_id = 4;
+  string run_id = 5;
+  // Minimum Core control revision required (0 permits any current linearizable
+  // revision >= 1; positive values fail with UNAVAILABLE if Core cannot serve
+  // a fresh linearizable snapshot at or above this revision).
+  uint64 minimum_control_revision = 6;
+}
+
+// ReadRunAuthorityResponse returns a fresh linearizable C2 snapshot.
+// Explanatory evidence only, never a reusable authorization ticket.
+message ReadRunAuthorityResponse {
+  RunAuthoritySnapshot snapshot = 1;
+}
+
+// AdmitRunRequest requests Core-serialized initial execution admission for one
+// queued Run dispatch and volatile worker incarnation.
+//
+// Core verifies current Runtime/operator/Agent authorization, unexpired
+// dispatch, absent cancellation intent and safety barrier, and pinned
+// Run/owner/manifest/route revisions before atomically marking the Run
+// ever-admitted and issuing an execution lease plus restricted reconciliation
+// assignment. A replacement worker incarnation cannot reuse this receipt.
+message AdmitRunRequest {
+  // Exact profile identifier `"runtime-control/1"`.
+  string control_profile = 1;
+  // Stable Runtime-persisted command identity (1-128 printable non-space ASCII).
+  string operation_id = 2;
+  string runtime_id = 3;
+  uint64 runtime_generation = 4;
+  string device_id = 5;
+  string run_id = 6;
+  string dispatch_id = 7;
+  uint64 expected_owner_generation = 8;
+  uint64 expected_run_fence = 9;
+  uint64 expected_control_revision = 10;
+  string expected_context_manifest_id = 11;
+  uint64 expected_context_manifest_version = 12;
+  string expected_route_id = 13;
+  uint64 expected_route_revision = 14;
+  string worker_incarnation_id = 15;
+}
+
+// AdmitRunResponse returns Core's durable admission receipt, explicit
+// `RunExecutionLease`, pinned C2 route reference, and restricted reconciliation
+// assignment reference (lifetime <= 30 minutes).
+message AdmitRunResponse {
+  string control_profile = 1;
+  string admission_id = 2;
+  string run_id = 3;
+  string dispatch_id = 4;
+  uint64 control_revision = 5;
+  threadline.task.v1.RunExecutionLease execution_lease = 6;
+  ModelRouteReference pinned_route = 7;
+  ReconciliationAssignmentRef reconciliation_assignment = 8;
+  google.protobuf.Timestamp admitted_at = 9;
+  // True when recovered from an existing committed AdmitRun receipt for the
+  // same `operation_id` and worker incarnation without re-admitting work.
+  bool receipt_replayed = 10;
+}
+
+// AdmitActionRequest requests Core-serialized ONCE consumption of an APPROVED
+// prepared action immediately before local trusted-adapter claim.
+//
+// Core verifies authenticated Runtime identity, current delegation and Channel/
+// Task permissions, eligible approver still current, Approval APPROVED/ONCE/
+// decision_revision/unexpired (`now < expires_at`), exact 32-byte
+// `threadline.action-binding/1` commitment equality, narrowing
+// `requested_capabilities`/`requested_scope`, live Run with no cancellation or
+// safety barrier, current `owner_proof` lease/fence, route and budget.
+message AdmitActionRequest {
+  // Exact profile identifier `"runtime-control/1"`.
+  string control_profile = 1;
+  // Stable Runtime-persisted command identity (1-128 printable non-space ASCII).
+  string operation_id = 2;
+  string run_id = 3;
+  string approval_id = 4;
+  uint64 decision_revision = 5;
+  threadline.task.v1.RunOwnerProof owner_proof = 6;
+  threadline.task.v1.PreparedActionBinding action_binding = 7;
+  repeated threadline.capability.v1.Capability requested_capabilities = 8;
+  threadline.capability.v1.ResourceScope requested_scope = 9;
+}
+
+// AdmitActionResponse returns Core's serialized ONCE consumption receipt.
+// Never echoes raw arguments, commitments or reusable Grant bytes.
+message AdmitActionResponse {
+  string control_profile = 1;
+  string consumption_id = 2;
+  string run_id = 3;
+  string approval_id = 4;
+  uint64 decision_revision = 5;
+  string action_id = 6;
+  uint64 action_version = 7;
+  ActionAdmissionDisposition disposition = 8;
+  uint64 control_revision = 9;
+  google.protobuf.Timestamp consumed_at = 10;
+  bool receipt_replayed = 11;
+}
+
+// ReportCleanupRequest submits independently verified supervisor containment
+// cleanup evidence under an audience-restricted reconciliation assignment
+// (`cleanup` audience only).
+//
+// Ordinary Runtime bearer credentials and caller-supplied `sealed` booleans are
+// never accepted as proof. Core verifies the restricted reconciliation
+// assignment credential and expiry (`<= 30 min`), exact original owner and
+// worker binding, target `cancellation_intent_id` or `safety_barrier_id`, and
+// verified `cleanup_evidence`. Permits no execution, Grant renewal, lease
+// revival, general read or `RUN_STATE_COMPLETED`.
+message ReportCleanupRequest {
+  // Exact profile identifier `"runtime-control/1"`.
+  string control_profile = 1;
+  // Stable persisted cleanup report identity (1-128 printable non-space ASCII).
+  string operation_id = 2;
+  string reconciliation_assignment_id = 3;
+  uint64 reconciliation_assignment_revision = 4;
+  string run_id = 5;
+  string runtime_id = 6;
+  uint64 runtime_generation = 7;
+  string device_id = 8;
+  uint64 owner_generation = 9;
+  uint64 run_fence = 10;
+  // Must match `cleanup_evidence.worker_incarnation_id`.
+  string worker_incarnation_id = 11;
+  // At least one of `cancellation_intent_id` or `safety_barrier_id` must be
+  // populated.
+  string cancellation_intent_id = 12;
+  string safety_barrier_id = 13;
+  threadline.task.v1.RunCleanupEvidence cleanup_evidence = 14;
+}
+
+// ReportCleanupResponse returns Core's minimized durable cleanup report receipt
+// without granting general Run/Task read visibility or execution authority.
+message ReportCleanupResponse {
+  string control_profile = 1;
+  string reconciliation_receipt_id = 2;
+  string run_id = 3;
+  // Committed terminal state (`RUN_STATE_CANCELLED` or `RUN_STATE_FAILED`;
+  // never `RUN_STATE_COMPLETED`).
+  threadline.task.v1.RunState committed_terminal_state = 4;
+  threadline.task.v1.CancellationDisposition cancellation_disposition = 5;
+  string safety_barrier_id = 6;
+  threadline.task.v1.SafetyBarrierState safety_barrier_state = 7;
+  uint64 control_revision = 8;
+  google.protobuf.Timestamp committed_at = 9;
+  bool receipt_replayed = 10;
+}
