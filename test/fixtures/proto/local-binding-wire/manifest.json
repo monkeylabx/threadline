@@ -1,0 +1,707 @@
+{
+  "schemaVersion": 1,
+  "profile": "desktop-agentd-binding/1",
+  "purpose": "agentd-local/1",
+  "contract": "docs/contracts/desktop-agentd-binding.md",
+  "platformProfile": "docs/contracts/local-ipc-platform-profile.md",
+  "classification": "synthetic-no-secrets",
+  "runtimeEvidence": "NOT RUN",
+  "wireVectorsSha256": "84c6e33da8e0537c6958cffc7d29b81fc72fbcec94a833d8f89d2a2f6000e444",
+  "scenariosSha256": "c017e7f91cef0e7b56372e47c368ac0187e2435c97651e7ea3a9f38018a9ef87",
+  "limits": {
+    "minFrameBytes": 1,
+    "maxFrameBytes": 16384,
+    "maxUnackedFrames": 32,
+    "maxUnackedBytes": 262144,
+    "maxLiveWindows": 8,
+    "maxTombstones": 64,
+    "maxIdBytes": 128,
+    "maxEndpointBytes": 256,
+    "maxUdsEndpointBytes": 103,
+    "exactHashBytes": 32,
+    "exactChallengeBytes": 32,
+    "minLeafDerBytes": 1,
+    "maxLeafDerBytes": 2048,
+    "bindingMaxTtlSeconds": 300,
+    "bindingRotateSeconds": 240,
+    "serverKeyMaxTtlSeconds": 1800,
+    "heartbeatIntervalMs": 1000,
+    "heartbeatLossMs": 3000,
+    "revokeAckDeadlineMs": 1000,
+    "int64Max": "9223372036854775807"
+  },
+  "canonicalGrammar": {
+    "framing": "U32BE(len) || protobuf_payload (1 <= len <= 16384)",
+    "comparisonDomainAscii": "threadline.local-binding-control/1\\u0000",
+    "frameDigestDomainAscii": "threadline.local-binding-frame/1\\u0000",
+    "operationNamespaceDomainAscii": "threadline.local-binding-op-ns/1\\u0000",
+    "comparisonProjectionTuple": "comparisonDomain || STR(protocol_profile) || U32BE(direction) || STR(host_incarnation_id) || STR(agentd_incarnation_id) || STR(operation_id) || U32BE(kind) || RECORD(kind, record)",
+    "operationNamespaceTuple": "operationNamespaceDomain || U32BE(direction) || STR(host_incarnation_id) || STR(agentd_incarnation_id) || STR(operation_id)",
+    "frameDigestTuple": "SHA256(frameDigestDomain || U64BE(sequence) || TS(sent_at) || comparisonProjection)"
+  },
+  "frozenLocalAgentRpcs": [
+    "SubmitRunInput",
+    "WatchRunActivity",
+    "RequestRunStop"
+  ],
+  "frozenCapabilityGrantTags": "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19",
+  "requiredProtoCommentTokens": [
+    "u32be",
+    "16,384",
+    "262,144",
+    "threadline.local-binding-control/1\\0",
+    "desktop-agentd-binding/1",
+    "agentd-local/1"
+  ],
+  "forbiddenBootstrapCodeTokens": [
+    "private_key",
+    "session_token",
+    "bearer",
+    "password",
+    "credential",
+    "LOCAL_TRANSPORT_KIND_TCP",
+    "tcp_port",
+    "run_content",
+    "arbitrary_command",
+    "CapabilityGrant",
+    "SubmitRunInput",
+    "WatchRunActivity",
+    "RequestRunStop"
+  ],
+  "sequentialEnums": {
+    "DIRECTIONS": [
+      "BOOTSTRAP_DIRECTION",
+      [
+        "HOST_TO_AGENTD",
+        "AGENTD_TO_HOST"
+      ]
+    ],
+    "RECORD_KINDS": [
+      "BOOTSTRAP_RECORD_KIND",
+      [
+        "HELLO",
+        "READY",
+        "REGISTER_BINDING",
+        "REVOKE_BINDING",
+        "HEARTBEAT",
+        "RECEIPT"
+      ]
+    ],
+    "TRANSPORT_KINDS": [
+      "LOCAL_TRANSPORT_KIND",
+      [
+        "UNIX_DOMAIN_SOCKET",
+        "WINDOWS_NAMED_PIPE"
+      ]
+    ],
+    "PIN_ALGORITHMS": [
+      "PIN_KEY_ALGORITHM",
+      [
+        "ED25519",
+        "ECDSA_P256"
+      ]
+    ],
+    "REVOCATION_REASONS": [
+      "BINDING_REVOCATION_REASON",
+      [
+        "WINDOW_CLOSED",
+        "NAVIGATION_OR_RELOAD",
+        "SESSION_REAUTHENTICATED",
+        "SESSION_OR_DEVICE_REVOKED",
+        "KEY_ROTATION",
+        "HOST_SHUTDOWN",
+        "SECURITY_FENCE"
+      ]
+    ],
+    "RECEIPT_DISPOSITIONS": [
+      "BOOTSTRAP_RECEIPT_DISPOSITION",
+      [
+        "ACCEPTED",
+        "DUPLICATE_REPLAYED",
+        "REJECTED_CONFLICT",
+        "REJECTED_CAPACITY",
+        "FENCED"
+      ]
+    ]
+  },
+  "messageSchemas": {
+    "Timestamp": [
+      [
+        1,
+        "seconds",
+        "int64"
+      ],
+      [
+        2,
+        "nanos",
+        "uint32"
+      ]
+    ],
+    "PublicKeyPin": [
+      [
+        1,
+        "algorithm",
+        "enum",
+        {
+          "enum": "PIN_ALGORITHMS"
+        }
+      ],
+      [
+        2,
+        "spki_sha256",
+        "bytes"
+      ],
+      [
+        3,
+        "leaf_certificate_der",
+        "bytes"
+      ]
+    ],
+    "LocalEndpointRef": [
+      [
+        1,
+        "transport_kind",
+        "enum",
+        {
+          "enum": "TRANSPORT_KINDS"
+        }
+      ],
+      [
+        2,
+        "endpoint_address",
+        "string"
+      ]
+    ],
+    "BindingLinkage": [
+      [
+        1,
+        "binding_id",
+        "string"
+      ],
+      [
+        2,
+        "tenant_id",
+        "string"
+      ],
+      [
+        3,
+        "actor_id",
+        "string"
+      ],
+      [
+        4,
+        "device_id",
+        "string"
+      ],
+      [
+        5,
+        "session_id",
+        "string"
+      ],
+      [
+        6,
+        "session_epoch",
+        "uint64"
+      ],
+      [
+        7,
+        "window_instance_id",
+        "string"
+      ],
+      [
+        8,
+        "document_generation",
+        "string"
+      ],
+      [
+        9,
+        "binding_generation",
+        "uint64"
+      ],
+      [
+        10,
+        "caller_reference",
+        "string"
+      ],
+      [
+        11,
+        "purpose",
+        "string"
+      ],
+      [
+        12,
+        "expires_at",
+        "timestamp"
+      ]
+    ],
+    "BootstrapHello": [
+      [
+        1,
+        "protocol_profile",
+        "string"
+      ],
+      [
+        2,
+        "host_incarnation_id",
+        "string"
+      ],
+      [
+        3,
+        "agentd_incarnation_id",
+        "string"
+      ],
+      [
+        4,
+        "echoed_launch_challenge",
+        "bytes"
+      ]
+    ],
+    "BootstrapReady": [
+      [
+        1,
+        "protocol_profile",
+        "string"
+      ],
+      [
+        2,
+        "agentd_incarnation_id",
+        "string"
+      ],
+      [
+        3,
+        "launch_challenge",
+        "bytes"
+      ],
+      [
+        4,
+        "server_key_pin",
+        "message",
+        {
+          "schema": "PublicKeyPin"
+        }
+      ],
+      [
+        5,
+        "endpoint",
+        "message",
+        {
+          "schema": "LocalEndpointRef"
+        }
+      ],
+      [
+        6,
+        "server_key_expires_at",
+        "timestamp"
+      ]
+    ],
+    "RegisterBinding": [
+      [
+        1,
+        "linkage",
+        "message",
+        {
+          "schema": "BindingLinkage"
+        }
+      ],
+      [
+        2,
+        "client_key_pin",
+        "message",
+        {
+          "schema": "PublicKeyPin"
+        }
+      ]
+    ],
+    "RevokeBinding": [
+      [
+        1,
+        "binding_id",
+        "string"
+      ],
+      [
+        2,
+        "window_instance_id",
+        "string"
+      ],
+      [
+        3,
+        "session_epoch",
+        "uint64"
+      ],
+      [
+        4,
+        "binding_generation",
+        "uint64"
+      ],
+      [
+        5,
+        "reason",
+        "enum",
+        {
+          "enum": "REVOCATION_REASONS"
+        }
+      ]
+    ],
+    "BootstrapHeartbeat": [
+      [
+        1,
+        "active_binding_count",
+        "uint32"
+      ],
+      [
+        2,
+        "tombstone_count",
+        "uint32"
+      ],
+      [
+        3,
+        "sent_at",
+        "timestamp"
+      ]
+    ],
+    "BootstrapReceipt": [
+      [
+        1,
+        "acked_sequence",
+        "uint64"
+      ],
+      [
+        2,
+        "acked_operation_id",
+        "string"
+      ],
+      [
+        3,
+        "acked_kind",
+        "enum",
+        {
+          "enum": "RECORD_KINDS"
+        }
+      ],
+      [
+        4,
+        "disposition",
+        "enum",
+        {
+          "enum": "RECEIPT_DISPOSITIONS"
+        }
+      ],
+      [
+        5,
+        "binding_id",
+        "string"
+      ],
+      [
+        6,
+        "binding_generation",
+        "uint64"
+      ],
+      [
+        7,
+        "recorded_at",
+        "timestamp"
+      ]
+    ],
+    "BootstrapControlFrame": [
+      [
+        1,
+        "protocol_profile",
+        "string"
+      ],
+      [
+        2,
+        "direction",
+        "enum",
+        {
+          "enum": "DIRECTIONS"
+        }
+      ],
+      [
+        3,
+        "sequence",
+        "uint64"
+      ],
+      [
+        4,
+        "host_incarnation_id",
+        "string"
+      ],
+      [
+        5,
+        "agentd_incarnation_id",
+        "string"
+      ],
+      [
+        6,
+        "operation_id",
+        "string"
+      ],
+      [
+        7,
+        "kind",
+        "recordKind"
+      ],
+      [
+        8,
+        "sent_at",
+        "timestamp"
+      ],
+      [
+        9,
+        "hello",
+        "message",
+        {
+          "schema": "BootstrapHello",
+          "oneof": "record"
+        }
+      ],
+      [
+        10,
+        "ready",
+        "message",
+        {
+          "schema": "BootstrapReady",
+          "oneof": "record"
+        }
+      ],
+      [
+        11,
+        "register_binding",
+        "message",
+        {
+          "schema": "RegisterBinding",
+          "oneof": "record"
+        }
+      ],
+      [
+        12,
+        "revoke_binding",
+        "message",
+        {
+          "schema": "RevokeBinding",
+          "oneof": "record"
+        }
+      ],
+      [
+        13,
+        "heartbeat",
+        "message",
+        {
+          "schema": "BootstrapHeartbeat",
+          "oneof": "record"
+        }
+      ],
+      [
+        14,
+        "receipt",
+        "message",
+        {
+          "schema": "BootstrapReceipt",
+          "oneof": "record"
+        }
+      ]
+    ]
+  },
+  "blockExpectations": [
+    [
+      "threadline/local_security/v1/bootstrap_control.proto",
+      "enum",
+      "BootstrapDirection",
+      [
+        "BOOTSTRAP_DIRECTION_UNSPECIFIED = 0",
+        "BOOTSTRAP_DIRECTION_HOST_TO_AGENTD = 1",
+        "BOOTSTRAP_DIRECTION_AGENTD_TO_HOST = 2"
+      ]
+    ],
+    [
+      "threadline/local_security/v1/bootstrap_control.proto",
+      "enum",
+      "BootstrapRecordKind",
+      [
+        "BOOTSTRAP_RECORD_KIND_UNSPECIFIED = 0",
+        "BOOTSTRAP_RECORD_KIND_HELLO = 1",
+        "BOOTSTRAP_RECORD_KIND_READY = 2",
+        "BOOTSTRAP_RECORD_KIND_REGISTER_BINDING = 3",
+        "BOOTSTRAP_RECORD_KIND_REVOKE_BINDING = 4",
+        "BOOTSTRAP_RECORD_KIND_HEARTBEAT = 5",
+        "BOOTSTRAP_RECORD_KIND_RECEIPT = 6"
+      ]
+    ],
+    [
+      "threadline/local_security/v1/bootstrap_control.proto",
+      "enum",
+      "LocalTransportKind",
+      [
+        "LOCAL_TRANSPORT_KIND_UNSPECIFIED = 0",
+        "LOCAL_TRANSPORT_KIND_UNIX_DOMAIN_SOCKET = 1",
+        "LOCAL_TRANSPORT_KIND_WINDOWS_NAMED_PIPE = 2"
+      ]
+    ],
+    [
+      "threadline/local_security/v1/bootstrap_control.proto",
+      "enum",
+      "PinKeyAlgorithm",
+      [
+        "PIN_KEY_ALGORITHM_UNSPECIFIED = 0",
+        "PIN_KEY_ALGORITHM_ED25519 = 1",
+        "PIN_KEY_ALGORITHM_ECDSA_P256 = 2"
+      ]
+    ],
+    [
+      "threadline/local_security/v1/bootstrap_control.proto",
+      "enum",
+      "BindingRevocationReason",
+      [
+        "BINDING_REVOCATION_REASON_UNSPECIFIED = 0",
+        "BINDING_REVOCATION_REASON_WINDOW_CLOSED = 1",
+        "BINDING_REVOCATION_REASON_NAVIGATION_OR_RELOAD = 2",
+        "BINDING_REVOCATION_REASON_SESSION_REAUTHENTICATED = 3",
+        "BINDING_REVOCATION_REASON_SESSION_OR_DEVICE_REVOKED = 4",
+        "BINDING_REVOCATION_REASON_KEY_ROTATION = 5",
+        "BINDING_REVOCATION_REASON_HOST_SHUTDOWN = 6",
+        "BINDING_REVOCATION_REASON_SECURITY_FENCE = 7"
+      ]
+    ],
+    [
+      "threadline/local_security/v1/bootstrap_control.proto",
+      "enum",
+      "BootstrapReceiptDisposition",
+      [
+        "BOOTSTRAP_RECEIPT_DISPOSITION_UNSPECIFIED = 0",
+        "BOOTSTRAP_RECEIPT_DISPOSITION_ACCEPTED = 1",
+        "BOOTSTRAP_RECEIPT_DISPOSITION_DUPLICATE_REPLAYED = 2",
+        "BOOTSTRAP_RECEIPT_DISPOSITION_REJECTED_CONFLICT = 3",
+        "BOOTSTRAP_RECEIPT_DISPOSITION_REJECTED_CAPACITY = 4",
+        "BOOTSTRAP_RECEIPT_DISPOSITION_FENCED = 5"
+      ]
+    ],
+    [
+      "threadline/local_security/v1/bootstrap_control.proto",
+      "message",
+      "PublicKeyPin",
+      [
+        "PinKeyAlgorithm algorithm = 1",
+        "bytes spki_sha256 = 2",
+        "bytes leaf_certificate_der = 3"
+      ]
+    ],
+    [
+      "threadline/local_security/v1/bootstrap_control.proto",
+      "message",
+      "LocalEndpointRef",
+      [
+        "LocalTransportKind transport_kind = 1",
+        "string endpoint_address = 2"
+      ]
+    ],
+    [
+      "threadline/local_security/v1/bootstrap_control.proto",
+      "message",
+      "BindingLinkage",
+      [
+        "string binding_id = 1",
+        "string tenant_id = 2",
+        "string actor_id = 3",
+        "string device_id = 4",
+        "string session_id = 5",
+        "uint64 session_epoch = 6",
+        "string window_instance_id = 7",
+        "string document_generation = 8",
+        "uint64 binding_generation = 9",
+        "string caller_reference = 10",
+        "string purpose = 11",
+        "google.protobuf.Timestamp expires_at = 12"
+      ]
+    ],
+    [
+      "threadline/local_security/v1/bootstrap_control.proto",
+      "message",
+      "BootstrapHello",
+      [
+        "string protocol_profile = 1",
+        "string host_incarnation_id = 2",
+        "string agentd_incarnation_id = 3",
+        "bytes echoed_launch_challenge = 4"
+      ]
+    ],
+    [
+      "threadline/local_security/v1/bootstrap_control.proto",
+      "message",
+      "BootstrapReady",
+      [
+        "string protocol_profile = 1",
+        "string agentd_incarnation_id = 2",
+        "bytes launch_challenge = 3",
+        "PublicKeyPin server_key_pin = 4",
+        "LocalEndpointRef endpoint = 5",
+        "google.protobuf.Timestamp server_key_expires_at = 6"
+      ]
+    ],
+    [
+      "threadline/local_security/v1/bootstrap_control.proto",
+      "message",
+      "RegisterBinding",
+      [
+        "BindingLinkage linkage = 1",
+        "PublicKeyPin client_key_pin = 2"
+      ]
+    ],
+    [
+      "threadline/local_security/v1/bootstrap_control.proto",
+      "message",
+      "RevokeBinding",
+      [
+        "string binding_id = 1",
+        "string window_instance_id = 2",
+        "uint64 session_epoch = 3",
+        "uint64 binding_generation = 4",
+        "BindingRevocationReason reason = 5"
+      ]
+    ],
+    [
+      "threadline/local_security/v1/bootstrap_control.proto",
+      "message",
+      "BootstrapHeartbeat",
+      [
+        "uint32 active_binding_count = 1",
+        "uint32 tombstone_count = 2",
+        "google.protobuf.Timestamp sent_at = 3"
+      ]
+    ],
+    [
+      "threadline/local_security/v1/bootstrap_control.proto",
+      "message",
+      "BootstrapReceipt",
+      [
+        "uint64 acked_sequence = 1",
+        "string acked_operation_id = 2",
+        "BootstrapRecordKind acked_kind = 3",
+        "BootstrapReceiptDisposition disposition = 4",
+        "string binding_id = 5",
+        "uint64 binding_generation = 6",
+        "google.protobuf.Timestamp recorded_at = 7"
+      ]
+    ],
+    [
+      "threadline/local_security/v1/bootstrap_control.proto",
+      "message",
+      "BootstrapControlFrame",
+      [
+        "string protocol_profile = 1",
+        "BootstrapDirection direction = 2",
+        "uint64 sequence = 3",
+        "string host_incarnation_id = 4",
+        "string agentd_incarnation_id = 5",
+        "string operation_id = 6",
+        "BootstrapRecordKind kind = 7",
+        "google.protobuf.Timestamp sent_at = 8",
+        "BootstrapHello hello = 9",
+        "BootstrapReady ready = 10",
+        "RegisterBinding register_binding = 11",
+        "RevokeBinding revoke_binding = 12",
+        "BootstrapHeartbeat heartbeat = 13",
+        "BootstrapReceipt receipt = 14"
+      ]
+    ]
+  ]
+}

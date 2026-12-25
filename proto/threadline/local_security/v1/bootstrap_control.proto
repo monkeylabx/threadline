@@ -1,0 +1,269 @@
+syntax = "proto3";
+
+// Private inherited-FD Desktop-host to agentd bootstrap and window-binding
+// control records (`desktop-agentd-binding/1`).
+//
+// This package declares data records only — NO `service` RPCs, NO changes to
+// `threadline.local_agent.v1.LocalAgentService`, and NO changes to
+// `threadline.capability.v1.CapabilityGrant`. Records travel exclusively over
+// the single anonymous duplex launch/control channel inherited at agentd spawn
+// and must never carry Human or Runtime session credentials, TLS private keys,
+// Run content, TCP endpoints, or arbitrary command tunnels.
+//
+// Framing and fixed bounds (docs/contracts/desktop-agentd-binding.md §§3, 6):
+// - Wire framing on the inherited duplex channel is big-endian `u32be` length
+//   followed by the exact serialized `BootstrapControlFrame` bytes:
+//   `U32BE(len) || protobuf_payload`, with `1 <= len <= 16,384` bytes/frame.
+//   Length 0, lengths > 16,384, truncated payloads, and trailing bytes fail
+//   closed and fence all bindings.
+// - Flow control: at most 32 unacknowledged frames and 262,144 total encoded
+//   bytes (256 KiB) in flight per direction.
+// - Registry capacity: at most 8 live window bindings per host/agentd launch
+//   pair and at most 64 registration/tombstone identities per launch namespace;
+//   saturation refuses new registrations without evicting prior tombstones.
+// - Lifetimes and liveness: binding `expires_at` is strictly after frame
+//   `sent_at` and bounded `<= 5m` (300s, proactive rotation at 4m); server key
+//   `server_key_expires_at` is strictly after frame `sent_at` and bounded
+//   `<= 30m` (1,800s); 1s heartbeat interval, 3s heartbeat loss fence, and 1s
+//   revoke ACK deadline.
+// - Sequence, epoch, and generation counters declared as `uint64` use the
+//   positive signed-bigint domain `[1, 9223372036854775807]` (except
+//   `BootstrapReceipt.binding_generation`, which is 0 for non-binding
+//   receipts). Each direction uses strictly contiguous positive sequences; gaps
+//   or reordered sequences fence all bindings.
+//
+// Canonical comparison projection (`threadline.local-binding-control/1\0`):
+// - Primitives: `U32BE(n)`, `U64BE(n)`, `I64BE(n)`,
+//   `BYTES(b) = U32BE(len(b)) || b`, `STR(s) = BYTES(utf8(s))`,
+//   `TS(t) = I64BE(t.seconds) || U32BE(t.nanos)`.
+// - Operation namespace: `threadline.local-binding-op-ns/1\0 ||
+//   U32BE(direction) || STR(host_incarnation_id) ||
+//   STR(agentd_incarnation_id) || STR(operation_id)`.
+// - Comparison projection (used for exact-retry recovery vs
+//   `IDEMPOTENCY_CONFLICT` detection across retries with new sequence/sent_at):
+//   `threadline.local-binding-control/1\0 || STR(protocol_profile) ||
+//   U32BE(direction) || STR(host_incarnation_id) ||
+//   STR(agentd_incarnation_id) || STR(operation_id) || U32BE(kind) ||
+//   RECORD(kind, record)`.
+// - Full-frame parity digest: `SHA-256(threadline.local-binding-frame/1\0 ||
+//   U64BE(sequence) || TS(sent_at) || comparison_projection)`.
+package threadline.local_security.v1;
+
+import "google/protobuf/timestamp.proto";
+
+// BootstrapDirection identifies the sender-to-receiver direction of a frame on
+// the exclusive duplex control channel.
+enum BootstrapDirection {
+  BOOTSTRAP_DIRECTION_UNSPECIFIED = 0;
+  BOOTSTRAP_DIRECTION_HOST_TO_AGENTD = 1;
+  BOOTSTRAP_DIRECTION_AGENTD_TO_HOST = 2;
+}
+
+// BootstrapRecordKind classifies the single typed control record carried in
+// `BootstrapControlFrame.record`. Zero is malformed (`INVALID_ARGUMENT`);
+// unknown positive values fail closed with `UNIMPLEMENTED` /
+// `ERROR_CODE_ENVELOPE_VERSION_UNSUPPORTED`.
+enum BootstrapRecordKind {
+  BOOTSTRAP_RECORD_KIND_UNSPECIFIED = 0;
+  BOOTSTRAP_RECORD_KIND_HELLO = 1;
+  BOOTSTRAP_RECORD_KIND_READY = 2;
+  BOOTSTRAP_RECORD_KIND_REGISTER_BINDING = 3;
+  BOOTSTRAP_RECORD_KIND_REVOKE_BINDING = 4;
+  BOOTSTRAP_RECORD_KIND_HEARTBEAT = 5;
+  BOOTSTRAP_RECORD_KIND_RECEIPT = 6;
+}
+
+// LocalTransportKind enumerates permitted device-local IPC transports.
+// TCP loopback and Linux abstract-namespace Unix sockets are explicitly
+// forbidden and have no enum representation.
+enum LocalTransportKind {
+  LOCAL_TRANSPORT_KIND_UNSPECIFIED = 0;
+  // Private filesystem-pathname AF_UNIX SOCK_STREAM (0700 dir, 0600 socket).
+  LOCAL_TRANSPORT_KIND_UNIX_DOMAIN_SOCKET = 1;
+  // Windows local Named Pipe (`\\.\pipe\LOCAL\...`) with explicit logon-SID DACL.
+  LOCAL_TRANSPORT_KIND_WINDOWS_NAMED_PIPE = 2;
+}
+
+// PinKeyAlgorithm identifies the pinned ephemeral leaf public-key algorithm.
+// `local-ipc-platform/1` pins Ed25519 as the active Slice A profile; ECDSA
+// P-256 is reserved as a non-RSA algorithm slot. Neither permits RSA or
+// unauthenticated transport.
+enum PinKeyAlgorithm {
+  PIN_KEY_ALGORITHM_UNSPECIFIED = 0;
+  PIN_KEY_ALGORITHM_ED25519 = 1;
+  PIN_KEY_ALGORITHM_ECDSA_P256 = 2;
+}
+
+// BindingRevocationReason records why the native host retired a window binding.
+// Revoking a local binding tears down local IPC only and never confirms Core
+// Run cancellation.
+enum BindingRevocationReason {
+  BINDING_REVOCATION_REASON_UNSPECIFIED = 0;
+  BINDING_REVOCATION_REASON_WINDOW_CLOSED = 1;
+  BINDING_REVOCATION_REASON_NAVIGATION_OR_RELOAD = 2;
+  BINDING_REVOCATION_REASON_SESSION_REAUTHENTICATED = 3;
+  BINDING_REVOCATION_REASON_SESSION_OR_DEVICE_REVOKED = 4;
+  BINDING_REVOCATION_REASON_KEY_ROTATION = 5;
+  BINDING_REVOCATION_REASON_HOST_SHUTDOWN = 6;
+  BINDING_REVOCATION_REASON_SECURITY_FENCE = 7;
+}
+
+// BootstrapReceiptDisposition records how the receiver processed an
+// acknowledged control operation.
+enum BootstrapReceiptDisposition {
+  BOOTSTRAP_RECEIPT_DISPOSITION_UNSPECIFIED = 0;
+  // Operation validated and applied for the first time.
+  BOOTSTRAP_RECEIPT_DISPOSITION_ACCEPTED = 1;
+  // Identical operation_id and canonical projection replayed prior receipt.
+  BOOTSTRAP_RECEIPT_DISPOSITION_DUPLICATE_REPLAYED = 2;
+  // Reused operation_id with changed projection; all bindings fenced.
+  BOOTSTRAP_RECEIPT_DISPOSITION_REJECTED_CONFLICT = 3;
+  // Live window (8) or launch tombstone (64) capacity reached without eviction.
+  BOOTSTRAP_RECEIPT_DISPOSITION_REJECTED_CAPACITY = 4;
+  // Receiver fenced all bindings due to protocol, incarnation, or liveness fault.
+  BOOTSTRAP_RECEIPT_DISPOSITION_FENCED = 5;
+}
+
+// PublicKeyPin binds one ephemeral self-signed X.509 v3 leaf certificate and
+// its exact 32-byte SubjectPublicKeyInfo SHA-256 digest. Private key material
+// never leaves the owning process and is never carried in this message.
+message PublicKeyPin {
+  PinKeyAlgorithm algorithm = 1;
+  // Exact 32-byte SHA-256 digest of the leaf SubjectPublicKeyInfo DER.
+  bytes spki_sha256 = 2;
+  // Single self-signed X.509 v3 leaf certificate DER (1..=2,048 bytes).
+  // No intermediate chains, no PEM wrappers, and never private keys.
+  bytes leaf_certificate_der = 3;
+}
+
+// LocalEndpointRef identifies the exclusively owned local IPC endpoint bound
+// by agentd for this launch incarnation.
+message LocalEndpointRef {
+  LocalTransportKind transport_kind = 1;
+  // Bounded local pathname or `\\.\pipe\LOCAL\...` name (1..=256 UTF-8 bytes;
+  // macOS UDS pathnames <= 103 bytes). Never TCP, HTTP, or abstract `\0` UDS.
+  string endpoint_address = 2;
+}
+
+// BindingLinkage binds one native window, document generation, host Session
+// epoch, binding generation, and Core-issued opaque caller reference.
+// Carries ZERO credentials, ZERO TLS private keys, and ZERO Run content.
+message BindingLinkage {
+  string binding_id = 1;
+  string tenant_id = 2;
+  string actor_id = 3;
+  string device_id = 4;
+  string session_id = 5;
+  // Positive signed-bigint [1, 9223372036854775807] host Session epoch.
+  uint64 session_epoch = 6;
+  string window_instance_id = 7;
+  // Fresh per-instance random document generation tag (1..=128 bytes).
+  string document_generation = 8;
+  // Positive signed-bigint [1, 9223372036854775807] binding generation.
+  uint64 binding_generation = 9;
+  // Opaque Core-issued caller reference (1..=128 bytes); not a bearer token.
+  string caller_reference = 10;
+  // Exact purpose discriminator `"agentd-local/1"`.
+  string purpose = 11;
+  // Strictly after frame `sent_at` and bounded `<= 5m` (300 seconds).
+  google.protobuf.Timestamp expires_at = 12;
+}
+
+// BootstrapHello is sent by the native host after verifying `BootstrapReady`
+// and the retained child process lifetime, echoing the 32-byte launch challenge.
+message BootstrapHello {
+  // Exact profile identifier `"desktop-agentd-binding/1"`.
+  string protocol_profile = 1;
+  string host_incarnation_id = 2;
+  string agentd_incarnation_id = 3;
+  // Exact 32-byte echo of `BootstrapReady.launch_challenge`.
+  bytes echoed_launch_challenge = 4;
+}
+
+// BootstrapReady is sent by agentd upon startup (and on server key rotation)
+// to announce its fresh incarnation, 32-byte challenge, server public-key pin,
+// local IPC endpoint, and bounded server-key expiry.
+message BootstrapReady {
+  // Exact profile identifier `"desktop-agentd-binding/1"`.
+  string protocol_profile = 1;
+  string agentd_incarnation_id = 2;
+  // Exact 32-byte CSPRNG launch challenge to be echoed by `BootstrapHello`.
+  bytes launch_challenge = 3;
+  PublicKeyPin server_key_pin = 4;
+  LocalEndpointRef endpoint = 5;
+  // Strictly after frame `sent_at` and bounded `<= 30m` (1,800 seconds).
+  google.protobuf.Timestamp server_key_expires_at = 6;
+}
+
+// RegisterBinding registers one native window's immutable linkage and ephemeral
+// client public-key pin. Only a matching `BootstrapReceipt` with `ACCEPTED` or
+// `DUPLICATE_REPLAYED` enables the binding on the host.
+message RegisterBinding {
+  BindingLinkage linkage = 1;
+  PublicKeyPin client_key_pin = 2;
+}
+
+// RevokeBinding permanently retires a window binding generation. Duplicate
+// revocations are idempotent and never re-enable a retired binding.
+message RevokeBinding {
+  string binding_id = 1;
+  string window_instance_id = 2;
+  uint64 session_epoch = 3;
+  uint64 binding_generation = 4;
+  BindingRevocationReason reason = 5;
+}
+
+// BootstrapHeartbeat reports liveness and bounded registry counts every 1s.
+// Missing heartbeats for 3s fence all bindings; heartbeats never extend binding
+// or server-key expiry.
+message BootstrapHeartbeat {
+  // Active window bindings reported by sender (bounded `<= 8`).
+  uint32 active_binding_count = 1;
+  // Registration/tombstone identities in this launch namespace (bounded `<= 64`).
+  uint32 tombstone_count = 2;
+  google.protobuf.Timestamp sent_at = 3;
+}
+
+// BootstrapReceipt acknowledges one peer control operation by sequence,
+// operation_id, kind, and disposition.
+message BootstrapReceipt {
+  // Positive signed-bigint [1, 9223372036854775807] acknowledged peer sequence.
+  uint64 acked_sequence = 1;
+  string acked_operation_id = 2;
+  // Must be one of HELLO, READY, REGISTER_BINDING, REVOKE_BINDING, HEARTBEAT.
+  BootstrapRecordKind acked_kind = 3;
+  BootstrapReceiptDisposition disposition = 4;
+  // Non-empty for REGISTER_BINDING and REVOKE_BINDING receipts; empty otherwise.
+  string binding_id = 5;
+  // Positive signed-bigint for REGISTER_BINDING and REVOKE_BINDING; 0 otherwise.
+  uint64 binding_generation = 6;
+  google.protobuf.Timestamp recorded_at = 7;
+}
+
+// BootstrapControlFrame is the single versioned envelope serialized inside each
+// `u32be`-length-prefixed frame (`1..=16,384` bytes) on the private control
+// channel.
+message BootstrapControlFrame {
+  // Exact profile identifier `"desktop-agentd-binding/1"`.
+  string protocol_profile = 1;
+  BootstrapDirection direction = 2;
+  // Positive contiguous per-direction sequence in [1, 9223372036854775807].
+  uint64 sequence = 3;
+  // Non-empty for all records except initial pre-Hello `BootstrapReady`.
+  string host_incarnation_id = 4;
+  string agentd_incarnation_id = 5;
+  // Stable sender-scoped operation identifier (1..=128 printable ASCII bytes).
+  string operation_id = 6;
+  BootstrapRecordKind kind = 7;
+  google.protobuf.Timestamp sent_at = 8;
+
+  // Must match `kind` 1:1.
+  oneof record {
+    BootstrapHello hello = 9;
+    BootstrapReady ready = 10;
+    RegisterBinding register_binding = 11;
+    RevokeBinding revoke_binding = 12;
+    BootstrapHeartbeat heartbeat = 13;
+    BootstrapReceipt receipt = 14;
+  }
+}
