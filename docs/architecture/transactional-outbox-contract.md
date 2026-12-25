@@ -95,6 +95,8 @@ aggregate kind, permitted logical destinations, and payload ceiling before any
 production insert API is exported. Canonical-shape checks alone are not a
 registry and cannot make an unknown Event Type valid.
 
+> **Slice A Task control extension (G3, `#356`):** The closed registry of 12 versioned C2 Task/Run/Approval Domain Event descriptors (`schema_version = 1`, logical destination `domain-events`, payload kinds `0x10..0x1b`) is specified separately in [Task control audit and delivery descriptors](../contracts/task-control-audit-outbox.md). All P03-08A storage, relay, and message-producer rules above remain unchanged.
+
 ### 4.2 `domain.transactional_outbox`
 
 | Fact | Owner | Mutability | Required rule |

@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "classification": "synthetic-no-secrets",
+  "contract": "docs/contracts/task-control-audit-outbox.md",
+  "registries": {
+    "auditActions": [
+      "task.create",
+      "run.start",
+      "run.cancel.request",
+      "approval.request",
+      "approval.decide",
+      "approval.revoke",
+      "approval.consume",
+      "run.report"
+    ],
+    "auditTargetTypes": [
+      "task",
+      "run",
+      "approval"
+    ],
+    "domainEventTypes": [
+      "task.created",
+      "run.queued",
+      "run.started",
+      "run.approval_required",
+      "approval.decided",
+      "approval.revoked",
+      "approval.consumed",
+      "run.cancel_requested",
+      "run.blocked",
+      "run.completed",
+      "run.failed",
+      "run.cancelled"
+    ],
+    "destinations": [
+      "domain-events"
+    ]
+  },
+  "files": {
+    "descriptors.json": "37660b3d60caa154473dbc0e82426bab145dc405384f14dd1465deb9141074dc",
+    "audit-vectors.json": "9e5e21c16a80c886352e9d7aa495a1bc2cff488bc2bff35b9e64218679255714",
+    "domain-event-vectors.json": "db15b38d470218afba91da2603fdf1b87be11e1f2c1a93f05ccebd6f9a6c66f3"
+  },
+  "forbiddenFieldNames": [
+    "messagePlaintext",
+    "filePlaintext",
+    "prompt",
+    "modelResponse",
+    "token",
+    "capabilityGrant",
+    "capabilityGrantBytes",
+    "capabilityGrantSignature",
+    "claimToken",
+    "nonce",
+    "signature",
+    "privateKey",
+    "publicKey",
+    "recoveryEnvelope",
+    "encryptedFieldCiphertext",
+    "devAuthoredPayload",
+    "rawActionArguments",
+    "unreviewedSensitiveHash",
+    "actionCommitment",
+    "diagnosticText",
+    "workspacePath",
+    "filePath"
+  ]
+}

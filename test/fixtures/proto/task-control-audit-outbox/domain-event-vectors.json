@@ -1,0 +1,653 @@
+{
+  "schemaVersion": 1,
+  "positiveEvents": [
+    {
+      "tenantId": "tenant-task-audit-01",
+      "eventId": "evt-task-created-01",
+      "eventType": "task.created",
+      "schemaVersion": 1,
+      "aggregateKind": "task",
+      "aggregateId": "task-tc-01",
+      "destination": "domain-events",
+      "occurredAt": "2026-10-18T08:00:00.000000000Z",
+      "replayGeneration": 0,
+      "outboxEntryId": "1001",
+      "payload": {
+        "taskId": "task-tc-01",
+        "channelId": "chan-tc-01",
+        "taskThreadId": "thread-tc-01",
+        "contextManifestId": "manifest-tc-01",
+        "manifestVersion": "1",
+        "targetRuntimeId": "rt-dev-01",
+        "policyVersion": "policy-task-control-v1",
+        "taskState": 1,
+        "createdAt": "2026-10-18T08:00:00.000000000Z"
+      },
+      "payloadHex": "10010000000a7461736b2d74632d30310000000a6368616e2d74632d30310000000c7468726561642d74632d30310000000e6d616e69666573742d74632d303100000000000000010000000972742d6465762d303100000016706f6c6963792d7461736b2d636f6e74726f6c2d763101000000006ad47c8000000000",
+      "envelopeHex": "0801121474656e616e742d7461736b2d61756469742d30311a136576742d7461736b2d637265617465642d3031220c7461736b2e63726561746564280132060880f9d1d6063a7c10010000000a7461736b2d74632d30310000000a6368616e2d74632d30310000000c7468726561642d74632d30310000000e6d616e69666573742d74632d303100000000000000010000000972742d6465762d303100000016706f6c6963792d7461736b2d636f6e74726f6c2d763101000000006ad47c800000000040e907",
+      "messageIdHex": "97811299ea828099412df0375c1f243af71a84a611bba17451dddc61e81a444b"
+    },
+    {
+      "tenantId": "tenant-task-audit-01",
+      "eventId": "evt-run-queued-01",
+      "eventType": "run.queued",
+      "schemaVersion": 1,
+      "aggregateKind": "run",
+      "aggregateId": "run-tc-01",
+      "destination": "domain-events",
+      "occurredAt": "2026-10-18T08:01:00.000000000Z",
+      "replayGeneration": 0,
+      "outboxEntryId": "1002",
+      "payload": {
+        "taskId": "task-tc-01",
+        "runId": "run-tc-01",
+        "attempt": 1,
+        "controlRevision": "1",
+        "targetRuntimeId": "rt-dev-01",
+        "contextManifestId": "manifest-tc-01",
+        "manifestVersion": "1",
+        "policyVersion": "policy-task-control-v1",
+        "queuedAt": "2026-10-18T08:01:00.000000000Z"
+      },
+      "payloadHex": "11010000000a7461736b2d74632d30310000000972756e2d74632d30310000000100000000000000010000000972742d6465762d30310000000e6d616e69666573742d74632d3031000000000000000100000016706f6c6963792d7461736b2d636f6e74726f6c2d7631000000006ad47cbc00000000",
+      "envelopeHex": "0801121474656e616e742d7461736b2d61756469742d30311a116576742d72756e2d7175657565642d3031220a72756e2e7175657565642801320608bcf9d1d6063a7611010000000a7461736b2d74632d30310000000972756e2d74632d30310000000100000000000000010000000972742d6465762d30310000000e6d616e69666573742d74632d3031000000000000000100000016706f6c6963792d7461736b2d636f6e74726f6c2d7631000000006ad47cbc0000000040ea07",
+      "messageIdHex": "d970816535f6b3141e32aeb3d38a62eb914babf81c3844def11b136873100f88"
+    },
+    {
+      "tenantId": "tenant-task-audit-01",
+      "eventId": "evt-run-started-01",
+      "eventType": "run.started",
+      "schemaVersion": 1,
+      "aggregateKind": "run",
+      "aggregateId": "run-tc-01",
+      "destination": "domain-events",
+      "occurredAt": "2026-10-18T08:02:00.123456789Z",
+      "replayGeneration": 0,
+      "outboxEntryId": "1003",
+      "payload": {
+        "taskId": "task-tc-01",
+        "runId": "run-tc-01",
+        "controlRevision": "2",
+        "canonicalRunEventSeq": "1",
+        "runtimeId": "rt-dev-01",
+        "runtimeGeneration": "1",
+        "ownerGeneration": "1",
+        "runFence": "1",
+        "executionLeaseId": "lease-tc-01",
+        "startedAt": "2026-10-18T08:02:00.123456789Z"
+      },
+      "payloadHex": "12010000000a7461736b2d74632d30310000000972756e2d74632d3031000000000000000200000000000000010000000972742d6465762d30310000000000000001000000000000000100000000000000010000000b6c656173652d74632d3031000000006ad47cf8075bcd15",
+      "envelopeHex": "0801121474656e616e742d7461736b2d61756469742d30311a126576742d72756e2d737461727465642d3031220b72756e2e737461727465642801320b08f8f9d1d60610959aef3a3a6d12010000000a7461736b2d74632d30310000000972756e2d74632d3031000000000000000200000000000000010000000972742d6465762d30310000000000000001000000000000000100000000000000010000000b6c656173652d74632d3031000000006ad47cf8075bcd1540eb07",
+      "messageIdHex": "ab7b7f0a6e51ad260d74bdf30a043409aa0726834b9a03dba94c1faba4fdbd8e"
+    },
+    {
+      "tenantId": "tenant-task-audit-01",
+      "eventId": "evt-approval-req-01",
+      "eventType": "run.approval_required",
+      "schemaVersion": 1,
+      "aggregateKind": "run",
+      "aggregateId": "run-tc-01",
+      "destination": "domain-events",
+      "occurredAt": "2026-10-18T08:03:00.000000000Z",
+      "replayGeneration": 0,
+      "outboxEntryId": "1004",
+      "payload": {
+        "taskId": "task-tc-01",
+        "runId": "run-tc-01",
+        "approvalId": "approval-tc-01",
+        "controlRevision": "3",
+        "canonicalRunEventSeq": "2",
+        "actionId": "act-noop-01",
+        "actionVersion": "1",
+        "adapterId": "noop",
+        "adapterVersion": "1",
+        "targetRuntimeId": "rt-dev-01",
+        "targetDeviceId": "dev-01",
+        "ownerGeneration": "1",
+        "runFence": "1",
+        "approvalScope": 1,
+        "policyVersion": "policy-task-control-v1",
+        "expiresAt": "2026-10-18T08:33:00.000000000Z"
+      },
+      "payloadHex": "13010000000a7461736b2d74632d30310000000972756e2d74632d30310000000e617070726f76616c2d74632d3031000000000000000300000000000000020000000b6163742d6e6f6f702d30310000000000000001000000046e6f6f7000000000000000010000000972742d6465762d3031000000066465762d3031000000000000000100000000000000010100000016706f6c6963792d7461736b2d636f6e74726f6c2d7631000000006ad4843c00000000",
+      "envelopeHex": "0801121474656e616e742d7461736b2d61756469742d30311a136576742d617070726f76616c2d7265712d3031221572756e2e617070726f76616c5f72657175697265642801320608b4fad1d6063ab40113010000000a7461736b2d74632d30310000000972756e2d74632d30310000000e617070726f76616c2d74632d3031000000000000000300000000000000020000000b6163742d6e6f6f702d30310000000000000001000000046e6f6f7000000000000000010000000972742d6465762d3031000000066465762d3031000000000000000100000000000000010100000016706f6c6963792d7461736b2d636f6e74726f6c2d7631000000006ad4843c0000000040ec07",
+      "messageIdHex": "48283008826e3d5df78962b5ab17a859f9553d4ad499bc2d1daee8de32741a01"
+    },
+    {
+      "tenantId": "tenant-task-audit-01",
+      "eventId": "evt-approval-dec-01",
+      "eventType": "approval.decided",
+      "schemaVersion": 1,
+      "aggregateKind": "approval",
+      "aggregateId": "approval-tc-01",
+      "destination": "domain-events",
+      "occurredAt": "2026-10-18T08:04:00.000000000Z",
+      "replayGeneration": 0,
+      "outboxEntryId": "1005",
+      "payload": {
+        "taskId": "task-tc-01",
+        "runId": "run-tc-01",
+        "approvalId": "approval-tc-01",
+        "controlRevision": "4",
+        "decisionRevision": "2",
+        "approvalState": 2,
+        "approvalScope": 1,
+        "issuedCapabilityGrantId": "grant-tc-01",
+        "cancellationIntentId": null,
+        "policyVersion": "policy-task-control-v1",
+        "decidedAt": "2026-10-18T08:04:00.000000000Z",
+        "expiresAt": "2026-10-18T08:19:00.000000000Z"
+      },
+      "payloadHex": "14010000000a7461736b2d74632d30310000000972756e2d74632d30310000000e617070726f76616c2d74632d3031000000000000000400000000000000020201010000000b6772616e742d74632d30310000000016706f6c6963792d7461736b2d636f6e74726f6c2d7631000000006ad47d700000000001000000006ad480f400000000",
+      "envelopeHex": "0801121474656e616e742d7461736b2d61756469742d30311a136576742d617070726f76616c2d6465632d30312210617070726f76616c2e646563696465642801320608f0fad1d6063a850114010000000a7461736b2d74632d30310000000972756e2d74632d30310000000e617070726f76616c2d74632d3031000000000000000400000000000000020201010000000b6772616e742d74632d30310000000016706f6c6963792d7461736b2d636f6e74726f6c2d7631000000006ad47d700000000001000000006ad480f40000000040ed07",
+      "messageIdHex": "7418b13ce17b763242fdc22834dde7fd2edef8e5440b8d94ec85fed1f10a8d95"
+    },
+    {
+      "tenantId": "tenant-task-audit-01",
+      "eventId": "evt-approval-rev-01",
+      "eventType": "approval.revoked",
+      "schemaVersion": 1,
+      "aggregateKind": "approval",
+      "aggregateId": "approval-tc-02",
+      "destination": "domain-events",
+      "occurredAt": "2026-10-18T08:06:00.000000000Z",
+      "replayGeneration": 0,
+      "outboxEntryId": "1006",
+      "payload": {
+        "taskId": "task-tc-01",
+        "runId": "run-tc-01",
+        "approvalId": "approval-tc-02",
+        "controlRevision": "6",
+        "decisionRevision": "3",
+        "revokedCapabilityGrantId": "grant-tc-02",
+        "policyVersion": "policy-task-control-v1",
+        "revokedAt": "2026-10-18T08:06:00.000000000Z"
+      },
+      "payloadHex": "15010000000a7461736b2d74632d30310000000972756e2d74632d30310000000e617070726f76616c2d74632d303200000000000000060000000000000003010000000b6772616e742d74632d303200000016706f6c6963792d7461736b2d636f6e74726f6c2d7631000000006ad47de800000000",
+      "envelopeHex": "0801121474656e616e742d7461736b2d61756469742d30311a136576742d617070726f76616c2d7265762d30312210617070726f76616c2e7265766f6b65642801320608e8fbd1d6063a7515010000000a7461736b2d74632d30310000000972756e2d74632d30310000000e617070726f76616c2d74632d303200000000000000060000000000000003010000000b6772616e742d74632d303200000016706f6c6963792d7461736b2d636f6e74726f6c2d7631000000006ad47de80000000040ee07",
+      "messageIdHex": "bf7ef6ebc90b1fb156c33bf42bc1a584b58df8e21400cf7bccf420b212d9657b"
+    },
+    {
+      "tenantId": "tenant-task-audit-01",
+      "eventId": "evt-approval-cons-01",
+      "eventType": "approval.consumed",
+      "schemaVersion": 1,
+      "aggregateKind": "approval",
+      "aggregateId": "approval-tc-01",
+      "destination": "domain-events",
+      "occurredAt": "2026-10-18T08:05:00.000000000Z",
+      "replayGeneration": 0,
+      "outboxEntryId": "1007",
+      "payload": {
+        "taskId": "task-tc-01",
+        "runId": "run-tc-01",
+        "approvalId": "approval-tc-01",
+        "consumptionId": "consume-tc-01",
+        "controlRevision": "5",
+        "decisionRevision": "2",
+        "actionId": "act-noop-01",
+        "actionVersion": "1",
+        "ownerGeneration": "1",
+        "runFence": "1",
+        "consumedAt": "2026-10-18T08:05:00.000000000Z"
+      },
+      "payloadHex": "16010000000a7461736b2d74632d30310000000972756e2d74632d30310000000e617070726f76616c2d74632d30310000000d636f6e73756d652d74632d3031000000000000000500000000000000020000000b6163742d6e6f6f702d3031000000000000000100000000000000010000000000000001000000006ad47dac00000000",
+      "envelopeHex": "0801121474656e616e742d7461736b2d61756469742d30311a146576742d617070726f76616c2d636f6e732d30312211617070726f76616c2e636f6e73756d65642801320608acfbd1d6063a830116010000000a7461736b2d74632d30310000000972756e2d74632d30310000000e617070726f76616c2d74632d30310000000d636f6e73756d652d74632d3031000000000000000500000000000000020000000b6163742d6e6f6f702d3031000000000000000100000000000000010000000000000001000000006ad47dac0000000040ef07",
+      "messageIdHex": "d400a81776757d72329b8288e1884718afcf6722fd888ac5a5768f90642f20ae"
+    },
+    {
+      "tenantId": "tenant-task-audit-01",
+      "eventId": "evt-cancel-req-01",
+      "eventType": "run.cancel_requested",
+      "schemaVersion": 1,
+      "aggregateKind": "run",
+      "aggregateId": "run-tc-01",
+      "destination": "domain-events",
+      "occurredAt": "2026-10-18T08:07:00.000000000Z",
+      "replayGeneration": 0,
+      "outboxEntryId": "1008",
+      "payload": {
+        "taskId": "task-tc-01",
+        "runId": "run-tc-01",
+        "cancellationIntentId": "cancel-tc-01",
+        "intentVersion": "1",
+        "controlRevision": "7",
+        "cause": 1,
+        "disposition": 1,
+        "sourceApprovalId": null,
+        "requestedAt": "2026-10-18T08:07:00.000000000Z"
+      },
+      "payloadHex": "17010000000a7461736b2d74632d30310000000972756e2d74632d30310000000c63616e63656c2d74632d303100000000000000010000000000000007010100000000006ad47e2400000000",
+      "envelopeHex": "0801121474656e616e742d7461736b2d61756469742d30311a116576742d63616e63656c2d7265712d3031221472756e2e63616e63656c5f7265717565737465642801320608a4fcd1d6063a4c17010000000a7461736b2d74632d30310000000972756e2d74632d30310000000c63616e63656c2d74632d303100000000000000010000000000000007010100000000006ad47e240000000040f007",
+      "messageIdHex": "2ed07cf9dac24bd225d900ccca4c930363f2def7212694329c4500bcdf66179a"
+    },
+    {
+      "tenantId": "tenant-task-audit-01",
+      "eventId": "evt-run-blocked-01",
+      "eventType": "run.blocked",
+      "schemaVersion": 1,
+      "aggregateKind": "run",
+      "aggregateId": "run-tc-01",
+      "destination": "domain-events",
+      "occurredAt": "2026-10-18T08:07:30.000000000Z",
+      "replayGeneration": 0,
+      "outboxEntryId": "1009",
+      "payload": {
+        "taskId": "task-tc-01",
+        "runId": "run-tc-01",
+        "controlRevision": "8",
+        "canonicalRunEventSeq": "5",
+        "blockReason": 3,
+        "subjectId": "approval-tc-02",
+        "policyVersion": "policy-task-control-v1",
+        "blockedAt": "2026-10-18T08:07:30.000000000Z"
+      },
+      "payloadHex": "18010000000a7461736b2d74632d30310000000972756e2d74632d30310000000000000008000000000000000503010000000e617070726f76616c2d74632d303200000016706f6c6963792d7461736b2d636f6e74726f6c2d7631000000006ad47e4200000000",
+      "envelopeHex": "0801121474656e616e742d7461736b2d61756469742d30311a126576742d72756e2d626c6f636b65642d3031220b72756e2e626c6f636b65642801320608c2fcd1d6063a6718010000000a7461736b2d74632d30310000000972756e2d74632d30310000000000000008000000000000000503010000000e617070726f76616c2d74632d303200000016706f6c6963792d7461736b2d636f6e74726f6c2d7631000000006ad47e420000000040f107",
+      "messageIdHex": "0b6087994eaf9e9ae839cc8cce0dd41d246092ea05585821689b8b9b7be0eae2"
+    },
+    {
+      "tenantId": "tenant-task-audit-01",
+      "eventId": "evt-run-completed-01",
+      "eventType": "run.completed",
+      "schemaVersion": 1,
+      "aggregateKind": "run",
+      "aggregateId": "run-tc-02",
+      "destination": "domain-events",
+      "occurredAt": "2026-10-18T08:12:00.000000000Z",
+      "replayGeneration": 0,
+      "outboxEntryId": "1010",
+      "payload": {
+        "taskId": "task-tc-02",
+        "runId": "run-tc-02",
+        "controlRevision": "4",
+        "canonicalRunEventSeq": "4",
+        "ownerGeneration": "1",
+        "runFence": "1",
+        "cleanupEvidenceId": "cleanup-ev-01",
+        "cleanupVerdict": 2,
+        "finishedAt": "2026-10-18T08:12:00.000000000Z"
+      },
+      "payloadHex": "19010000000a7461736b2d74632d30320000000972756e2d74632d303200000000000000040000000000000004000000000000000100000000000000010000000d636c65616e75702d65762d303102000000006ad47f5000000000",
+      "envelopeHex": "0801121474656e616e742d7461736b2d61756469742d30311a146576742d72756e2d636f6d706c657465642d3031220d72756e2e636f6d706c657465642801320608d0fed1d6063a5b19010000000a7461736b2d74632d30320000000972756e2d74632d303200000000000000040000000000000004000000000000000100000000000000010000000d636c65616e75702d65762d303102000000006ad47f500000000040f207",
+      "messageIdHex": "75f92b001e4a8b5effb1b8c4364179efd3bf267c48750c6b9a6f6a5535770281"
+    },
+    {
+      "tenantId": "tenant-task-audit-01",
+      "eventId": "evt-run-failed-01",
+      "eventType": "run.failed",
+      "schemaVersion": 1,
+      "aggregateKind": "run",
+      "aggregateId": "run-tc-03",
+      "destination": "domain-events",
+      "occurredAt": "2026-10-18T08:13:00.000000000Z",
+      "replayGeneration": 0,
+      "outboxEntryId": "1011",
+      "payload": {
+        "taskId": "task-tc-03",
+        "runId": "run-tc-03",
+        "controlRevision": "5",
+        "canonicalRunEventSeq": "5",
+        "ownerGeneration": "1",
+        "runFence": "1",
+        "failureReasonCode": 1,
+        "cleanupEvidenceId": "cleanup-ev-fail-01",
+        "cleanupVerdict": 3,
+        "safetyBarrierId": "barrier-tc-01",
+        "finishedAt": "2026-10-18T08:13:00.000000000Z"
+      },
+      "payloadHex": "1a010000000a7461736b2d74632d30330000000972756e2d74632d30330000000000000005000000000000000500000000000000010000000000000001010100000012636c65616e75702d65762d6661696c2d303103010000000d626172726965722d74632d3031000000006ad47f8c00000000",
+      "envelopeHex": "0801121474656e616e742d7461736b2d61756469742d30311a116576742d72756e2d6661696c65642d3031220a72756e2e6661696c656428013206088cffd1d6063a741a010000000a7461736b2d74632d30330000000972756e2d74632d30330000000000000005000000000000000500000000000000010000000000000001010100000012636c65616e75702d65762d6661696c2d303103010000000d626172726965722d74632d3031000000006ad47f8c0000000040f307",
+      "messageIdHex": "3e7aa691b2ff88bd02ac00a641daf1da469b0f98318d80f75fcf028b5040af2e"
+    },
+    {
+      "tenantId": "tenant-task-audit-01",
+      "eventId": "evt-run-cancelled-01",
+      "eventType": "run.cancelled",
+      "schemaVersion": 1,
+      "aggregateKind": "run",
+      "aggregateId": "run-tc-01",
+      "destination": "domain-events",
+      "occurredAt": "2026-10-18T08:14:00.000000000Z",
+      "replayGeneration": 0,
+      "outboxEntryId": "1012",
+      "payload": {
+        "taskId": "task-tc-01",
+        "runId": "run-tc-01",
+        "controlRevision": "9",
+        "canonicalRunEventSeq": "6",
+        "cancellationIntentId": "cancel-tc-01",
+        "cancellationDisposition": 2,
+        "ownerGeneration": "1",
+        "cleanupEvidenceId": "cleanup-ev-cancel-01",
+        "cleanupVerdict": 1,
+        "finishedAt": "2026-10-18T08:14:00.000000000Z"
+      },
+      "payloadHex": "1b010000000a7461736b2d74632d30310000000972756e2d74632d3031000000000000000900000000000000060000000c63616e63656c2d74632d3031020100000000000000010100000014636c65616e75702d65762d63616e63656c2d303101000000006ad47fc800000000",
+      "envelopeHex": "0801121474656e616e742d7461736b2d61756469742d30311a146576742d72756e2d63616e63656c6c65642d3031220d72756e2e63616e63656c6c65642801320608c8ffd1d6063a6d1b010000000a7461736b2d74632d30310000000972756e2d74632d3031000000000000000900000000000000060000000c63616e63656c2d74632d3031020100000000000000010100000014636c65616e75702d65762d63616e63656c2d303101000000006ad47fc80000000040f407",
+      "messageIdHex": "cc5b5f504cef19e28c10b3a16c5e098f49196f95c831007a1237ec55223b4f03"
+    }
+  ],
+  "duplicateCases": [
+    {
+      "id": "event-dup-exact",
+      "baseEventType": "task.created",
+      "expected": "duplicate-exact"
+    },
+    {
+      "id": "event-dup-distinct-tenant",
+      "baseEventType": "task.created",
+      "mutation": {
+        "operation": "set",
+        "path": "tenantId",
+        "value": "tenant-task-audit-02"
+      },
+      "expected": "distinct-tenant"
+    },
+    {
+      "id": "event-dup-changed-payload",
+      "baseEventType": "task.created",
+      "mutation": {
+        "operation": "set",
+        "path": "payloadHex",
+        "value": "10010000000a7461736b2d74632d30310000000a6368616e2d74632d30310000000c7468726561642d74632d30310000000e6d616e69666573742d74632d303100000000000000010000000972742d6465762d303100000016706f6c6963792d7461736b2d636f6e74726f6c2d763101000000006ad47c80000000ff"
+      },
+      "expected": "idempotency-conflict"
+    },
+    {
+      "id": "event-dup-changed-type",
+      "baseEventType": "task.created",
+      "mutation": {
+        "operation": "set",
+        "path": "eventType",
+        "value": "run.queued"
+      },
+      "expected": "idempotency-conflict"
+    },
+    {
+      "id": "event-dup-changed-occurred-at",
+      "baseEventType": "task.created",
+      "mutation": {
+        "operation": "set",
+        "path": "occurredAt",
+        "value": "2026-10-18T08:00:01.000000000Z"
+      },
+      "expected": "idempotency-conflict"
+    }
+  ],
+  "rejectedMutations": [
+    {
+      "id": "unknown-event-type",
+      "baseEventType": "task.created",
+      "operation": "set",
+      "path": "eventType",
+      "value": "task.deleted",
+      "expectedCode": "registry-unknown"
+    },
+    {
+      "id": "wrong-schema-version",
+      "baseEventType": "task.created",
+      "operation": "set",
+      "path": "schemaVersion",
+      "value": 2,
+      "expectedCode": "registry-unknown"
+    },
+    {
+      "id": "unknown-destination",
+      "baseEventType": "task.created",
+      "operation": "set",
+      "path": "destination",
+      "value": "custom-broker-topic",
+      "expectedCode": "registry-unknown"
+    },
+    {
+      "id": "wrong-aggregate-kind",
+      "baseEventType": "task.created",
+      "operation": "set",
+      "path": "aggregateKind",
+      "value": "run",
+      "expectedCode": "invalid-value"
+    },
+    {
+      "id": "message-payload-kind-0x01-collision",
+      "baseEventType": "task.created",
+      "operation": "set",
+      "path": "payloadHex",
+      "value": "01010000000a7461736b2d74632d30310000000a6368616e2d74632d30310000000c7468726561642d74632d30310000000e6d616e69666573742d74632d303100000000000000010000000972742d6465762d303100000016706f6c6963792d7461736b2d636f6e74726f6c2d763101000000006ad47c8000000000",
+      "expectedCode": "registry-unknown"
+    },
+    {
+      "id": "wrong-task-payload-kind-swap",
+      "baseEventType": "task.created",
+      "operation": "set",
+      "path": "payloadHex",
+      "value": "11010000000a7461736b2d74632d30310000000a6368616e2d74632d30310000000c7468726561642d74632d30310000000e6d616e69666573742d74632d303100000000000000010000000972742d6465762d303100000016706f6c6963792d7461736b2d636f6e74726f6c2d763101000000006ad47c8000000000",
+      "expectedCode": "registry-unknown"
+    },
+    {
+      "id": "wrong-layout-version-byte",
+      "baseEventType": "task.created",
+      "operation": "set",
+      "path": "payloadHex",
+      "value": "10020000000a7461736b2d74632d30310000000a6368616e2d74632d30310000000c7468726561642d74632d30310000000e6d616e69666573742d74632d303100000000000000010000000972742d6465762d303100000016706f6c6963792d7461736b2d636f6e74726f6c2d763101000000006ad47c8000000000",
+      "expectedCode": "registry-unknown"
+    },
+    {
+      "id": "oversized-over-descriptor-ceiling",
+      "baseEventType": "task.created",
+      "operation": "oversize-payload",
+      "padBytes": 1025,
+      "expectedCode": "payload-too-large"
+    },
+    {
+      "id": "oversized-over-16k-task-ceiling",
+      "baseEventType": "run.approval_required",
+      "operation": "oversize-payload",
+      "padBytes": 16385,
+      "expectedCode": "payload-too-large"
+    },
+    {
+      "id": "oversized-over-262144-outbox-limit",
+      "baseEventType": "task.created",
+      "operation": "oversize-payload",
+      "padBytes": 262145,
+      "expectedCode": "payload-too-large"
+    },
+    {
+      "id": "trailing-payload-bytes",
+      "baseEventType": "task.created",
+      "operation": "set",
+      "path": "payloadHex",
+      "value": "10010000000a7461736b2d74632d30310000000a6368616e2d74632d30310000000c7468726561642d74632d30310000000e6d616e69666573742d74632d303100000000000000010000000972742d6465762d303100000016706f6c6963792d7461736b2d636f6e74726f6c2d763101000000006ad47c800000000000",
+      "expectedCode": "invalid-value"
+    },
+    {
+      "id": "aggregate-id-mismatch",
+      "baseEventType": "task.created",
+      "operation": "set",
+      "path": "aggregateId",
+      "value": "task-other-99",
+      "expectedCode": "invalid-value"
+    },
+    {
+      "id": "extra-property-payload",
+      "baseEventType": "task.created",
+      "operation": "add-field",
+      "path": "payload",
+      "field": "extraField",
+      "value": "x",
+      "expectedCode": "invalid-shape"
+    },
+    {
+      "id": "extra-property-record",
+      "baseEventType": "task.created",
+      "operation": "add-field",
+      "path": "",
+      "field": "brokerSubject",
+      "value": "nats.custom",
+      "expectedCode": "invalid-shape"
+    },
+    {
+      "id": "forbidden-encrypted-field-ciphertext",
+      "baseEventType": "task.created",
+      "operation": "add-field",
+      "path": "payload",
+      "field": "encryptedFieldCiphertext",
+      "value": "deadbeef",
+      "expectedCode": "minimized-data-violation"
+    },
+    {
+      "id": "forbidden-dev-authored-payload",
+      "baseEventType": "task.created",
+      "operation": "add-field",
+      "path": "payload",
+      "field": "devAuthoredPayload",
+      "value": "plain-title",
+      "expectedCode": "minimized-data-violation"
+    },
+    {
+      "id": "forbidden-prompt",
+      "baseEventType": "run.started",
+      "operation": "add-field",
+      "path": "payload",
+      "field": "prompt",
+      "value": "secret-prompt",
+      "expectedCode": "minimized-data-violation"
+    },
+    {
+      "id": "forbidden-raw-action-arguments",
+      "baseEventType": "run.approval_required",
+      "operation": "add-field",
+      "path": "payload",
+      "field": "rawActionArguments",
+      "value": "rm -rf",
+      "expectedCode": "minimized-data-violation"
+    },
+    {
+      "id": "forbidden-unreviewed-sensitive-hash",
+      "baseEventType": "run.approval_required",
+      "operation": "add-field",
+      "path": "payload",
+      "field": "unreviewedSensitiveHash",
+      "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "expectedCode": "minimized-data-violation"
+    },
+    {
+      "id": "forbidden-capability-grant",
+      "baseEventType": "approval.decided",
+      "operation": "add-field",
+      "path": "payload",
+      "field": "capabilityGrant",
+      "value": "grant-bytes",
+      "expectedCode": "minimized-data-violation"
+    },
+    {
+      "id": "forbidden-file-path",
+      "baseEventType": "run.completed",
+      "operation": "add-field",
+      "path": "payload",
+      "field": "filePath",
+      "value": "/etc/hosts",
+      "expectedCode": "minimized-data-violation"
+    },
+    {
+      "id": "forbidden-diagnostic-text",
+      "baseEventType": "run.failed",
+      "operation": "add-field",
+      "path": "payload",
+      "field": "diagnosticText",
+      "value": "stack trace",
+      "expectedCode": "minimized-data-violation"
+    },
+    {
+      "id": "cross-tenant-envelope-substitution",
+      "baseEventType": "task.created",
+      "operation": "set",
+      "path": "envelopeHex",
+      "value": "0801121174656e616e742d666f726569676e2d30321a136576742d7461736b2d637265617465642d3031220c7461736b2e63726561746564280132060880f9d1d6063a7c10010000000a7461736b2d74632d30310000000a6368616e2d74632d30310000000c7468726561642d74632d30310000000e6d616e69666573742d74632d303100000000000000010000000972742d6465762d303100000016706f6c6963792d7461736b2d636f6e74726f6c2d763101000000006ad47c800000000040e907",
+      "expectedCode": "tenant-mismatch"
+    },
+    {
+      "id": "message-id-mismatch",
+      "baseEventType": "task.created",
+      "operation": "set",
+      "path": "messageIdHex",
+      "value": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "expectedCode": "hash-mismatch"
+    },
+    {
+      "id": "envelope-event-mismatch",
+      "baseEventType": "task.created",
+      "operation": "set",
+      "path": "envelopeHex",
+      "value": "0801121474656e616e742d7461736b2d61756469742d30311a116576742d72756e2d7175657565642d3031220a72756e2e7175657565642801320608bcf9d1d6063a7611010000000a7461736b2d74632d30310000000972756e2d74632d30310000000100000000000000010000000972742d6465762d30310000000e6d616e69666573742d74632d3031000000000000000100000016706f6c6963792d7461736b2d636f6e74726f6c2d7631000000006ad47cbc0000000040ea07",
+      "expectedCode": "envelope-mismatch"
+    },
+    {
+      "id": "denied-approval-missing-cancel-intent",
+      "baseEventType": "approval.decided",
+      "operation": "patch",
+      "fields": {
+        "payload": {
+          "taskId": "task-tc-01",
+          "runId": "run-tc-01",
+          "approvalId": "approval-tc-01",
+          "controlRevision": "4",
+          "decisionRevision": "2",
+          "approvalState": 3,
+          "approvalScope": 1,
+          "issuedCapabilityGrantId": null,
+          "cancellationIntentId": null,
+          "policyVersion": "policy-task-control-v1",
+          "decidedAt": "2026-10-18T08:04:00.000000000Z",
+          "expiresAt": null
+        },
+        "payloadHex": "14010000000a7461736b2d74632d30310000000972756e2d74632d30310000000e617070726f76616c2d74632d3031000000000000000400000000000000020301000000000016706f6c6963792d7461736b2d636f6e74726f6c2d7631000000006ad47d700000000000"
+      },
+      "expectedCode": "invalid-value"
+    },
+    {
+      "id": "cleanup-failed-missing-barrier",
+      "baseEventType": "run.failed",
+      "operation": "patch",
+      "fields": {
+        "payload": {
+          "taskId": "task-tc-03",
+          "runId": "run-tc-03",
+          "controlRevision": "5",
+          "canonicalRunEventSeq": "5",
+          "ownerGeneration": "1",
+          "runFence": "1",
+          "failureReasonCode": 1,
+          "cleanupEvidenceId": "cleanup-ev-fail-01",
+          "cleanupVerdict": 3,
+          "safetyBarrierId": null,
+          "finishedAt": "2026-10-18T08:13:00.000000000Z"
+        },
+        "payloadHex": "1a010000000a7461736b2d74632d30330000000972756e2d74632d30330000000000000005000000000000000500000000000000010000000000000001010100000012636c65616e75702d65762d6661696c2d30310300000000006ad47f8c00000000"
+      },
+      "expectedCode": "invalid-value"
+    },
+    {
+      "id": "cancelled-never-admitted-with-owner",
+      "baseEventType": "run.cancelled",
+      "operation": "patch",
+      "fields": {
+        "payload": {
+          "taskId": "task-tc-01",
+          "runId": "run-tc-01",
+          "controlRevision": "9",
+          "canonicalRunEventSeq": "6",
+          "cancellationIntentId": "cancel-tc-01",
+          "cancellationDisposition": 3,
+          "ownerGeneration": "1",
+          "cleanupEvidenceId": "cleanup-ev-cancel-01",
+          "cleanupVerdict": 1,
+          "finishedAt": "2026-10-18T08:14:00.000000000Z"
+        },
+        "payloadHex": "1b010000000a7461736b2d74632d30310000000972756e2d74632d3031000000000000000900000000000000060000000c63616e63656c2d74632d3031030100000000000000010100000014636c65616e75702d65762d63616e63656c2d303101000000006ad47fc800000000"
+      },
+      "expectedCode": "invalid-value"
+    }
+  ]
+}
