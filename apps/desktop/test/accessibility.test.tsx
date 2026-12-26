@@ -1,4 +1,4 @@
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { threadlineTokens } from "@threadline/design-tokens";
 import axe from "axe-core";
 import { afterEach, describe, expect, test } from "vitest";
@@ -22,6 +22,17 @@ describe("accessibility baseline", () => {
     const results = await axe.run(container, {
       runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"] },
       // jsdom has no layout, so color contrast is asserted from the tokens below.
+      rules: { "color-contrast": { enabled: false } },
+    });
+    expect(results.violations.map((violation) => `${violation.id}: ${violation.nodes.map((node) => node.target.join(" ")).join(", ")}`)).toEqual([]);
+  });
+
+  test("axe reports no WCAG 2.1 AA violations while the Scheme C quick switcher is open", async () => {
+    const { container } = await renderShell();
+    fireEvent.click(screen.getByRole("button", { name: "打开快速搜索" }));
+    expect(screen.getByRole("dialog", { name: "快速跳转" })).toBeTruthy();
+    const results = await axe.run(container, {
+      runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"] },
       rules: { "color-contrast": { enabled: false } },
     });
     expect(results.violations.map((violation) => `${violation.id}: ${violation.nodes.map((node) => node.target.join(" ")).join(", ")}`)).toEqual([]);
