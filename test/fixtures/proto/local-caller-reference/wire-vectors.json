@@ -1,0 +1,2643 @@
+{
+  "schemaVersion": 1,
+  "profile": "desktop-agentd-binding/1",
+  "purpose": "agentd-local/1",
+  "classification": "synthetic-no-secrets",
+  "defaultPrincipal": {
+    "tenant_id": "tenant-syn-01",
+    "actor_id": "actor-human-syn-01",
+    "device_id": "device-syn-01",
+    "session_id": "session-syn-01"
+  },
+  "positiveFrames": [
+    {
+      "id": "issue-req-base-with-narrowing",
+      "type": "IssueLocalCallerReferenceRequest",
+      "protoJson": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "operationId": "op-issue-syn-01",
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        },
+        "expectedTenantId": "tenant-syn-01",
+        "expectedActorId": "actor-human-syn-01",
+        "expectedDeviceId": "device-syn-01",
+        "expectedSessionId": "session-syn-01"
+      },
+      "binaryHex": "0a186465736b746f702d6167656e74642d62696e64696e672f31120f6f702d69737375652d73796e2d30311a6b0a0e72756e74696d652d73796e2d303110071a0f686f73742d696e632d73796e2d303122116167656e74642d696e632d73796e2d30312a0f77696e2d696e73742d73796e2d3031320e646f632d67656e2d73796e2d3031380340014a0e6167656e74642d6c6f63616c2f31220d74656e616e742d73796e2d30312a126163746f722d68756d616e2d73796e2d3031320d6465766963652d73796e2d30313a0e73657373696f6e2d73796e2d3031",
+      "frameSha256": "079281ed2b2018dd5c2368676bbd27e22b9319f22678d71e71a496ab9bb82fd2",
+      "projectionHex": "7468726561646c696e652e6c6f63616c2d63616c6c65722d7265662d69737375652f3100000000186465736b746f702d6167656e74642d62696e64696e672f310000000f6f702d69737375652d73796e2d30310000000e72756e74696d652d73796e2d303100000000000000070000000f686f73742d696e632d73796e2d3031000000116167656e74642d696e632d73796e2d30310000000f77696e2d696e73742d73796e2d30310000000e646f632d67656e2d73796e2d3031000000000000000300000000000000010000000e6167656e74642d6c6f63616c2f3100",
+      "projectionSha256": "fe8c2401e4f7ed11ac6778172b764f72fa9e591cf7a0f0a294276a210645e1fe",
+      "namespaceHex": "7468726561646c696e652e6c6f63616c2d63616c6c65722d7265662d6e732f31000000000d74656e616e742d73796e2d3031000000126163746f722d68756d616e2d73796e2d30310000000d6465766963652d73796e2d30310000000e73657373696f6e2d73796e2d30310000000f686f73742d696e632d73796e2d30310000000f6f702d69737375652d73796e2d3031"
+    },
+    {
+      "id": "issue-req-retry-without-narrowing",
+      "type": "IssueLocalCallerReferenceRequest",
+      "protoJson": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "operationId": "op-issue-syn-01",
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        }
+      },
+      "binaryHex": "0a186465736b746f702d6167656e74642d62696e64696e672f31120f6f702d69737375652d73796e2d30311a6b0a0e72756e74696d652d73796e2d303110071a0f686f73742d696e632d73796e2d303122116167656e74642d696e632d73796e2d30312a0f77696e2d696e73742d73796e2d3031320e646f632d67656e2d73796e2d3031380340014a0e6167656e74642d6c6f63616c2f31",
+      "frameSha256": "11f2f0cb918e0747bdf6be0968e0ad44d017c66e5938ebb8e0529256893c6e01",
+      "projectionHex": "7468726561646c696e652e6c6f63616c2d63616c6c65722d7265662d69737375652f3100000000186465736b746f702d6167656e74642d62696e64696e672f310000000f6f702d69737375652d73796e2d30310000000e72756e74696d652d73796e2d303100000000000000070000000f686f73742d696e632d73796e2d3031000000116167656e74642d696e632d73796e2d30310000000f77696e2d696e73742d73796e2d30310000000e646f632d67656e2d73796e2d3031000000000000000300000000000000010000000e6167656e74642d6c6f63616c2f3100",
+      "projectionSha256": "fe8c2401e4f7ed11ac6778172b764f72fa9e591cf7a0f0a294276a210645e1fe",
+      "namespaceHex": "7468726561646c696e652e6c6f63616c2d63616c6c65722d7265662d6e732f31000000000d74656e616e742d73796e2d3031000000126163746f722d68756d616e2d73796e2d30310000000d6465766963652d73796e2d30310000000e73657373696f6e2d73796e2d30310000000f686f73742d696e632d73796e2d30310000000f6f702d69737375652d73796e2d3031"
+    },
+    {
+      "id": "issue-req-with-requested-expiry",
+      "type": "IssueLocalCallerReferenceRequest",
+      "protoJson": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "operationId": "op-issue-syn-01",
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        },
+        "expectedTenantId": "tenant-syn-01",
+        "expectedActorId": "actor-human-syn-01",
+        "expectedDeviceId": "device-syn-01",
+        "expectedSessionId": "session-syn-01",
+        "requestedExpiresAt": "2030-01-01T00:03:00Z"
+      },
+      "binaryHex": "0a186465736b746f702d6167656e74642d62696e64696e672f31120f6f702d69737375652d73796e2d30311a6b0a0e72756e74696d652d73796e2d303110071a0f686f73742d696e632d73796e2d303122116167656e74642d696e632d73796e2d30312a0f77696e2d696e73742d73796e2d3031320e646f632d67656e2d73796e2d3031380340014a0e6167656e74642d6c6f63616c2f31220d74656e616e742d73796e2d30312a126163746f722d68756d616e2d73796e2d3031320d6465766963652d73796e2d30313a0e73657373696f6e2d73796e2d3031420608b4b2ef8607",
+      "frameSha256": "22f50c9ea2abd85ac1099a622e1e1973bd78e9c088a6fd8d4c1cd22e0fea106a",
+      "projectionHex": "7468726561646c696e652e6c6f63616c2d63616c6c65722d7265662d69737375652f3100000000186465736b746f702d6167656e74642d62696e64696e672f310000000f6f702d69737375652d73796e2d30310000000e72756e74696d652d73796e2d303100000000000000070000000f686f73742d696e632d73796e2d3031000000116167656e74642d696e632d73796e2d30310000000f77696e2d696e73742d73796e2d30310000000e646f632d67656e2d73796e2d3031000000000000000300000000000000010000000e6167656e74642d6c6f63616c2f31010000000070dbd93400000000",
+      "projectionSha256": "cef3101991c71c6d3c2dd2e5c8f09ec595acc1f09ba63bdff8eca79f2d76d8f7",
+      "namespaceHex": "7468726561646c696e652e6c6f63616c2d63616c6c65722d7265662d6e732f31000000000d74656e616e742d73796e2d3031000000126163746f722d68756d616e2d73796e2d30310000000d6465766963652d73796e2d30310000000e73657373696f6e2d73796e2d30310000000f686f73742d696e632d73796e2d30310000000f6f702d69737375652d73796e2d3031"
+    },
+    {
+      "id": "issue-req-changed-window",
+      "type": "IssueLocalCallerReferenceRequest",
+      "protoJson": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "operationId": "op-issue-syn-01",
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-02",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        },
+        "expectedTenantId": "tenant-syn-01",
+        "expectedActorId": "actor-human-syn-01",
+        "expectedDeviceId": "device-syn-01",
+        "expectedSessionId": "session-syn-01"
+      },
+      "binaryHex": "0a186465736b746f702d6167656e74642d62696e64696e672f31120f6f702d69737375652d73796e2d30311a6b0a0e72756e74696d652d73796e2d303110071a0f686f73742d696e632d73796e2d303122116167656e74642d696e632d73796e2d30312a0f77696e2d696e73742d73796e2d3032320e646f632d67656e2d73796e2d3031380340014a0e6167656e74642d6c6f63616c2f31220d74656e616e742d73796e2d30312a126163746f722d68756d616e2d73796e2d3031320d6465766963652d73796e2d30313a0e73657373696f6e2d73796e2d3031",
+      "frameSha256": "0bba8af6baaf5bcf8880390bdbb1fa24abf5fe2937a7a96823d2f3e0ce7708b9",
+      "projectionHex": "7468726561646c696e652e6c6f63616c2d63616c6c65722d7265662d69737375652f3100000000186465736b746f702d6167656e74642d62696e64696e672f310000000f6f702d69737375652d73796e2d30310000000e72756e74696d652d73796e2d303100000000000000070000000f686f73742d696e632d73796e2d3031000000116167656e74642d696e632d73796e2d30310000000f77696e2d696e73742d73796e2d30320000000e646f632d67656e2d73796e2d3031000000000000000300000000000000010000000e6167656e74642d6c6f63616c2f3100",
+      "projectionSha256": "4f1d4396747e1853c19a4a23525f4ae09b66ff949aaae72fd0defec5d9d8ab04",
+      "namespaceHex": "7468726561646c696e652e6c6f63616c2d63616c6c65722d7265662d6e732f31000000000d74656e616e742d73796e2d3031000000126163746f722d68756d616e2d73796e2d30310000000d6465766963652d73796e2d30310000000e73657373696f6e2d73796e2d30310000000f686f73742d696e632d73796e2d30310000000f6f702d69737375652d73796e2d3031"
+    },
+    {
+      "id": "issue-req-changed-doc-gen",
+      "type": "IssueLocalCallerReferenceRequest",
+      "protoJson": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "operationId": "op-issue-syn-01",
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-02",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        },
+        "expectedTenantId": "tenant-syn-01",
+        "expectedActorId": "actor-human-syn-01",
+        "expectedDeviceId": "device-syn-01",
+        "expectedSessionId": "session-syn-01"
+      },
+      "binaryHex": "0a186465736b746f702d6167656e74642d62696e64696e672f31120f6f702d69737375652d73796e2d30311a6b0a0e72756e74696d652d73796e2d303110071a0f686f73742d696e632d73796e2d303122116167656e74642d696e632d73796e2d30312a0f77696e2d696e73742d73796e2d3031320e646f632d67656e2d73796e2d3032380340014a0e6167656e74642d6c6f63616c2f31220d74656e616e742d73796e2d30312a126163746f722d68756d616e2d73796e2d3031320d6465766963652d73796e2d30313a0e73657373696f6e2d73796e2d3031",
+      "frameSha256": "e5ad64d5d528e442e82c7fd520383359fce8633f84a0593f2a836ec9af1b5eec",
+      "projectionHex": "7468726561646c696e652e6c6f63616c2d63616c6c65722d7265662d69737375652f3100000000186465736b746f702d6167656e74642d62696e64696e672f310000000f6f702d69737375652d73796e2d30310000000e72756e74696d652d73796e2d303100000000000000070000000f686f73742d696e632d73796e2d3031000000116167656e74642d696e632d73796e2d30310000000f77696e2d696e73742d73796e2d30310000000e646f632d67656e2d73796e2d3032000000000000000300000000000000010000000e6167656e74642d6c6f63616c2f3100",
+      "projectionSha256": "0ba1c5a75098633141687293a60ad72f4c6cc2af95479dc552fce2af280f842e",
+      "namespaceHex": "7468726561646c696e652e6c6f63616c2d63616c6c65722d7265662d6e732f31000000000d74656e616e742d73796e2d3031000000126163746f722d68756d616e2d73796e2d30310000000d6465766963652d73796e2d30310000000e73657373696f6e2d73796e2d30310000000f686f73742d696e632d73796e2d30310000000f6f702d69737375652d73796e2d3031"
+    },
+    {
+      "id": "issue-req-changed-binding-gen",
+      "type": "IssueLocalCallerReferenceRequest",
+      "protoJson": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "operationId": "op-issue-syn-01",
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "2",
+          "purpose": "agentd-local/1"
+        },
+        "expectedTenantId": "tenant-syn-01",
+        "expectedActorId": "actor-human-syn-01",
+        "expectedDeviceId": "device-syn-01",
+        "expectedSessionId": "session-syn-01"
+      },
+      "binaryHex": "0a186465736b746f702d6167656e74642d62696e64696e672f31120f6f702d69737375652d73796e2d30311a6b0a0e72756e74696d652d73796e2d303110071a0f686f73742d696e632d73796e2d303122116167656e74642d696e632d73796e2d30312a0f77696e2d696e73742d73796e2d3031320e646f632d67656e2d73796e2d3031380340024a0e6167656e74642d6c6f63616c2f31220d74656e616e742d73796e2d30312a126163746f722d68756d616e2d73796e2d3031320d6465766963652d73796e2d30313a0e73657373696f6e2d73796e2d3031",
+      "frameSha256": "43f83be36a1fba8c738b3f7c6095eb8dc1100347f7aed99d53bdb6347870090c",
+      "projectionHex": "7468726561646c696e652e6c6f63616c2d63616c6c65722d7265662d69737375652f3100000000186465736b746f702d6167656e74642d62696e64696e672f310000000f6f702d69737375652d73796e2d30310000000e72756e74696d652d73796e2d303100000000000000070000000f686f73742d696e632d73796e2d3031000000116167656e74642d696e632d73796e2d30310000000f77696e2d696e73742d73796e2d30310000000e646f632d67656e2d73796e2d3031000000000000000300000000000000020000000e6167656e74642d6c6f63616c2f3100",
+      "projectionSha256": "fabd65c1cb01690370ddc81119ee08eed7f782788e5a4caf302d108c63ca614a",
+      "namespaceHex": "7468726561646c696e652e6c6f63616c2d63616c6c65722d7265662d6e732f31000000000d74656e616e742d73796e2d3031000000126163746f722d68756d616e2d73796e2d30310000000d6465766963652d73796e2d30310000000e73657373696f6e2d73796e2d30310000000f686f73742d696e632d73796e2d30310000000f6f702d69737375652d73796e2d3031"
+    },
+    {
+      "id": "issue-req-changed-target-rt-gen",
+      "type": "IssueLocalCallerReferenceRequest",
+      "protoJson": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "operationId": "op-issue-syn-01",
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "8",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        },
+        "expectedTenantId": "tenant-syn-01",
+        "expectedActorId": "actor-human-syn-01",
+        "expectedDeviceId": "device-syn-01",
+        "expectedSessionId": "session-syn-01"
+      },
+      "binaryHex": "0a186465736b746f702d6167656e74642d62696e64696e672f31120f6f702d69737375652d73796e2d30311a6b0a0e72756e74696d652d73796e2d303110081a0f686f73742d696e632d73796e2d303122116167656e74642d696e632d73796e2d30312a0f77696e2d696e73742d73796e2d3031320e646f632d67656e2d73796e2d3031380340014a0e6167656e74642d6c6f63616c2f31220d74656e616e742d73796e2d30312a126163746f722d68756d616e2d73796e2d3031320d6465766963652d73796e2d30313a0e73657373696f6e2d73796e2d3031",
+      "frameSha256": "fcb1d7f2c0f8a7fc269b7523a50eddc284ef4464bd17d664b397419bbb7d7e18",
+      "projectionHex": "7468726561646c696e652e6c6f63616c2d63616c6c65722d7265662d69737375652f3100000000186465736b746f702d6167656e74642d62696e64696e672f310000000f6f702d69737375652d73796e2d30310000000e72756e74696d652d73796e2d303100000000000000080000000f686f73742d696e632d73796e2d3031000000116167656e74642d696e632d73796e2d30310000000f77696e2d696e73742d73796e2d30310000000e646f632d67656e2d73796e2d3031000000000000000300000000000000010000000e6167656e74642d6c6f63616c2f3100",
+      "projectionSha256": "a6b66ddbcc3df980b3a35eae55a6eb73511d6049455123cd1af1bae3fe94c39c",
+      "namespaceHex": "7468726561646c696e652e6c6f63616c2d63616c6c65722d7265662d6e732f31000000000d74656e616e742d73796e2d3031000000126163746f722d68756d616e2d73796e2d30310000000d6465766963652d73796e2d30310000000e73657373696f6e2d73796e2d30310000000f686f73742d696e632d73796e2d30310000000f6f702d69737375652d73796e2d3031"
+    },
+    {
+      "id": "issue-req-new-host-incarnation",
+      "type": "IssueLocalCallerReferenceRequest",
+      "protoJson": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "operationId": "op-issue-syn-01",
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-02",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        },
+        "expectedTenantId": "tenant-syn-01",
+        "expectedActorId": "actor-human-syn-01",
+        "expectedDeviceId": "device-syn-01",
+        "expectedSessionId": "session-syn-01"
+      },
+      "binaryHex": "0a186465736b746f702d6167656e74642d62696e64696e672f31120f6f702d69737375652d73796e2d30311a6b0a0e72756e74696d652d73796e2d303110071a0f686f73742d696e632d73796e2d303222116167656e74642d696e632d73796e2d30312a0f77696e2d696e73742d73796e2d3031320e646f632d67656e2d73796e2d3031380340014a0e6167656e74642d6c6f63616c2f31220d74656e616e742d73796e2d30312a126163746f722d68756d616e2d73796e2d3031320d6465766963652d73796e2d30313a0e73657373696f6e2d73796e2d3031",
+      "frameSha256": "a214fe53fb74c56635dd9f73cf4360f20255091e1d2a832a09c78fede10c4696",
+      "projectionHex": "7468726561646c696e652e6c6f63616c2d63616c6c65722d7265662d69737375652f3100000000186465736b746f702d6167656e74642d62696e64696e672f310000000f6f702d69737375652d73796e2d30310000000e72756e74696d652d73796e2d303100000000000000070000000f686f73742d696e632d73796e2d3032000000116167656e74642d696e632d73796e2d30310000000f77696e2d696e73742d73796e2d30310000000e646f632d67656e2d73796e2d3031000000000000000300000000000000010000000e6167656e74642d6c6f63616c2f3100",
+      "projectionSha256": "bb7b5abd538ebfb41776e0bacee6b22e6b31b0da6fe302f0f6b0f3fcaff12b3f",
+      "namespaceHex": "7468726561646c696e652e6c6f63616c2d63616c6c65722d7265662d6e732f31000000000d74656e616e742d73796e2d3031000000126163746f722d68756d616e2d73796e2d30310000000d6465766963652d73796e2d30310000000e73657373696f6e2d73796e2d30310000000f686f73742d696e632d73796e2d30320000000f6f702d69737375652d73796e2d3031"
+    },
+    {
+      "id": "issue-req-new-session-principal",
+      "type": "IssueLocalCallerReferenceRequest",
+      "principal": {
+        "tenant_id": "tenant-syn-01",
+        "actor_id": "actor-human-syn-01",
+        "device_id": "device-syn-01",
+        "session_id": "session-syn-02"
+      },
+      "protoJson": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "operationId": "op-issue-syn-01",
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        },
+        "expectedTenantId": "tenant-syn-01",
+        "expectedActorId": "actor-human-syn-01",
+        "expectedDeviceId": "device-syn-01",
+        "expectedSessionId": "session-syn-02"
+      },
+      "binaryHex": "0a186465736b746f702d6167656e74642d62696e64696e672f31120f6f702d69737375652d73796e2d30311a6b0a0e72756e74696d652d73796e2d303110071a0f686f73742d696e632d73796e2d303122116167656e74642d696e632d73796e2d30312a0f77696e2d696e73742d73796e2d3031320e646f632d67656e2d73796e2d3031380340014a0e6167656e74642d6c6f63616c2f31220d74656e616e742d73796e2d30312a126163746f722d68756d616e2d73796e2d3031320d6465766963652d73796e2d30313a0e73657373696f6e2d73796e2d3032",
+      "frameSha256": "e8e947836d2a1870b6b2f3ab60b8dc39a6bd892ef27b3ce1d00fbd030d23914b",
+      "projectionHex": "7468726561646c696e652e6c6f63616c2d63616c6c65722d7265662d69737375652f3100000000186465736b746f702d6167656e74642d62696e64696e672f310000000f6f702d69737375652d73796e2d30310000000e72756e74696d652d73796e2d303100000000000000070000000f686f73742d696e632d73796e2d3031000000116167656e74642d696e632d73796e2d30310000000f77696e2d696e73742d73796e2d30310000000e646f632d67656e2d73796e2d3031000000000000000300000000000000010000000e6167656e74642d6c6f63616c2f3100",
+      "projectionSha256": "fe8c2401e4f7ed11ac6778172b764f72fa9e591cf7a0f0a294276a210645e1fe",
+      "namespaceHex": "7468726561646c696e652e6c6f63616c2d63616c6c65722d7265662d6e732f31000000000d74656e616e742d73796e2d3031000000126163746f722d68756d616e2d73796e2d30310000000d6465766963652d73796e2d30310000000e73657373696f6e2d73796e2d30320000000f686f73742d696e632d73796e2d30310000000f6f702d69737375652d73796e2d3031"
+    },
+    {
+      "id": "issue-req-different-op-id",
+      "type": "IssueLocalCallerReferenceRequest",
+      "protoJson": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "operationId": "op-issue-syn-02",
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        },
+        "expectedTenantId": "tenant-syn-01",
+        "expectedActorId": "actor-human-syn-01",
+        "expectedDeviceId": "device-syn-01",
+        "expectedSessionId": "session-syn-01"
+      },
+      "binaryHex": "0a186465736b746f702d6167656e74642d62696e64696e672f31120f6f702d69737375652d73796e2d30321a6b0a0e72756e74696d652d73796e2d303110071a0f686f73742d696e632d73796e2d303122116167656e74642d696e632d73796e2d30312a0f77696e2d696e73742d73796e2d3031320e646f632d67656e2d73796e2d3031380340014a0e6167656e74642d6c6f63616c2f31220d74656e616e742d73796e2d30312a126163746f722d68756d616e2d73796e2d3031320d6465766963652d73796e2d30313a0e73657373696f6e2d73796e2d3031",
+      "frameSha256": "93add7c63b9f559fa72fb04af09a5d157d32ce6c894d7dcab39a5a45d8bb19bb",
+      "projectionHex": "7468726561646c696e652e6c6f63616c2d63616c6c65722d7265662d69737375652f3100000000186465736b746f702d6167656e74642d62696e64696e672f310000000f6f702d69737375652d73796e2d30320000000e72756e74696d652d73796e2d303100000000000000070000000f686f73742d696e632d73796e2d3031000000116167656e74642d696e632d73796e2d30310000000f77696e2d696e73742d73796e2d30310000000e646f632d67656e2d73796e2d3031000000000000000300000000000000010000000e6167656e74642d6c6f63616c2f3100",
+      "projectionSha256": "2433e879047169dfb091584449cf0386010c4d08630dac7e37395b2e9bc17a34",
+      "namespaceHex": "7468726561646c696e652e6c6f63616c2d63616c6c65722d7265662d6e732f31000000000d74656e616e742d73796e2d3031000000126163746f722d68756d616e2d73796e2d30310000000d6465766963652d73796e2d30310000000e73657373696f6e2d73796e2d30310000000f686f73742d696e632d73796e2d30310000000f6f702d69737375652d73796e2d3032"
+    },
+    {
+      "id": "issue-req-int64-max-bounds",
+      "type": "IssueLocalCallerReferenceRequest",
+      "protoJson": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "operationId": "op-issue-max-01",
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "9223372036854775807",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "9223372036854775807",
+          "bindingGeneration": "9223372036854775807",
+          "purpose": "agentd-local/1"
+        }
+      },
+      "binaryHex": "0a186465736b746f702d6167656e74642d62696e64696e672f31120f6f702d69737375652d6d61782d30311a83010a0e72756e74696d652d73796e2d303110ffffffffffffffff7f1a0f686f73742d696e632d73796e2d303122116167656e74642d696e632d73796e2d30312a0f77696e2d696e73742d73796e2d3031320e646f632d67656e2d73796e2d303138ffffffffffffffff7f40ffffffffffffffff7f4a0e6167656e74642d6c6f63616c2f31",
+      "frameSha256": "6e892ca2eaa6cd6ffd9d6ec2efc292b0d110be0a0759c482cc9bfe992422b81a",
+      "projectionHex": "7468726561646c696e652e6c6f63616c2d63616c6c65722d7265662d69737375652f3100000000186465736b746f702d6167656e74642d62696e64696e672f310000000f6f702d69737375652d6d61782d30310000000e72756e74696d652d73796e2d30317fffffffffffffff0000000f686f73742d696e632d73796e2d3031000000116167656e74642d696e632d73796e2d30310000000f77696e2d696e73742d73796e2d30310000000e646f632d67656e2d73796e2d30317fffffffffffffff7fffffffffffffff0000000e6167656e74642d6c6f63616c2f3100",
+      "projectionSha256": "ffc89ede55bb77253a5e9c5cfb0b7f3534ada7b82b8592497819ed3e187ff192",
+      "namespaceHex": "7468726561646c696e652e6c6f63616c2d63616c6c65722d7265662d6e732f31000000000d74656e616e742d73796e2d3031000000126163746f722d68756d616e2d73796e2d30310000000d6465766963652d73796e2d30310000000e73657373696f6e2d73796e2d30310000000f686f73742d696e632d73796e2d30310000000f6f702d69737375652d6d61782d3031"
+    },
+    {
+      "id": "issue-resp-prod-fresh",
+      "type": "IssueLocalCallerReferenceResponse",
+      "protoJson": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "callerReference": "lcr_syn_0123456789abcdef0123456789abcdef0123456789abcdef",
+        "referenceVersion": "1",
+        "principal": {
+          "tenantId": "tenant-syn-01",
+          "actor": {
+            "actorId": "actor-human-syn-01",
+            "actorType": "ACTOR_TYPE_HUMAN"
+          },
+          "deviceId": "device-syn-01",
+          "sessionId": "session-syn-01",
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "authMode": "LOCAL_CALLER_AUTH_MODE_PRODUCTION_DEVICE_PROOF",
+          "policyVersion": "policy-v2030-01",
+          "referenceVersion": "1"
+        },
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        },
+        "issuedAt": "2030-01-01T00:00:00Z",
+        "expiresAt": "2030-01-01T00:05:00Z"
+      },
+      "binaryHex": "0a186465736b746f702d6167656e74642d62696e64696e672f3112386c63725f73796e5f3031323334353637383961626364656630313233343536373839616263646566303132333435363738396162636465661801226d0a0d74656e616e742d73796e2d303112160a126163746f722d68756d616e2d73796e2d303110011a0d6465766963652d73796e2d3031220e73657373696f6e2d73796e2d30312a0e72756e74696d652d73796e2d303130073801420f706f6c6963792d76323033302d303148012a6b0a0e72756e74696d652d73796e2d303110071a0f686f73742d696e632d73796e2d303122116167656e74642d696e632d73796e2d30312a0f77696e2d696e73742d73796e2d3031320e646f632d67656e2d73796e2d3031380340014a0e6167656e74642d6c6f63616c2f3132060880b1ef86073a0608acb3ef8607",
+      "frameSha256": "1079f5907e8d1c5d3df1fb265145ccb64f695f8738b844b4e7c2a2a5ea733b40"
+    },
+    {
+      "id": "issue-resp-dev-replayed",
+      "type": "IssueLocalCallerReferenceResponse",
+      "protoJson": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "callerReference": "lcr_syn_0123456789abcdef0123456789abcdef0123456789abcdef",
+        "referenceVersion": "2",
+        "principal": {
+          "tenantId": "tenant-syn-01",
+          "actor": {
+            "actorId": "actor-human-syn-01",
+            "actorType": "ACTOR_TYPE_HUMAN"
+          },
+          "deviceId": "device-syn-01",
+          "sessionId": "session-syn-01",
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "authMode": "LOCAL_CALLER_AUTH_MODE_DEV_STATIC_SESSION_MAP",
+          "policyVersion": "policy-v2030-01",
+          "referenceVersion": "2"
+        },
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        },
+        "issuedAt": "2030-01-01T00:00:00Z",
+        "expiresAt": "2030-01-01T00:02:00Z",
+        "receiptReplayed": true
+      },
+      "binaryHex": "0a186465736b746f702d6167656e74642d62696e64696e672f3112386c63725f73796e5f3031323334353637383961626364656630313233343536373839616263646566303132333435363738396162636465661802226d0a0d74656e616e742d73796e2d303112160a126163746f722d68756d616e2d73796e2d303110011a0d6465766963652d73796e2d3031220e73657373696f6e2d73796e2d30312a0e72756e74696d652d73796e2d303130073802420f706f6c6963792d76323033302d303148022a6b0a0e72756e74696d652d73796e2d303110071a0f686f73742d696e632d73796e2d303122116167656e74642d696e632d73796e2d30312a0f77696e2d696e73742d73796e2d3031320e646f632d67656e2d73796e2d3031380340014a0e6167656e74642d6c6f63616c2f3132060880b1ef86073a0608f8b1ef86074001",
+      "frameSha256": "68c1c72316d555b4adda511e0be6519b1626dc97d33ac72da959f2b8659fdd93"
+    },
+    {
+      "id": "check-req-base",
+      "type": "CheckLocalCallerReferenceRequest",
+      "protoJson": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "callerReference": "lcr_syn_0123456789abcdef0123456789abcdef0123456789abcdef",
+        "runtimeId": "runtime-syn-01",
+        "runtimeGeneration": "7",
+        "deviceId": "device-syn-01",
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        }
+      },
+      "binaryHex": "0a186465736b746f702d6167656e74642d62696e64696e672f3112386c63725f73796e5f3031323334353637383961626364656630313233343536373839616263646566303132333435363738396162636465661a0e72756e74696d652d73796e2d303120072a0d6465766963652d73796e2d3031326b0a0e72756e74696d652d73796e2d303110071a0f686f73742d696e632d73796e2d303122116167656e74642d696e632d73796e2d30312a0f77696e2d696e73742d73796e2d3031320e646f632d67656e2d73796e2d3031380340014a0e6167656e74642d6c6f63616c2f31",
+      "frameSha256": "194995c941ab9d4ceee45b83d290322fd9731b35686690614fb982df951e6d96"
+    },
+    {
+      "id": "check-resp-prod-at-issued",
+      "type": "CheckLocalCallerReferenceResponse",
+      "protoJson": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "callerReference": "lcr_syn_0123456789abcdef0123456789abcdef0123456789abcdef",
+        "referenceVersion": "1",
+        "principal": {
+          "tenantId": "tenant-syn-01",
+          "actor": {
+            "actorId": "actor-human-syn-01",
+            "actorType": "ACTOR_TYPE_HUMAN"
+          },
+          "deviceId": "device-syn-01",
+          "sessionId": "session-syn-01",
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "authMode": "LOCAL_CALLER_AUTH_MODE_PRODUCTION_DEVICE_PROOF",
+          "policyVersion": "policy-v2030-01",
+          "referenceVersion": "1"
+        },
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        },
+        "issuedAt": "2030-01-01T00:00:00Z",
+        "expiresAt": "2030-01-01T00:05:00Z",
+        "checkedAt": "2030-01-01T00:00:00Z"
+      },
+      "binaryHex": "0a186465736b746f702d6167656e74642d62696e64696e672f3112386c63725f73796e5f3031323334353637383961626364656630313233343536373839616263646566303132333435363738396162636465661801226d0a0d74656e616e742d73796e2d303112160a126163746f722d68756d616e2d73796e2d303110011a0d6465766963652d73796e2d3031220e73657373696f6e2d73796e2d30312a0e72756e74696d652d73796e2d303130073801420f706f6c6963792d76323033302d303148012a6b0a0e72756e74696d652d73796e2d303110071a0f686f73742d696e632d73796e2d303122116167656e74642d696e632d73796e2d30312a0f77696e2d696e73742d73796e2d3031320e646f632d67656e2d73796e2d3031380340014a0e6167656e74642d6c6f63616c2f3132060880b1ef86073a0608acb3ef860742060880b1ef8607",
+      "frameSha256": "c468baae6cb65be595d4945540ee0606a49e467cbd7e24a8308465f2cb917ba8"
+    },
+    {
+      "id": "check-resp-dev-1ns-before-expiry",
+      "type": "CheckLocalCallerReferenceResponse",
+      "protoJson": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "callerReference": "lcr_syn_0123456789abcdef0123456789abcdef0123456789abcdef",
+        "referenceVersion": "1",
+        "principal": {
+          "tenantId": "tenant-syn-01",
+          "actor": {
+            "actorId": "actor-human-syn-01",
+            "actorType": "ACTOR_TYPE_HUMAN"
+          },
+          "deviceId": "device-syn-01",
+          "sessionId": "session-syn-01",
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "authMode": "LOCAL_CALLER_AUTH_MODE_DEV_STATIC_SESSION_MAP",
+          "policyVersion": "policy-v2030-01",
+          "referenceVersion": "1"
+        },
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        },
+        "issuedAt": "2030-01-01T00:00:00Z",
+        "expiresAt": "2030-01-01T00:05:00Z",
+        "checkedAt": "2030-01-01T00:04:59.999999999Z"
+      },
+      "binaryHex": "0a186465736b746f702d6167656e74642d62696e64696e672f3112386c63725f73796e5f3031323334353637383961626364656630313233343536373839616263646566303132333435363738396162636465661801226d0a0d74656e616e742d73796e2d303112160a126163746f722d68756d616e2d73796e2d303110011a0d6465766963652d73796e2d3031220e73657373696f6e2d73796e2d30312a0e72756e74696d652d73796e2d303130073802420f706f6c6963792d76323033302d303148012a6b0a0e72756e74696d652d73796e2d303110071a0f686f73742d696e632d73796e2d303122116167656e74642d696e632d73796e2d30312a0f77696e2d696e73742d73796e2d3031320e646f632d67656e2d73796e2d3031380340014a0e6167656e74642d6c6f63616c2f3132060880b1ef86073a0608acb3ef8607420c08abb3ef860710ff93ebdc03",
+      "frameSha256": "45b8fe7805ed386ec6d0d0bb2c2c4d750c6a7cf8e577f4807f885e13c5c61abd"
+    }
+  ],
+  "comparisonPairs": [
+    {
+      "id": "narrowing-omitted-same-ns-and-proj",
+      "left": "issue-req-base-with-narrowing",
+      "right": "issue-req-retry-without-narrowing",
+      "sameNamespace": true,
+      "sameProjection": true
+    },
+    {
+      "id": "requested-expiry-added-conflicts",
+      "left": "issue-req-base-with-narrowing",
+      "right": "issue-req-with-requested-expiry",
+      "sameNamespace": true,
+      "sameProjection": false
+    },
+    {
+      "id": "changed-window-conflicts",
+      "left": "issue-req-base-with-narrowing",
+      "right": "issue-req-changed-window",
+      "sameNamespace": true,
+      "sameProjection": false
+    },
+    {
+      "id": "changed-doc-gen-conflicts",
+      "left": "issue-req-base-with-narrowing",
+      "right": "issue-req-changed-doc-gen",
+      "sameNamespace": true,
+      "sameProjection": false
+    },
+    {
+      "id": "changed-binding-gen-conflicts",
+      "left": "issue-req-base-with-narrowing",
+      "right": "issue-req-changed-binding-gen",
+      "sameNamespace": true,
+      "sameProjection": false
+    },
+    {
+      "id": "changed-rt-gen-conflicts",
+      "left": "issue-req-base-with-narrowing",
+      "right": "issue-req-changed-target-rt-gen",
+      "sameNamespace": true,
+      "sameProjection": false
+    },
+    {
+      "id": "new-host-incarnation-new-ns",
+      "left": "issue-req-base-with-narrowing",
+      "right": "issue-req-new-host-incarnation",
+      "sameNamespace": false,
+      "sameProjection": false
+    },
+    {
+      "id": "new-session-new-ns-same-proj",
+      "left": "issue-req-base-with-narrowing",
+      "right": "issue-req-new-session-principal",
+      "sameNamespace": false,
+      "sameProjection": true
+    },
+    {
+      "id": "new-op-id-new-ns",
+      "left": "issue-req-base-with-narrowing",
+      "right": "issue-req-different-op-id",
+      "sameNamespace": false,
+      "sameProjection": false
+    }
+  ],
+  "negativeWireCases": [
+    {
+      "id": "neg-issue-req-unknown-profile",
+      "type": "IssueLocalCallerReferenceRequest",
+      "transport": "protojson",
+      "payload": {
+        "protocolProfile": "desktop-agentd-binding/2",
+        "operationId": "op-issue-syn-01",
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        },
+        "expectedTenantId": "tenant-syn-01",
+        "expectedActorId": "actor-human-syn-01",
+        "expectedDeviceId": "device-syn-01",
+        "expectedSessionId": "session-syn-01"
+      },
+      "expect": {
+        "status": "UNIMPLEMENTED",
+        "code": "ENVELOPE_VERSION_UNSUPPORTED"
+      }
+    },
+    {
+      "id": "neg-check-req-unknown-profile",
+      "type": "CheckLocalCallerReferenceRequest",
+      "transport": "protojson",
+      "payload": {
+        "protocolProfile": "desktop-agentd-binding/99",
+        "callerReference": "lcr_syn_0123456789abcdef0123456789abcdef0123456789abcdef",
+        "runtimeId": "runtime-syn-01",
+        "runtimeGeneration": "7",
+        "deviceId": "device-syn-01",
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        }
+      },
+      "expect": {
+        "status": "UNIMPLEMENTED",
+        "code": "ENVELOPE_VERSION_UNSUPPORTED"
+      }
+    },
+    {
+      "id": "neg-issue-req-empty-profile",
+      "type": "IssueLocalCallerReferenceRequest",
+      "transport": "protojson",
+      "payload": {
+        "protocolProfile": "",
+        "operationId": "op-issue-syn-01",
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        },
+        "expectedTenantId": "tenant-syn-01",
+        "expectedActorId": "actor-human-syn-01",
+        "expectedDeviceId": "device-syn-01",
+        "expectedSessionId": "session-syn-01"
+      },
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-issue-req-purpose-locald-context",
+      "type": "IssueLocalCallerReferenceRequest",
+      "transport": "protojson",
+      "payload": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "operationId": "op-issue-syn-01",
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "locald-context/1"
+        },
+        "expectedTenantId": "tenant-syn-01",
+        "expectedActorId": "actor-human-syn-01",
+        "expectedDeviceId": "device-syn-01",
+        "expectedSessionId": "session-syn-01"
+      },
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-check-req-purpose-empty",
+      "type": "CheckLocalCallerReferenceRequest",
+      "transport": "protojson",
+      "payload": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "callerReference": "lcr_syn_0123456789abcdef0123456789abcdef0123456789abcdef",
+        "runtimeId": "runtime-syn-01",
+        "runtimeGeneration": "7",
+        "deviceId": "device-syn-01",
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": ""
+        }
+      },
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-check-resp-purpose-runtime-control",
+      "type": "CheckLocalCallerReferenceResponse",
+      "transport": "protojson",
+      "payload": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "callerReference": "lcr_syn_0123456789abcdef0123456789abcdef0123456789abcdef",
+        "referenceVersion": "1",
+        "principal": {
+          "tenantId": "tenant-syn-01",
+          "actor": {
+            "actorId": "actor-human-syn-01",
+            "actorType": "ACTOR_TYPE_HUMAN"
+          },
+          "deviceId": "device-syn-01",
+          "sessionId": "session-syn-01",
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "authMode": "LOCAL_CALLER_AUTH_MODE_PRODUCTION_DEVICE_PROOF",
+          "policyVersion": "policy-v2030-01",
+          "referenceVersion": "1"
+        },
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "runtime-control/1"
+        },
+        "issuedAt": "2030-01-01T00:00:00Z",
+        "expiresAt": "2030-01-01T00:05:00Z",
+        "checkedAt": "2030-01-01T00:00:00Z"
+      },
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-issue-resp-auth-mode-unspecified-json",
+      "type": "IssueLocalCallerReferenceResponse",
+      "transport": "protojson",
+      "payload": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "callerReference": "lcr_syn_0123456789abcdef0123456789abcdef0123456789abcdef",
+        "referenceVersion": "1",
+        "principal": {
+          "tenantId": "tenant-syn-01",
+          "actor": {
+            "actorId": "actor-human-syn-01",
+            "actorType": "ACTOR_TYPE_HUMAN"
+          },
+          "deviceId": "device-syn-01",
+          "sessionId": "session-syn-01",
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "authMode": "LOCAL_CALLER_AUTH_MODE_UNSPECIFIED",
+          "policyVersion": "policy-v2030-01",
+          "referenceVersion": "1"
+        },
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        },
+        "issuedAt": "2030-01-01T00:00:00Z",
+        "expiresAt": "2030-01-01T00:05:00Z"
+      },
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-issue-resp-auth-mode-unspecified-bin",
+      "type": "IssueLocalCallerReferenceResponse",
+      "transport": "binary",
+      "payload": "0a186465736b746f702d6167656e74642d62696e64696e672f3112386c63725f73796e5f3031323334353637383961626364656630313233343536373839616263646566303132333435363738396162636465661801226d0a0d74656e616e742d73796e2d303112160a126163746f722d68756d616e2d73796e2d303110011a0d6465766963652d73796e2d3031220e73657373696f6e2d73796e2d30312a0e72756e74696d652d73796e2d303130073800420f706f6c6963792d76323033302d303148012a6b0a0e72756e74696d652d73796e2d303110071a0f686f73742d696e632d73796e2d303122116167656e74642d696e632d73796e2d30312a0f77696e2d696e73742d73796e2d3031320e646f632d67656e2d73796e2d3031380340014a0e6167656e74642d6c6f63616c2f3132060880b1ef86073a0608acb3ef8607",
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-issue-resp-auth-mode-unknown-name",
+      "type": "IssueLocalCallerReferenceResponse",
+      "transport": "protojson",
+      "payload": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "callerReference": "lcr_syn_0123456789abcdef0123456789abcdef0123456789abcdef",
+        "referenceVersion": "1",
+        "principal": {
+          "tenantId": "tenant-syn-01",
+          "actor": {
+            "actorId": "actor-human-syn-01",
+            "actorType": "ACTOR_TYPE_HUMAN"
+          },
+          "deviceId": "device-syn-01",
+          "sessionId": "session-syn-01",
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "authMode": "LOCAL_CALLER_AUTH_MODE_FUTURE",
+          "policyVersion": "policy-v2030-01",
+          "referenceVersion": "1"
+        },
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        },
+        "issuedAt": "2030-01-01T00:00:00Z",
+        "expiresAt": "2030-01-01T00:05:00Z"
+      },
+      "expect": {
+        "status": "UNIMPLEMENTED",
+        "code": "ENVELOPE_VERSION_UNSUPPORTED"
+      }
+    },
+    {
+      "id": "neg-issue-resp-auth-mode-unknown-num",
+      "type": "IssueLocalCallerReferenceResponse",
+      "transport": "protojson",
+      "payload": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "callerReference": "lcr_syn_0123456789abcdef0123456789abcdef0123456789abcdef",
+        "referenceVersion": "1",
+        "principal": {
+          "tenantId": "tenant-syn-01",
+          "actor": {
+            "actorId": "actor-human-syn-01",
+            "actorType": "ACTOR_TYPE_HUMAN"
+          },
+          "deviceId": "device-syn-01",
+          "sessionId": "session-syn-01",
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "authMode": 99,
+          "policyVersion": "policy-v2030-01",
+          "referenceVersion": "1"
+        },
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        },
+        "issuedAt": "2030-01-01T00:00:00Z",
+        "expiresAt": "2030-01-01T00:05:00Z"
+      },
+      "expect": {
+        "status": "UNIMPLEMENTED",
+        "code": "ENVELOPE_VERSION_UNSUPPORTED"
+      }
+    },
+    {
+      "id": "neg-check-resp-auth-mode-unknown-bin",
+      "type": "CheckLocalCallerReferenceResponse",
+      "transport": "binary",
+      "payload": "0a186465736b746f702d6167656e74642d62696e64696e672f3112386c63725f73796e5f3031323334353637383961626364656630313233343536373839616263646566303132333435363738396162636465661801226d0a0d74656e616e742d73796e2d303112160a126163746f722d68756d616e2d73796e2d303110011a0d6465766963652d73796e2d3031220e73657373696f6e2d73796e2d30312a0e72756e74696d652d73796e2d303130073863420f706f6c6963792d76323033302d303148012a6b0a0e72756e74696d652d73796e2d303110071a0f686f73742d696e632d73796e2d303122116167656e74642d696e632d73796e2d30312a0f77696e2d696e73742d73796e2d3031320e646f632d67656e2d73796e2d3031380340014a0e6167656e74642d6c6f63616c2f3132060880b1ef86073a0608acb3ef860742060880b1ef8607",
+      "expect": {
+        "status": "UNIMPLEMENTED",
+        "code": "ENVELOPE_VERSION_UNSUPPORTED"
+      }
+    },
+    {
+      "id": "neg-check-resp-actor-agent",
+      "type": "CheckLocalCallerReferenceResponse",
+      "transport": "protojson",
+      "payload": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "callerReference": "lcr_syn_0123456789abcdef0123456789abcdef0123456789abcdef",
+        "referenceVersion": "1",
+        "principal": {
+          "tenantId": "tenant-syn-01",
+          "actor": {
+            "actorId": "agent-01",
+            "actorType": "ACTOR_TYPE_AGENT"
+          },
+          "deviceId": "device-syn-01",
+          "sessionId": "session-syn-01",
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "authMode": "LOCAL_CALLER_AUTH_MODE_PRODUCTION_DEVICE_PROOF",
+          "policyVersion": "policy-v2030-01",
+          "referenceVersion": "1"
+        },
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        },
+        "issuedAt": "2030-01-01T00:00:00Z",
+        "expiresAt": "2030-01-01T00:05:00Z",
+        "checkedAt": "2030-01-01T00:00:00Z"
+      },
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-issue-resp-actor-service",
+      "type": "IssueLocalCallerReferenceResponse",
+      "transport": "protojson",
+      "payload": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "callerReference": "lcr_syn_0123456789abcdef0123456789abcdef0123456789abcdef",
+        "referenceVersion": "1",
+        "principal": {
+          "tenantId": "tenant-syn-01",
+          "actor": {
+            "actorId": "svc-01",
+            "actorType": "ACTOR_TYPE_SERVICE"
+          },
+          "deviceId": "device-syn-01",
+          "sessionId": "session-syn-01",
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "authMode": "LOCAL_CALLER_AUTH_MODE_PRODUCTION_DEVICE_PROOF",
+          "policyVersion": "policy-v2030-01",
+          "referenceVersion": "1"
+        },
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        },
+        "issuedAt": "2030-01-01T00:00:00Z",
+        "expiresAt": "2030-01-01T00:05:00Z"
+      },
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-issue-resp-actor-unspecified",
+      "type": "IssueLocalCallerReferenceResponse",
+      "transport": "protojson",
+      "payload": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "callerReference": "lcr_syn_0123456789abcdef0123456789abcdef0123456789abcdef",
+        "referenceVersion": "1",
+        "principal": {
+          "tenantId": "tenant-syn-01",
+          "actor": {
+            "actorId": "actor-01",
+            "actorType": "ACTOR_TYPE_UNSPECIFIED"
+          },
+          "deviceId": "device-syn-01",
+          "sessionId": "session-syn-01",
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "authMode": "LOCAL_CALLER_AUTH_MODE_PRODUCTION_DEVICE_PROOF",
+          "policyVersion": "policy-v2030-01",
+          "referenceVersion": "1"
+        },
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        },
+        "issuedAt": "2030-01-01T00:00:00Z",
+        "expiresAt": "2030-01-01T00:05:00Z"
+      },
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-issue-resp-missing-actor",
+      "type": "IssueLocalCallerReferenceResponse",
+      "transport": "protojson",
+      "payload": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "callerReference": "lcr_syn_0123456789abcdef0123456789abcdef0123456789abcdef",
+        "referenceVersion": "1",
+        "principal": {
+          "tenantId": "tenant-syn-01",
+          "deviceId": "device-syn-01",
+          "sessionId": "session-syn-01",
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "authMode": "LOCAL_CALLER_AUTH_MODE_PRODUCTION_DEVICE_PROOF",
+          "policyVersion": "policy-v2030-01",
+          "referenceVersion": "1"
+        },
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        },
+        "issuedAt": "2030-01-01T00:00:00Z",
+        "expiresAt": "2030-01-01T00:05:00Z"
+      },
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-issue-req-rt-gen-zero",
+      "type": "IssueLocalCallerReferenceRequest",
+      "transport": "protojson",
+      "payload": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "operationId": "op-issue-syn-01",
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "0",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        },
+        "expectedTenantId": "tenant-syn-01",
+        "expectedActorId": "actor-human-syn-01",
+        "expectedDeviceId": "device-syn-01",
+        "expectedSessionId": "session-syn-01"
+      },
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-issue-req-rt-gen-over-int64",
+      "type": "IssueLocalCallerReferenceRequest",
+      "transport": "protojson",
+      "payload": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "operationId": "op-issue-syn-01",
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "9223372036854775808",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        },
+        "expectedTenantId": "tenant-syn-01",
+        "expectedActorId": "actor-human-syn-01",
+        "expectedDeviceId": "device-syn-01",
+        "expectedSessionId": "session-syn-01"
+      },
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-issue-req-rt-gen-json-number",
+      "type": "IssueLocalCallerReferenceRequest",
+      "transport": "protojson",
+      "payload": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "operationId": "op-issue-syn-01",
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": 7,
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        },
+        "expectedTenantId": "tenant-syn-01",
+        "expectedActorId": "actor-human-syn-01",
+        "expectedDeviceId": "device-syn-01",
+        "expectedSessionId": "session-syn-01"
+      },
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-issue-req-session-epoch-zero",
+      "type": "IssueLocalCallerReferenceRequest",
+      "transport": "protojson",
+      "payload": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "operationId": "op-issue-syn-01",
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "0",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        },
+        "expectedTenantId": "tenant-syn-01",
+        "expectedActorId": "actor-human-syn-01",
+        "expectedDeviceId": "device-syn-01",
+        "expectedSessionId": "session-syn-01"
+      },
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-issue-req-session-epoch-over-int64",
+      "type": "IssueLocalCallerReferenceRequest",
+      "transport": "protojson",
+      "payload": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "operationId": "op-issue-syn-01",
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "9223372036854775808",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        },
+        "expectedTenantId": "tenant-syn-01",
+        "expectedActorId": "actor-human-syn-01",
+        "expectedDeviceId": "device-syn-01",
+        "expectedSessionId": "session-syn-01"
+      },
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-issue-req-binding-gen-zero",
+      "type": "IssueLocalCallerReferenceRequest",
+      "transport": "protojson",
+      "payload": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "operationId": "op-issue-syn-01",
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "0",
+          "purpose": "agentd-local/1"
+        },
+        "expectedTenantId": "tenant-syn-01",
+        "expectedActorId": "actor-human-syn-01",
+        "expectedDeviceId": "device-syn-01",
+        "expectedSessionId": "session-syn-01"
+      },
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-issue-req-binding-gen-over-int64",
+      "type": "IssueLocalCallerReferenceRequest",
+      "transport": "protojson",
+      "payload": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "operationId": "op-issue-syn-01",
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "9223372036854775808",
+          "purpose": "agentd-local/1"
+        },
+        "expectedTenantId": "tenant-syn-01",
+        "expectedActorId": "actor-human-syn-01",
+        "expectedDeviceId": "device-syn-01",
+        "expectedSessionId": "session-syn-01"
+      },
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-issue-resp-ref-ver-zero",
+      "type": "IssueLocalCallerReferenceResponse",
+      "transport": "protojson",
+      "payload": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "callerReference": "lcr_syn_0123456789abcdef0123456789abcdef0123456789abcdef",
+        "referenceVersion": "0",
+        "principal": {
+          "tenantId": "tenant-syn-01",
+          "actor": {
+            "actorId": "actor-human-syn-01",
+            "actorType": "ACTOR_TYPE_HUMAN"
+          },
+          "deviceId": "device-syn-01",
+          "sessionId": "session-syn-01",
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "authMode": "LOCAL_CALLER_AUTH_MODE_PRODUCTION_DEVICE_PROOF",
+          "policyVersion": "policy-v2030-01",
+          "referenceVersion": "0"
+        },
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        },
+        "issuedAt": "2030-01-01T00:00:00Z",
+        "expiresAt": "2030-01-01T00:05:00Z"
+      },
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-issue-resp-ref-ver-over-int64",
+      "type": "IssueLocalCallerReferenceResponse",
+      "transport": "protojson",
+      "payload": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "callerReference": "lcr_syn_0123456789abcdef0123456789abcdef0123456789abcdef",
+        "referenceVersion": "9223372036854775808",
+        "principal": {
+          "tenantId": "tenant-syn-01",
+          "actor": {
+            "actorId": "actor-human-syn-01",
+            "actorType": "ACTOR_TYPE_HUMAN"
+          },
+          "deviceId": "device-syn-01",
+          "sessionId": "session-syn-01",
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "authMode": "LOCAL_CALLER_AUTH_MODE_PRODUCTION_DEVICE_PROOF",
+          "policyVersion": "policy-v2030-01",
+          "referenceVersion": "9223372036854775808"
+        },
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        },
+        "issuedAt": "2030-01-01T00:00:00Z",
+        "expiresAt": "2030-01-01T00:05:00Z"
+      },
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-check-req-rt-gen-over-int64-bin",
+      "type": "CheckLocalCallerReferenceRequest",
+      "transport": "binary",
+      "payload": "0a186465736b746f702d6167656e74642d62696e64696e672f3112386c63725f73796e5f3031323334353637383961626364656630313233343536373839616263646566303132333435363738396162636465661a0e72756e74696d652d73796e2d303120808080808080808080012a0d6465766963652d73796e2d3031326b0a0e72756e74696d652d73796e2d303110071a0f686f73742d696e632d73796e2d303122116167656e74642d696e632d73796e2d30312a0f77696e2d696e73742d73796e2d3031320e646f632d67656e2d73796e2d3031380340014a0e6167656e74642d6c6f63616c2f31",
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-issue-req-op-id-empty",
+      "type": "IssueLocalCallerReferenceRequest",
+      "transport": "protojson",
+      "payload": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "operationId": "",
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        },
+        "expectedTenantId": "tenant-syn-01",
+        "expectedActorId": "actor-human-syn-01",
+        "expectedDeviceId": "device-syn-01",
+        "expectedSessionId": "session-syn-01"
+      },
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-issue-req-op-id-space",
+      "type": "IssueLocalCallerReferenceRequest",
+      "transport": "protojson",
+      "payload": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "operationId": "op issue 01",
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        },
+        "expectedTenantId": "tenant-syn-01",
+        "expectedActorId": "actor-human-syn-01",
+        "expectedDeviceId": "device-syn-01",
+        "expectedSessionId": "session-syn-01"
+      },
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-issue-req-op-id-129-bytes",
+      "type": "IssueLocalCallerReferenceRequest",
+      "transport": "protojson",
+      "payload": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "operationId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        },
+        "expectedTenantId": "tenant-syn-01",
+        "expectedActorId": "actor-human-syn-01",
+        "expectedDeviceId": "device-syn-01",
+        "expectedSessionId": "session-syn-01"
+      },
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-issue-req-window-control-char",
+      "type": "IssueLocalCallerReferenceRequest",
+      "transport": "protojson",
+      "payload": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "operationId": "op-issue-syn-01",
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win\u0007bad",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        },
+        "expectedTenantId": "tenant-syn-01",
+        "expectedActorId": "actor-human-syn-01",
+        "expectedDeviceId": "device-syn-01",
+        "expectedSessionId": "session-syn-01"
+      },
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-issue-req-window-leading-space",
+      "type": "IssueLocalCallerReferenceRequest",
+      "transport": "protojson",
+      "payload": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "operationId": "op-issue-syn-01",
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": " win-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        },
+        "expectedTenantId": "tenant-syn-01",
+        "expectedActorId": "actor-human-syn-01",
+        "expectedDeviceId": "device-syn-01",
+        "expectedSessionId": "session-syn-01"
+      },
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-check-req-caller-ref-non-ascii",
+      "type": "CheckLocalCallerReferenceRequest",
+      "transport": "protojson",
+      "payload": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "callerReference": "lcr_syn_é",
+        "runtimeId": "runtime-syn-01",
+        "runtimeGeneration": "7",
+        "deviceId": "device-syn-01",
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        }
+      },
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-check-req-missing-linkage",
+      "type": "CheckLocalCallerReferenceRequest",
+      "transport": "protojson",
+      "payload": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "callerReference": "lcr_syn_0123456789abcdef0123456789abcdef0123456789abcdef",
+        "runtimeId": "runtime-syn-01",
+        "runtimeGeneration": "7",
+        "deviceId": "device-syn-01"
+      },
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-bin-unknown-tag-issue-req",
+      "type": "IssueLocalCallerReferenceRequest",
+      "transport": "binary",
+      "payload": "0a186465736b746f702d6167656e74642d62696e64696e672f31120f6f702d69737375652d73796e2d30311a6b0a0e72756e74696d652d73796e2d303110071a0f686f73742d696e632d73796e2d303122116167656e74642d696e632d73796e2d30312a0f77696e2d696e73742d73796e2d3031320e646f632d67656e2d73796e2d3031380340014a0e6167656e74642d6c6f63616c2f31220d74656e616e742d73796e2d30312a126163746f722d68756d616e2d73796e2d3031320d6465766963652d73796e2d30313a0e73657373696f6e2d73796e2d30319a06056578747261",
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-bin-duplicate-tag-issue-req",
+      "type": "IssueLocalCallerReferenceRequest",
+      "transport": "binary",
+      "payload": "0a186465736b746f702d6167656e74642d62696e64696e672f31120f6f702d69737375652d73796e2d30311a6b0a0e72756e74696d652d73796e2d303110071a0f686f73742d696e632d73796e2d303122116167656e74642d696e632d73796e2d30312a0f77696e2d696e73742d73796e2d3031320e646f632d67656e2d73796e2d3031380340014a0e6167656e74642d6c6f63616c2f31220d74656e616e742d73796e2d30312a126163746f722d68756d616e2d73796e2d3031320d6465766963652d73796e2d30313a0e73657373696f6e2d73796e2d303112066f702d647570",
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-bin-wrong-wire-type-check-req",
+      "type": "CheckLocalCallerReferenceRequest",
+      "transport": "binary",
+      "payload": "0a186465736b746f702d6167656e74642d62696e64696e672f3112386c63725f73796e5f3031323334353637383961626364656630313233343536373839616263646566303132333435363738396162636465661a0e72756e74696d652d73796e2d303120072a0d6465766963652d73796e2d3031326b0a0e72756e74696d652d73796e2d303110071a0f686f73742d696e632d73796e2d303122116167656e74642d696e632d73796e2d30312a0f77696e2d696e73742d73796e2d3031320e646f632d67656e2d73796e2d3031380340014a0e6167656e74642d6c6f63616c2f311001",
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-bin-invalid-utf8-check-req",
+      "type": "CheckLocalCallerReferenceRequest",
+      "transport": "binary",
+      "payload": "0a186465736b746f702d6167656e74642d62696e64696e672f311202fffe1a0e72756e74696d652d73796e2d303120072a0d6465766963652d73796e2d3031326b0a0e72756e74696d652d73796e2d303110071a0f686f73742d696e632d73796e2d303122116167656e74642d696e632d73796e2d30312a0f77696e2d696e73742d73796e2d3031320e646f632d67656e2d73796e2d3031380340014a0e6167656e74642d6c6f63616c2f31",
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-bin-truncated-varint",
+      "type": "CheckLocalCallerReferenceRequest",
+      "transport": "binary",
+      "payload": "0a186465736b746f702d6167656e74642d62696e64696e672f3112386c63725f73796e5f3031323334353637383961626364656630313233343536373839616263646566303132333435363738396162636465661a0e72756e74696d652d73796e2d303120072a0d6465766963652d73796e2d3031326b0a0e72756e74696d652d73796e2d303110071a0f686f73742d696e632d73796e2d303122116167656e74642d696e632d73796e2d30312a0f77696e2d696e73742d73796e2d3031320e646f632d67656e2d73796e2d3031380340014a0e6167656e74642d6c6f63616c2f312080",
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-bin-bool-overflow-issue-resp",
+      "type": "IssueLocalCallerReferenceResponse",
+      "transport": "binary",
+      "payload": "0a186465736b746f702d6167656e74642d62696e64696e672f3112386c63725f73796e5f3031323334353637383961626364656630313233343536373839616263646566303132333435363738396162636465661801226d0a0d74656e616e742d73796e2d303112160a126163746f722d68756d616e2d73796e2d303110011a0d6465766963652d73796e2d3031220e73657373696f6e2d73796e2d30312a0e72756e74696d652d73796e2d303130073801420f706f6c6963792d76323033302d303148012a6b0a0e72756e74696d652d73796e2d303110071a0f686f73742d696e632d73796e2d303122116167656e74642d696e632d73796e2d30312a0f77696e2d696e73742d73796e2d3031320e646f632d67656e2d73796e2d3031380340014a0e6167656e74642d6c6f63616c2f3132060880b1ef86073a0608acb3ef86074002",
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-json-duplicate-key",
+      "type": "IssueLocalCallerReferenceRequest",
+      "transport": "protojson",
+      "payload": "{\"protocolProfile\":\"desktop-agentd-binding/1\",\"protocolProfile\":\"desktop-agentd-binding/1\",\"operationId\":\"op-1\",\"linkage\":{\"targetRuntimeId\":\"runtime-syn-01\",\"targetRuntimeGeneration\":\"7\",\"hostIncarnationId\":\"host-inc-syn-01\",\"agentdIncarnationId\":\"agentd-inc-syn-01\",\"windowInstanceId\":\"win-inst-syn-01\",\"documentGeneration\":\"doc-gen-syn-01\",\"sessionEpoch\":\"3\",\"bindingGeneration\":\"1\",\"purpose\":\"agentd-local/1\"}}",
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-json-duplicate-camel-snake",
+      "type": "IssueLocalCallerReferenceRequest",
+      "transport": "protojson",
+      "payload": "{\"protocolProfile\":\"desktop-agentd-binding/1\",\"protocol_profile\":\"desktop-agentd-binding/1\",\"operationId\":\"op-1\",\"linkage\":{\"targetRuntimeId\":\"runtime-syn-01\",\"targetRuntimeGeneration\":\"7\",\"hostIncarnationId\":\"host-inc-syn-01\",\"agentdIncarnationId\":\"agentd-inc-syn-01\",\"windowInstanceId\":\"win-inst-syn-01\",\"documentGeneration\":\"doc-gen-syn-01\",\"sessionEpoch\":\"3\",\"bindingGeneration\":\"1\",\"purpose\":\"agentd-local/1\"}}",
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-json-escaped-key",
+      "type": "IssueLocalCallerReferenceRequest",
+      "transport": "protojson",
+      "payload": "{\"\\u0070rotocolProfile\":\"desktop-agentd-binding/1\",\"operationId\":\"op-1\",\"linkage\":{\"targetRuntimeId\":\"runtime-syn-01\",\"targetRuntimeGeneration\":\"7\",\"hostIncarnationId\":\"host-inc-syn-01\",\"agentdIncarnationId\":\"agentd-inc-syn-01\",\"windowInstanceId\":\"win-inst-syn-01\",\"documentGeneration\":\"doc-gen-syn-01\",\"sessionEpoch\":\"3\",\"bindingGeneration\":\"1\",\"purpose\":\"agentd-local/1\"}}",
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-json-explicit-null",
+      "type": "IssueLocalCallerReferenceRequest",
+      "transport": "protojson",
+      "payload": "{\"protocolProfile\":\"desktop-agentd-binding/1\",\"operationId\":\"op-1\",\"linkage\":{\"targetRuntimeId\":\"runtime-syn-01\",\"targetRuntimeGeneration\":\"7\",\"hostIncarnationId\":\"host-inc-syn-01\",\"agentdIncarnationId\":\"agentd-inc-syn-01\",\"windowInstanceId\":\"win-inst-syn-01\",\"documentGeneration\":\"doc-gen-syn-01\",\"sessionEpoch\":\"3\",\"bindingGeneration\":\"1\",\"purpose\":\"agentd-local/1\"},\"requestedExpiresAt\":null}",
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-json-non-utc-timestamp",
+      "type": "IssueLocalCallerReferenceResponse",
+      "transport": "protojson",
+      "payload": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "callerReference": "lcr_syn_0123456789abcdef0123456789abcdef0123456789abcdef",
+        "referenceVersion": "1",
+        "principal": {
+          "tenantId": "tenant-syn-01",
+          "actor": {
+            "actorId": "actor-human-syn-01",
+            "actorType": "ACTOR_TYPE_HUMAN"
+          },
+          "deviceId": "device-syn-01",
+          "sessionId": "session-syn-01",
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "authMode": "LOCAL_CALLER_AUTH_MODE_PRODUCTION_DEVICE_PROOF",
+          "policyVersion": "policy-v2030-01",
+          "referenceVersion": "1"
+        },
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        },
+        "issuedAt": "2030-01-01T00:00:00Z",
+        "expiresAt": "2030-01-01T00:05:00+02:00"
+      },
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-json-leak-session-token-issue-req",
+      "type": "IssueLocalCallerReferenceRequest",
+      "transport": "protojson",
+      "payload": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "operationId": "op-issue-syn-01",
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        },
+        "expectedTenantId": "tenant-syn-01",
+        "expectedActorId": "actor-human-syn-01",
+        "expectedDeviceId": "device-syn-01",
+        "expectedSessionId": "session-syn-01",
+        "session_token": "tok-leaked"
+      },
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-json-leak-bearer-token-issue-req",
+      "type": "IssueLocalCallerReferenceRequest",
+      "transport": "protojson",
+      "payload": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "operationId": "op-issue-syn-01",
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        },
+        "expectedTenantId": "tenant-syn-01",
+        "expectedActorId": "actor-human-syn-01",
+        "expectedDeviceId": "device-syn-01",
+        "expectedSessionId": "session-syn-01",
+        "bearerToken": "Bearer leaked"
+      },
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-json-leak-device-proof-issue-req",
+      "type": "IssueLocalCallerReferenceRequest",
+      "transport": "protojson",
+      "payload": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "operationId": "op-issue-syn-01",
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        },
+        "expectedTenantId": "tenant-syn-01",
+        "expectedActorId": "actor-human-syn-01",
+        "expectedDeviceId": "device-syn-01",
+        "expectedSessionId": "session-syn-01",
+        "device_proof": "dpop.jwt.leaked"
+      },
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-json-leak-private-key-issue-req",
+      "type": "IssueLocalCallerReferenceRequest",
+      "transport": "protojson",
+      "payload": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "operationId": "op-issue-syn-01",
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        },
+        "expectedTenantId": "tenant-syn-01",
+        "expectedActorId": "actor-human-syn-01",
+        "expectedDeviceId": "device-syn-01",
+        "expectedSessionId": "session-syn-01",
+        "tls_private_key": "PRIVATE_KEY"
+      },
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-json-leak-dev-enabled-issue-req",
+      "type": "IssueLocalCallerReferenceRequest",
+      "transport": "protojson",
+      "payload": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "operationId": "op-issue-syn-01",
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        },
+        "expectedTenantId": "tenant-syn-01",
+        "expectedActorId": "actor-human-syn-01",
+        "expectedDeviceId": "device-syn-01",
+        "expectedSessionId": "session-syn-01",
+        "dev_enabled": true
+      },
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-json-leak-run-id-check-req",
+      "type": "CheckLocalCallerReferenceRequest",
+      "transport": "protojson",
+      "payload": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "callerReference": "lcr_syn_0123456789abcdef0123456789abcdef0123456789abcdef",
+        "runtimeId": "runtime-syn-01",
+        "runtimeGeneration": "7",
+        "deviceId": "device-syn-01",
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        },
+        "run_id": "run-01"
+      },
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-json-leak-session-token-check-resp",
+      "type": "CheckLocalCallerReferenceResponse",
+      "transport": "protojson",
+      "payload": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "callerReference": "lcr_syn_0123456789abcdef0123456789abcdef0123456789abcdef",
+        "referenceVersion": "1",
+        "principal": {
+          "tenantId": "tenant-syn-01",
+          "actor": {
+            "actorId": "actor-human-syn-01",
+            "actorType": "ACTOR_TYPE_HUMAN"
+          },
+          "deviceId": "device-syn-01",
+          "sessionId": "session-syn-01",
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "authMode": "LOCAL_CALLER_AUTH_MODE_PRODUCTION_DEVICE_PROOF",
+          "policyVersion": "policy-v2030-01",
+          "referenceVersion": "1"
+        },
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        },
+        "issuedAt": "2030-01-01T00:00:00Z",
+        "expiresAt": "2030-01-01T00:05:00Z",
+        "checkedAt": "2030-01-01T00:00:00Z",
+        "session_token": "tok-leaked"
+      },
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-json-leak-run-id-check-resp",
+      "type": "CheckLocalCallerReferenceResponse",
+      "transport": "protojson",
+      "payload": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "callerReference": "lcr_syn_0123456789abcdef0123456789abcdef0123456789abcdef",
+        "referenceVersion": "1",
+        "principal": {
+          "tenantId": "tenant-syn-01",
+          "actor": {
+            "actorId": "actor-human-syn-01",
+            "actorType": "ACTOR_TYPE_HUMAN"
+          },
+          "deviceId": "device-syn-01",
+          "sessionId": "session-syn-01",
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "authMode": "LOCAL_CALLER_AUTH_MODE_PRODUCTION_DEVICE_PROOF",
+          "policyVersion": "policy-v2030-01",
+          "referenceVersion": "1"
+        },
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        },
+        "issuedAt": "2030-01-01T00:00:00Z",
+        "expiresAt": "2030-01-01T00:05:00Z",
+        "checkedAt": "2030-01-01T00:00:00Z",
+        "run_id": "run-01"
+      },
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-json-leak-can-observe-check-resp",
+      "type": "CheckLocalCallerReferenceResponse",
+      "transport": "protojson",
+      "payload": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "callerReference": "lcr_syn_0123456789abcdef0123456789abcdef0123456789abcdef",
+        "referenceVersion": "1",
+        "principal": {
+          "tenantId": "tenant-syn-01",
+          "actor": {
+            "actorId": "actor-human-syn-01",
+            "actorType": "ACTOR_TYPE_HUMAN"
+          },
+          "deviceId": "device-syn-01",
+          "sessionId": "session-syn-01",
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "authMode": "LOCAL_CALLER_AUTH_MODE_PRODUCTION_DEVICE_PROOF",
+          "policyVersion": "policy-v2030-01",
+          "referenceVersion": "1"
+        },
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        },
+        "issuedAt": "2030-01-01T00:00:00Z",
+        "expiresAt": "2030-01-01T00:05:00Z",
+        "checkedAt": "2030-01-01T00:00:00Z",
+        "can_observe": true
+      },
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-json-leak-can-control-check-resp",
+      "type": "CheckLocalCallerReferenceResponse",
+      "transport": "protojson",
+      "payload": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "callerReference": "lcr_syn_0123456789abcdef0123456789abcdef0123456789abcdef",
+        "referenceVersion": "1",
+        "principal": {
+          "tenantId": "tenant-syn-01",
+          "actor": {
+            "actorId": "actor-human-syn-01",
+            "actorType": "ACTOR_TYPE_HUMAN"
+          },
+          "deviceId": "device-syn-01",
+          "sessionId": "session-syn-01",
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "authMode": "LOCAL_CALLER_AUTH_MODE_PRODUCTION_DEVICE_PROOF",
+          "policyVersion": "policy-v2030-01",
+          "referenceVersion": "1"
+        },
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        },
+        "issuedAt": "2030-01-01T00:00:00Z",
+        "expiresAt": "2030-01-01T00:05:00Z",
+        "checkedAt": "2030-01-01T00:00:00Z",
+        "can_control": true
+      },
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-json-leak-is-owner-check-resp",
+      "type": "CheckLocalCallerReferenceResponse",
+      "transport": "protojson",
+      "payload": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "callerReference": "lcr_syn_0123456789abcdef0123456789abcdef0123456789abcdef",
+        "referenceVersion": "1",
+        "principal": {
+          "tenantId": "tenant-syn-01",
+          "actor": {
+            "actorId": "actor-human-syn-01",
+            "actorType": "ACTOR_TYPE_HUMAN"
+          },
+          "deviceId": "device-syn-01",
+          "sessionId": "session-syn-01",
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "authMode": "LOCAL_CALLER_AUTH_MODE_PRODUCTION_DEVICE_PROOF",
+          "policyVersion": "policy-v2030-01",
+          "referenceVersion": "1"
+        },
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        },
+        "issuedAt": "2030-01-01T00:00:00Z",
+        "expiresAt": "2030-01-01T00:05:00Z",
+        "checkedAt": "2030-01-01T00:00:00Z",
+        "is_owner": true
+      },
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-json-leak-grant-id-check-resp",
+      "type": "CheckLocalCallerReferenceResponse",
+      "transport": "protojson",
+      "payload": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "callerReference": "lcr_syn_0123456789abcdef0123456789abcdef0123456789abcdef",
+        "referenceVersion": "1",
+        "principal": {
+          "tenantId": "tenant-syn-01",
+          "actor": {
+            "actorId": "actor-human-syn-01",
+            "actorType": "ACTOR_TYPE_HUMAN"
+          },
+          "deviceId": "device-syn-01",
+          "sessionId": "session-syn-01",
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "authMode": "LOCAL_CALLER_AUTH_MODE_PRODUCTION_DEVICE_PROOF",
+          "policyVersion": "policy-v2030-01",
+          "referenceVersion": "1"
+        },
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        },
+        "issuedAt": "2030-01-01T00:00:00Z",
+        "expiresAt": "2030-01-01T00:05:00Z",
+        "checkedAt": "2030-01-01T00:00:00Z",
+        "capability_grant_id": "grant-01"
+      },
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-bin-over-16384-bytes",
+      "type": "IssueLocalCallerReferenceRequest",
+      "transport": "binary",
+      "rawBinaryBytes": 16385,
+      "expect": {
+        "status": "RESOURCE_EXHAUSTED",
+        "code": "PAYLOAD_TOO_LARGE"
+      }
+    },
+    {
+      "id": "neg-json-over-16384-bytes",
+      "type": "CheckLocalCallerReferenceRequest",
+      "transport": "protojson",
+      "baseJson": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "callerReference": "lcr_syn_0123456789abcdef0123456789abcdef0123456789abcdef",
+        "runtimeId": "runtime-syn-01",
+        "runtimeGeneration": "7",
+        "deviceId": "device-syn-01",
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        }
+      },
+      "padJsonToBytes": 16385,
+      "expect": {
+        "status": "RESOURCE_EXHAUSTED",
+        "code": "PAYLOAD_TOO_LARGE"
+      }
+    },
+    {
+      "id": "neg-issue-resp-ttl-zero",
+      "type": "IssueLocalCallerReferenceResponse",
+      "transport": "protojson",
+      "payload": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "callerReference": "lcr_syn_0123456789abcdef0123456789abcdef0123456789abcdef",
+        "referenceVersion": "1",
+        "principal": {
+          "tenantId": "tenant-syn-01",
+          "actor": {
+            "actorId": "actor-human-syn-01",
+            "actorType": "ACTOR_TYPE_HUMAN"
+          },
+          "deviceId": "device-syn-01",
+          "sessionId": "session-syn-01",
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "authMode": "LOCAL_CALLER_AUTH_MODE_PRODUCTION_DEVICE_PROOF",
+          "policyVersion": "policy-v2030-01",
+          "referenceVersion": "1"
+        },
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        },
+        "issuedAt": "2030-01-01T00:00:00Z",
+        "expiresAt": "2030-01-01T00:00:00Z"
+      },
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-issue-resp-ttl-negative",
+      "type": "IssueLocalCallerReferenceResponse",
+      "transport": "protojson",
+      "payload": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "callerReference": "lcr_syn_0123456789abcdef0123456789abcdef0123456789abcdef",
+        "referenceVersion": "1",
+        "principal": {
+          "tenantId": "tenant-syn-01",
+          "actor": {
+            "actorId": "actor-human-syn-01",
+            "actorType": "ACTOR_TYPE_HUMAN"
+          },
+          "deviceId": "device-syn-01",
+          "sessionId": "session-syn-01",
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "authMode": "LOCAL_CALLER_AUTH_MODE_PRODUCTION_DEVICE_PROOF",
+          "policyVersion": "policy-v2030-01",
+          "referenceVersion": "1"
+        },
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        },
+        "issuedAt": "2030-01-01T00:01:00Z",
+        "expiresAt": "2030-01-01T00:00:59Z"
+      },
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-issue-resp-ttl-301s",
+      "type": "IssueLocalCallerReferenceResponse",
+      "transport": "protojson",
+      "payload": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "callerReference": "lcr_syn_0123456789abcdef0123456789abcdef0123456789abcdef",
+        "referenceVersion": "1",
+        "principal": {
+          "tenantId": "tenant-syn-01",
+          "actor": {
+            "actorId": "actor-human-syn-01",
+            "actorType": "ACTOR_TYPE_HUMAN"
+          },
+          "deviceId": "device-syn-01",
+          "sessionId": "session-syn-01",
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "authMode": "LOCAL_CALLER_AUTH_MODE_PRODUCTION_DEVICE_PROOF",
+          "policyVersion": "policy-v2030-01",
+          "referenceVersion": "1"
+        },
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        },
+        "issuedAt": "2030-01-01T00:00:00Z",
+        "expiresAt": "2030-01-01T00:05:01Z"
+      },
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-issue-resp-ttl-300s-plus-1ns",
+      "type": "IssueLocalCallerReferenceResponse",
+      "transport": "protojson",
+      "payload": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "callerReference": "lcr_syn_0123456789abcdef0123456789abcdef0123456789abcdef",
+        "referenceVersion": "1",
+        "principal": {
+          "tenantId": "tenant-syn-01",
+          "actor": {
+            "actorId": "actor-human-syn-01",
+            "actorType": "ACTOR_TYPE_HUMAN"
+          },
+          "deviceId": "device-syn-01",
+          "sessionId": "session-syn-01",
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "authMode": "LOCAL_CALLER_AUTH_MODE_PRODUCTION_DEVICE_PROOF",
+          "policyVersion": "policy-v2030-01",
+          "referenceVersion": "1"
+        },
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        },
+        "issuedAt": "2030-01-01T00:00:00Z",
+        "expiresAt": "2030-01-01T00:05:00.000000001Z"
+      },
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-check-resp-checked-eq-expires",
+      "type": "CheckLocalCallerReferenceResponse",
+      "transport": "protojson",
+      "payload": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "callerReference": "lcr_syn_0123456789abcdef0123456789abcdef0123456789abcdef",
+        "referenceVersion": "1",
+        "principal": {
+          "tenantId": "tenant-syn-01",
+          "actor": {
+            "actorId": "actor-human-syn-01",
+            "actorType": "ACTOR_TYPE_HUMAN"
+          },
+          "deviceId": "device-syn-01",
+          "sessionId": "session-syn-01",
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "authMode": "LOCAL_CALLER_AUTH_MODE_PRODUCTION_DEVICE_PROOF",
+          "policyVersion": "policy-v2030-01",
+          "referenceVersion": "1"
+        },
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        },
+        "issuedAt": "2030-01-01T00:00:00Z",
+        "expiresAt": "2030-01-01T00:05:00Z",
+        "checkedAt": "2030-01-01T00:05:00Z"
+      },
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-check-resp-checked-after-expires",
+      "type": "CheckLocalCallerReferenceResponse",
+      "transport": "protojson",
+      "payload": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "callerReference": "lcr_syn_0123456789abcdef0123456789abcdef0123456789abcdef",
+        "referenceVersion": "1",
+        "principal": {
+          "tenantId": "tenant-syn-01",
+          "actor": {
+            "actorId": "actor-human-syn-01",
+            "actorType": "ACTOR_TYPE_HUMAN"
+          },
+          "deviceId": "device-syn-01",
+          "sessionId": "session-syn-01",
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "authMode": "LOCAL_CALLER_AUTH_MODE_PRODUCTION_DEVICE_PROOF",
+          "policyVersion": "policy-v2030-01",
+          "referenceVersion": "1"
+        },
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        },
+        "issuedAt": "2030-01-01T00:00:00Z",
+        "expiresAt": "2030-01-01T00:05:00Z",
+        "checkedAt": "2030-01-01T00:05:01Z"
+      },
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-check-resp-checked-before-issued",
+      "type": "CheckLocalCallerReferenceResponse",
+      "transport": "protojson",
+      "payload": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "callerReference": "lcr_syn_0123456789abcdef0123456789abcdef0123456789abcdef",
+        "referenceVersion": "1",
+        "principal": {
+          "tenantId": "tenant-syn-01",
+          "actor": {
+            "actorId": "actor-human-syn-01",
+            "actorType": "ACTOR_TYPE_HUMAN"
+          },
+          "deviceId": "device-syn-01",
+          "sessionId": "session-syn-01",
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "authMode": "LOCAL_CALLER_AUTH_MODE_PRODUCTION_DEVICE_PROOF",
+          "policyVersion": "policy-v2030-01",
+          "referenceVersion": "1"
+        },
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        },
+        "issuedAt": "2030-01-01T00:01:00Z",
+        "expiresAt": "2030-01-01T00:05:00Z",
+        "checkedAt": "2030-01-01T00:00:59.999999999Z"
+      },
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-check-resp-ttl-301s",
+      "type": "CheckLocalCallerReferenceResponse",
+      "transport": "protojson",
+      "payload": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "callerReference": "lcr_syn_0123456789abcdef0123456789abcdef0123456789abcdef",
+        "referenceVersion": "1",
+        "principal": {
+          "tenantId": "tenant-syn-01",
+          "actor": {
+            "actorId": "actor-human-syn-01",
+            "actorType": "ACTOR_TYPE_HUMAN"
+          },
+          "deviceId": "device-syn-01",
+          "sessionId": "session-syn-01",
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "authMode": "LOCAL_CALLER_AUTH_MODE_PRODUCTION_DEVICE_PROOF",
+          "policyVersion": "policy-v2030-01",
+          "referenceVersion": "1"
+        },
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        },
+        "issuedAt": "2030-01-01T00:00:00Z",
+        "expiresAt": "2030-01-01T00:05:01Z",
+        "checkedAt": "2030-01-01T00:00:00Z"
+      },
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-issue-resp-ref-ver-mismatch",
+      "type": "IssueLocalCallerReferenceResponse",
+      "transport": "protojson",
+      "payload": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "callerReference": "lcr_syn_0123456789abcdef0123456789abcdef0123456789abcdef",
+        "referenceVersion": "2",
+        "principal": {
+          "tenantId": "tenant-syn-01",
+          "actor": {
+            "actorId": "actor-human-syn-01",
+            "actorType": "ACTOR_TYPE_HUMAN"
+          },
+          "deviceId": "device-syn-01",
+          "sessionId": "session-syn-01",
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "authMode": "LOCAL_CALLER_AUTH_MODE_PRODUCTION_DEVICE_PROOF",
+          "policyVersion": "policy-v2030-01",
+          "referenceVersion": "1"
+        },
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        },
+        "issuedAt": "2030-01-01T00:00:00Z",
+        "expiresAt": "2030-01-01T00:05:00Z"
+      },
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-check-resp-principal-rt-id-mismatch",
+      "type": "CheckLocalCallerReferenceResponse",
+      "transport": "protojson",
+      "payload": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "callerReference": "lcr_syn_0123456789abcdef0123456789abcdef0123456789abcdef",
+        "referenceVersion": "1",
+        "principal": {
+          "tenantId": "tenant-syn-01",
+          "actor": {
+            "actorId": "actor-human-syn-01",
+            "actorType": "ACTOR_TYPE_HUMAN"
+          },
+          "deviceId": "device-syn-01",
+          "sessionId": "session-syn-01",
+          "targetRuntimeId": "runtime-other",
+          "targetRuntimeGeneration": "7",
+          "authMode": "LOCAL_CALLER_AUTH_MODE_PRODUCTION_DEVICE_PROOF",
+          "policyVersion": "policy-v2030-01",
+          "referenceVersion": "1"
+        },
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        },
+        "issuedAt": "2030-01-01T00:00:00Z",
+        "expiresAt": "2030-01-01T00:05:00Z",
+        "checkedAt": "2030-01-01T00:00:00Z"
+      },
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-check-resp-principal-rt-gen-mismatch",
+      "type": "CheckLocalCallerReferenceResponse",
+      "transport": "protojson",
+      "payload": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "callerReference": "lcr_syn_0123456789abcdef0123456789abcdef0123456789abcdef",
+        "referenceVersion": "1",
+        "principal": {
+          "tenantId": "tenant-syn-01",
+          "actor": {
+            "actorId": "actor-human-syn-01",
+            "actorType": "ACTOR_TYPE_HUMAN"
+          },
+          "deviceId": "device-syn-01",
+          "sessionId": "session-syn-01",
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "8",
+          "authMode": "LOCAL_CALLER_AUTH_MODE_PRODUCTION_DEVICE_PROOF",
+          "policyVersion": "policy-v2030-01",
+          "referenceVersion": "1"
+        },
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        },
+        "issuedAt": "2030-01-01T00:00:00Z",
+        "expiresAt": "2030-01-01T00:05:00Z",
+        "checkedAt": "2030-01-01T00:00:00Z"
+      },
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-check-req-rt-id-mismatch-linkage",
+      "type": "CheckLocalCallerReferenceRequest",
+      "transport": "protojson",
+      "payload": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "callerReference": "lcr_syn_0123456789abcdef0123456789abcdef0123456789abcdef",
+        "runtimeId": "runtime-other",
+        "runtimeGeneration": "7",
+        "deviceId": "device-syn-01",
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        }
+      },
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    },
+    {
+      "id": "neg-check-req-rt-gen-mismatch-linkage",
+      "type": "CheckLocalCallerReferenceRequest",
+      "transport": "protojson",
+      "payload": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "callerReference": "lcr_syn_0123456789abcdef0123456789abcdef0123456789abcdef",
+        "runtimeId": "runtime-syn-01",
+        "runtimeGeneration": "8",
+        "deviceId": "device-syn-01",
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        }
+      },
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null
+      }
+    }
+  ]
+}

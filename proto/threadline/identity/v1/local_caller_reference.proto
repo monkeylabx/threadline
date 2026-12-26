@@ -1,0 +1,261 @@
+syntax = "proto3";
+
+// Native-only Core local-caller reference issuance and live check wire
+// contract (`desktop-agentd-binding/1`, #375 / #349 §§2, 6, 7).
+//
+// This schema adds `LocalCallerReferenceService` with exactly two RPCs
+// (`IssueLocalCallerReference` and `CheckLocalCallerReference`) served only on
+// the trusted configured Core TLS endpoint. Existing `IdentityService`,
+// `DeviceService`, `LocalAgentService`, `RuntimeGatewayService`,
+// `CapabilityGrant`, and `EncryptedField` surfaces remain untouched.
+//
+// Authentication credentials (`session_token`, bearer tokens, #192/#200 Device
+// proof / DPoP headers, #348/#362 Runtime auth credentials, and TLS private
+// keys) MUST remain strictly outside Protobuf messages in transport
+// authentication context. Opaque `caller_reference` values are NOT bearer
+// credentials, Capability Grants, Device proofs, or Run permissions, and never
+// carry Run metadata or observer/controller/owner booleans.
+//
+// Canonical retry namespace, issuance projection, and frame digest:
+// - Primitives: `U8(n)`, `U32BE(n)`, `U64BE(n)`, `I64BE(n)`,
+//   `BYTES(b) = U32BE(len(b)) || b`, `STR(s) = BYTES(utf8(s))`,
+//   `TS(t) = I64BE(t.seconds) || U32BE(t.nanos)`,
+//   `OPT_TS(t) = U8(0)` when absent or `U8(1) || TS(t)` when present.
+// - Canonical linkage tuple `LINKAGE(l)`:
+//   `STR(l.target_runtime_id) || U64BE(l.target_runtime_generation) ||
+//   STR(l.host_incarnation_id) || STR(l.agentd_incarnation_id) ||
+//   STR(l.window_instance_id) || STR(l.document_generation) ||
+//   U64BE(l.session_epoch) || U64BE(l.binding_generation) || STR(l.purpose)`.
+// - Issuance retry namespace (`threadline.local-caller-ref-ns/1\0`):
+//   `threadline.local-caller-ref-ns/1\0 || STR(verified_tenant_id) ||
+//   STR(verified_actor_id) || STR(verified_device_id) ||
+//   STR(verified_session_id) || STR(linkage.host_incarnation_id) ||
+//   STR(operation_id)`.
+//   Scoped strictly from Core-verified principal identity plus host launch
+//   incarnation and native `operation_id`; transport auth headers and
+//   optional narrowing assertions are excluded.
+// - Canonical issuance projection (`threadline.local-caller-ref-issue/1\0`):
+//   `threadline.local-caller-ref-issue/1\0 || STR(protocol_profile) ||
+//   STR(operation_id) || LINKAGE(linkage) || OPT_TS(requested_expires_at)`.
+//   An authorized identical retry in the same namespace returns the exact
+//   committed `caller_reference` and `expires_at` (`receipt_replayed = true`,
+//   never extending expiry); changed linkage or `requested_expires_at` fails
+//   with `ALREADY_EXISTS / IDEMPOTENCY_CONFLICT`; expired or retired
+//   identities are never recreated by retry.
+// - Wire parity digest (`threadline.local-caller-ref-frame/1\0`):
+//   `SHA-256(threadline.local-caller-ref-frame/1\0 || STR(message_type) ||
+//   CANONICAL_BODY(message_type, msg))`.
+//
+// Fixed bounds and ephemeral restart semantics (docs/contracts/desktop-agentd-binding.md §§2, 6):
+// - Active references: `<= 8` live references per host; saturation refuses
+//   issuance before mutation without evicting existing bindings.
+// - Launch namespace receipts: `<= 64` issuance and retired receipts per
+//   Session/host launch namespace; saturation refuses issuance before
+//   mutation and never evicts tombstones or reopens retired registrations.
+// - Lifetime: `0 < (expires_at - issued_at) <= 5m` (300 seconds), additionally
+//   bounded by current Core Session expiry and optional `requested_expires_at`
+//   ceiling. `CheckLocalCallerReference` requires trusted Core time strictly
+//   within `[issued_at, expires_at)` (`checked_at >= expires_at` fails closed).
+// - Deadlines & framing: `5s` total RPC deadline per operation; serialized
+//   binary and ProtoJSON frames capped at `<= 16,384` bytes (16 KiB).
+// - Positive counters (`target_runtime_generation`, `session_epoch`,
+//   `binding_generation`, `reference_version`) use positive signed-bigint
+//   domain `[1, 9223372036854775807]`. Opaque identifiers are bounded to
+//   `1..=128` UTF-8 bytes (`operation_id` and `caller_reference` use
+//   printable non-space ASCII; `caller_reference` is derived from 32 CSPRNG
+//   bytes).
+// - Ephemeral restart loss: Core may discard ephemeral caller-reference
+//   records on restart. Loss fails `CheckLocalCallerReference` closed with
+//   `UNAUTHENTICATED`, forces the native host to fence the old binding and
+//   issue a fresh generation/key under current identity, and never resets
+//   durable Core Run receipts or safety barriers.
+//
+// Error and disclosure matrix (docs/contracts/desktop-agentd-binding.md §7):
+// - `UNAUTHENTICATED` (no object detail, empty `subject_id`): missing/invalid
+//   Human Session or #192/#200 Device proof, disabled/unmapped/downgraded
+//   `NOT PRODUCTION` static dev Session map, plaintext loopback or non-TLS
+//   Core endpoint, revoked/expired Session/Device/Member/Organization,
+//   unauthenticated `agentd` (or window key / Human token on Check), unknown/
+//   expired/retired/restart-lost `caller_reference`, or retry of an expired/
+//   retired issuance receipt. Zero Run lookups or emissions.
+// - `PERMISSION_DENIED` (`ERROR_CODE_PERMISSION_DENIED` or defensive
+//   `ERROR_CODE_TENANT_MISMATCH`, empty `subject_id`, zero foreign disclosure):
+//   renderer caller, narrowing `expected_*` mismatch, cross-tenant or foreign
+//   operator/Device target Runtime, revoked/mismatched Runtime generation, or
+//   wrong Runtime/generation/Device/linkage/purpose on Check. Zero Run lookups
+//   or emissions.
+// - `ALREADY_EXISTS` (`ERROR_CODE_IDEMPOTENCY_CONFLICT`): reused
+//   `operation_id` in the same Session/host launch namespace with changed
+//   linkage or `requested_expires_at`.
+// - `RESOURCE_EXHAUSTED` (`ERROR_CODE_RATE_LIMITED` /
+//   `ERROR_CODE_PAYLOAD_TOO_LARGE`): active host limit (`> 8`), launch
+//   namespace receipt limit (`> 64`), or wire payload `> 16,384` bytes.
+// - `UNAVAILABLE`: Core identity/Runtime store outage, unknown Core time
+//   basis, or `5s` deadline exhaustion. Never invents an allow or cached grace.
+// - `UNIMPLEMENTED` (`ERROR_CODE_ENVELOPE_VERSION_UNSUPPORTED`): unknown
+//   non-empty `protocol_profile` or unknown positive `LocalCallerAuthMode`.
+// - `INVALID_ARGUMENT`: malformed wire encoding, unknown/duplicate/escaped/
+//   null keys or tags, invalid UTF-8, non-positive or `> INT64_MAX` counters,
+//   `UNSPECIFIED` auth mode, non-Human actor, wrong `purpose`, TTL `<= 0` or
+//   `> 300s`, or `checked_at < issued_at` / `checked_at >= expires_at`.
+package threadline.identity.v1;
+
+import "google/protobuf/timestamp.proto";
+import "threadline/type/v1/common.proto";
+
+// LocalCallerReferenceService is the native-only Core identity seam binding
+// one verified Desktop Human Session and native window generation to one
+// exact local `agentd` Runtime generation (`desktop-agentd-binding/1`).
+service LocalCallerReferenceService {
+  // Issues an opaque short-lived caller reference for a native Desktop host
+  // authenticated via #192/#200 Human Session credential + Device proof in
+  // transport auth context, or via an explicitly operator-enabled
+  // `NOT PRODUCTION` server-owned static dev Session map. Served only over
+  // the trusted configured Core TLS endpoint; never callable from a renderer
+  // or over a plaintext loopback dev IM endpoint.
+  rpc IssueLocalCallerReference(IssueLocalCallerReferenceRequest) returns (IssueLocalCallerReferenceResponse);
+
+  // Resolves an opaque caller reference for an `agentd` authenticated via
+  // #348/#362 Runtime identity in transport auth context, verifies exact
+  // `LocalCallerLinkage` and current Human Session/Device/Member/Organization
+  // and Runtime facts under trusted Core time, and returns bounded principal,
+  // version, and expiry facts only (zero credentials, zero Run metadata, zero
+  // observer/controller/owner/Grant booleans).
+  rpc CheckLocalCallerReference(CheckLocalCallerReferenceRequest) returns (CheckLocalCallerReferenceResponse);
+}
+
+// LocalCallerAuthMode records which Core-verified authentication mechanism
+// authenticated the native host at issuance.
+//
+// Unknown positive values and disabled or downgraded modes fail closed.
+enum LocalCallerAuthMode {
+  LOCAL_CALLER_AUTH_MODE_UNSPECIFIED = 0;
+  // Production #192/#200 Human Session credential + independent Device proof
+  // verified in transport auth context.
+  LOCAL_CALLER_AUTH_MODE_PRODUCTION_DEVICE_PROOF = 1;
+  // Explicit `NOT PRODUCTION` operator-enabled server-owned static dev Session
+  // map. Refused in production deployments; never invents a Session ID or
+  // falls back from failed production proof.
+  LOCAL_CALLER_AUTH_MODE_DEV_STATIC_SESSION_MAP = 2;
+}
+
+// LocalCallerLinkage binds one native Desktop window/document/Session epoch
+// and binding generation to one exact local `agentd` Runtime generation and
+// purpose discriminator (`"agentd-local/1"`).
+message LocalCallerLinkage {
+  string target_runtime_id = 1;
+  // Positive signed-bigint [1, 9223372036854775807] target Runtime generation.
+  uint64 target_runtime_generation = 2;
+  string host_incarnation_id = 3;
+  string agentd_incarnation_id = 4;
+  string window_instance_id = 5;
+  string document_generation = 6;
+  // Positive signed-bigint [1, 9223372036854775807] native host Session epoch.
+  uint64 session_epoch = 7;
+  // Positive signed-bigint [1, 9223372036854775807] per-window binding generation.
+  uint64 binding_generation = 8;
+  // Exact purpose discriminator `"agentd-local/1"`. Cannot be substituted for
+  // `"locald-context/1"` or any other service scope.
+  string purpose = 9;
+}
+
+// LocalCallerPrincipalFacts carries Core-verified principal, Runtime target,
+// authentication mode, policy version, and reference version facts only.
+//
+// Contains ZERO credentials, ZERO Run metadata, and ZERO observer, controller,
+// execution-owner, or Capability Grant booleans.
+message LocalCallerPrincipalFacts {
+  string tenant_id = 1;
+  // Core-verified Human Actor (`ACTOR_TYPE_HUMAN`).
+  threadline.type.v1.ActorRef actor = 2;
+  string device_id = 3;
+  string session_id = 4;
+  string target_runtime_id = 5;
+  // Positive signed-bigint [1, 9223372036854775807] target Runtime generation.
+  uint64 target_runtime_generation = 6;
+  LocalCallerAuthMode auth_mode = 7;
+  string policy_version = 8;
+  // Positive signed-bigint [1, 9223372036854775807] Core-assigned reference version.
+  uint64 reference_version = 9;
+}
+
+// IssueLocalCallerReferenceRequest requests issuance of one opaque caller
+// reference bound to the authenticated native host's current Human Session and
+// the exact `LocalCallerLinkage`.
+//
+// Carries ZERO session credentials, bearer tokens, Device proofs, private
+// keys, or dev-mode enablement flags.
+message IssueLocalCallerReferenceRequest {
+  // Exact profile identifier `"desktop-agentd-binding/1"`.
+  string protocol_profile = 1;
+  // Stable native binding-operation ID (1..=128 printable non-space ASCII).
+  string operation_id = 2;
+  LocalCallerLinkage linkage = 3;
+  // Optional narrowing equality checks against the Core-verified principal.
+  // Empty omits the assertion; non-empty values never select or widen scope
+  // and fail closed on mismatch.
+  string expected_tenant_id = 4;
+  string expected_actor_id = 5;
+  string expected_device_id = 6;
+  string expected_session_id = 7;
+  // Optional expiry ceiling clamped by Core to `min(issued_at + 300s,
+  // session.expires_at, requested_expires_at)`. Never extends lifetime.
+  google.protobuf.Timestamp requested_expires_at = 8;
+}
+
+// IssueLocalCallerReferenceResponse returns the Core-issued opaque reference,
+// verified principal facts, echoed linkage, and bounded Core timestamps.
+message IssueLocalCallerReferenceResponse {
+  // Exact profile identifier `"desktop-agentd-binding/1"`.
+  string protocol_profile = 1;
+  // Opaque reference derived from 32 CSPRNG bytes (1..=128 printable ASCII).
+  // Never a bearer credential, Grant, or permission token.
+  string caller_reference = 2;
+  // Positive signed-bigint matching `principal.reference_version`.
+  uint64 reference_version = 3;
+  LocalCallerPrincipalFacts principal = 4;
+  LocalCallerLinkage linkage = 5;
+  google.protobuf.Timestamp issued_at = 6;
+  // Strictly after `issued_at` and bounded `<= 300s` (5m) and `<= Session` expiry.
+  google.protobuf.Timestamp expires_at = 7;
+  // True when replayed from an existing active committed receipt for the same
+  // `operation_id` and canonical linkage without extending `expires_at`.
+  bool receipt_replayed = 8;
+}
+
+// CheckLocalCallerReferenceRequest submits an opaque reference and expected
+// linkage from an authenticated `agentd` Runtime for live Core verification.
+//
+// Carries ZERO credentials, tokens, or Run identifiers.
+message CheckLocalCallerReferenceRequest {
+  // Exact profile identifier `"desktop-agentd-binding/1"`.
+  string protocol_profile = 1;
+  // Opaque Core-issued caller reference (1..=128 printable non-space ASCII).
+  string caller_reference = 2;
+  // Narrowing equality checks against authenticated Runtime transport identity
+  // and `linkage.target_runtime_id` / `linkage.target_runtime_generation`.
+  string runtime_id = 3;
+  uint64 runtime_generation = 4;
+  string device_id = 5;
+  LocalCallerLinkage linkage = 6;
+}
+
+// CheckLocalCallerReferenceResponse returns live Core-verified principal,
+// version, linkage, and expiry facts at trusted Core time `checked_at`.
+//
+// Carries ZERO credentials, ZERO Run metadata, and ZERO observer, controller,
+// execution-owner, or Capability Grant booleans.
+message CheckLocalCallerReferenceResponse {
+  // Exact profile identifier `"desktop-agentd-binding/1"`.
+  string protocol_profile = 1;
+  string caller_reference = 2;
+  // Positive signed-bigint matching `principal.reference_version`.
+  uint64 reference_version = 3;
+  LocalCallerPrincipalFacts principal = 4;
+  LocalCallerLinkage linkage = 5;
+  google.protobuf.Timestamp issued_at = 6;
+  // Strictly after `issued_at` and bounded `<= 300s` (5m) and `<= Session` expiry.
+  google.protobuf.Timestamp expires_at = 7;
+  // Trusted Core verification instant: must satisfy `issued_at <= checked_at < expires_at`.
+  google.protobuf.Timestamp checked_at = 8;
+}
