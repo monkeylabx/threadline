@@ -140,9 +140,15 @@ export function renderSidebar(state, snap) {
     <div class="v35-side-top">
       ${renderTrafficLights()}
       <div class="v35-side-tools">
-        <button type="button" data-action="noop" class="v35-search-chip" title="全局搜索 (⌘K)" aria-label="全局搜索">
-          ${ICONS.search}<span>⌘K</span>
-        </button>
+        <button
+          type="button"
+          data-action="open-search"
+          class="v35-icon-btn"
+          title="快速搜索与跳转 (⌘K)"
+          aria-label="快速搜索与跳转"
+          aria-haspopup="dialog"
+          aria-keyshortcuts="Meta+K Control+K"
+        >${ICONS.search}</button>
         <button type="button" data-action="toggle-sidebar" class="v35-icon-btn" title="折叠侧栏" aria-label="折叠侧栏">
           ${ICONS.sidebar}
         </button>

@@ -22,17 +22,35 @@ const ACTION_HANDLERS = {
   "mode-message": (s) => { s.composerMode = "message"; },
   "mode-agent": (s) => { s.composerMode = "agent"; s.scopeAttached = true; },
   "attach-scope": (s) => { s.composerMode = "agent"; s.scopeAttached = true; },
+  "open-search": (s) => {
+    s.searchOpen = true;
+    s.searchQuery = "";
+    s.searchIndex = 0;
+    s.orgMenuOpen = false;
+    s.publishPopoverOpen = false;
+  },
+  "close-search": (s) => {
+    s.searchOpen = false;
+    s.searchQuery = "";
+    s.searchIndex = 0;
+  },
   "jump-source": (s) => {
     const todo = s.todos.find((item) => item.id === s.todoId) || s.todos[0];
     s.nav = "messages";
     s.channelId = todo?.sourceChannelId || CHANNELS[0].id;
     s.orgMenuOpen = false;
     s.publishPopoverOpen = false;
+    s.searchOpen = false;
+    s.searchQuery = "";
+    s.searchIndex = 0;
   },
   "close-overlays": (s) => {
     s.orgMenuOpen = false;
     s.publishPopoverOpen = false;
     s.approvalSheetOpen = false;
+    s.searchOpen = false;
+    s.searchQuery = "";
+    s.searchIndex = 0;
   },
 };
 
@@ -52,6 +70,9 @@ export function createV35State(options = {}) {
     orgMenuOpen: false,
     publishPopoverOpen: false,
     sidebarCollapsed: false,
+    searchOpen: false,
+    searchQuery: "",
+    searchIndex: 0,
     nextId: 1,
     announcement: "",
     messages: structuredClone(INITIAL_MESSAGES),
