@@ -13,6 +13,7 @@ interface LayoutProps {
   readonly onSelect: (id: string) => void;
   readonly connection: ConnectionState;
   readonly sidebarCollapsed: boolean;
+  readonly trafficLightsVisible: boolean;
   readonly onOpenSearch: () => void;
   readonly onToggleSidebar: () => void;
   readonly children: ReactNode;
@@ -29,6 +30,7 @@ export function MessagingLayout(props: LayoutProps) {
       aria-label="Threadline"
       data-tl-interaction-scope
       data-sidebar-collapsed={props.sidebarCollapsed ? "true" : undefined}
+      data-traffic-lights={props.trafficLightsVisible ? "visible" : "hidden"}
       style={{ "--tl-sidebar-width": `${width}px` } as CSSProperties}
     >
       {!props.sidebarCollapsed ? (
@@ -40,6 +42,7 @@ export function MessagingLayout(props: LayoutProps) {
             onSelect={props.onSelect}
             connection={props.connection}
             totalUnread={totalUnread}
+            trafficLightsVisible={props.trafficLightsVisible}
             onOpenSearch={props.onOpenSearch}
             onCollapse={props.onToggleSidebar}
           />

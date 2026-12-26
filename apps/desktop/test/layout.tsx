@@ -1,8 +1,9 @@
 /** Opt-in browser integration fixture. No host IPC, network or native session. */
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { FixtureRepository } from "../src/repository.ts";
 import { Shell } from "../src/shell/Shell.tsx";
+import type { WindowChromeSource } from "../src/shell/window-chrome.ts";
 import { applyTokens } from "../src/tokens.ts";
 import "../src/shell/shell.css";
 import "./layout.css";
@@ -96,13 +97,20 @@ function LayoutFixture() {
   const [legacy, setLegacy] = useState(false);
   const [largeText, setLargeText] = useState(false);
   const [oldComposer, setOldComposer] = useState(false);
+  const [fullscreenChrome, setFullscreenChrome] = useState(false);
+  const chrome = useMemo<WindowChromeSource | undefined>(() => (
+    fullscreenChrome
+      ? { isMac: false, isFullscreen: () => Promise.resolve(true), subscribeResize: () => Promise.resolve(() => undefined) }
+      : undefined
+  ), [fullscreenChrome]);
   return <div data-layout-legacy={legacy} data-layout-text-scale={largeText} data-layout-composer-legacy={oldComposer}>
-    <Shell repository={repository} />
+    <Shell repository={repository} chrome={chrome} />
     <aside className="layout-controls" aria-label="布局验收控制">
       <nav aria-label="验收场景">{["empty", "short", "long", "offline"].map((name) => <a key={name} href={`?scenario=${name}`}>{name}</a>)}</nav>
       <label><input type="checkbox" checked={legacy} onChange={(event) => setLegacy(event.target.checked)} />模拟旧版网格缺陷</label>
       <label><input type="checkbox" checked={largeText} onChange={(event) => setLargeText(event.target.checked)} />2 倍文字</label>
       <label><input type="checkbox" checked={oldComposer} onChange={(event) => setOldComposer(event.target.checked)} />模拟旧输入框样式</label>
+      <label><input type="checkbox" checked={fullscreenChrome} onChange={(event) => setFullscreenChrome(event.target.checked)} />模拟全屏无红绿灯</label>
       <button type="button" onClick={() => void checkLayout().then(setReport)}>运行布局验收</button>
       <output aria-live="polite">{report}</output>
     </aside>

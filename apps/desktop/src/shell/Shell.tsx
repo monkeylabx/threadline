@@ -8,12 +8,15 @@ import { MessagingLayout } from "./MessagingLayout.tsx";
 import { OfflineBanner } from "./OfflineBanner.tsx";
 import { QuickSwitcher } from "./QuickSwitcher.tsx";
 import { Timeline } from "./Timeline.tsx";
+import { useTrafficLightsVisible, type WindowChromeSource } from "./window-chrome.ts";
 
 interface ShellProps {
   readonly repository: Repository;
   readonly organization?: string;
   /** Wall clock for relative day labels; injectable for deterministic tests. */
   readonly clock?: () => number;
+  /** Window chrome adapter; injectable for deterministic fullscreen/platform tests. */
+  readonly chrome?: WindowChromeSource;
 }
 
 function useQuickSwitcherShortcut(onToggle: () => void) {
@@ -55,13 +58,14 @@ function useChannelMessages(repository: Repository, activeChannel: string | null
  * V35 two-pane IM shell: compact collapsible sidebar and centered conversation.
  * Every read and write flows through Repository so fixtures and locald stay swappable.
  */
-export function Shell({ repository, organization = "北辰科技", clock = Date.now }: ShellProps) {
+export function Shell({ repository, organization = "北辰科技", clock = Date.now, chrome }: ShellProps) {
   const directory = useChannelDirectory(repository);
   const channels = directory.channels;
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [connection, setConnection] = useState<ConnectionState>(repository.connectionState());
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const trafficLightsVisible = useTrafficLightsVisible(chrome);
 
   const toggleSearch = useCallback(() => setSearchOpen((current) => !current), []);
   useEffect(() => repository.onConnectionChange(setConnection), [repository]);
@@ -86,12 +90,13 @@ export function Shell({ repository, organization = "北辰科技", clock = Date.
     <MessagingLayout
       organization={organization} channels={channels} selectedId={selectedId} onSelect={setSelectedId}
       connection={directory.status === "retrying" ? "offline" : connection}
-      sidebarCollapsed={sidebarCollapsed} onOpenSearch={() => setSearchOpen(true)}
+      sidebarCollapsed={sidebarCollapsed} trafficLightsVisible={trafficLightsVisible}
+      onOpenSearch={() => setSearchOpen(true)}
       onToggleSidebar={() => setSidebarCollapsed((current) => !current)}
     >
       <section className="tl-workspace" aria-label="当前会话">
         <ConversationHeading
-          selected={selected} sidebarCollapsed={sidebarCollapsed}
+          selected={selected} sidebarCollapsed={sidebarCollapsed} trafficLightsVisible={trafficLightsVisible}
           onExpandSidebar={() => setSidebarCollapsed(false)} onOpenSearch={() => setSearchOpen(true)}
         />
         <DirectoryBanner status={directory.status} connection={connection} />
@@ -110,16 +115,17 @@ export function Shell({ repository, organization = "北辰科技", clock = Date.
 interface HeadingProps {
   readonly selected: Channel | null;
   readonly sidebarCollapsed: boolean;
+  readonly trafficLightsVisible: boolean;
   readonly onExpandSidebar: () => void;
   readonly onOpenSearch: () => void;
 }
 
-function ConversationHeading({ selected, sidebarCollapsed, onExpandSidebar, onOpenSearch }: HeadingProps) {
+function ConversationHeading({ selected, sidebarCollapsed, trafficLightsVisible, onExpandSidebar, onOpenSearch }: HeadingProps) {
   return (
     <header className="tl-workspace-header" data-tauri-drag-region>
       {sidebarCollapsed ? (
         <div className="tl-collapsed-lead">
-          <span className="tl-traffic-gutter" aria-hidden="true" data-tauri-drag-region />
+          {trafficLightsVisible ? <span className="tl-traffic-gutter" aria-hidden="true" data-tauri-drag-region /> : null}
           <button type="button" className="tl-icon-btn" aria-label="展开侧栏" title="展开侧栏" onClick={onExpandSidebar}>
             <Icon name="sidebar" />
           </button>
