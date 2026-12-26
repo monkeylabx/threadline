@@ -1,0 +1,572 @@
+{
+  "schemaVersion": 1,
+  "profile": "desktop-agentd-binding/1",
+  "purpose": "agentd-local/1",
+  "contract": "docs/contracts/desktop-agentd-binding.md",
+  "classification": "synthetic-no-secrets",
+  "runtimeEvidence": "NOT RUN",
+  "wireVectorsSha256": "ffef5911c40e205b337ba7cee26e5427cdd8bfd66a576f2cefcd9f520c2f89c8",
+  "scenariosSha256": "bb5c150e2a5ae9d59b3b9a8cf716946ae09b5f073108ca8683f2e08deb437631",
+  "limits": {
+    "maxFrameBytes": 16384,
+    "maxIdBytes": 128,
+    "maxActiveReferencesPerHost": 8,
+    "maxReceiptsPerLaunchNamespace": 64,
+    "maxTtlSeconds": 300,
+    "rpcDeadlineMs": 5000,
+    "int64Max": "9223372036854775807"
+  },
+  "canonicalGrammar": {
+    "issuanceNamespaceDomainAscii": "threadline.local-caller-ref-ns/1\\u0000",
+    "issuanceProjectionDomainAscii": "threadline.local-caller-ref-issue/1\\u0000",
+    "frameDigestDomainAscii": "threadline.local-caller-ref-frame/1\\u0000",
+    "issuanceNamespaceTuple": "issuanceNamespaceDomain || STR(verified_tenant_id) || STR(verified_actor_id) || STR(verified_device_id) || STR(verified_session_id) || STR(linkage.host_incarnation_id) || STR(operation_id)",
+    "issuanceProjectionTuple": "issuanceProjectionDomain || STR(protocol_profile) || STR(operation_id) || LINKAGE(linkage) || OPT_TS(requested_expires_at)",
+    "frameDigestTuple": "SHA256(frameDigestDomain || STR(message_type) || CANONICAL_BODY(message_type, msg))"
+  },
+  "errorDisclosureMatrix": {
+    "UNAUTHENTICATED": "missing/invalid Human Session or #192/#200 Device proof, disabled/unmapped/downgraded NOT PRODUCTION static dev map, plaintext loopback/non-TLS Core endpoint, revoked/expired Session/Device/Member/Org, unauthenticated agentd or window-key/Human-token on Check, unknown/expired/retired/restart-lost reference, expired/retired issuance retry; empty subject_id, zero Run lookups/emissions",
+    "PERMISSION_DENIED": "renderer caller, narrowing expected_* mismatch, cross-tenant/foreign-operator/wrong-Device/wrong-generation/revoked target Runtime, wrong Runtime/generation/Device/linkage/purpose on Check (ERROR_CODE_PERMISSION_DENIED) or defensive store tenant inconsistency (ERROR_CODE_TENANT_MISMATCH); empty subject_id, zero foreign disclosure, zero Run lookups/emissions",
+    "ALREADY_EXISTS": "ERROR_CODE_IDEMPOTENCY_CONFLICT on reused operation_id in same Session/host launch namespace with changed linkage or requested_expires_at",
+    "RESOURCE_EXHAUSTED": "ERROR_CODE_RATE_LIMITED at >8 active references per host or >64 receipts per Session/host launch namespace without eviction; ERROR_CODE_PAYLOAD_TOO_LARGE above 16,384 bytes",
+    "UNAVAILABLE": "Core identity/Runtime store outage, unknown Core clock, or 5s deadline exhaustion; zero Run lookups/emissions, no cached allow",
+    "UNIMPLEMENTED": "ERROR_CODE_ENVELOPE_VERSION_UNSUPPORTED on unknown non-empty protocol_profile or unknown positive LocalCallerAuthMode",
+    "INVALID_ARGUMENT": "malformed binary/ProtoJSON wire, unknown/duplicate/escaped/null tags or keys, invalid UTF-8, non-positive/>INT64_MAX counters, UNSPECIFIED auth mode, non-Human actor, wrong purpose, TTL <=0 or >300s, checked_at < issued_at or checked_at >= expires_at"
+  },
+  "frozenServiceRpcs": {
+    "threadline/identity/v1/local_caller_reference.proto": [
+      "LocalCallerReferenceService",
+      [
+        "IssueLocalCallerReference",
+        "CheckLocalCallerReference"
+      ]
+    ],
+    "threadline/identity/v1/identity_service.proto#IdentityService": [
+      "IdentityService",
+      [
+        "GetOrganization",
+        "ListMembers",
+        "GetMember",
+        "ListAgents"
+      ]
+    ],
+    "threadline/identity/v1/identity_service.proto#DeviceService": [
+      "DeviceService",
+      [
+        "EnrollDevice",
+        "ListDevices",
+        "RevokeDevice",
+        "ListDeviceLog",
+        "ListSessions",
+        "RevokeSession"
+      ]
+    ],
+    "threadline/local_agent/v1/agent_service.proto": [
+      "LocalAgentService",
+      [
+        "SubmitRunInput",
+        "WatchRunActivity",
+        "RequestRunStop"
+      ]
+    ],
+    "threadline/runtime/v1/runtime_service.proto": [
+      "RuntimeGatewayService",
+      [
+        "EnrollRuntime",
+        "Heartbeat",
+        "ReceiveDispatch",
+        "ReceiveControl",
+        "AcknowledgeControl",
+        "ReadRunAuthority",
+        "AdmitRun",
+        "AdmitAction",
+        "ReportCleanup",
+        "SubmitRunEvents",
+        "RequestApproval",
+        "RenewLease",
+        "CompleteRun"
+      ]
+    ]
+  },
+  "frozenMessageTags": [
+    [
+      "threadline/capability/v1/capability.proto",
+      "CapabilityGrant",
+      "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19"
+    ],
+    [
+      "threadline/type/v1/common.proto",
+      "EncryptedField",
+      "1,2,3,4,5"
+    ]
+  ],
+  "requiredProtoCommentTokens": [
+    "threadline.local-caller-ref-ns/1\\0",
+    "threadline.local-caller-ref-issue/1\\0",
+    "threadline.local-caller-ref-frame/1\\0",
+    "desktop-agentd-binding/1",
+    "agentd-local/1",
+    "NOT PRODUCTION",
+    "16,384",
+    "300",
+    "64",
+    "5s",
+    "IDEMPOTENCY_CONFLICT",
+    "RATE_LIMITED"
+  ],
+  "forbiddenSchemaCodeTokens": [
+    "session_token",
+    "bearer",
+    "access_token",
+    "refresh_token",
+    "dpop",
+    "device_proof",
+    "private_key",
+    "password",
+    "secret",
+    "dev_enabled",
+    "dev_mode",
+    "authorization_header",
+    "run_id",
+    "task_id",
+    "can_observe",
+    "can_control",
+    "is_owner",
+    "is_execution_owner",
+    "execution_owner",
+    "capability_grant",
+    "CapabilityGrant",
+    "RunExecutionLease",
+    "EncryptedField"
+  ],
+  "sequentialEnums": {
+    "AUTH_MODES": [
+      "LOCAL_CALLER_AUTH_MODE",
+      [
+        "PRODUCTION_DEVICE_PROOF",
+        "DEV_STATIC_SESSION_MAP"
+      ]
+    ],
+    "ACTOR_TYPES": [
+      "ACTOR_TYPE",
+      [
+        "HUMAN",
+        "AGENT",
+        "SERVICE"
+      ]
+    ]
+  },
+  "messageSchemas": {
+    "Timestamp": [
+      [
+        1,
+        "seconds",
+        "int64"
+      ],
+      [
+        2,
+        "nanos",
+        "uint32"
+      ]
+    ],
+    "ActorRef": [
+      [
+        1,
+        "actor_id",
+        "string"
+      ],
+      [
+        2,
+        "actor_type",
+        "enum",
+        {
+          "enum": "ACTOR_TYPES"
+        }
+      ]
+    ],
+    "LocalCallerLinkage": [
+      [
+        1,
+        "target_runtime_id",
+        "string"
+      ],
+      [
+        2,
+        "target_runtime_generation",
+        "uint64"
+      ],
+      [
+        3,
+        "host_incarnation_id",
+        "string"
+      ],
+      [
+        4,
+        "agentd_incarnation_id",
+        "string"
+      ],
+      [
+        5,
+        "window_instance_id",
+        "string"
+      ],
+      [
+        6,
+        "document_generation",
+        "string"
+      ],
+      [
+        7,
+        "session_epoch",
+        "uint64"
+      ],
+      [
+        8,
+        "binding_generation",
+        "uint64"
+      ],
+      [
+        9,
+        "purpose",
+        "string"
+      ]
+    ],
+    "LocalCallerPrincipalFacts": [
+      [
+        1,
+        "tenant_id",
+        "string"
+      ],
+      [
+        2,
+        "actor",
+        "message",
+        {
+          "schema": "ActorRef"
+        }
+      ],
+      [
+        3,
+        "device_id",
+        "string"
+      ],
+      [
+        4,
+        "session_id",
+        "string"
+      ],
+      [
+        5,
+        "target_runtime_id",
+        "string"
+      ],
+      [
+        6,
+        "target_runtime_generation",
+        "uint64"
+      ],
+      [
+        7,
+        "auth_mode",
+        "authMode"
+      ],
+      [
+        8,
+        "policy_version",
+        "string"
+      ],
+      [
+        9,
+        "reference_version",
+        "uint64"
+      ]
+    ],
+    "IssueLocalCallerReferenceRequest": [
+      [
+        1,
+        "protocol_profile",
+        "string"
+      ],
+      [
+        2,
+        "operation_id",
+        "string"
+      ],
+      [
+        3,
+        "linkage",
+        "message",
+        {
+          "schema": "LocalCallerLinkage"
+        }
+      ],
+      [
+        4,
+        "expected_tenant_id",
+        "string"
+      ],
+      [
+        5,
+        "expected_actor_id",
+        "string"
+      ],
+      [
+        6,
+        "expected_device_id",
+        "string"
+      ],
+      [
+        7,
+        "expected_session_id",
+        "string"
+      ],
+      [
+        8,
+        "requested_expires_at",
+        "timestamp"
+      ]
+    ],
+    "IssueLocalCallerReferenceResponse": [
+      [
+        1,
+        "protocol_profile",
+        "string"
+      ],
+      [
+        2,
+        "caller_reference",
+        "string"
+      ],
+      [
+        3,
+        "reference_version",
+        "uint64"
+      ],
+      [
+        4,
+        "principal",
+        "message",
+        {
+          "schema": "LocalCallerPrincipalFacts"
+        }
+      ],
+      [
+        5,
+        "linkage",
+        "message",
+        {
+          "schema": "LocalCallerLinkage"
+        }
+      ],
+      [
+        6,
+        "issued_at",
+        "timestamp"
+      ],
+      [
+        7,
+        "expires_at",
+        "timestamp"
+      ],
+      [
+        8,
+        "receipt_replayed",
+        "bool"
+      ]
+    ],
+    "CheckLocalCallerReferenceRequest": [
+      [
+        1,
+        "protocol_profile",
+        "string"
+      ],
+      [
+        2,
+        "caller_reference",
+        "string"
+      ],
+      [
+        3,
+        "runtime_id",
+        "string"
+      ],
+      [
+        4,
+        "runtime_generation",
+        "uint64"
+      ],
+      [
+        5,
+        "device_id",
+        "string"
+      ],
+      [
+        6,
+        "linkage",
+        "message",
+        {
+          "schema": "LocalCallerLinkage"
+        }
+      ]
+    ],
+    "CheckLocalCallerReferenceResponse": [
+      [
+        1,
+        "protocol_profile",
+        "string"
+      ],
+      [
+        2,
+        "caller_reference",
+        "string"
+      ],
+      [
+        3,
+        "reference_version",
+        "uint64"
+      ],
+      [
+        4,
+        "principal",
+        "message",
+        {
+          "schema": "LocalCallerPrincipalFacts"
+        }
+      ],
+      [
+        5,
+        "linkage",
+        "message",
+        {
+          "schema": "LocalCallerLinkage"
+        }
+      ],
+      [
+        6,
+        "issued_at",
+        "timestamp"
+      ],
+      [
+        7,
+        "expires_at",
+        "timestamp"
+      ],
+      [
+        8,
+        "checked_at",
+        "timestamp"
+      ]
+    ]
+  },
+  "blockExpectations": [
+    [
+      "threadline/identity/v1/local_caller_reference.proto",
+      "service",
+      "LocalCallerReferenceService",
+      [
+        "rpc IssueLocalCallerReference(IssueLocalCallerReferenceRequest) returns (IssueLocalCallerReferenceResponse)",
+        "rpc CheckLocalCallerReference(CheckLocalCallerReferenceRequest) returns (CheckLocalCallerReferenceResponse)"
+      ]
+    ],
+    [
+      "threadline/identity/v1/local_caller_reference.proto",
+      "enum",
+      "LocalCallerAuthMode",
+      [
+        "LOCAL_CALLER_AUTH_MODE_UNSPECIFIED = 0",
+        "LOCAL_CALLER_AUTH_MODE_PRODUCTION_DEVICE_PROOF = 1",
+        "LOCAL_CALLER_AUTH_MODE_DEV_STATIC_SESSION_MAP = 2"
+      ]
+    ],
+    [
+      "threadline/identity/v1/local_caller_reference.proto",
+      "message",
+      "LocalCallerLinkage",
+      [
+        "string target_runtime_id = 1",
+        "uint64 target_runtime_generation = 2",
+        "string host_incarnation_id = 3",
+        "string agentd_incarnation_id = 4",
+        "string window_instance_id = 5",
+        "string document_generation = 6",
+        "uint64 session_epoch = 7",
+        "uint64 binding_generation = 8",
+        "string purpose = 9"
+      ]
+    ],
+    [
+      "threadline/identity/v1/local_caller_reference.proto",
+      "message",
+      "LocalCallerPrincipalFacts",
+      [
+        "string tenant_id = 1",
+        "threadline.type.v1.ActorRef actor = 2",
+        "string device_id = 3",
+        "string session_id = 4",
+        "string target_runtime_id = 5",
+        "uint64 target_runtime_generation = 6",
+        "LocalCallerAuthMode auth_mode = 7",
+        "string policy_version = 8",
+        "uint64 reference_version = 9"
+      ]
+    ],
+    [
+      "threadline/identity/v1/local_caller_reference.proto",
+      "message",
+      "IssueLocalCallerReferenceRequest",
+      [
+        "string protocol_profile = 1",
+        "string operation_id = 2",
+        "LocalCallerLinkage linkage = 3",
+        "string expected_tenant_id = 4",
+        "string expected_actor_id = 5",
+        "string expected_device_id = 6",
+        "string expected_session_id = 7",
+        "google.protobuf.Timestamp requested_expires_at = 8"
+      ]
+    ],
+    [
+      "threadline/identity/v1/local_caller_reference.proto",
+      "message",
+      "IssueLocalCallerReferenceResponse",
+      [
+        "string protocol_profile = 1",
+        "string caller_reference = 2",
+        "uint64 reference_version = 3",
+        "LocalCallerPrincipalFacts principal = 4",
+        "LocalCallerLinkage linkage = 5",
+        "google.protobuf.Timestamp issued_at = 6",
+        "google.protobuf.Timestamp expires_at = 7",
+        "bool receipt_replayed = 8"
+      ]
+    ],
+    [
+      "threadline/identity/v1/local_caller_reference.proto",
+      "message",
+      "CheckLocalCallerReferenceRequest",
+      [
+        "string protocol_profile = 1",
+        "string caller_reference = 2",
+        "string runtime_id = 3",
+        "uint64 runtime_generation = 4",
+        "string device_id = 5",
+        "LocalCallerLinkage linkage = 6"
+      ]
+    ],
+    [
+      "threadline/identity/v1/local_caller_reference.proto",
+      "message",
+      "CheckLocalCallerReferenceResponse",
+      [
+        "string protocol_profile = 1",
+        "string caller_reference = 2",
+        "uint64 reference_version = 3",
+        "LocalCallerPrincipalFacts principal = 4",
+        "LocalCallerLinkage linkage = 5",
+        "google.protobuf.Timestamp issued_at = 6",
+        "google.protobuf.Timestamp expires_at = 7",
+        "google.protobuf.Timestamp checked_at = 8"
+      ]
+    ]
+  ]
+}

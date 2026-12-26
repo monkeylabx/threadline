@@ -1,0 +1,2165 @@
+{
+  "schemaVersion": 1,
+  "profile": "desktop-agentd-binding/1",
+  "purpose": "agentd-local/1",
+  "classification": "synthetic-no-secrets",
+  "runtimeEvidence": "NOT RUN",
+  "defaults": {
+    "state": {
+      "callerKind": "native_host",
+      "core": {
+        "now": "2030-01-01T00:00:00Z",
+        "tlsVerified": true,
+        "plaintextLoopback": false,
+        "storeAvailable": true,
+        "timeBasisKnown": true,
+        "elapsedMs": 120
+      },
+      "hostAuth": {
+        "deployment": "production",
+        "mode": "production",
+        "sessionCredentialVerified": true,
+        "deviceProofVerified": true,
+        "devMapEnabled": false,
+        "devSessionMapped": false,
+        "devMapRequested": false
+      },
+      "identity": {
+        "tenant_id": "tenant-syn-01",
+        "actor_id": "actor-human-syn-01",
+        "actorType": "ACTOR_TYPE_HUMAN",
+        "device_id": "device-syn-01",
+        "session_id": "session-syn-01",
+        "orgActive": true,
+        "memberActive": true,
+        "sessionActive": true,
+        "sessionExpiresAt": "2030-01-01T01:00:00Z",
+        "deviceAuthorized": true,
+        "deviceRevoked": false
+      },
+      "targetRuntime": {
+        "tenant_id": "tenant-syn-01",
+        "actor_id": "actor-human-syn-01",
+        "device_id": "device-syn-01",
+        "runtime_id": "runtime-syn-01",
+        "runtime_generation": "7",
+        "authorized": true,
+        "revoked": false,
+        "storeTenantInconsistent": false
+      },
+      "runtimeAuth": {
+        "authenticated": true,
+        "credentialKind": "runtime_identity",
+        "revoked": false,
+        "tenant_id": "tenant-syn-01",
+        "runtime_id": "runtime-syn-01",
+        "runtime_generation": "7",
+        "device_id": "device-syn-01"
+      },
+      "limits": {
+        "activeReferences": 1,
+        "launchNamespaceReceipts": 1
+      },
+      "receipts": {},
+      "storedRecord": {
+        "callerReference": "lcr_syn_0123456789abcdef0123456789abcdef0123456789abcdef",
+        "tenant_id": "tenant-syn-01",
+        "device_id": "device-syn-01",
+        "authMode": 1,
+        "referenceVersion": "1",
+        "issuedAt": "2030-01-01T00:00:00Z",
+        "expiresAt": "2030-01-01T00:05:00Z",
+        "retired": false,
+        "lostOnRestart": false,
+        "storeTenantInconsistent": false,
+        "linkage": {
+          "target_runtime_id": "runtime-syn-01",
+          "target_runtime_generation": "7",
+          "host_incarnation_id": "host-inc-syn-01",
+          "agentd_incarnation_id": "agentd-inc-syn-01",
+          "window_instance_id": "win-inst-syn-01",
+          "document_generation": "doc-gen-syn-01",
+          "session_epoch": "3",
+          "binding_generation": "1",
+          "purpose": "agentd-local/1"
+        }
+      }
+    }
+  },
+  "scenarios": [
+    {
+      "id": "issue-prod-device-proof-ok",
+      "rpc": "IssueLocalCallerReference",
+      "request": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "operationId": "op-issue-syn-01",
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        },
+        "expectedTenantId": "tenant-syn-01",
+        "expectedActorId": "actor-human-syn-01",
+        "expectedDeviceId": "device-syn-01",
+        "expectedSessionId": "session-syn-01"
+      },
+      "expect": {
+        "status": "OK",
+        "code": null,
+        "authMode": 1,
+        "receiptReplayed": false,
+        "referencesAdded": 1,
+        "effectiveTtlSeconds": 300,
+        "containsCredentials": false,
+        "containsRunMetadata": false,
+        "containsRoleBooleans": false,
+        "runLookups": 0,
+        "emissions": 0
+      }
+    },
+    {
+      "id": "issue-dev-static-session-map-ok",
+      "rpc": "IssueLocalCallerReference",
+      "request": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "operationId": "op-issue-syn-01",
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        },
+        "expectedTenantId": "tenant-syn-01",
+        "expectedActorId": "actor-human-syn-01",
+        "expectedDeviceId": "device-syn-01",
+        "expectedSessionId": "session-syn-01"
+      },
+      "state": {
+        "hostAuth": {
+          "deployment": "dev",
+          "mode": "dev_static_map",
+          "sessionCredentialVerified": false,
+          "deviceProofVerified": false,
+          "devMapEnabled": true,
+          "devSessionMapped": true
+        }
+      },
+      "expect": {
+        "status": "OK",
+        "code": null,
+        "authMode": 2,
+        "receiptReplayed": false,
+        "referencesAdded": 1,
+        "effectiveTtlSeconds": 300,
+        "containsCredentials": false,
+        "containsRunMetadata": false,
+        "containsRoleBooleans": false,
+        "runLookups": 0,
+        "emissions": 0
+      }
+    },
+    {
+      "id": "issue-ttl-clamped-by-session-expiry",
+      "rpc": "IssueLocalCallerReference",
+      "request": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "operationId": "op-issue-syn-01",
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        },
+        "expectedTenantId": "tenant-syn-01",
+        "expectedActorId": "actor-human-syn-01",
+        "expectedDeviceId": "device-syn-01",
+        "expectedSessionId": "session-syn-01"
+      },
+      "state": {
+        "identity": {
+          "sessionExpiresAt": "2030-01-01T00:02:00Z"
+        }
+      },
+      "expect": {
+        "status": "OK",
+        "code": null,
+        "referencesAdded": 1,
+        "effectiveTtlSeconds": 120,
+        "runLookups": 0,
+        "emissions": 0
+      }
+    },
+    {
+      "id": "issue-ttl-clamped-by-requested-expiry",
+      "rpc": "IssueLocalCallerReference",
+      "request": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "operationId": "op-issue-syn-01",
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        },
+        "expectedTenantId": "tenant-syn-01",
+        "expectedActorId": "actor-human-syn-01",
+        "expectedDeviceId": "device-syn-01",
+        "expectedSessionId": "session-syn-01",
+        "requestedExpiresAt": "2030-01-01T00:01:30Z"
+      },
+      "expect": {
+        "status": "OK",
+        "code": null,
+        "referencesAdded": 1,
+        "effectiveTtlSeconds": 90,
+        "runLookups": 0,
+        "emissions": 0
+      }
+    },
+    {
+      "id": "issue-requested-expiry-cannot-exceed-5m",
+      "rpc": "IssueLocalCallerReference",
+      "request": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "operationId": "op-issue-syn-01",
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        },
+        "expectedTenantId": "tenant-syn-01",
+        "expectedActorId": "actor-human-syn-01",
+        "expectedDeviceId": "device-syn-01",
+        "expectedSessionId": "session-syn-01",
+        "requestedExpiresAt": "2030-01-01T00:10:00Z"
+      },
+      "expect": {
+        "status": "OK",
+        "code": null,
+        "referencesAdded": 1,
+        "effectiveTtlSeconds": 300,
+        "runLookups": 0,
+        "emissions": 0
+      }
+    },
+    {
+      "id": "issue-requested-expiry-at-now-rejected",
+      "rpc": "IssueLocalCallerReference",
+      "request": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "operationId": "op-issue-syn-01",
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        },
+        "expectedTenantId": "tenant-syn-01",
+        "expectedActorId": "actor-human-syn-01",
+        "expectedDeviceId": "device-syn-01",
+        "expectedSessionId": "session-syn-01",
+        "requestedExpiresAt": "2030-01-01T00:00:00Z"
+      },
+      "expect": {
+        "status": "INVALID_ARGUMENT",
+        "code": null,
+        "referencesAdded": 0,
+        "runLookups": 0,
+        "emissions": 0
+      }
+    },
+    {
+      "id": "issue-dev-map-disabled-fails-closed",
+      "rpc": "IssueLocalCallerReference",
+      "request": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "operationId": "op-issue-syn-01",
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        },
+        "expectedTenantId": "tenant-syn-01",
+        "expectedActorId": "actor-human-syn-01",
+        "expectedDeviceId": "device-syn-01",
+        "expectedSessionId": "session-syn-01"
+      },
+      "state": {
+        "hostAuth": {
+          "deployment": "dev",
+          "mode": "dev_static_map",
+          "sessionCredentialVerified": false,
+          "deviceProofVerified": false,
+          "devMapEnabled": false,
+          "devSessionMapped": true
+        }
+      },
+      "expect": {
+        "status": "UNAUTHENTICATED",
+        "code": null,
+        "subjectId": "",
+        "referencesAdded": 0,
+        "runLookups": 0,
+        "emissions": 0
+      }
+    },
+    {
+      "id": "issue-dev-session-unmapped-fails-closed",
+      "rpc": "IssueLocalCallerReference",
+      "request": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "operationId": "op-issue-syn-01",
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        },
+        "expectedTenantId": "tenant-syn-01",
+        "expectedActorId": "actor-human-syn-01",
+        "expectedDeviceId": "device-syn-01",
+        "expectedSessionId": "session-syn-01"
+      },
+      "state": {
+        "hostAuth": {
+          "deployment": "dev",
+          "mode": "dev_static_map",
+          "sessionCredentialVerified": false,
+          "deviceProofVerified": false,
+          "devMapEnabled": true,
+          "devSessionMapped": false
+        }
+      },
+      "expect": {
+        "status": "UNAUTHENTICATED",
+        "code": null,
+        "subjectId": "",
+        "referencesAdded": 0,
+        "runLookups": 0,
+        "emissions": 0
+      }
+    },
+    {
+      "id": "issue-prod-no-dev-downgrade",
+      "rpc": "IssueLocalCallerReference",
+      "request": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "operationId": "op-issue-syn-01",
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        },
+        "expectedTenantId": "tenant-syn-01",
+        "expectedActorId": "actor-human-syn-01",
+        "expectedDeviceId": "device-syn-01",
+        "expectedSessionId": "session-syn-01"
+      },
+      "state": {
+        "hostAuth": {
+          "deployment": "production",
+          "mode": "dev_static_map",
+          "sessionCredentialVerified": true,
+          "deviceProofVerified": false,
+          "devMapEnabled": true,
+          "devSessionMapped": true,
+          "devMapRequested": true
+        }
+      },
+      "expect": {
+        "status": "UNAUTHENTICATED",
+        "code": null,
+        "subjectId": "",
+        "referencesAdded": 0,
+        "runLookups": 0,
+        "emissions": 0
+      }
+    },
+    {
+      "id": "issue-missing-device-proof-rejected",
+      "rpc": "IssueLocalCallerReference",
+      "request": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "operationId": "op-issue-syn-01",
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        },
+        "expectedTenantId": "tenant-syn-01",
+        "expectedActorId": "actor-human-syn-01",
+        "expectedDeviceId": "device-syn-01",
+        "expectedSessionId": "session-syn-01"
+      },
+      "state": {
+        "hostAuth": {
+          "deviceProofVerified": false
+        }
+      },
+      "expect": {
+        "status": "UNAUTHENTICATED",
+        "code": null,
+        "subjectId": "",
+        "referencesAdded": 0,
+        "runLookups": 0,
+        "emissions": 0
+      }
+    },
+    {
+      "id": "issue-plaintext-loopback-refused",
+      "rpc": "IssueLocalCallerReference",
+      "request": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "operationId": "op-issue-syn-01",
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        },
+        "expectedTenantId": "tenant-syn-01",
+        "expectedActorId": "actor-human-syn-01",
+        "expectedDeviceId": "device-syn-01",
+        "expectedSessionId": "session-syn-01"
+      },
+      "state": {
+        "core": {
+          "tlsVerified": false,
+          "plaintextLoopback": true
+        }
+      },
+      "expect": {
+        "status": "UNAUTHENTICATED",
+        "code": null,
+        "subjectId": "",
+        "referencesAdded": 0,
+        "runLookups": 0,
+        "emissions": 0
+      }
+    },
+    {
+      "id": "issue-non-tls-core-refused",
+      "rpc": "IssueLocalCallerReference",
+      "request": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "operationId": "op-issue-syn-01",
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        },
+        "expectedTenantId": "tenant-syn-01",
+        "expectedActorId": "actor-human-syn-01",
+        "expectedDeviceId": "device-syn-01",
+        "expectedSessionId": "session-syn-01"
+      },
+      "state": {
+        "core": {
+          "tlsVerified": false
+        }
+      },
+      "expect": {
+        "status": "UNAUTHENTICATED",
+        "code": null,
+        "subjectId": "",
+        "referencesAdded": 0,
+        "runLookups": 0,
+        "emissions": 0
+      }
+    },
+    {
+      "id": "issue-renderer-caller-refused",
+      "rpc": "IssueLocalCallerReference",
+      "request": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "operationId": "op-issue-syn-01",
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        },
+        "expectedTenantId": "tenant-syn-01",
+        "expectedActorId": "actor-human-syn-01",
+        "expectedDeviceId": "device-syn-01",
+        "expectedSessionId": "session-syn-01"
+      },
+      "state": {
+        "callerKind": "renderer"
+      },
+      "expect": {
+        "status": "PERMISSION_DENIED",
+        "code": "PERMISSION_DENIED",
+        "subjectId": "",
+        "foreignDisclosed": false,
+        "referencesAdded": 0,
+        "runLookups": 0,
+        "emissions": 0
+      }
+    },
+    {
+      "id": "issue-narrowing-tenant-mismatch",
+      "rpc": "IssueLocalCallerReference",
+      "request": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "operationId": "op-issue-syn-01",
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        },
+        "expectedTenantId": "tenant-foreign-99",
+        "expectedActorId": "actor-human-syn-01",
+        "expectedDeviceId": "device-syn-01",
+        "expectedSessionId": "session-syn-01"
+      },
+      "expect": {
+        "status": "PERMISSION_DENIED",
+        "code": "PERMISSION_DENIED",
+        "subjectId": "",
+        "foreignDisclosed": false,
+        "referencesAdded": 0,
+        "runLookups": 0,
+        "emissions": 0
+      }
+    },
+    {
+      "id": "issue-narrowing-session-mismatch",
+      "rpc": "IssueLocalCallerReference",
+      "request": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "operationId": "op-issue-syn-01",
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        },
+        "expectedTenantId": "tenant-syn-01",
+        "expectedActorId": "actor-human-syn-01",
+        "expectedDeviceId": "device-syn-01",
+        "expectedSessionId": "session-foreign-99"
+      },
+      "expect": {
+        "status": "PERMISSION_DENIED",
+        "code": "PERMISSION_DENIED",
+        "subjectId": "",
+        "foreignDisclosed": false,
+        "referencesAdded": 0,
+        "runLookups": 0,
+        "emissions": 0
+      }
+    },
+    {
+      "id": "issue-cross-tenant-runtime-denied",
+      "rpc": "IssueLocalCallerReference",
+      "request": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "operationId": "op-issue-syn-01",
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        },
+        "expectedTenantId": "tenant-syn-01",
+        "expectedActorId": "actor-human-syn-01",
+        "expectedDeviceId": "device-syn-01",
+        "expectedSessionId": "session-syn-01"
+      },
+      "state": {
+        "targetRuntime": {
+          "tenant_id": "tenant-foreign-99"
+        }
+      },
+      "expect": {
+        "status": "PERMISSION_DENIED",
+        "code": "PERMISSION_DENIED",
+        "subjectId": "",
+        "foreignDisclosed": false,
+        "referencesAdded": 0,
+        "runLookups": 0,
+        "emissions": 0
+      }
+    },
+    {
+      "id": "issue-foreign-operator-runtime-denied",
+      "rpc": "IssueLocalCallerReference",
+      "request": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "operationId": "op-issue-syn-01",
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        },
+        "expectedTenantId": "tenant-syn-01",
+        "expectedActorId": "actor-human-syn-01",
+        "expectedDeviceId": "device-syn-01",
+        "expectedSessionId": "session-syn-01"
+      },
+      "state": {
+        "targetRuntime": {
+          "actor_id": "actor-human-foreign-99"
+        }
+      },
+      "expect": {
+        "status": "PERMISSION_DENIED",
+        "code": "PERMISSION_DENIED",
+        "subjectId": "",
+        "foreignDisclosed": false,
+        "referencesAdded": 0,
+        "runLookups": 0,
+        "emissions": 0
+      }
+    },
+    {
+      "id": "issue-wrong-device-runtime-denied",
+      "rpc": "IssueLocalCallerReference",
+      "request": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "operationId": "op-issue-syn-01",
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        },
+        "expectedTenantId": "tenant-syn-01",
+        "expectedActorId": "actor-human-syn-01",
+        "expectedDeviceId": "device-syn-01",
+        "expectedSessionId": "session-syn-01"
+      },
+      "state": {
+        "targetRuntime": {
+          "device_id": "device-foreign-99"
+        }
+      },
+      "expect": {
+        "status": "PERMISSION_DENIED",
+        "code": "PERMISSION_DENIED",
+        "subjectId": "",
+        "foreignDisclosed": false,
+        "referencesAdded": 0,
+        "runLookups": 0,
+        "emissions": 0
+      }
+    },
+    {
+      "id": "issue-wrong-runtime-generation-denied",
+      "rpc": "IssueLocalCallerReference",
+      "request": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "operationId": "op-issue-syn-01",
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        },
+        "expectedTenantId": "tenant-syn-01",
+        "expectedActorId": "actor-human-syn-01",
+        "expectedDeviceId": "device-syn-01",
+        "expectedSessionId": "session-syn-01"
+      },
+      "state": {
+        "targetRuntime": {
+          "runtime_generation": "99"
+        }
+      },
+      "expect": {
+        "status": "PERMISSION_DENIED",
+        "code": "PERMISSION_DENIED",
+        "subjectId": "",
+        "foreignDisclosed": false,
+        "referencesAdded": 0,
+        "runLookups": 0,
+        "emissions": 0
+      }
+    },
+    {
+      "id": "issue-revoked-runtime-denied",
+      "rpc": "IssueLocalCallerReference",
+      "request": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "operationId": "op-issue-syn-01",
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        },
+        "expectedTenantId": "tenant-syn-01",
+        "expectedActorId": "actor-human-syn-01",
+        "expectedDeviceId": "device-syn-01",
+        "expectedSessionId": "session-syn-01"
+      },
+      "state": {
+        "targetRuntime": {
+          "revoked": true
+        }
+      },
+      "expect": {
+        "status": "PERMISSION_DENIED",
+        "code": "PERMISSION_DENIED",
+        "subjectId": "",
+        "foreignDisclosed": false,
+        "referencesAdded": 0,
+        "runLookups": 0,
+        "emissions": 0
+      }
+    },
+    {
+      "id": "issue-defensive-tenant-mismatch",
+      "rpc": "IssueLocalCallerReference",
+      "request": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "operationId": "op-issue-syn-01",
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        },
+        "expectedTenantId": "tenant-syn-01",
+        "expectedActorId": "actor-human-syn-01",
+        "expectedDeviceId": "device-syn-01",
+        "expectedSessionId": "session-syn-01"
+      },
+      "state": {
+        "targetRuntime": {
+          "storeTenantInconsistent": true
+        }
+      },
+      "expect": {
+        "status": "PERMISSION_DENIED",
+        "code": "TENANT_MISMATCH",
+        "subjectId": "",
+        "foreignDisclosed": false,
+        "referencesAdded": 0,
+        "runLookups": 0,
+        "emissions": 0
+      }
+    },
+    {
+      "id": "issue-retry-identical-no-extension",
+      "rpc": "IssueLocalCallerReference",
+      "request": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "operationId": "op-issue-syn-01",
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        },
+        "expectedTenantId": "tenant-syn-01",
+        "expectedActorId": "actor-human-syn-01",
+        "expectedDeviceId": "device-syn-01",
+        "expectedSessionId": "session-syn-01"
+      },
+      "state": {
+        "core": {
+          "now": "2030-01-01T00:00:45Z"
+        },
+        "receipts": {
+          "7468726561646c696e652e6c6f63616c2d63616c6c65722d7265662d6e732f31000000000d74656e616e742d73796e2d3031000000126163746f722d68756d616e2d73796e2d30310000000d6465766963652d73796e2d30310000000e73657373696f6e2d73796e2d30310000000f686f73742d696e632d73796e2d30310000000f6f702d69737375652d73796e2d3031": {
+            "projectionSha256": "fe8c2401e4f7ed11ac6778172b764f72fa9e591cf7a0f0a294276a210645e1fe",
+            "callerReference": "lcr_syn_0123456789abcdef0123456789abcdef0123456789abcdef",
+            "expiresAt": "2030-01-01T00:05:00Z",
+            "retired": false
+          }
+        }
+      },
+      "expect": {
+        "status": "OK",
+        "code": null,
+        "receiptReplayed": true,
+        "sameReference": true,
+        "callerReference": "lcr_syn_0123456789abcdef0123456789abcdef0123456789abcdef",
+        "expiresAt": "2030-01-01T00:05:00Z",
+        "expiryExtended": false,
+        "referencesAdded": 0,
+        "runLookups": 0,
+        "emissions": 0
+      }
+    },
+    {
+      "id": "issue-retry-changed-linkage-conflict",
+      "rpc": "IssueLocalCallerReference",
+      "request": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "operationId": "op-issue-syn-01",
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-02",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        },
+        "expectedTenantId": "tenant-syn-01",
+        "expectedActorId": "actor-human-syn-01",
+        "expectedDeviceId": "device-syn-01",
+        "expectedSessionId": "session-syn-01"
+      },
+      "state": {
+        "receipts": {
+          "7468726561646c696e652e6c6f63616c2d63616c6c65722d7265662d6e732f31000000000d74656e616e742d73796e2d3031000000126163746f722d68756d616e2d73796e2d30310000000d6465766963652d73796e2d30310000000e73657373696f6e2d73796e2d30310000000f686f73742d696e632d73796e2d30310000000f6f702d69737375652d73796e2d3031": {
+            "projectionSha256": "fe8c2401e4f7ed11ac6778172b764f72fa9e591cf7a0f0a294276a210645e1fe",
+            "callerReference": "lcr_syn_0123456789abcdef0123456789abcdef0123456789abcdef",
+            "expiresAt": "2030-01-01T00:05:00Z",
+            "retired": false
+          }
+        }
+      },
+      "expect": {
+        "status": "ALREADY_EXISTS",
+        "code": "IDEMPOTENCY_CONFLICT",
+        "subjectId": "",
+        "referencesAdded": 0,
+        "runLookups": 0,
+        "emissions": 0
+      }
+    },
+    {
+      "id": "issue-retry-changed-requested-expiry-conflict",
+      "rpc": "IssueLocalCallerReference",
+      "request": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "operationId": "op-issue-syn-01",
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        },
+        "expectedTenantId": "tenant-syn-01",
+        "expectedActorId": "actor-human-syn-01",
+        "expectedDeviceId": "device-syn-01",
+        "expectedSessionId": "session-syn-01",
+        "requestedExpiresAt": "2030-01-01T00:03:00Z"
+      },
+      "state": {
+        "receipts": {
+          "7468726561646c696e652e6c6f63616c2d63616c6c65722d7265662d6e732f31000000000d74656e616e742d73796e2d3031000000126163746f722d68756d616e2d73796e2d30310000000d6465766963652d73796e2d30310000000e73657373696f6e2d73796e2d30310000000f686f73742d696e632d73796e2d30310000000f6f702d69737375652d73796e2d3031": {
+            "projectionSha256": "fe8c2401e4f7ed11ac6778172b764f72fa9e591cf7a0f0a294276a210645e1fe",
+            "callerReference": "lcr_syn_0123456789abcdef0123456789abcdef0123456789abcdef",
+            "expiresAt": "2030-01-01T00:05:00Z",
+            "retired": false
+          }
+        }
+      },
+      "expect": {
+        "status": "ALREADY_EXISTS",
+        "code": "IDEMPOTENCY_CONFLICT",
+        "subjectId": "",
+        "referencesAdded": 0,
+        "runLookups": 0,
+        "emissions": 0
+      }
+    },
+    {
+      "id": "issue-retry-expired-not-recreated",
+      "rpc": "IssueLocalCallerReference",
+      "request": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "operationId": "op-issue-syn-01",
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        },
+        "expectedTenantId": "tenant-syn-01",
+        "expectedActorId": "actor-human-syn-01",
+        "expectedDeviceId": "device-syn-01",
+        "expectedSessionId": "session-syn-01"
+      },
+      "state": {
+        "core": {
+          "now": "2030-01-01T00:05:00Z"
+        },
+        "receipts": {
+          "7468726561646c696e652e6c6f63616c2d63616c6c65722d7265662d6e732f31000000000d74656e616e742d73796e2d3031000000126163746f722d68756d616e2d73796e2d30310000000d6465766963652d73796e2d30310000000e73657373696f6e2d73796e2d30310000000f686f73742d696e632d73796e2d30310000000f6f702d69737375652d73796e2d3031": {
+            "projectionSha256": "fe8c2401e4f7ed11ac6778172b764f72fa9e591cf7a0f0a294276a210645e1fe",
+            "callerReference": "lcr_syn_0123456789abcdef0123456789abcdef0123456789abcdef",
+            "expiresAt": "2030-01-01T00:05:00Z",
+            "retired": false
+          }
+        }
+      },
+      "expect": {
+        "status": "UNAUTHENTICATED",
+        "code": null,
+        "recreated": false,
+        "referencesAdded": 0,
+        "runLookups": 0,
+        "emissions": 0
+      }
+    },
+    {
+      "id": "issue-retry-retired-not-recreated",
+      "rpc": "IssueLocalCallerReference",
+      "request": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "operationId": "op-issue-syn-01",
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        },
+        "expectedTenantId": "tenant-syn-01",
+        "expectedActorId": "actor-human-syn-01",
+        "expectedDeviceId": "device-syn-01",
+        "expectedSessionId": "session-syn-01"
+      },
+      "state": {
+        "receipts": {
+          "7468726561646c696e652e6c6f63616c2d63616c6c65722d7265662d6e732f31000000000d74656e616e742d73796e2d3031000000126163746f722d68756d616e2d73796e2d30310000000d6465766963652d73796e2d30310000000e73657373696f6e2d73796e2d30310000000f686f73742d696e632d73796e2d30310000000f6f702d69737375652d73796e2d3031": {
+            "projectionSha256": "fe8c2401e4f7ed11ac6778172b764f72fa9e591cf7a0f0a294276a210645e1fe",
+            "callerReference": "lcr_syn_0123456789abcdef0123456789abcdef0123456789abcdef",
+            "expiresAt": "2030-01-01T00:05:00Z",
+            "retired": true
+          }
+        }
+      },
+      "expect": {
+        "status": "UNAUTHENTICATED",
+        "code": null,
+        "recreated": false,
+        "referencesAdded": 0,
+        "runLookups": 0,
+        "emissions": 0
+      }
+    },
+    {
+      "id": "issue-active-host-capacity-refused",
+      "rpc": "IssueLocalCallerReference",
+      "request": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "operationId": "op-issue-syn-01",
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        },
+        "expectedTenantId": "tenant-syn-01",
+        "expectedActorId": "actor-human-syn-01",
+        "expectedDeviceId": "device-syn-01",
+        "expectedSessionId": "session-syn-01"
+      },
+      "state": {
+        "limits": {
+          "activeReferences": 8
+        }
+      },
+      "expect": {
+        "status": "RESOURCE_EXHAUSTED",
+        "code": "RATE_LIMITED",
+        "referencesAdded": 0,
+        "oldReferencesEvicted": false,
+        "runLookups": 0,
+        "emissions": 0
+      }
+    },
+    {
+      "id": "issue-launch-namespace-receipt-capacity-refused",
+      "rpc": "IssueLocalCallerReference",
+      "request": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "operationId": "op-issue-syn-01",
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        },
+        "expectedTenantId": "tenant-syn-01",
+        "expectedActorId": "actor-human-syn-01",
+        "expectedDeviceId": "device-syn-01",
+        "expectedSessionId": "session-syn-01"
+      },
+      "state": {
+        "limits": {
+          "launchNamespaceReceipts": 64
+        }
+      },
+      "expect": {
+        "status": "RESOURCE_EXHAUSTED",
+        "code": "RATE_LIMITED",
+        "referencesAdded": 0,
+        "oldReferencesEvicted": false,
+        "runLookups": 0,
+        "emissions": 0
+      }
+    },
+    {
+      "id": "issue-session-revoked-denied",
+      "rpc": "IssueLocalCallerReference",
+      "request": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "operationId": "op-issue-syn-01",
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        },
+        "expectedTenantId": "tenant-syn-01",
+        "expectedActorId": "actor-human-syn-01",
+        "expectedDeviceId": "device-syn-01",
+        "expectedSessionId": "session-syn-01"
+      },
+      "state": {
+        "identity": {
+          "sessionActive": false
+        }
+      },
+      "expect": {
+        "status": "UNAUTHENTICATED",
+        "code": null,
+        "referencesAdded": 0,
+        "runLookups": 0,
+        "emissions": 0
+      }
+    },
+    {
+      "id": "issue-device-revoked-denied",
+      "rpc": "IssueLocalCallerReference",
+      "request": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "operationId": "op-issue-syn-01",
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        },
+        "expectedTenantId": "tenant-syn-01",
+        "expectedActorId": "actor-human-syn-01",
+        "expectedDeviceId": "device-syn-01",
+        "expectedSessionId": "session-syn-01"
+      },
+      "state": {
+        "identity": {
+          "deviceRevoked": true
+        }
+      },
+      "expect": {
+        "status": "UNAUTHENTICATED",
+        "code": null,
+        "referencesAdded": 0,
+        "runLookups": 0,
+        "emissions": 0
+      }
+    },
+    {
+      "id": "issue-member-deactivated-denied",
+      "rpc": "IssueLocalCallerReference",
+      "request": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "operationId": "op-issue-syn-01",
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        },
+        "expectedTenantId": "tenant-syn-01",
+        "expectedActorId": "actor-human-syn-01",
+        "expectedDeviceId": "device-syn-01",
+        "expectedSessionId": "session-syn-01"
+      },
+      "state": {
+        "identity": {
+          "memberActive": false
+        }
+      },
+      "expect": {
+        "status": "UNAUTHENTICATED",
+        "code": null,
+        "referencesAdded": 0,
+        "runLookups": 0,
+        "emissions": 0
+      }
+    },
+    {
+      "id": "issue-core-store-outage-unavailable",
+      "rpc": "IssueLocalCallerReference",
+      "request": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "operationId": "op-issue-syn-01",
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        },
+        "expectedTenantId": "tenant-syn-01",
+        "expectedActorId": "actor-human-syn-01",
+        "expectedDeviceId": "device-syn-01",
+        "expectedSessionId": "session-syn-01"
+      },
+      "state": {
+        "core": {
+          "storeAvailable": false
+        }
+      },
+      "expect": {
+        "status": "UNAVAILABLE",
+        "code": null,
+        "cachedAllowUsed": false,
+        "referencesAdded": 0,
+        "runLookups": 0,
+        "emissions": 0
+      }
+    },
+    {
+      "id": "check-prod-valid-ok",
+      "rpc": "CheckLocalCallerReference",
+      "request": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "callerReference": "lcr_syn_0123456789abcdef0123456789abcdef0123456789abcdef",
+        "runtimeId": "runtime-syn-01",
+        "runtimeGeneration": "7",
+        "deviceId": "device-syn-01",
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        }
+      },
+      "state": {
+        "callerKind": "agentd_runtime",
+        "core": {
+          "now": "2030-01-01T00:02:00Z"
+        }
+      },
+      "expect": {
+        "status": "OK",
+        "code": null,
+        "authMode": 1,
+        "referenceVersion": "1",
+        "containsCredentials": false,
+        "containsRunMetadata": false,
+        "containsRoleBooleans": false,
+        "runLookups": 0,
+        "emissions": 0
+      }
+    },
+    {
+      "id": "check-dev-valid-ok",
+      "rpc": "CheckLocalCallerReference",
+      "request": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "callerReference": "lcr_syn_0123456789abcdef0123456789abcdef0123456789abcdef",
+        "runtimeId": "runtime-syn-01",
+        "runtimeGeneration": "7",
+        "deviceId": "device-syn-01",
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        }
+      },
+      "state": {
+        "callerKind": "agentd_runtime",
+        "core": {
+          "now": "2030-01-01T00:02:00Z"
+        },
+        "storedRecord": {
+          "authMode": 2,
+          "referenceVersion": "2"
+        }
+      },
+      "expect": {
+        "status": "OK",
+        "code": null,
+        "authMode": 2,
+        "referenceVersion": "2",
+        "containsCredentials": false,
+        "containsRunMetadata": false,
+        "containsRoleBooleans": false,
+        "runLookups": 0,
+        "emissions": 0
+      }
+    },
+    {
+      "id": "check-window-key-not-runtime-auth",
+      "rpc": "CheckLocalCallerReference",
+      "request": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "callerReference": "lcr_syn_0123456789abcdef0123456789abcdef0123456789abcdef",
+        "runtimeId": "runtime-syn-01",
+        "runtimeGeneration": "7",
+        "deviceId": "device-syn-01",
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        }
+      },
+      "state": {
+        "callerKind": "agentd_runtime",
+        "runtimeAuth": {
+          "credentialKind": "window_tls_key"
+        }
+      },
+      "expect": {
+        "status": "UNAUTHENTICATED",
+        "code": null,
+        "subjectId": "",
+        "runLookups": 0,
+        "emissions": 0
+      }
+    },
+    {
+      "id": "check-human-token-not-runtime-auth",
+      "rpc": "CheckLocalCallerReference",
+      "request": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "callerReference": "lcr_syn_0123456789abcdef0123456789abcdef0123456789abcdef",
+        "runtimeId": "runtime-syn-01",
+        "runtimeGeneration": "7",
+        "deviceId": "device-syn-01",
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        }
+      },
+      "state": {
+        "callerKind": "agentd_runtime",
+        "runtimeAuth": {
+          "credentialKind": "human_session_token"
+        }
+      },
+      "expect": {
+        "status": "UNAUTHENTICATED",
+        "code": null,
+        "subjectId": "",
+        "runLookups": 0,
+        "emissions": 0
+      }
+    },
+    {
+      "id": "check-revoked-runtime-auth-denied",
+      "rpc": "CheckLocalCallerReference",
+      "request": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "callerReference": "lcr_syn_0123456789abcdef0123456789abcdef0123456789abcdef",
+        "runtimeId": "runtime-syn-01",
+        "runtimeGeneration": "7",
+        "deviceId": "device-syn-01",
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        }
+      },
+      "state": {
+        "callerKind": "agentd_runtime",
+        "runtimeAuth": {
+          "revoked": true
+        }
+      },
+      "expect": {
+        "status": "UNAUTHENTICATED",
+        "code": null,
+        "subjectId": "",
+        "runLookups": 0,
+        "emissions": 0
+      }
+    },
+    {
+      "id": "check-renderer-refused",
+      "rpc": "CheckLocalCallerReference",
+      "request": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "callerReference": "lcr_syn_0123456789abcdef0123456789abcdef0123456789abcdef",
+        "runtimeId": "runtime-syn-01",
+        "runtimeGeneration": "7",
+        "deviceId": "device-syn-01",
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        }
+      },
+      "state": {
+        "callerKind": "renderer"
+      },
+      "expect": {
+        "status": "PERMISSION_DENIED",
+        "code": "PERMISSION_DENIED",
+        "subjectId": "",
+        "foreignDisclosed": false,
+        "runLookups": 0,
+        "emissions": 0
+      }
+    },
+    {
+      "id": "check-plaintext-loopback-refused",
+      "rpc": "CheckLocalCallerReference",
+      "request": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "callerReference": "lcr_syn_0123456789abcdef0123456789abcdef0123456789abcdef",
+        "runtimeId": "runtime-syn-01",
+        "runtimeGeneration": "7",
+        "deviceId": "device-syn-01",
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        }
+      },
+      "state": {
+        "callerKind": "agentd_runtime",
+        "core": {
+          "tlsVerified": false,
+          "plaintextLoopback": true
+        }
+      },
+      "expect": {
+        "status": "UNAUTHENTICATED",
+        "code": null,
+        "subjectId": "",
+        "runLookups": 0,
+        "emissions": 0
+      }
+    },
+    {
+      "id": "check-ephemeral-restart-loss-fails-closed",
+      "rpc": "CheckLocalCallerReference",
+      "request": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "callerReference": "lcr_syn_0123456789abcdef0123456789abcdef0123456789abcdef",
+        "runtimeId": "runtime-syn-01",
+        "runtimeGeneration": "7",
+        "deviceId": "device-syn-01",
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        }
+      },
+      "state": {
+        "callerKind": "agentd_runtime",
+        "storedRecord": {
+          "lostOnRestart": true
+        }
+      },
+      "expect": {
+        "status": "UNAUTHENTICATED",
+        "code": null,
+        "subjectId": "",
+        "foreignDisclosed": false,
+        "oldBindingMustFence": true,
+        "coreRunBarrierRetained": true,
+        "runLookups": 0,
+        "emissions": 0
+      }
+    },
+    {
+      "id": "check-unknown-reference-fails-closed",
+      "rpc": "CheckLocalCallerReference",
+      "request": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "callerReference": "lcr_syn_0123456789abcdef0123456789abcdef0123456789abcdef",
+        "runtimeId": "runtime-syn-01",
+        "runtimeGeneration": "7",
+        "deviceId": "device-syn-01",
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        }
+      },
+      "state": {
+        "callerKind": "agentd_runtime",
+        "storedRecord": null
+      },
+      "expect": {
+        "status": "UNAUTHENTICATED",
+        "code": null,
+        "subjectId": "",
+        "foreignDisclosed": false,
+        "oldBindingMustFence": true,
+        "coreRunBarrierRetained": true,
+        "runLookups": 0,
+        "emissions": 0
+      }
+    },
+    {
+      "id": "check-expired-reference-boundary-fails-closed",
+      "rpc": "CheckLocalCallerReference",
+      "request": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "callerReference": "lcr_syn_0123456789abcdef0123456789abcdef0123456789abcdef",
+        "runtimeId": "runtime-syn-01",
+        "runtimeGeneration": "7",
+        "deviceId": "device-syn-01",
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        }
+      },
+      "state": {
+        "callerKind": "agentd_runtime",
+        "core": {
+          "now": "2030-01-01T00:05:00Z"
+        }
+      },
+      "expect": {
+        "status": "UNAUTHENTICATED",
+        "code": null,
+        "subjectId": "",
+        "oldBindingMustFence": true,
+        "coreRunBarrierRetained": true,
+        "runLookups": 0,
+        "emissions": 0
+      }
+    },
+    {
+      "id": "check-retired-reference-fails-closed",
+      "rpc": "CheckLocalCallerReference",
+      "request": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "callerReference": "lcr_syn_0123456789abcdef0123456789abcdef0123456789abcdef",
+        "runtimeId": "runtime-syn-01",
+        "runtimeGeneration": "7",
+        "deviceId": "device-syn-01",
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        }
+      },
+      "state": {
+        "callerKind": "agentd_runtime",
+        "storedRecord": {
+          "retired": true
+        }
+      },
+      "expect": {
+        "status": "UNAUTHENTICATED",
+        "code": null,
+        "subjectId": "",
+        "oldBindingMustFence": true,
+        "runLookups": 0,
+        "emissions": 0
+      }
+    },
+    {
+      "id": "check-wrong-runtime-denied-no-disclosure",
+      "rpc": "CheckLocalCallerReference",
+      "request": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "callerReference": "lcr_syn_0123456789abcdef0123456789abcdef0123456789abcdef",
+        "runtimeId": "runtime-syn-01",
+        "runtimeGeneration": "7",
+        "deviceId": "device-syn-01",
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        }
+      },
+      "state": {
+        "callerKind": "agentd_runtime",
+        "runtimeAuth": {
+          "runtime_id": "runtime-foreign-99"
+        }
+      },
+      "expect": {
+        "status": "PERMISSION_DENIED",
+        "code": "PERMISSION_DENIED",
+        "subjectId": "",
+        "foreignDisclosed": false,
+        "runLookups": 0,
+        "emissions": 0
+      }
+    },
+    {
+      "id": "check-wrong-runtime-generation-denied",
+      "rpc": "CheckLocalCallerReference",
+      "request": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "callerReference": "lcr_syn_0123456789abcdef0123456789abcdef0123456789abcdef",
+        "runtimeId": "runtime-syn-01",
+        "runtimeGeneration": "7",
+        "deviceId": "device-syn-01",
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        }
+      },
+      "state": {
+        "callerKind": "agentd_runtime",
+        "runtimeAuth": {
+          "runtime_generation": "9"
+        }
+      },
+      "expect": {
+        "status": "PERMISSION_DENIED",
+        "code": "PERMISSION_DENIED",
+        "subjectId": "",
+        "foreignDisclosed": false,
+        "runLookups": 0,
+        "emissions": 0
+      }
+    },
+    {
+      "id": "check-cross-tenant-runtime-denied",
+      "rpc": "CheckLocalCallerReference",
+      "request": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "callerReference": "lcr_syn_0123456789abcdef0123456789abcdef0123456789abcdef",
+        "runtimeId": "runtime-syn-01",
+        "runtimeGeneration": "7",
+        "deviceId": "device-syn-01",
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        }
+      },
+      "state": {
+        "callerKind": "agentd_runtime",
+        "runtimeAuth": {
+          "tenant_id": "tenant-foreign-99"
+        }
+      },
+      "expect": {
+        "status": "PERMISSION_DENIED",
+        "code": "PERMISSION_DENIED",
+        "subjectId": "",
+        "foreignDisclosed": false,
+        "runLookups": 0,
+        "emissions": 0
+      }
+    },
+    {
+      "id": "check-wrong-purpose-stored-record-denied",
+      "rpc": "CheckLocalCallerReference",
+      "request": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "callerReference": "lcr_syn_0123456789abcdef0123456789abcdef0123456789abcdef",
+        "runtimeId": "runtime-syn-01",
+        "runtimeGeneration": "7",
+        "deviceId": "device-syn-01",
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        }
+      },
+      "state": {
+        "callerKind": "agentd_runtime",
+        "storedRecord": {
+          "linkage": {
+            "purpose": "locald-context/1"
+          }
+        }
+      },
+      "expect": {
+        "status": "PERMISSION_DENIED",
+        "code": "PERMISSION_DENIED",
+        "subjectId": "",
+        "foreignDisclosed": false,
+        "runLookups": 0,
+        "emissions": 0
+      }
+    },
+    {
+      "id": "check-wrong-window-linkage-denied",
+      "rpc": "CheckLocalCallerReference",
+      "request": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "callerReference": "lcr_syn_0123456789abcdef0123456789abcdef0123456789abcdef",
+        "runtimeId": "runtime-syn-01",
+        "runtimeGeneration": "7",
+        "deviceId": "device-syn-01",
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        }
+      },
+      "state": {
+        "callerKind": "agentd_runtime",
+        "storedRecord": {
+          "linkage": {
+            "window_instance_id": "win-inst-foreign-99"
+          }
+        }
+      },
+      "expect": {
+        "status": "PERMISSION_DENIED",
+        "code": "PERMISSION_DENIED",
+        "subjectId": "",
+        "foreignDisclosed": false,
+        "runLookups": 0,
+        "emissions": 0
+      }
+    },
+    {
+      "id": "check-defensive-tenant-mismatch",
+      "rpc": "CheckLocalCallerReference",
+      "request": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "callerReference": "lcr_syn_0123456789abcdef0123456789abcdef0123456789abcdef",
+        "runtimeId": "runtime-syn-01",
+        "runtimeGeneration": "7",
+        "deviceId": "device-syn-01",
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        }
+      },
+      "state": {
+        "callerKind": "agentd_runtime",
+        "storedRecord": {
+          "storeTenantInconsistent": true
+        }
+      },
+      "expect": {
+        "status": "PERMISSION_DENIED",
+        "code": "TENANT_MISMATCH",
+        "subjectId": "",
+        "foreignDisclosed": false,
+        "runLookups": 0,
+        "emissions": 0
+      }
+    },
+    {
+      "id": "check-session-revoked-live-denied",
+      "rpc": "CheckLocalCallerReference",
+      "request": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "callerReference": "lcr_syn_0123456789abcdef0123456789abcdef0123456789abcdef",
+        "runtimeId": "runtime-syn-01",
+        "runtimeGeneration": "7",
+        "deviceId": "device-syn-01",
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        }
+      },
+      "state": {
+        "callerKind": "agentd_runtime",
+        "identity": {
+          "sessionActive": false
+        }
+      },
+      "expect": {
+        "status": "UNAUTHENTICATED",
+        "code": null,
+        "subjectId": "",
+        "oldBindingMustFence": true,
+        "runLookups": 0,
+        "emissions": 0
+      }
+    },
+    {
+      "id": "check-session-expired-live-denied",
+      "rpc": "CheckLocalCallerReference",
+      "request": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "callerReference": "lcr_syn_0123456789abcdef0123456789abcdef0123456789abcdef",
+        "runtimeId": "runtime-syn-01",
+        "runtimeGeneration": "7",
+        "deviceId": "device-syn-01",
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        }
+      },
+      "state": {
+        "callerKind": "agentd_runtime",
+        "core": {
+          "now": "2030-01-01T00:02:00Z"
+        },
+        "identity": {
+          "sessionExpiresAt": "2030-01-01T00:02:00Z"
+        }
+      },
+      "expect": {
+        "status": "UNAUTHENTICATED",
+        "code": null,
+        "subjectId": "",
+        "oldBindingMustFence": true,
+        "runLookups": 0,
+        "emissions": 0
+      }
+    },
+    {
+      "id": "check-device-revoked-live-denied",
+      "rpc": "CheckLocalCallerReference",
+      "request": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "callerReference": "lcr_syn_0123456789abcdef0123456789abcdef0123456789abcdef",
+        "runtimeId": "runtime-syn-01",
+        "runtimeGeneration": "7",
+        "deviceId": "device-syn-01",
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        }
+      },
+      "state": {
+        "callerKind": "agentd_runtime",
+        "identity": {
+          "deviceRevoked": true
+        }
+      },
+      "expect": {
+        "status": "UNAUTHENTICATED",
+        "code": null,
+        "subjectId": "",
+        "oldBindingMustFence": true,
+        "runLookups": 0,
+        "emissions": 0
+      }
+    },
+    {
+      "id": "check-member-deactivated-live-denied",
+      "rpc": "CheckLocalCallerReference",
+      "request": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "callerReference": "lcr_syn_0123456789abcdef0123456789abcdef0123456789abcdef",
+        "runtimeId": "runtime-syn-01",
+        "runtimeGeneration": "7",
+        "deviceId": "device-syn-01",
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        }
+      },
+      "state": {
+        "callerKind": "agentd_runtime",
+        "identity": {
+          "memberActive": false
+        }
+      },
+      "expect": {
+        "status": "UNAUTHENTICATED",
+        "code": null,
+        "subjectId": "",
+        "oldBindingMustFence": true,
+        "runLookups": 0,
+        "emissions": 0
+      }
+    },
+    {
+      "id": "check-verifier-outage-unavailable",
+      "rpc": "CheckLocalCallerReference",
+      "request": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "callerReference": "lcr_syn_0123456789abcdef0123456789abcdef0123456789abcdef",
+        "runtimeId": "runtime-syn-01",
+        "runtimeGeneration": "7",
+        "deviceId": "device-syn-01",
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        }
+      },
+      "state": {
+        "callerKind": "agentd_runtime",
+        "core": {
+          "storeAvailable": false
+        }
+      },
+      "expect": {
+        "status": "UNAVAILABLE",
+        "code": null,
+        "subjectId": "",
+        "cachedAllowUsed": false,
+        "runLookups": 0,
+        "emissions": 0
+      }
+    },
+    {
+      "id": "check-unknown-time-basis-unavailable",
+      "rpc": "CheckLocalCallerReference",
+      "request": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "callerReference": "lcr_syn_0123456789abcdef0123456789abcdef0123456789abcdef",
+        "runtimeId": "runtime-syn-01",
+        "runtimeGeneration": "7",
+        "deviceId": "device-syn-01",
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        }
+      },
+      "state": {
+        "callerKind": "agentd_runtime",
+        "core": {
+          "timeBasisKnown": false
+        }
+      },
+      "expect": {
+        "status": "UNAVAILABLE",
+        "code": null,
+        "subjectId": "",
+        "cachedAllowUsed": false,
+        "runLookups": 0,
+        "emissions": 0
+      }
+    },
+    {
+      "id": "check-5s-deadline-exceeded-unavailable",
+      "rpc": "CheckLocalCallerReference",
+      "request": {
+        "protocolProfile": "desktop-agentd-binding/1",
+        "callerReference": "lcr_syn_0123456789abcdef0123456789abcdef0123456789abcdef",
+        "runtimeId": "runtime-syn-01",
+        "runtimeGeneration": "7",
+        "deviceId": "device-syn-01",
+        "linkage": {
+          "targetRuntimeId": "runtime-syn-01",
+          "targetRuntimeGeneration": "7",
+          "hostIncarnationId": "host-inc-syn-01",
+          "agentdIncarnationId": "agentd-inc-syn-01",
+          "windowInstanceId": "win-inst-syn-01",
+          "documentGeneration": "doc-gen-syn-01",
+          "sessionEpoch": "3",
+          "bindingGeneration": "1",
+          "purpose": "agentd-local/1"
+        }
+      },
+      "state": {
+        "callerKind": "agentd_runtime",
+        "core": {
+          "elapsedMs": 5000
+        }
+      },
+      "expect": {
+        "status": "UNAVAILABLE",
+        "code": null,
+        "subjectId": "",
+        "cachedAllowUsed": false,
+        "runLookups": 0,
+        "emissions": 0
+      }
+    }
+  ]
+}
