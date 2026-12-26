@@ -9,6 +9,7 @@ interface SidebarProps {
   readonly onSelect: (channelId: string) => void;
   /** Total unread count across every channel. */
   readonly totalUnread: number;
+  readonly trafficLightsVisible: boolean;
   readonly onOpenSearch: () => void;
   readonly onCollapse: () => void;
 }
@@ -20,6 +21,7 @@ export function Sidebar(props: SidebarProps) {
     <nav className="tl-sidebar" aria-label="频道导航">
       <SidebarHeader
         organization={props.organization}
+        trafficLightsVisible={props.trafficLightsVisible}
         onOpenSearch={props.onOpenSearch}
         onCollapse={props.onCollapse}
       />
@@ -39,38 +41,59 @@ export function Sidebar(props: SidebarProps) {
 
 interface SidebarHeaderProps {
   readonly organization: string;
+  readonly trafficLightsVisible: boolean;
   readonly onOpenSearch: () => void;
   readonly onCollapse: () => void;
 }
 
-function SidebarHeader({ organization, onOpenSearch, onCollapse }: SidebarHeaderProps) {
+function SidebarTools({ onOpenSearch, onCollapse }: { readonly onOpenSearch: () => void; readonly onCollapse: () => void }) {
+  return (
+    <div className="tl-sidebar-tools">
+      <button
+        type="button"
+        className="tl-icon-btn"
+        aria-label="打开快速搜索"
+        aria-haspopup="dialog"
+        aria-keyshortcuts="Meta+K Control+K"
+        title="搜索与跳转 (⌘K)"
+        onClick={onOpenSearch}
+      >
+        <Icon name="search" />
+      </button>
+      <button type="button" className="tl-icon-btn" aria-label="收起侧栏" title="收起侧栏" onClick={onCollapse}>
+        <Icon name="sidebar" />
+      </button>
+    </div>
+  );
+}
+
+function OrgIdentity({ organization }: { readonly organization: string }) {
+  return (
+    <div className="tl-org-row">
+      <span className="tl-org-badge" aria-hidden="true">{organization.slice(0, 1)}</span>
+      <strong className="tl-org-name">{organization}</strong>
+      <span className="tl-org-chevron" aria-hidden="true"><Icon name="chevron" /></span>
+    </div>
+  );
+}
+
+function SidebarHeader({ organization, trafficLightsVisible, onOpenSearch, onCollapse }: SidebarHeaderProps) {
+  if (!trafficLightsVisible) {
+    return (
+      <div className="tl-org-wrap is-merged" data-tauri-drag-region>
+        <OrgIdentity organization={organization} />
+        <SidebarTools onOpenSearch={onOpenSearch} onCollapse={onCollapse} />
+      </div>
+    );
+  }
   return (
     <>
       <div className="tl-sidebar-top" data-tauri-drag-region>
         <span className="tl-traffic-gutter" aria-hidden="true" data-tauri-drag-region />
-        <div className="tl-sidebar-tools">
-          <button
-            type="button"
-            className="tl-icon-btn"
-            aria-label="打开快速搜索"
-            aria-haspopup="dialog"
-            aria-keyshortcuts="Meta+K Control+K"
-            title="搜索与跳转 (⌘K)"
-            onClick={onOpenSearch}
-          >
-            <Icon name="search" />
-          </button>
-          <button type="button" className="tl-icon-btn" aria-label="收起侧栏" title="收起侧栏" onClick={onCollapse}>
-            <Icon name="sidebar" />
-          </button>
-        </div>
+        <SidebarTools onOpenSearch={onOpenSearch} onCollapse={onCollapse} />
       </div>
       <div className="tl-org-wrap">
-        <div className="tl-org-row">
-          <span className="tl-org-badge" aria-hidden="true">{organization.slice(0, 1)}</span>
-          <strong className="tl-org-name">{organization}</strong>
-          <span className="tl-org-chevron" aria-hidden="true"><Icon name="chevron" /></span>
-        </div>
+        <OrgIdentity organization={organization} />
       </div>
     </>
   );
