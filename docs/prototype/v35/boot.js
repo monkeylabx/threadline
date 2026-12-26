@@ -1,7 +1,9 @@
 import { renderMessagesPane } from "./render-messages.js";
+import { renderSearchPalette, renderSearchResults } from "./render-search.js";
 import { escapeHtml } from "./render-shared.js";
 import { renderSidebar } from "./render-sidebar.js";
 import { renderTodoPane, renderWorkPane } from "./render-work-todo.js";
+import { activateSearchEntry, clampSearchIndex, filterSearchEntries, moveSearchIndex } from "./search.js";
 import {
   applyV35Action,
   createPrivateWork,
@@ -23,6 +25,7 @@ const CLICK_SELECTOR = [
   "[data-publish-to]",
   "[data-todo-decide]",
   "[data-todo-reset]",
+  "[data-search-kind]",
   "[data-action]",
 ].join(",");
 
@@ -34,6 +37,7 @@ const DATASET_DISPATCH = [
   ["publishTo", (s, d) => publishPrivateWork(s, d.publishTo)],
   ["todoDecide", (s, d) => decideTodo(s, d.todoId, d.todoDecide)],
   ["todoReset", (s, d) => decideTodo(s, d.todoReset, null)],
+  ["searchKind", (s, d) => activateSearchEntry(s, d.searchKind, d.searchId)],
 ];
 
 const COMPOSER_INPUTS = {
@@ -74,8 +78,12 @@ function handleNamedAction(action, state, rerender) {
     return;
   }
   if (!applyV35Action(state, action)) return;
-  const focusId = action === "attach-scope" || action === "mode-agent" ? "v35-channel-input" : null;
-  rerender({ focusId });
+  const focusMap = {
+    "attach-scope": "v35-channel-input",
+    "mode-agent": "v35-channel-input",
+    "open-search": "v35-search-input",
+  };
+  rerender({ focusId: focusMap[action] || null });
 }
 
 function handleRootClick(event, state, rerender) {
@@ -87,6 +95,7 @@ function handleRootClick(event, state, rerender) {
     rerender();
     return;
   }
+  if (target.dataset.action === "close-search" && event.target !== target) return;
   for (const [key, handler] of DATASET_DISPATCH) {
     if (target.dataset[key]) {
       if (handler(state, target.dataset)) rerender();
@@ -96,7 +105,14 @@ function handleRootClick(event, state, rerender) {
   handleNamedAction(target.dataset.action, state, rerender);
 }
 
-function handleComposerInput(event, state, root) {
+function handleInput(event, state, root) {
+  if (event.target.id === "v35-search-input") {
+    state.searchQuery = event.target.value;
+    state.searchIndex = 0;
+    const list = root.querySelector("#v35-search-results");
+    if (list) list.innerHTML = renderSearchResults(state);
+    return;
+  }
   const cfg = COMPOSER_INPUTS[event.target.id];
   if (!cfg) return;
   state[cfg.key] = event.target.value;
@@ -109,19 +125,37 @@ const OVERLAY_OPENERS = {
   "toggle-org": '[data-action="toggle-org"]',
   "toggle-publish": '[data-action="toggle-publish"]',
   "open-approval-sheet": '[data-action="open-approval-sheet"]',
+  "open-search": '[data-action="open-search"]',
 };
 
 function dismissOverlays(root, state, rerender, openerSelector) {
-  if (!state.orgMenuOpen && !state.publishPopoverOpen && !state.approvalSheetOpen) return false;
+  if (!state.orgMenuOpen && !state.publishPopoverOpen && !state.approvalSheetOpen && !state.searchOpen) return false;
   applyV35Action(state, "close-overlays");
   rerender();
   if (openerSelector) root.querySelector(openerSelector)?.focus();
   return true;
 }
 
-function handleComposerKeydown(event, state, rerender) {
+function handleKeydown(event, state, root, rerender) {
+  if (event.isComposing || event.keyCode === 229) return;
+  if (event.target.id === "v35-search-input") {
+    const entries = filterSearchEntries(state);
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      event.preventDefault();
+      state.searchIndex = moveSearchIndex(state.searchIndex, event.key === "ArrowDown" ? 1 : -1, entries.length);
+      const list = root.querySelector("#v35-search-results");
+      if (list) list.innerHTML = renderSearchResults(state);
+      return;
+    }
+    if (event.key === "Enter" && entries.length) {
+      event.preventDefault();
+      const entry = entries[clampSearchIndex(state.searchIndex, entries.length)];
+      if (entry && activateSearchEntry(state, entry.kind, entry.id)) rerender();
+    }
+    return;
+  }
   const cfg = COMPOSER_INPUTS[event.target.id];
-  if (!cfg || event.key !== "Enter" || event.shiftKey || event.isComposing) return;
+  if (!cfg || event.key !== "Enter" || event.shiftKey) return;
   event.preventDefault();
   handleNamedAction(cfg.action, state, rerender);
 }
@@ -134,10 +168,21 @@ function bindRootEvents(root, state, rerender) {
     if (selector) openerSelector = selector;
     handleRootClick(event, state, rerender);
   });
-  root.addEventListener("input", (event) => handleComposerInput(event, state, root));
-  root.addEventListener("keydown", (event) => handleComposerKeydown(event, state, rerender));
+  root.addEventListener("input", (event) => handleInput(event, state, root));
+  root.addEventListener("keydown", (event) => handleKeydown(event, state, root, rerender));
   document.addEventListener("keydown", (event) => {
-    if (event.key !== "Escape" || root.hidden) return;
+    if (root.hidden) return;
+    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+      event.preventDefault();
+      if (state.searchOpen) {
+        dismissOverlays(root, state, rerender, openerSelector);
+        return;
+      }
+      openerSelector = OVERLAY_OPENERS["open-search"];
+      handleNamedAction("open-search", state, rerender);
+      return;
+    }
+    if (event.key !== "Escape") return;
     if (dismissOverlays(root, state, rerender, openerSelector)) event.preventDefault();
   });
 }
@@ -164,6 +209,7 @@ function mountV35() {
     root.innerHTML = `<div class="v35-shell">
       ${renderSidebar(state, snap)}
       <main class="v35-main" aria-label="主工作区">${renderActivePane(state, snap)}</main>
+      ${renderSearchPalette(state)}
       <div class="v35-sr-only" aria-live="polite">${escapeHtml(state.announcement)}</div>
     </div>`;
     if (scrollId) {

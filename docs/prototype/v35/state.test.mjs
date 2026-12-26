@@ -3,8 +3,11 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 
 import { renderMessagesPane } from "./render-messages.js";
+import { renderSearchPalette, renderSearchResults } from "./render-search.js";
+import { renderCollapsedLead } from "./render-shared.js";
 import { renderSidebar } from "./render-sidebar.js";
 import { renderTodoPane, renderWorkPane } from "./render-work-todo.js";
+import { activateSearchEntry, clampSearchIndex, filterSearchEntries, moveSearchIndex } from "./search.js";
 import {
   applyV35Action,
   createPrivateWork,
@@ -134,4 +137,55 @@ test("V35 prototype tokens bind to generated --tl-color-* variables without raw 
   ]) {
     assert.ok(tokensCss.includes(`var(${role})`), `tokens.css missing ${role}`);
   }
+});
+
+test("Scheme C quick switcher filters entries, steps selection, activates valid targets, and rejects invalid ones", () => {
+  const state = createV35State();
+  applyV35Action(state, "open-search");
+  assert.equal(state.searchOpen, true);
+  assert.equal(filterSearchEntries(state, "").length, 8);
+  assert.deepEqual(
+    filterSearchEntries(state, "  客户端 ").map((entry) => entry.id),
+    ["client", "w2", "t2"],
+  );
+  assert.equal(filterSearchEntries(state, "不存在的词").length, 0);
+  assert.equal(clampSearchIndex(5, 0), -1);
+  assert.equal(moveSearchIndex(0, -1, 3), 2);
+  assert.equal(moveSearchIndex(2, 1, 3), 0);
+  assert.equal(moveSearchIndex(0, 1, 0), -1);
+
+  assert.equal(activateSearchEntry(state, "channel", "missing"), false);
+  assert.equal(activateSearchEntry(state, "invalid", "product"), false);
+  assert.equal(state.searchOpen, true);
+
+  assert.equal(activateSearchEntry(state, "todo", "t2"), true);
+  assert.equal(state.nav, "todo");
+  assert.equal(state.todoId, "t2");
+  assert.equal(state.searchOpen, false);
+
+  applyV35Action(state, "open-search");
+  assert.equal(activateSearchEntry(state, "work", "w1"), true);
+  assert.equal(state.nav, "work");
+  assert.equal(state.workId, "w1");
+  assert.equal(state.searchOpen, false);
+});
+
+test("Scheme C topbar uses minimal transparent search icon and renders escaped modal markup", () => {
+  const state = createV35State();
+  const sidebarHtml = renderSidebar(state, getV35Snapshot(state));
+  assert.doesNotMatch(sidebarHtml, /v35-search-chip/);
+  assert.match(sidebarHtml, /data-action="open-search"\s+class="v35-icon-btn"/);
+
+  state.sidebarCollapsed = true;
+  const collapsedHtml = renderCollapsedLead(state);
+  assert.match(collapsedHtml, /data-action="open-search"/);
+
+  assert.equal(renderSearchPalette(state), "");
+  applyV35Action(state, "open-search");
+  state.searchQuery = '"><img src=x onerror=alert(1)>';
+  const paletteHtml = renderSearchPalette(state);
+  assert.match(paletteHtml, /role="dialog" aria-modal="true"/);
+  assert.match(paletteHtml, /没有匹配的结果/);
+  assert.doesNotMatch(paletteHtml, /<img src=x/);
+  assert.match(renderSearchResults({ ...state, searchQuery: "产品研发" }), /data-search-kind="channel"/);
 });
