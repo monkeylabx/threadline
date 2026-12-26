@@ -27,5 +27,14 @@ export function renderCollapsedLead(state) {
     <button type="button" class="v35-icon-btn" data-action="toggle-sidebar" title="展开侧栏" aria-label="展开侧栏">
       ${ICONS.sidebar}
     </button>
+    <button
+      type="button"
+      class="v35-icon-btn"
+      data-action="open-search"
+      title="快速搜索与跳转 (⌘K)"
+      aria-label="快速搜索与跳转"
+      aria-haspopup="dialog"
+      aria-keyshortcuts="Meta+K Control+K"
+    >${ICONS.search}</button>
   </div>`;
 }
