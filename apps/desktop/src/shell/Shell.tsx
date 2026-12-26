@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 import type { Channel, ConnectionState, Message, Repository } from "../repository.ts";
 import { useChannelDirectory, type DirectoryStatus } from "./channel-directory.ts";
@@ -6,6 +6,7 @@ import { Composer } from "./Composer.tsx";
 import { Icon } from "./Icon.tsx";
 import { MessagingLayout } from "./MessagingLayout.tsx";
 import { OfflineBanner } from "./OfflineBanner.tsx";
+import { QuickSwitcher } from "./QuickSwitcher.tsx";
 import { Timeline } from "./Timeline.tsx";
 
 interface ShellProps {
@@ -15,25 +16,21 @@ interface ShellProps {
   readonly clock?: () => number;
 }
 
-/**
- * V35 two-pane IM shell: compact collapsible sidebar and centered conversation.
- * Every read and write flows through Repository so fixtures and locald stay swappable.
- */
-export function Shell({ repository, organization = "北辰科技", clock = Date.now }: ShellProps) {
-  const directory = useChannelDirectory(repository);
-  const channels = directory.channels;
-  const [selectedId, setSelectedId] = useState<string | null>(null);
-  const [messages, setMessages] = useState<readonly Message[]>([]);
-  const [connection, setConnection] = useState<ConnectionState>(repository.connectionState());
-  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
-
-  useEffect(() => repository.onConnectionChange(setConnection), [repository]);
+function useQuickSwitcherShortcut(onToggle: () => void) {
   useEffect(() => {
-    setSelectedId(channels[0]?.channelId ?? null);
-  }, [channels]);
-  const selected = channels.find((channel) => channel.channelId === selectedId) ?? null;
-  const activeChannel = selected?.channelId ?? null;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        onToggle();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [onToggle]);
+}
 
+function useChannelMessages(repository: Repository, activeChannel: string | null) {
+  const [messages, setMessages] = useState<readonly Message[]>([]);
   useEffect(() => {
     if (activeChannel === null) return;
     let cancelled = false;
@@ -51,6 +48,29 @@ export function Shell({ repository, organization = "北辰科技", clock = Date.
       unsubscribe();
     };
   }, [repository, activeChannel]);
+  return [messages, setMessages] as const;
+}
+
+/**
+ * V35 two-pane IM shell: compact collapsible sidebar and centered conversation.
+ * Every read and write flows through Repository so fixtures and locald stay swappable.
+ */
+export function Shell({ repository, organization = "北辰科技", clock = Date.now }: ShellProps) {
+  const directory = useChannelDirectory(repository);
+  const channels = directory.channels;
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [connection, setConnection] = useState<ConnectionState>(repository.connectionState());
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+
+  const toggleSearch = useCallback(() => setSearchOpen((current) => !current), []);
+  useEffect(() => repository.onConnectionChange(setConnection), [repository]);
+  useEffect(() => { setSelectedId(channels[0]?.channelId ?? null); }, [channels]);
+  useQuickSwitcherShortcut(toggleSearch);
+
+  const selected = channels.find((channel) => channel.channelId === selectedId) ?? null;
+  const activeChannel = selected?.channelId ?? null;
+  const [messages, setMessages] = useChannelMessages(repository, activeChannel);
 
   const send = (body: string) => {
     if (selected === null) return;
@@ -66,14 +86,23 @@ export function Shell({ repository, organization = "北辰科技", clock = Date.
     <MessagingLayout
       organization={organization} channels={channels} selectedId={selectedId} onSelect={setSelectedId}
       connection={directory.status === "retrying" ? "offline" : connection}
-      sidebarCollapsed={sidebarCollapsed} onToggleSidebar={() => setSidebarCollapsed((current) => !current)}
+      sidebarCollapsed={sidebarCollapsed} onOpenSearch={() => setSearchOpen(true)}
+      onToggleSidebar={() => setSidebarCollapsed((current) => !current)}
     >
       <section className="tl-workspace" aria-label="当前会话">
-        <ConversationHeading selected={selected} sidebarCollapsed={sidebarCollapsed} onExpandSidebar={() => setSidebarCollapsed(false)} />
+        <ConversationHeading
+          selected={selected} sidebarCollapsed={sidebarCollapsed}
+          onExpandSidebar={() => setSidebarCollapsed(false)} onOpenSearch={() => setSearchOpen(true)}
+        />
         <DirectoryBanner status={directory.status} connection={connection} />
         <Timeline channelId={activeChannel} channelName={selected?.name ?? ""} messages={selected ? messages : []} now={clock()} />
         <Composer channelName={selected?.name ?? ""} disabled={selected === null} onSend={send} />
       </section>
+      <QuickSwitcher
+        open={searchOpen} channels={channels} selectedChannelId={selectedId}
+        onSelect={(channelId) => { setSelectedId(channelId); setSearchOpen(false); }}
+        onClose={() => setSearchOpen(false)}
+      />
     </MessagingLayout>
   );
 }
@@ -82,22 +111,24 @@ interface HeadingProps {
   readonly selected: Channel | null;
   readonly sidebarCollapsed: boolean;
   readonly onExpandSidebar: () => void;
+  readonly onOpenSearch: () => void;
 }
 
-function ConversationHeading({ selected, sidebarCollapsed, onExpandSidebar }: HeadingProps) {
+function ConversationHeading({ selected, sidebarCollapsed, onExpandSidebar, onOpenSearch }: HeadingProps) {
   return (
     <header className="tl-workspace-header" data-tauri-drag-region>
       {sidebarCollapsed ? (
         <div className="tl-collapsed-lead">
           <span className="tl-traffic-gutter" aria-hidden="true" data-tauri-drag-region />
-          <button
-            type="button"
-            className="tl-icon-btn"
-            aria-label="展开侧栏"
-            title="展开侧栏"
-            onClick={onExpandSidebar}
-          >
+          <button type="button" className="tl-icon-btn" aria-label="展开侧栏" title="展开侧栏" onClick={onExpandSidebar}>
             <Icon name="sidebar" />
+          </button>
+          <button
+            type="button" className="tl-icon-btn" aria-label="打开快速搜索"
+            aria-haspopup="dialog" aria-keyshortcuts="Meta+K Control+K"
+            title="搜索与跳转 (⌘K)" onClick={onOpenSearch}
+          >
+            <Icon name="search" />
           </button>
         </div>
       ) : null}

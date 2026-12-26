@@ -1,4 +1,3 @@
-import type { RefObject } from "react";
 import type { Channel, ConnectionState } from "../repository.ts";
 import { Icon } from "./Icon.tsx";
 
@@ -8,14 +7,9 @@ interface SidebarProps {
   readonly channels: readonly Channel[];
   readonly selectedChannelId: string | null;
   readonly onSelect: (channelId: string) => void;
-  /** Total unread count across every channel, including rows hidden by search. */
+  /** Total unread count across every channel. */
   readonly totalUnread: number;
-  readonly searchOpen: boolean;
-  readonly query: string;
-  readonly searchRef: RefObject<HTMLInputElement | null>;
-  readonly onToggleSearch: () => void;
-  readonly onQueryChange: (value: string) => void;
-  readonly onCloseSearch: () => void;
+  readonly onOpenSearch: () => void;
   readonly onCollapse: () => void;
 }
 
@@ -26,27 +20,10 @@ export function Sidebar(props: SidebarProps) {
     <nav className="tl-sidebar" aria-label="频道导航">
       <SidebarHeader
         organization={props.organization}
-        searchOpen={props.searchOpen}
-        onToggleSearch={props.onToggleSearch}
+        onOpenSearch={props.onOpenSearch}
         onCollapse={props.onCollapse}
       />
       <SegmentedSwitch totalUnread={props.totalUnread} />
-      {props.searchOpen ? (
-        <div className="tl-search-wrap">
-          <label className="tl-search">
-            <Icon name="search" />
-            <input
-              ref={props.searchRef}
-              type="search"
-              aria-label="搜索频道"
-              placeholder="搜索频道…"
-              value={props.query}
-              onChange={(event) => props.onQueryChange(event.target.value)}
-              onKeyDown={(event) => { if (event.key === "Escape") props.onCloseSearch(); }}
-            />
-          </label>
-        </div>
-      ) : null}
       <div className="tl-sidebar-scroll">
         <ChannelSection channels={props.channels} selectedChannelId={props.selectedChannelId} onSelect={props.onSelect} />
       </div>
@@ -62,19 +39,26 @@ export function Sidebar(props: SidebarProps) {
 
 interface SidebarHeaderProps {
   readonly organization: string;
-  readonly searchOpen: boolean;
-  readonly onToggleSearch: () => void;
+  readonly onOpenSearch: () => void;
   readonly onCollapse: () => void;
 }
 
-function SidebarHeader({ organization, searchOpen, onToggleSearch, onCollapse }: SidebarHeaderProps) {
+function SidebarHeader({ organization, onOpenSearch, onCollapse }: SidebarHeaderProps) {
   return (
     <>
       <div className="tl-sidebar-top" data-tauri-drag-region>
         <span className="tl-traffic-gutter" aria-hidden="true" data-tauri-drag-region />
         <div className="tl-sidebar-tools">
-          <button type="button" className="tl-search-chip" aria-label="打开频道搜索" aria-expanded={searchOpen} title="搜索频道 (⌘K)" onClick={onToggleSearch}>
-            <Icon name="search" /><span>⌘K</span>
+          <button
+            type="button"
+            className="tl-icon-btn"
+            aria-label="打开快速搜索"
+            aria-haspopup="dialog"
+            aria-keyshortcuts="Meta+K Control+K"
+            title="搜索与跳转 (⌘K)"
+            onClick={onOpenSearch}
+          >
+            <Icon name="search" />
           </button>
           <button type="button" className="tl-icon-btn" aria-label="收起侧栏" title="收起侧栏" onClick={onCollapse}>
             <Icon name="sidebar" />

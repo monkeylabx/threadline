@@ -10,20 +10,25 @@ async function openShell() {
   await screen.findByRole("heading", { level: 1, name: "产品研发" });
 }
 
-test("channel search opens from ⌘K trigger, filters navigation, and clears on Escape", async () => {
+test("quick switcher opens from topbar icon, filters modal results, and clears on Escape", async () => {
   await openShell();
-  expect(screen.queryByRole("searchbox", { name: "搜索频道" })).toBeNull();
-  fireEvent.click(screen.getByRole("button", { name: "打开频道搜索" }));
-  const search = screen.getByRole("searchbox", { name: "搜索频道" });
+  expect(screen.queryByRole("dialog", { name: "快速跳转" })).toBeNull();
+  fireEvent.click(screen.getByRole("button", { name: "打开快速搜索" }));
+  const dialog = screen.getByRole("dialog", { name: "快速跳转" });
+  const search = within(dialog).getByRole("searchbox", { name: "搜索频道" });
   fireEvent.change(search, { target: { value: " 客户端 " } });
-  expect(screen.queryByRole("button", { name: "产品研发" })).toBeNull();
+  expect(within(dialog).queryByRole("button", { name: /产品研发/ })).toBeNull();
   expect(screen.getByRole("heading", { name: "产品研发" })).toBeTruthy();
-  fireEvent.click(screen.getByRole("button", { name: /客户端体验/ }));
+  fireEvent.click(within(dialog).getByRole("button", { name: /客户端体验/ }));
   await screen.findByRole("heading", { name: "客户端体验" });
-  fireEvent.change(search, { target: { value: "不存在" } });
-  expect(screen.getByText("没有匹配的频道")).toBeTruthy();
-  fireEvent.keyDown(search, { key: "Escape" });
-  expect(screen.queryByRole("searchbox", { name: "搜索频道" })).toBeNull();
+  expect(screen.queryByRole("dialog", { name: "快速跳转" })).toBeNull();
+  fireEvent.click(screen.getByRole("button", { name: "打开快速搜索" }));
+  const reopened = screen.getByRole("dialog", { name: "快速跳转" });
+  const reopenedSearch = within(reopened).getByRole("searchbox", { name: "搜索频道" });
+  fireEvent.change(reopenedSearch, { target: { value: "不存在" } });
+  expect(within(reopened).getByText("没有匹配的频道")).toBeTruthy();
+  fireEvent.keyDown(reopenedSearch, { key: "Escape" });
+  expect(screen.queryByRole("dialog", { name: "快速跳转" })).toBeNull();
   expect(screen.getByRole("button", { name: "产品研发" })).toBeTruthy();
 });
 
@@ -78,11 +83,12 @@ test("IME confirmation does not send a draft", async () => {
   expect(await screen.findByText("中文输入", { selector: "p" })).toBeTruthy();
 });
 
-test("Cmd+K shortcut opens and focuses inline search and unsupported resize keys preserve width", async () => {
+test("Cmd+K shortcut opens and focuses quick switcher and unsupported resize keys preserve width", async () => {
   await openShell();
   const composer = screen.getByRole("textbox", { name: /发消息到 产品研发/ });
   fireEvent.keyDown(composer, { key: "k", metaKey: true });
   expect(document.activeElement).toBe(screen.getByRole("searchbox", { name: "搜索频道" }));
+  fireEvent.keyDown(document.activeElement!, { key: "Escape" });
   const separator = screen.getByRole("separator");
   fireEvent.keyDown(separator, { key: "a" });
   expect(separator.getAttribute("aria-valuenow")).toBe("232");
@@ -126,9 +132,10 @@ test("unread channels are emphasised and signalled on the message tab even when 
   const appGroup = within(screen.getByRole("group", { name: "应用" }));
   expect(screen.getByTestId("message-signal").textContent).toBe("4");
   expect(appGroup.getByRole("button", { name: "消息" }).getAttribute("title")).toBe("消息 · 有未读");
-  fireEvent.click(screen.getByRole("button", { name: "打开频道搜索" }));
-  fireEvent.change(screen.getByRole("searchbox", { name: "搜索频道" }), { target: { value: "安全" } });
-  expect(screen.queryByRole("button", { name: /客户端体验/ })).toBeNull();
+  fireEvent.click(screen.getByRole("button", { name: "打开快速搜索" }));
+  const dialog = screen.getByRole("dialog", { name: "快速跳转" });
+  fireEvent.change(within(dialog).getByRole("searchbox", { name: "搜索频道" }), { target: { value: "安全" } });
+  expect(within(dialog).queryByRole("button", { name: /客户端体验/ })).toBeNull();
   expect(screen.getByTestId("message-signal").textContent).toBe("4");
 });
 

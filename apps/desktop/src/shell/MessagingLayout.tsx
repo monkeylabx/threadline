@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useRef, useState, type CSSProperties, type ReactNode } from "react";
 import type { Channel, ConnectionState } from "../repository.ts";
 import { Sidebar } from "./Sidebar.tsx";
 
@@ -13,6 +13,7 @@ interface LayoutProps {
   readonly onSelect: (id: string) => void;
   readonly connection: ConnectionState;
   readonly sidebarCollapsed: boolean;
+  readonly onOpenSearch: () => void;
   readonly onToggleSidebar: () => void;
   readonly children: ReactNode;
 }
@@ -20,27 +21,7 @@ interface LayoutProps {
 /** V35 two-pane window frame. Channel data remains owned by the configured Repository. */
 export function MessagingLayout(props: LayoutProps) {
   const [width, setWidth] = useState(DEFAULT_SIDEBAR_WIDTH);
-  const [searchOpen, setSearchOpen] = useState(false);
-  const [query, setQuery] = useState("");
-  const search = useRef<HTMLInputElement>(null);
-
-  useEffect(() => {
-    if (searchOpen && !props.sidebarCollapsed) search.current?.focus();
-  }, [searchOpen, props.sidebarCollapsed]);
-
-  const channels = props.channels.filter((channel) => channel.name.includes(query.trim()));
   const totalUnread = props.channels.reduce((sum, channel) => sum + channel.unread, 0);
-
-  const openSearch = () => {
-    if (props.sidebarCollapsed) props.onToggleSidebar();
-    setSearchOpen(true);
-    search.current?.focus();
-  };
-
-  const closeSearch = () => {
-    setQuery("");
-    setSearchOpen(false);
-  };
 
   return (
     <main
@@ -49,28 +30,17 @@ export function MessagingLayout(props: LayoutProps) {
       data-tl-interaction-scope
       data-sidebar-collapsed={props.sidebarCollapsed ? "true" : undefined}
       style={{ "--tl-sidebar-width": `${width}px` } as CSSProperties}
-      onKeyDown={(event) => {
-        if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
-          event.preventDefault();
-          openSearch();
-        }
-      }}
     >
       {!props.sidebarCollapsed ? (
         <div className="tl-sidebar-pane" id="tl-sidebar-pane">
           <Sidebar
             organization={props.organization}
-            channels={channels}
+            channels={props.channels}
             selectedChannelId={props.selectedId}
             onSelect={props.onSelect}
             connection={props.connection}
             totalUnread={totalUnread}
-            searchOpen={searchOpen}
-            query={query}
-            searchRef={search}
-            onToggleSearch={() => (searchOpen && query === "" ? setSearchOpen(false) : openSearch())}
-            onQueryChange={setQuery}
-            onCloseSearch={closeSearch}
+            onOpenSearch={props.onOpenSearch}
             onCollapse={props.onToggleSidebar}
           />
           <SidebarResize width={width} onChange={setWidth} />
