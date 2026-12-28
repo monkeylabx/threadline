@@ -3,13 +3,18 @@ import { createRoot } from "react-dom/client";
 
 import { App } from "./App.tsx";
 import "./shell/shell.css";
-import { applyTokens, preferredScheme } from "./tokens.ts";
+import { loadThemePreference } from "./theme/codec.ts";
+import { applyThemePreference, readSystemMedia } from "./theme/use-theme.ts";
 
 const root = document.getElementById("root");
 if (root === null) {
   throw new Error("desktop shell root element missing");
 }
-applyTokens(document.documentElement, preferredScheme((query) => window.matchMedia(query).matches));
+applyThemePreference(
+  document.documentElement,
+  loadThemePreference(),
+  readSystemMedia((query) => window.matchMedia(query).matches),
+);
 createRoot(root).render(
   <StrictMode>
     <App />
