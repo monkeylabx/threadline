@@ -44,12 +44,14 @@ pub(crate) struct WindowEntry {
     pub(crate) issued_at_mono: Duration,
     pub(crate) expires_at_mono: Duration,
     pub(crate) enabled: bool,
+    pub(crate) active_watches: BTreeSet<u64>,
 }
 
 pub(crate) struct RegistryState {
     pub(crate) cfg: LaunchConfig,
     pub(crate) current_session_epoch: u64,
     pub(crate) next_channel_id: u64,
+    pub(crate) next_watch_id: u64,
     pub(crate) server_key_deadline_mono: Duration,
     pub(crate) last_heartbeat_mono: Duration,
     pub(crate) control_alive: bool,
@@ -119,6 +121,7 @@ impl NativeCallerRegistry {
             cfg,
             current_session_epoch: 1,
             next_channel_id: 0,
+            next_watch_id: 0,
             server_key_deadline_mono: now_mono + Duration::from_secs(ttl),
             last_heartbeat_mono: now_mono,
             control_alive: true,
