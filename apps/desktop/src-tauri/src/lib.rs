@@ -4,6 +4,7 @@
 //! boundary. Without configuration the host still starts and the renderer
 //! stays on fixtures, so the IM is usable while Core is offline.
 
+pub mod agent_binding;
 #[cfg(test)]
 mod bridge_integration_tests;
 mod channel_directory;
