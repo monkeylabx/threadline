@@ -10,6 +10,7 @@ import (
 
 type Querier interface {
 	AddDirectMessageParticipant(ctx context.Context, arg AddDirectMessageParticipantParams) (DomainDirectMessageParticipant, error)
+	AddTaskParticipant(ctx context.Context, arg AddTaskParticipantParams) (DomainTaskParticipant, error)
 	AdvanceConversationSequenceHead(ctx context.Context, arg AdvanceConversationSequenceHeadParams) (int64, error)
 	AdvanceSyncCursor(ctx context.Context, arg AdvanceSyncCursorParams) (DomainSyncCursor, error)
 	AppendAuditEventAndAdvanceHead(ctx context.Context, arg AppendAuditEventAndAdvanceHeadParams) (AppendAuditEventAndAdvanceHeadRow, error)
@@ -22,10 +23,13 @@ type Querier interface {
 	CreateResourceACLEntry(ctx context.Context, arg CreateResourceACLEntryParams) error
 	CreateResourceACLSnapshot(ctx context.Context, arg CreateResourceACLSnapshotParams) (DomainResourceAclSnapshot, error)
 	CreateSpace(ctx context.Context, arg CreateSpaceParams) (DomainSpace, error)
+	CreateTask(ctx context.Context, arg CreateTaskParams) (DomainTask, error)
+	CreateTaskContextManifest(ctx context.Context, arg CreateTaskContextManifestParams) (DomainTaskContextManifest, error)
 	DatabaseReady(ctx context.Context) (int64, error)
 	EndActiveChannelMembership(ctx context.Context, arg EndActiveChannelMembershipParams) (DomainChannelMembership, error)
 	EnsureAuditTenantHead(ctx context.Context, tenantID string) error
 	FinalizeDirectMessageParticipants(ctx context.Context, arg FinalizeDirectMessageParticipantsParams) (DomainDirectMessage, error)
+	FinalizeTaskParticipants(ctx context.Context, arg FinalizeTaskParticipantsParams) (DomainTask, error)
 	GetActiveChannelMembership(ctx context.Context, arg GetActiveChannelMembershipParams) (DomainChannelMembership, error)
 	GetAuditEvent(ctx context.Context, arg GetAuditEventParams) (DomainAuditEvent, error)
 	GetAuditTenantHead(ctx context.Context, tenantID string) (DomainAuditTenantHead, error)
@@ -35,12 +39,16 @@ type Querier interface {
 	GetConversationSequenceHead(ctx context.Context, arg GetConversationSequenceHeadParams) (GetConversationSequenceHeadRow, error)
 	GetCurrentResourceACLSnapshot(ctx context.Context, arg GetCurrentResourceACLSnapshotParams) (GetCurrentResourceACLSnapshotRow, error)
 	GetDirectMessage(ctx context.Context, arg GetDirectMessageParams) (DomainDirectMessage, error)
+	GetLatestTaskContextManifest(ctx context.Context, arg GetLatestTaskContextManifestParams) (DomainTaskContextManifest, error)
 	GetMember(ctx context.Context, arg GetMemberParams) (DomainMember, error)
 	GetOrganization(ctx context.Context, tenantID string) (DomainOrganization, error)
 	GetOutboxTransactionIsolation(ctx context.Context) (string, error)
 	GetSendCommandBinding(ctx context.Context, arg GetSendCommandBindingParams) (GetSendCommandBindingRow, error)
 	GetSpace(ctx context.Context, arg GetSpaceParams) (DomainSpace, error)
 	GetSyncCursorForUpdate(ctx context.Context, arg GetSyncCursorForUpdateParams) (DomainSyncCursor, error)
+	GetTask(ctx context.Context, arg GetTaskParams) (DomainTask, error)
+	GetTaskAuthoredProfile(ctx context.Context, arg GetTaskAuthoredProfileParams) (GetTaskAuthoredProfileRow, error)
+	GetTaskContextManifest(ctx context.Context, arg GetTaskContextManifestParams) (DomainTaskContextManifest, error)
 	InsertChannelEvent(ctx context.Context, arg InsertChannelEventParams) (InsertChannelEventRow, error)
 	InsertConversationSequenceHead(ctx context.Context, arg InsertConversationSequenceHeadParams) (InsertConversationSequenceHeadRow, error)
 	InsertSendCommand(ctx context.Context, arg InsertSendCommandParams) (InsertSendCommandRow, error)
@@ -53,6 +61,7 @@ type Querier interface {
 	ListDeviceSyncCursors(ctx context.Context, arg ListDeviceSyncCursorsParams) ([]DomainSyncCursor, error)
 	ListDirectMessageParticipants(ctx context.Context, arg ListDirectMessageParticipantsParams) ([]DomainDirectMessageParticipant, error)
 	ListResourceACLEntries(ctx context.Context, arg ListResourceACLEntriesParams) ([]ListResourceACLEntriesRow, error)
+	ListTaskParticipants(ctx context.Context, arg ListTaskParticipantsParams) ([]DomainTaskParticipant, error)
 	LockActiveAuthorizationChannelMembership(ctx context.Context, arg LockActiveAuthorizationChannelMembershipParams) (LockActiveAuthorizationChannelMembershipRow, error)
 	LockAuditAppendSlot(ctx context.Context, tenantID string) (LockAuditAppendSlotRow, error)
 	LockAuthorizationChannel(ctx context.Context, arg LockAuthorizationChannelParams) (LockAuthorizationChannelRow, error)
@@ -63,6 +72,8 @@ type Querier interface {
 	LockConversationSequenceHead(ctx context.Context, arg LockConversationSequenceHeadParams) (LockConversationSequenceHeadRow, error)
 	LockCurrentAuthorizationACL(ctx context.Context, arg LockCurrentAuthorizationACLParams) (int64, error)
 	LockSpaceForACLReplacement(ctx context.Context, arg LockSpaceForACLReplacementParams) (string, error)
+	LockTaskForShare(ctx context.Context, arg LockTaskForShareParams) (DomainTask, error)
+	LockTaskForUpdate(ctx context.Context, arg LockTaskForUpdateParams) (DomainTask, error)
 	ObserveAuditEventIdempotency(ctx context.Context, arg ObserveAuditEventIdempotencyParams) (ObserveAuditEventIdempotencyRow, error)
 	ObserveExactDomainEventAndInitialDestination(ctx context.Context, arg ObserveExactDomainEventAndInitialDestinationParams) (ObserveExactDomainEventAndInitialDestinationRow, error)
 	SealResourceACLSnapshot(ctx context.Context, arg SealResourceACLSnapshotParams) (int64, error)
@@ -72,6 +83,7 @@ type Querier interface {
 	UpdateMemberRoleState(ctx context.Context, arg UpdateMemberRoleStateParams) (DomainMember, error)
 	UpdateOrganizationStatePolicy(ctx context.Context, arg UpdateOrganizationStatePolicyParams) (DomainOrganization, error)
 	UpdateSpaceDirectoryMetadata(ctx context.Context, arg UpdateSpaceDirectoryMetadataParams) (DomainSpace, error)
+	UpdateTaskState(ctx context.Context, arg UpdateTaskStateParams) (DomainTask, error)
 }
 
 var _ Querier = (*Queries)(nil)

@@ -27,11 +27,14 @@ CHANNEL_EVENT_UP="$DB_DIR/migrations/000011_channel_event.up.sql"
 CHANNEL_EVENT_DOWN="$DB_DIR/migrations/000011_channel_event.down.sql"
 SYNC_CURSOR_UP="$DB_DIR/migrations/000012_sync_cursor.up.sql"
 SYNC_CURSOR_DOWN="$DB_DIR/migrations/000012_sync_cursor.down.sql"
+TASK_PARENT_UP="$DB_DIR/migrations/000013_task_parent.up.sql"
+TASK_PARENT_DOWN="$DB_DIR/migrations/000013_task_parent.down.sql"
 OUTBOX_CORE_QUERY="$DB_DIR/queries/core/transactional_outbox.sql"
 OUTBOX_WORKER_QUERY="$DB_DIR/queries/worker/transactional_outbox.sql"
 AUDIT_EVENT_CORE_QUERY="$DB_DIR/queries/core/audit_event.sql"
 CHANNEL_EVENT_CORE_QUERY="$DB_DIR/queries/core/channel_event.sql"
 SYNC_CURSOR_CORE_QUERY="$DB_DIR/queries/core/sync_cursor.sql"
+TASK_PARENT_CORE_QUERY="$DB_DIR/queries/core/task.sql"
 CORE_DBGEN_DIR="$DB_DIR/../services/core/internal/dbgen"
 WORKER_DBGEN_DIR="$DB_DIR/../services/worker/internal/dbgen"
 
@@ -71,11 +74,14 @@ verify_static_contract() {
   test -f "$CHANNEL_EVENT_DOWN" || postgres_test_fail "missing 000011 down migration"
   test -f "$SYNC_CURSOR_UP" || postgres_test_fail "missing 000012 up migration"
   test -f "$SYNC_CURSOR_DOWN" || postgres_test_fail "missing 000012 down migration"
+  test -f "$TASK_PARENT_UP" || postgres_test_fail "missing 000013 up migration"
+  test -f "$TASK_PARENT_DOWN" || postgres_test_fail "missing 000013 down migration"
   test -f "$OUTBOX_CORE_QUERY" || postgres_test_fail "missing 000008 Core query surface"
   test -f "$OUTBOX_WORKER_QUERY" || postgres_test_fail "missing 000009 Worker query surface"
   test -f "$AUDIT_EVENT_CORE_QUERY" || postgres_test_fail "missing 000010 Core query surface"
   test -f "$CHANNEL_EVENT_CORE_QUERY" || postgres_test_fail "missing 000011 Core query surface"
   test -f "$SYNC_CURSOR_CORE_QUERY" || postgres_test_fail "missing 000012 Core query surface"
+  test -f "$TASK_PARENT_CORE_QUERY" || postgres_test_fail "missing 000013 Core query surface"
   grep -Eq '^CREATE SCHEMA domain;$' "$FOUNDATION_UP" || postgres_test_fail "000001 up must create schema domain"
   grep -Eq '^DROP SCHEMA domain;$' "$FOUNDATION_DOWN" || postgres_test_fail "000001 down must drop schema domain"
   grep -Eq '^CREATE TABLE domain\.organizations \($' "$ORGANIZATION_UP" || postgres_test_fail "000002 up must create domain.organizations"
@@ -182,6 +188,20 @@ verify_static_contract() {
   if grep -Eiq 'DELETE[[:space:]]+FROM[[:space:]]+domain\.sync_cursors' "$SYNC_CURSOR_CORE_QUERY"; then
     postgres_test_fail "000012 Core query surface exposes cursor deletion"
   fi
+  grep -Eq '^CREATE TABLE domain\.tasks \($' "$TASK_PARENT_UP" || postgres_test_fail "000013 up must create domain.tasks"
+  grep -Eq '^CREATE TABLE domain\.task_context_manifests \($' "$TASK_PARENT_UP" || postgres_test_fail "000013 up must create domain.task_context_manifests"
+  grep -Eq '^CREATE TABLE domain\.task_participants \($' "$TASK_PARENT_UP" || postgres_test_fail "000013 up must create domain.task_participants"
+  grep -Eq '^CREATE UNIQUE INDEX task_participants_one_owner$' "$TASK_PARENT_UP" || postgres_test_fail "000013 up must enforce single OWNER participant"
+  grep -Eq '^CREATE UNIQUE INDEX task_participants_one_assignee$' "$TASK_PARENT_UP" || postgres_test_fail "000013 up must enforce single Agent ASSIGNEE participant"
+  grep -Eq '^CREATE CONSTRAINT TRIGGER tasks_participants_sealed_at_commit$' "$TASK_PARENT_UP" || postgres_test_fail "000013 up must defer Task participant sealing validation until commit"
+  grep -Eq '^CREATE TRIGGER task_context_manifests_immutable_guard$' "$TASK_PARENT_UP" || postgres_test_fail "000013 up must make Context Manifests immutable"
+  grep -Eq '^CREATE TRIGGER task_participants_append_only_during_creation$' "$TASK_PARENT_UP" || postgres_test_fail "000013 up must make Task participants append-only during creation"
+  grep -Eq '^DROP TABLE domain\.task_participants;$' "$TASK_PARENT_DOWN" || postgres_test_fail "000013 down must drop domain.task_participants exactly"
+  grep -Eq '^DROP TABLE domain\.task_context_manifests;$' "$TASK_PARENT_DOWN" || postgres_test_fail "000013 down must drop domain.task_context_manifests exactly"
+  grep -Eq '^DROP TABLE domain\.tasks;$' "$TASK_PARENT_DOWN" || postgres_test_fail "000013 down must drop domain.tasks exactly"
+  if grep -Eiq 'DELETE[[:space:]]+FROM[[:space:]]+domain\.(tasks|task_context_manifests|task_participants)|UPDATE[[:space:]]+domain\.(task_context_manifests|task_participants)' "$TASK_PARENT_CORE_QUERY"; then
+    postgres_test_fail "000013 Core query surface exposes forbidden Task parent mutation or deletion"
+  fi
   for down_migration in "$DB_DIR"/migrations/*.down.sql; do
     if grep -Eiq '(^|[^[:alnum:]_])CASCADE([^[:alnum:]_]|$)' "$down_migration"; then
       postgres_test_fail "down migration must not use CASCADE: $(basename "$down_migration")"
@@ -221,9 +241,11 @@ apply_up_migrations() {
   psql_test --file="$AUDIT_EVENT_UP"
   psql_test --file="$CHANNEL_EVENT_UP"
   psql_test --file="$SYNC_CURSOR_UP"
+  psql_test --file="$TASK_PARENT_UP"
 }
 
 apply_down_migrations() {
+  psql_test --file="$TASK_PARENT_DOWN"
   psql_test --file="$SYNC_CURSOR_DOWN"
   psql_test --file="$CHANNEL_EVENT_DOWN"
   psql_test --file="$AUDIT_EVENT_DOWN"
@@ -277,6 +299,7 @@ test "$roundtrip_tenant_count" = "1" || postgres_test_fail "000007 down changed 
 psql_test --file="$RESOURCE_ACL_UP"
 psql_test --file="$OUTBOX_UP"
 psql_test --file="$OUTBOX_WORKER_OPS_UP"
+psql_test --file="$TASK_PARENT_DOWN"
 psql_test --file="$SYNC_CURSOR_DOWN"
 psql_test --file="$CHANNEL_EVENT_DOWN"
 psql_test --file="$AUDIT_EVENT_DOWN"
@@ -298,6 +321,12 @@ roundtrip_tenant_count=$(
     --command="SELECT count(*) FROM domain.organizations WHERE tenant_id = 'tenant-acl-roundtrip-synthetic'"
 )
 test "$roundtrip_tenant_count" = "1" || postgres_test_fail "000012 up changed data owned by a prior migration"
+psql_test --file="$TASK_PARENT_UP"
+roundtrip_tenant_count=$(
+  psql_test --tuples-only --no-align \
+    --command="SELECT count(*) FROM domain.organizations WHERE tenant_id = 'tenant-acl-roundtrip-synthetic'"
+)
+test "$roundtrip_tenant_count" = "1" || postgres_test_fail "000013 up changed data owned by a prior migration"
 psql_test --command="DELETE FROM domain.organizations WHERE tenant_id = 'tenant-acl-roundtrip-synthetic'"
 
 apply_down_migrations
@@ -308,6 +337,7 @@ apply_up_migrations
 dump_domain_schema >"$temp_dir/second.sql"
 cmp -s "$temp_dir/first.sql" "$temp_dir/second.sql" || postgres_test_fail "up migrations produced different schemas"
 
+psql_test --file="$TASK_PARENT_DOWN"
 psql_test --file="$SYNC_CURSOR_DOWN"
 psql_test --file="$CHANNEL_EVENT_DOWN"
 psql_test --file="$AUDIT_EVENT_DOWN"
