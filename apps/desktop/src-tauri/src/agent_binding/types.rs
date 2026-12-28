@@ -127,6 +127,48 @@ pub struct RegistrationReceipt {
     pub channel_id: u64,
 }
 
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct CallerRequestMeta {
+    pub document_tag: String,
+    pub is_subframe: bool,
+    pub capability_allowed: bool,
+    pub has_extra_identity_fields: bool,
+    pub claimed_auth_flag: bool,
+}
+
+#[derive(Clone, Eq, PartialEq)]
+pub struct TrustedBinding {
+    pub window_instance_id: String,
+    pub document_generation: String,
+    pub session_epoch: u64,
+    pub binding_generation: u64,
+    pub channel_id: u64,
+    pub purpose: String,
+    pub session: VerifiedSession,
+    pub expires_at_mono: Duration,
+    pub expires_at_unix_secs: u64,
+}
+
+impl fmt::Debug for TrustedBinding {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.debug_struct("TrustedBinding")
+            .field("channel_id", &self.channel_id)
+            .field("epoch", &self.session_epoch)
+            .field("gen", &self.binding_generation)
+            .finish_non_exhaustive()
+    }
+}
+
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct AdmittedWatch {
+    pub watch_id: u64,
+    pub window_instance_id: String,
+    pub document_generation: String,
+    pub session_epoch: u64,
+    pub binding_generation: u64,
+    pub channel_id: u64,
+}
+
 #[derive(Clone, Debug, Default, Eq, PartialEq)]
 pub struct TrustedOriginPolicy {
     pub exact_dev_loopback_origin: Option<String>,
