@@ -9,23 +9,14 @@ import {
   resolveThemeLocale,
   type ThemeSpec,
 } from "../src/theme/catalog.ts";
-import {
-  loadThemePreference,
-  parsePortableTheme,
-  saveThemePreference,
-  serializePortableTheme,
-  THEME_STORAGE_KEY,
-} from "../src/theme/codec.ts";
+import { loadThemePreference, saveThemePreference, THEME_STORAGE_KEY } from "../src/theme/codec.ts";
 import { deriveThemeColors, ensureContrast } from "../src/theme/derive.ts";
 import { applyThemePreference } from "../src/theme/use-theme.ts";
 
-const USER_PROOF_CODEX_STRING =
-  'codex-theme-v1:{"codeThemeId":"proof","theme":{"accent":"#3d755d","accentSource":"custom","contrast":45,"fonts":{"code":null,"ui":null},"ink":"#2f312d","opaqueWindows":false,"semanticColors":{"diffAdded":"#3d755d","diffRemoved":"#ba2623","skill":"#924ff7"},"surface":"#f5f3ed"},"variant":"light"}';
-
-describe("theme presets and WCAG contrast guardrails", () => {
-  test("every built-in light and dark preset meets WCAG 2.1 AA contrast across core pairs", () => {
-    expect(LIGHT_PRESETS).toHaveLength(5);
-    expect(DARK_PRESETS).toHaveLength(5);
+describe("curated theme presets and WCAG contrast guardrails", () => {
+  test("all 4 light and 4 dark presets meet WCAG 2.1 AA contrast across core pairs", () => {
+    expect(LIGHT_PRESETS).toHaveLength(4);
+    expect(DARK_PRESETS).toHaveLength(4);
     for (const preset of ALL_PRESETS) {
       const c = deriveThemeColors(preset);
       const pairs: ReadonlyArray<readonly [string, string, string, number]> = [
@@ -48,7 +39,7 @@ describe("theme presets and WCAG contrast guardrails", () => {
     }
   });
 
-  test("extreme low-contrast custom colors are automatically nudged to readable contrast", () => {
+  test("low-contrast colors are automatically nudged to readable contrast", () => {
     const harsh: ThemeSpec = {
       id: "custom",
       variant: "light",
@@ -78,62 +69,53 @@ describe("bilingual localization and naming", () => {
         const label = copy.presets[preset.id];
         expect(label, `${locale} missing preset ${preset.id}`).toBeTruthy();
         expect(label!.name).not.toMatch(forbidden);
-        expect(label!.shortName).not.toMatch(forbidden);
         expect(label!.description).not.toMatch(forbidden);
       }
     }
   });
 });
 
-describe("portable theme codec and persistence", () => {
-  test("imports verbatim codex-theme-v1 strings, clamps contrast, and round-trips cleanly", () => {
-    const imported = parsePortableTheme(USER_PROOF_CODEX_STRING, "dark");
-    expect(imported.ok).toBe(true);
-    if (!imported.ok) return;
-    expect(imported.spec).toMatchObject({
-      id: "custom",
-      variant: "light",
-      surface: "#f5f3ed",
-      ink: "#2f312d",
-      accent: "#3d755d",
-      contrast: 45,
-      semanticColors: { diffAdded: "#3d755d", diffRemoved: "#ba2623", skill: "#924ff7" },
-    });
-
-    const serialized = serializePortableTheme(imported.spec);
-    expect(serialized.startsWith("threadline-theme-v1:")).toBe(true);
-    const roundTripped = parsePortableTheme(serialized, "dark");
-    expect(roundTripped).toEqual(imported);
-
-    const clamped = parsePortableTheme('{"surface":"#101010","ink":"#f0f0f0","accent":"#55aaee","contrast":999}', "dark");
-    expect(clamped.ok && clamped.spec.contrast).toBe(90);
-  });
-
-  test("rejects malformed JSON and invalid hex strings safely", () => {
-    expect(parsePortableTheme("not-json", "dark")).toEqual({ ok: false, reason: "invalid-json" });
-    expect(parsePortableTheme("codex-theme-v1:123", "dark")).toEqual({ ok: false, reason: "invalid-json" });
-    expect(parsePortableTheme('{"surface":"#fff","ink":"#000000","accent":"#123456"}', "light")).toEqual({
-      ok: false,
-      reason: "invalid-colors",
-    });
-    expect(parsePortableTheme('{"surface":"red","ink":"#000000","accent":"#123456"}', "light")).toEqual({
-      ok: false,
-      reason: "invalid-colors",
-    });
-  });
-
-  test("persists independent light/dark slots and recovers from corrupt or throwing storage", () => {
+describe("preset-only theme persistence and accessibility override", () => {
+  test("persists preset IDs, migrates legacy v1 object slots, and falls back safely on retired or corrupt data", () => {
     const store = new Map<string, string>();
     const memoryStorage: Pick<Storage, "getItem" | "setItem"> = {
       getItem: (key) => store.get(key) ?? null,
       setItem: (key, value) => { store.set(key, value); },
     };
+
     const pref = {
       mode: "dark" as const,
-      slots: { light: LIGHT_PRESETS[3]!, dark: DARK_PRESETS[4]! },
+      slots: { light: LIGHT_PRESETS[3]!, dark: DARK_PRESETS[2]! },
     };
     saveThemePreference(pref, memoryStorage);
+    expect(JSON.parse(store.get(THEME_STORAGE_KEY)!)).toEqual({
+      mode: "dark",
+      slots: { light: "parchment", dark: "midnight" },
+    });
     expect(loadThemePreference(memoryStorage)).toEqual(pref);
+
+    // Legacy v1 object-shaped slots migrate seamlessly when the ID is still curated.
+    store.set(
+      THEME_STORAGE_KEY,
+      JSON.stringify({
+        mode: "light",
+        slots: {
+          light: { id: "mist", variant: "light", surface: "#ffffff", ink: "#111f18", accent: "#0f7a52", contrast: 48 },
+          dark: { id: "pine", variant: "dark", surface: "#111614", ink: "#ecf3ef", accent: "#a8e6c3", contrast: 52 },
+        },
+      }),
+    );
+    expect(loadThemePreference(memoryStorage)).toEqual({
+      mode: "light",
+      slots: { light: LIGHT_PRESETS[1]!, dark: DARK_PRESETS[1]! },
+    });
+
+    // Retired or custom IDs fall back cleanly to default presets.
+    store.set(
+      THEME_STORAGE_KEY,
+      JSON.stringify({ mode: "system", slots: { light: { id: "custom" }, dark: { id: "dusk" } } }),
+    );
+    expect(loadThemePreference(memoryStorage)).toEqual(defaultThemePreference());
 
     store.set(THEME_STORAGE_KEY, "{broken json");
     expect(loadThemePreference(memoryStorage)).toEqual(defaultThemePreference());

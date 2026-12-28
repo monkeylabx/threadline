@@ -43,7 +43,7 @@ function isImeEvent(event: KeyboardEvent<HTMLElement>): boolean {
 }
 
 /** Scheme C centered floating Cmd+K quick switcher. Leaves sidebar and timeline geometry untouched. */
-export function QuickSwitcher({ open, channels, actions = [], actionGroupLabel = "外观", selectedChannelId, onSelect, onClose }: QuickSwitcherProps) {
+export function QuickSwitcher({ open, channels, actions = [], actionGroupLabel = "设置", selectedChannelId, onSelect, onClose }: QuickSwitcherProps) {
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -90,7 +90,7 @@ export function QuickSwitcher({ open, channels, actions = [], actionGroupLabel =
         <label className="tl-palette-head">
           <Icon name="search" />
           <input
-            ref={inputRef} className="tl-palette-input" type="search" aria-label="搜索频道" placeholder="跳转到频道或切换主题…"
+            ref={inputRef} className="tl-palette-input" type="search" aria-label="搜索频道" placeholder="跳转到频道或打开设置…"
             value={query} onChange={(e) => { setQuery(e.target.value); setActiveIndex(0); }} onKeyDown={handleInputKeyDown}
           />
           <span className="tl-palette-kbd" aria-hidden="true">ESC</span>

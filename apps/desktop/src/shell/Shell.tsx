@@ -1,15 +1,15 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type RefObject } from "react";
 
 import type { Channel, ConnectionState, Message, Repository } from "../repository.ts";
 import { getThemeCopy, resolveThemeLocale, type ThemeLocale } from "../theme/catalog.ts";
 import { useThemeController } from "../theme/use-theme.ts";
-import { AppearancePopover, buildThemeQuickActions } from "./AppearancePopover.tsx";
 import { useChannelDirectory, type DirectoryStatus } from "./channel-directory.ts";
 import { Composer } from "./Composer.tsx";
 import { Icon } from "./Icon.tsx";
 import { MessagingLayout } from "./MessagingLayout.tsx";
 import { OfflineBanner } from "./OfflineBanner.tsx";
 import { QuickSwitcher } from "./QuickSwitcher.tsx";
+import { buildSettingsQuickActions, SettingsView } from "./SettingsView.tsx";
 import { Timeline } from "./Timeline.tsx";
 import { useTrafficLightsVisible, type WindowChromeSource } from "./window-chrome.ts";
 
@@ -20,23 +20,23 @@ interface ShellProps {
   readonly clock?: () => number;
   /** Window chrome adapter; injectable for deterministic fullscreen/platform tests. */
   readonly chrome?: WindowChromeSource;
-  /** UI locale for localized theme names and Appearance controls. */
+  /** UI locale for localized Settings labels and theme names. */
   readonly locale?: ThemeLocale;
   /** Storage seam for theme preferences; injectable for isolated tests. */
   readonly themeStorage?: Storage | null;
 }
 
-function useShellShortcuts(onToggleSearch: () => void, onToggleAppearance: () => void) {
+function useShellShortcuts(onToggleSearch: () => void, onToggleSettings: () => void) {
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if (!(event.metaKey || event.ctrlKey)) return;
       const key = event.key.toLowerCase();
       if (key === "k") { event.preventDefault(); onToggleSearch(); }
-      else if (key === ",") { event.preventDefault(); onToggleAppearance(); }
+      else if (key === ",") { event.preventDefault(); onToggleSettings(); }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [onToggleSearch, onToggleAppearance]);
+  }, [onToggleSearch, onToggleSettings]);
 }
 
 function useChannelMessages(repository: Repository, activeChannel: string | null) {
@@ -51,11 +51,30 @@ function useChannelMessages(repository: Repository, activeChannel: string | null
     const unsubscribe = repository.onMessagesChange((channelId) => { if (channelId === activeChannel) refresh(); });
     return () => { cancelled = true; unsubscribe(); };
   }, [repository, activeChannel]);
-  return [messages, setMessages] as const;
+  const send = useCallback((body: string) => {
+    if (activeChannel === null) return;
+    void repository.enqueue(activeChannel, body).then((pending) => {
+      setMessages((current) => [...current, pending]);
+      void repository.awaitCommit(pending.eventId).then((committed) => {
+        setMessages((current) => current.map((item) => (item.eventId === committed.eventId ? committed : item)));
+      });
+    });
+  }, [repository, activeChannel]);
+  return { messages, send };
+}
+
+function useReturnFocus(settingsOpen: boolean, restoreFocusRef: RefObject<boolean>) {
+  const wasOpenRef = useRef(false);
+  useEffect(() => {
+    if (!settingsOpen && wasOpenRef.current && restoreFocusRef.current) {
+      document.querySelector<HTMLElement>(".tl-user-row, .tl-collapsed-lead button")?.focus();
+    }
+    wasOpenRef.current = settingsOpen;
+  }, [settingsOpen, restoreFocusRef]);
 }
 
 /**
- * V35 two-pane IM shell: compact collapsible sidebar and centered conversation.
+ * V35 two-pane IM shell with dedicated in-app Settings view.
  * Every read and write flows through Repository so fixtures and locald stay swappable.
  */
 export function Shell({ repository, organization = "北辰科技", clock = Date.now, chrome, locale, themeStorage }: ShellProps) {
@@ -65,32 +84,41 @@ export function Shell({ repository, organization = "北辰科技", clock = Date.
   const [connection, setConnection] = useState<ConnectionState>(repository.connectionState());
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
-  const [appearanceOpen, setAppearanceOpen] = useState(false);
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const restoreSettingsFocusRef = useRef(true);
   const trafficLightsVisible = useTrafficLightsVisible(chrome);
   const theme = useThemeController(themeStorage);
   const copy = useMemo(() => getThemeCopy(locale ?? resolveThemeLocale()), [locale]);
 
-  const toggleSearch = useCallback(() => { setAppearanceOpen(false); setSearchOpen((cur) => !cur); }, []);
-  const toggleAppearance = useCallback(() => { setSearchOpen(false); setAppearanceOpen((cur) => !cur); }, []);
+  const setSettings = useCallback((next: boolean | ((cur: boolean) => boolean)) => {
+    restoreSettingsFocusRef.current = true;
+    setSearchOpen(false);
+    setSettingsOpen(next);
+  }, []);
+  const openSettings = useCallback(() => setSettings(true), [setSettings]);
+  const closeSettings = useCallback(() => setSettings(false), [setSettings]);
+  const toggleSettings = useCallback(() => setSettings((cur) => !cur), [setSettings]);
+  const toggleSearch = useCallback(() => setSearchOpen((cur) => !cur), []);
   useEffect(() => repository.onConnectionChange(setConnection), [repository]);
   useEffect(() => { setSelectedId(channels[0]?.channelId ?? null); }, [channels]);
-  useShellShortcuts(toggleSearch, toggleAppearance);
+  useShellShortcuts(toggleSearch, toggleSettings);
+  useReturnFocus(settingsOpen, restoreSettingsFocusRef);
 
   const selected = channels.find((channel) => channel.channelId === selectedId) ?? null;
   const activeChannel = selected?.channelId ?? null;
-  const [messages, setMessages] = useChannelMessages(repository, activeChannel);
-  const openSearch = useCallback(() => { setAppearanceOpen(false); setSearchOpen(true); }, []);
-  const quickActions = useMemo(() => buildThemeQuickActions(theme, copy, () => setAppearanceOpen(true)), [theme, copy]);
-
-  const send = (body: string) => {
-    if (selected === null) return;
-    void repository.enqueue(selected.channelId, body).then((pending) => {
-      setMessages((current) => [...current, pending]);
-      void repository.awaitCommit(pending.eventId).then((committed) => {
-        setMessages((current) => current.map((item) => (item.eventId === committed.eventId ? committed : item)));
-      });
-    });
-  };
+  const { messages, send } = useChannelMessages(repository, activeChannel);
+  const openSearch = useCallback(() => setSearchOpen(true), []);
+  const quickActions = useMemo(() => buildSettingsQuickActions(copy, openSettings), [copy, openSettings]);
+  const selectChannel = useCallback((id: string) => {
+    restoreSettingsFocusRef.current = false;
+    setSelectedId(id); setSearchOpen(false); setSettingsOpen(false);
+  }, []);
+  const quickSwitcher = (
+    <QuickSwitcher open={searchOpen} channels={channels} actions={quickActions} actionGroupLabel={copy.quickGroupLabel} selectedChannelId={selectedId} onSelect={selectChannel} onClose={() => setSearchOpen(false)} />
+  );
+  if (settingsOpen) {
+    return <SettingsView controller={theme} copy={copy} trafficLightsVisible={trafficLightsVisible} escapeBlocked={searchOpen} onClose={closeSettings}>{quickSwitcher}</SettingsView>;
+  }
 
   return (
     <MessagingLayout
@@ -98,7 +126,7 @@ export function Shell({ repository, organization = "北辰科技", clock = Date.
       connection={directory.status === "retrying" ? "offline" : connection}
       sidebarCollapsed={sidebarCollapsed} trafficLightsVisible={trafficLightsVisible}
       appearanceHint={copy.userTriggerHint} onOpenSearch={openSearch}
-      onToggleAppearance={toggleAppearance} onToggleSidebar={() => setSidebarCollapsed((cur) => !cur)}
+      onToggleAppearance={openSettings} onToggleSidebar={() => setSidebarCollapsed((cur) => !cur)}
     >
       <section className="tl-workspace" aria-label="当前会话">
         <ConversationHeading selected={selected} sidebarCollapsed={sidebarCollapsed} trafficLightsVisible={trafficLightsVisible} onExpandSidebar={() => setSidebarCollapsed(false)} onOpenSearch={openSearch} />
@@ -106,8 +134,7 @@ export function Shell({ repository, organization = "北辰科技", clock = Date.
         <Timeline channelId={activeChannel} channelName={selected?.name ?? ""} messages={selected ? messages : []} now={clock()} />
         <Composer channelName={selected?.name ?? ""} disabled={selected === null} onSend={send} />
       </section>
-      <QuickSwitcher open={searchOpen} channels={channels} actions={quickActions} actionGroupLabel={copy.quickGroupLabel} selectedChannelId={selectedId} onSelect={(id) => { setSelectedId(id); setSearchOpen(false); }} onClose={() => setSearchOpen(false)} />
-      <AppearancePopover open={appearanceOpen} controller={theme} copy={copy} onClose={() => setAppearanceOpen(false)} />
+      {quickSwitcher}
     </MessagingLayout>
   );
 }
