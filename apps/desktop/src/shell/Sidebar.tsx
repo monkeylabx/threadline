@@ -36,7 +36,6 @@ export function Sidebar(props: SidebarProps) {
         <button
           type="button"
           className="tl-user-row"
-          aria-haspopup="dialog"
           aria-keyshortcuts="Meta+, Control+,"
           title={`林嘉 · ${statusLabel} · ${props.appearanceHint}`}
           onClick={props.onToggleAppearance}

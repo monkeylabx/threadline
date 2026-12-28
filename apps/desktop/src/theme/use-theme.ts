@@ -1,14 +1,13 @@
 import { useCallback, useEffect, useState } from "react";
 import { applyTokens, scaleCustomProperties } from "../tokens.ts";
 import {
-  defaultThemePreference,
   findPreset,
   type ThemeMode,
   type ThemePreference,
   type ThemeSpec,
   type ThemeVariant,
 } from "./catalog.ts";
-import { clampContrast, loadThemePreference, parsePortableTheme, saveThemePreference, type ParseThemeResult } from "./codec.ts";
+import { loadThemePreference, saveThemePreference } from "./codec.ts";
 import { deriveThemeColors, paletteToCustomProperties } from "./derive.ts";
 
 export interface SystemMediaSnapshot {
@@ -23,9 +22,6 @@ export interface ThemeController {
   readonly highContrast: boolean;
   readonly setMode: (mode: ThemeMode) => void;
   readonly selectPreset: (id: string, variant?: ThemeVariant) => void;
-  readonly updateCustom: (patch: Partial<Pick<ThemeSpec, "surface" | "ink" | "accent" | "contrast">>) => void;
-  readonly importTheme: (raw: string) => ParseThemeResult;
-  readonly resetActiveSlot: () => void;
 }
 
 export function readSystemMedia(matches: (query: string) => boolean): SystemMediaSnapshot {
@@ -113,34 +109,5 @@ export function useThemeController(storage?: Storage | null): ThemeController {
     commit((cur) => ({ ...cur, slots: { ...cur.slots, [slotVariant]: preset } }));
   }, [activeVariant, commit]);
 
-  const updateCustom = useCallback((patch: Partial<Pick<ThemeSpec, "surface" | "ink" | "accent" | "contrast">>) => {
-    commit((cur) => {
-      const slot = cur.slots[activeVariant];
-      const contrast = patch.contrast === undefined ? slot.contrast : clampContrast(patch.contrast, slot.contrast);
-      const nextSlot: ThemeSpec = {
-        ...slot,
-        id: "custom",
-        neutral: false,
-        surface: patch.surface ?? slot.surface,
-        ink: patch.ink ?? slot.ink,
-        accent: patch.accent ?? slot.accent,
-        contrast,
-      };
-      return { ...cur, slots: { ...cur.slots, [activeVariant]: nextSlot } };
-    });
-  }, [activeVariant, commit]);
-
-  const importTheme = useCallback((raw: string): ParseThemeResult => {
-    const result = parsePortableTheme(raw, activeVariant);
-    if (!result.ok) return result;
-    commit((cur) => ({ mode: result.spec.variant, slots: { ...cur.slots, [result.spec.variant]: result.spec } }));
-    return result;
-  }, [activeVariant, commit]);
-
-  const resetActiveSlot = useCallback(() => {
-    const fallback = defaultThemePreference().slots[activeVariant];
-    commit((cur) => ({ ...cur, slots: { ...cur.slots, [activeVariant]: fallback } }));
-  }, [activeVariant, commit]);
-
-  return { preference, activeVariant, activeSpec, highContrast: media.highContrast, setMode, selectPreset, updateCustom, importTheme, resetActiveSlot };
+  return { preference, activeVariant, activeSpec, highContrast: media.highContrast, setMode, selectPreset };
 }
