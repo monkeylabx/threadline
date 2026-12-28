@@ -14,7 +14,9 @@ interface LayoutProps {
   readonly connection: ConnectionState;
   readonly sidebarCollapsed: boolean;
   readonly trafficLightsVisible: boolean;
+  readonly appearanceHint: string;
   readonly onOpenSearch: () => void;
+  readonly onToggleAppearance: () => void;
   readonly onToggleSidebar: () => void;
   readonly children: ReactNode;
 }
@@ -43,7 +45,9 @@ export function MessagingLayout(props: LayoutProps) {
             connection={props.connection}
             totalUnread={totalUnread}
             trafficLightsVisible={props.trafficLightsVisible}
+            appearanceHint={props.appearanceHint}
             onOpenSearch={props.onOpenSearch}
+            onToggleAppearance={props.onToggleAppearance}
             onCollapse={props.onToggleSidebar}
           />
           <SidebarResize width={width} onChange={setWidth} />

@@ -1,6 +1,9 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 
 import type { Channel, ConnectionState, Message, Repository } from "../repository.ts";
+import { getThemeCopy, resolveThemeLocale, type ThemeLocale } from "../theme/catalog.ts";
+import { useThemeController } from "../theme/use-theme.ts";
+import { AppearancePopover, buildThemeQuickActions } from "./AppearancePopover.tsx";
 import { useChannelDirectory, type DirectoryStatus } from "./channel-directory.ts";
 import { Composer } from "./Composer.tsx";
 import { Icon } from "./Icon.tsx";
@@ -17,19 +20,23 @@ interface ShellProps {
   readonly clock?: () => number;
   /** Window chrome adapter; injectable for deterministic fullscreen/platform tests. */
   readonly chrome?: WindowChromeSource;
+  /** UI locale for localized theme names and Appearance controls. */
+  readonly locale?: ThemeLocale;
+  /** Storage seam for theme preferences; injectable for isolated tests. */
+  readonly themeStorage?: Storage | null;
 }
 
-function useQuickSwitcherShortcut(onToggle: () => void) {
+function useShellShortcuts(onToggleSearch: () => void, onToggleAppearance: () => void) {
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
-      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
-        event.preventDefault();
-        onToggle();
-      }
+      if (!(event.metaKey || event.ctrlKey)) return;
+      const key = event.key.toLowerCase();
+      if (key === "k") { event.preventDefault(); onToggleSearch(); }
+      else if (key === ",") { event.preventDefault(); onToggleAppearance(); }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [onToggle]);
+  }, [onToggleSearch, onToggleAppearance]);
 }
 
 function useChannelMessages(repository: Repository, activeChannel: string | null) {
@@ -38,18 +45,11 @@ function useChannelMessages(repository: Repository, activeChannel: string | null
     if (activeChannel === null) return;
     let cancelled = false;
     const refresh = () => {
-      void repository.listMessages(activeChannel).then((list) => {
-        if (!cancelled) setMessages(list);
-      });
+      void repository.listMessages(activeChannel).then((list) => { if (!cancelled) setMessages(list); });
     };
     refresh();
-    const unsubscribe = repository.onMessagesChange((channelId) => {
-      if (channelId === activeChannel) refresh();
-    });
-    return () => {
-      cancelled = true;
-      unsubscribe();
-    };
+    const unsubscribe = repository.onMessagesChange((channelId) => { if (channelId === activeChannel) refresh(); });
+    return () => { cancelled = true; unsubscribe(); };
   }, [repository, activeChannel]);
   return [messages, setMessages] as const;
 }
@@ -58,23 +58,29 @@ function useChannelMessages(repository: Repository, activeChannel: string | null
  * V35 two-pane IM shell: compact collapsible sidebar and centered conversation.
  * Every read and write flows through Repository so fixtures and locald stay swappable.
  */
-export function Shell({ repository, organization = "北辰科技", clock = Date.now, chrome }: ShellProps) {
+export function Shell({ repository, organization = "北辰科技", clock = Date.now, chrome, locale, themeStorage }: ShellProps) {
   const directory = useChannelDirectory(repository);
   const channels = directory.channels;
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [connection, setConnection] = useState<ConnectionState>(repository.connectionState());
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [appearanceOpen, setAppearanceOpen] = useState(false);
   const trafficLightsVisible = useTrafficLightsVisible(chrome);
+  const theme = useThemeController(themeStorage);
+  const copy = useMemo(() => getThemeCopy(locale ?? resolveThemeLocale()), [locale]);
 
-  const toggleSearch = useCallback(() => setSearchOpen((current) => !current), []);
+  const toggleSearch = useCallback(() => { setAppearanceOpen(false); setSearchOpen((cur) => !cur); }, []);
+  const toggleAppearance = useCallback(() => { setSearchOpen(false); setAppearanceOpen((cur) => !cur); }, []);
   useEffect(() => repository.onConnectionChange(setConnection), [repository]);
   useEffect(() => { setSelectedId(channels[0]?.channelId ?? null); }, [channels]);
-  useQuickSwitcherShortcut(toggleSearch);
+  useShellShortcuts(toggleSearch, toggleAppearance);
 
   const selected = channels.find((channel) => channel.channelId === selectedId) ?? null;
   const activeChannel = selected?.channelId ?? null;
   const [messages, setMessages] = useChannelMessages(repository, activeChannel);
+  const openSearch = useCallback(() => { setAppearanceOpen(false); setSearchOpen(true); }, []);
+  const quickActions = useMemo(() => buildThemeQuickActions(theme, copy, () => setAppearanceOpen(true)), [theme, copy]);
 
   const send = (body: string) => {
     if (selected === null) return;
@@ -91,23 +97,17 @@ export function Shell({ repository, organization = "北辰科技", clock = Date.
       organization={organization} channels={channels} selectedId={selectedId} onSelect={setSelectedId}
       connection={directory.status === "retrying" ? "offline" : connection}
       sidebarCollapsed={sidebarCollapsed} trafficLightsVisible={trafficLightsVisible}
-      onOpenSearch={() => setSearchOpen(true)}
-      onToggleSidebar={() => setSidebarCollapsed((current) => !current)}
+      appearanceHint={copy.userTriggerHint} onOpenSearch={openSearch}
+      onToggleAppearance={toggleAppearance} onToggleSidebar={() => setSidebarCollapsed((cur) => !cur)}
     >
       <section className="tl-workspace" aria-label="当前会话">
-        <ConversationHeading
-          selected={selected} sidebarCollapsed={sidebarCollapsed} trafficLightsVisible={trafficLightsVisible}
-          onExpandSidebar={() => setSidebarCollapsed(false)} onOpenSearch={() => setSearchOpen(true)}
-        />
+        <ConversationHeading selected={selected} sidebarCollapsed={sidebarCollapsed} trafficLightsVisible={trafficLightsVisible} onExpandSidebar={() => setSidebarCollapsed(false)} onOpenSearch={openSearch} />
         <DirectoryBanner status={directory.status} connection={connection} />
         <Timeline channelId={activeChannel} channelName={selected?.name ?? ""} messages={selected ? messages : []} now={clock()} />
         <Composer channelName={selected?.name ?? ""} disabled={selected === null} onSend={send} />
       </section>
-      <QuickSwitcher
-        open={searchOpen} channels={channels} selectedChannelId={selectedId}
-        onSelect={(channelId) => { setSelectedId(channelId); setSearchOpen(false); }}
-        onClose={() => setSearchOpen(false)}
-      />
+      <QuickSwitcher open={searchOpen} channels={channels} actions={quickActions} actionGroupLabel={copy.quickGroupLabel} selectedChannelId={selectedId} onSelect={(id) => { setSelectedId(id); setSearchOpen(false); }} onClose={() => setSearchOpen(false)} />
+      <AppearancePopover open={appearanceOpen} controller={theme} copy={copy} onClose={() => setAppearanceOpen(false)} />
     </MessagingLayout>
   );
 }

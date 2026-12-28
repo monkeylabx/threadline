@@ -10,13 +10,16 @@ interface SidebarProps {
   /** Total unread count across every channel. */
   readonly totalUnread: number;
   readonly trafficLightsVisible: boolean;
+  readonly appearanceHint: string;
   readonly onOpenSearch: () => void;
+  readonly onToggleAppearance: () => void;
   readonly onCollapse: () => void;
 }
 
 /** V35 compact sidebar: org header, 3-tab switch, channel list, zero-hover user row. */
 export function Sidebar(props: SidebarProps) {
   const online = props.connection === "online";
+  const statusLabel = online ? "消息连接正常" : "消息连接已离线";
   return (
     <nav className="tl-sidebar" aria-label="频道导航">
       <SidebarHeader
@@ -29,11 +32,20 @@ export function Sidebar(props: SidebarProps) {
       <div className="tl-sidebar-scroll">
         <ChannelSection channels={props.channels} selectedChannelId={props.selectedChannelId} onSelect={props.onSelect} />
       </div>
-      <footer className="tl-user-row" title={online ? "林嘉 · 消息连接正常" : "林嘉 · 消息连接已离线"}>
-        <span className="tl-user-avatar" aria-hidden="true">林</span>
-        <span className="tl-user-name">林嘉</span>
-        <span className={`tl-status-dot ${online ? "is-online" : "is-offline"}`} aria-hidden="true" />
-        <span className="tl-visually-hidden">{online ? "消息连接正常" : "消息连接已离线"}</span>
+      <footer className="tl-user-footer">
+        <button
+          type="button"
+          className="tl-user-row"
+          aria-haspopup="dialog"
+          aria-keyshortcuts="Meta+, Control+,"
+          title={`林嘉 · ${statusLabel} · ${props.appearanceHint}`}
+          onClick={props.onToggleAppearance}
+        >
+          <span className="tl-user-avatar" aria-hidden="true">林</span>
+          <span className="tl-user-name">林嘉</span>
+          <span className={`tl-status-dot ${online ? "is-online" : "is-offline"}`} aria-hidden="true" />
+          <span className="tl-visually-hidden">{statusLabel}</span>
+        </button>
       </footer>
     </nav>
   );
