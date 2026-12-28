@@ -3,6 +3,7 @@
 
 use base64::Engine as _;
 use std::{
+    collections::BTreeSet,
     sync::{Arc, MutexGuard},
     time::Duration,
 };
@@ -152,6 +153,7 @@ fn build_window_entry(
         issued_at_mono: post_mono,
         expires_at_mono: post_mono + Duration::from_secs(ttl),
         enabled: false,
+        active_watches: BTreeSet::new(),
     };
     Ok((entry, linkage, pin))
 }
