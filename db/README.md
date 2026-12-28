@@ -11,7 +11,9 @@ Membership lifecycle. Migration `000007` adds immutable, versioned Resource ACL
 snapshots and an atomic current head for Space and Channel resources. Migration
 `000008` adds the Transactional Outbox persistence foundation. Migration `000011`
 adds conversation sequence heads, immutable channel events and send-command
-bindings for Slice A. Migration `000012` adds per-device sync cursors. This
+bindings for Slice A. Migration `000012` adds per-device sync cursors.
+Migration `000013` adds tenant-scoped Task parent metadata, immutable versioned
+Context Manifests, and sealed Task participant sets for Slice A (G5-1). This
 directory does not yet define Session, Device, key, or recovery tables.
 
 ## Migration rules
@@ -556,6 +558,42 @@ Run the synthetic constraint and `up -> down -> up` matrix against PostgreSQL 16
 ```text
 PGHOST=127.0.0.1 PGPORT=5432 PGUSER=threadline_postgres_dev \
   make -C db sync-cursor-test
+```
+
+## Task parent persistence
+
+Migration `000013` adds Slice A Task parent storage (G5-1) from
+[Core Task control](../docs/contracts/slice-a-task-control.md) and
+[Task control authorization](../docs/contracts/task-control-authorization.md):
+
+- `domain.tasks` stores tenant-composite `(tenant_id, task_id)` under an active
+  Organization, active Human creator Member, and active Channel (DM parents are
+  rejected in Slice A). `task_thread_id` is tenant-unique. Authored fields are
+  stored opaquely and never decoded or indexed, with strict mutual exclusion
+  between genuine `EncryptedField` (`authored_profile_mode = 1`) and
+  dedicated-dev `DevAuthoredField` (`authored_profile_mode = 2`,
+  `tl-slice-a-dev-authored` v1). Creation locks follow the deterministic
+  `Organization -> Member -> Channel -> Task` order; identity, creator,
+  authored columns, and timestamps are immutable, and terminal Task states
+  cannot reopen.
+- `domain.task_context_manifests` stores immutable versioned trigger manifests
+  keyed by `(tenant_id, context_manifest_id, manifest_version)` with composite
+  FKs to `domain.tasks`, `domain.channel_events`, and `domain.members`. The
+  creation trigger verifies the trigger event belongs to the Task's exact
+  Channel and enforces monotonic versions starting at `1`.
+- `domain.task_participants` stores sealed participant sets keyed by
+  `(tenant_id, task_id, actor_type, actor_id)` (unique role per Actor, at most
+  16 participants, exact single Human creator `OWNER` and single Agent
+  `ASSIGNEE`). A deferred commit trigger rejects unsealed Tasks; `Member -> Task`
+  locking preserves deterministic lock ordering.
+
+Run the PostgreSQL 16.4 shell persistence matrix and typed Go integration tests:
+
+```text
+PGHOST=127.0.0.1 PGPORT=5432 PGUSER=threadline_postgres_dev \
+  make -C db task-parent-test
+THREADLINE_TEST_POSTGRES_DSN='<operator-supplied maintenance DSN>' \
+  make -C db task-parent-go-test
 ```
 
 ## Query generation

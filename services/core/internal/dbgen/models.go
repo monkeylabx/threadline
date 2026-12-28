@@ -141,3 +141,55 @@ type DomainSyncCursor struct {
 	LastAppliedSeq   int64
 	UpdatedAt        pgtype.Timestamptz
 }
+
+type DomainTask struct {
+	TenantID              string
+	TaskID                string
+	ChannelID             string
+	TaskThreadID          string
+	CreatedByActorType    int16
+	CreatedByActorID      string
+	State                 int16
+	Priority              int16
+	TargetRuntimeID       string
+	AuthoredProfileMode   int16
+	AuthoredProfileID     string
+	AuthoredFormatVersion int32
+	TitleCiphertext       []byte
+	TitleE2eeGroupID      *string
+	TitleEpoch            *int64
+	TitleCryptoProfile    *string
+	TitleEnvelopeVersion  *int32
+	GoalCiphertext        []byte
+	GoalE2eeGroupID       *string
+	GoalEpoch             *int64
+	GoalCryptoProfile     *string
+	GoalEnvelopeVersion   *int32
+	DevTitleOpaquePayload []byte
+	DevGoalOpaquePayload  []byte
+	ParticipantsSealed    bool
+	CreatedAt             pgtype.Timestamptz
+	DueAt                 pgtype.Timestamptz
+	CompletedAt           pgtype.Timestamptz
+}
+
+type DomainTaskContextManifest struct {
+	TenantID           string
+	ContextManifestID  string
+	ManifestVersion    int64
+	TaskID             string
+	TriggerEventID     string
+	CreatedByActorType int16
+	CreatedByActorID   string
+	PolicyVersion      string
+	CreatedAt          pgtype.Timestamptz
+}
+
+type DomainTaskParticipant struct {
+	TenantID  string
+	TaskID    string
+	ActorType int16
+	ActorID   string
+	Role      int16
+	AddedAt   pgtype.Timestamptz
+}
