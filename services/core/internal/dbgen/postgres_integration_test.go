@@ -110,7 +110,7 @@ func applyPostgresTestMigrations(
 
 func knownPostgresTestSuite(suite string) bool {
 	switch suite {
-	case "organization", "member", "space", "channel_dm", "channel_membership", "audit_event", "task_parent":
+	case "organization", "member", "space", "channel_dm", "channel_membership", "audit_event", "task_parent", "task_run":
 		return true
 	default:
 		return false
@@ -170,6 +170,9 @@ func TestPostgresIntegrationHarnessGuards(t *testing.T) {
 	}
 	if !safePostgresTestDatabaseName("threadline_task_parent_go_test_123_456", "task_parent") {
 		t.Fatal("expected generated Task Parent test database name to pass the deletion guard")
+	}
+	if !safePostgresTestDatabaseName("threadline_task_run_go_test_123_456", "task_run") {
+		t.Fatal("expected generated Task Run test database name to pass the deletion guard")
 	}
 	for _, testCase := range []struct {
 		name  string

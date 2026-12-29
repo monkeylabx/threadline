@@ -13,8 +13,12 @@ snapshots and an atomic current head for Space and Channel resources. Migration
 adds conversation sequence heads, immutable channel events and send-command
 bindings for Slice A. Migration `000012` adds per-device sync cursors.
 Migration `000013` adds tenant-scoped Task parent metadata, immutable versioned
-Context Manifests, and sealed Task participant sets for Slice A (G5-1). This
-directory does not yet define Session, Device, key, or recovery tables.
+Context Manifests, and sealed Task participant sets for Slice A (G5-1).
+Migration `000014` adds TaskRun execution attempts, explicit no-workspace
+RunExecutionLeases, durable first-wins RunCancellationIntents, immutable
+RunSafetyBarriers, and Core-allocated contiguous C2 RunEvents for Slice A
+(G5-2a). This directory does not yet define Session, Device, key, or recovery
+tables.
 
 ## Migration rules
 
@@ -594,6 +598,44 @@ PGHOST=127.0.0.1 PGPORT=5432 PGUSER=threadline_postgres_dev \
   make -C db task-parent-test
 THREADLINE_TEST_POSTGRES_DSN='<operator-supplied maintenance DSN>' \
   make -C db task-parent-go-test
+```
+
+## Task Run, Execution Lease, Cancellation Intent, Safety Barrier, and RunEvent persistence
+
+Migration `000014` adds Slice A Run execution and safety-barrier storage
+(G5-2a) from [Core Task control](../docs/contracts/slice-a-task-control.md),
+[Runtime control delivery](../docs/contracts/runtime-control-delivery.md), and
+[Task control authorization](../docs/contracts/task-control-authorization.md):
+
+- `domain.task_runs` stores tenant-composite `(tenant_id, run_id)` and
+  `(tenant_id, task_id, run_id)` referencing a sealed `domain.tasks` parent,
+  4-column pinned `domain.task_context_manifests`, and the Task's sealed Agent
+  `ASSIGNEE`. A partial unique index enforces at most one live Run (`QUEUED`,
+  `RUNNING`, `WAITING_APPROVAL`, `BLOCKED`) per Task. `attempt`,
+  `control_revision`, `owner_generation`, and `run_fence` advance monotonically,
+  `ever_admitted` is an irreversible latch, `BLOCKED` never resumes directly to
+  `RUNNING`, and terminal outcomes are immutable.
+- `domain.run_execution_leases` stores explicit no-workspace execution leases
+  (never overloading `WorkspaceLease`), permitting at most one `ACTIVE` lease
+  per Run and rejecting in-place expiry extension or renewal.
+- `domain.run_cancellation_intents` stores durable stop intent (`USER_CANCEL` or
+  `APPROVAL_DENIED`), permitting at most one intent per Run (first intent wins)
+  and restricting `CONFIRMED_NEVER_ADMITTED` to unadmitted `QUEUED` Runs.
+- `domain.run_safety_barriers` stores immutable safety hazards (`ACTIVE ->
+  CLEARED` only with `clearance_reconciliation_id` and server-assigned
+  `cleared_at`, never deleted); database triggers block both fresh Run creation
+  and queued Run admission while an `ACTIVE` barrier exists on the Task.
+- `domain.run_events` stores append-only C2 metadata events with contiguous
+  positive `sequence` synchronized against `domain.task_runs.last_event_sequence`
+  under `FOR UPDATE`, rejecting stale `fencing_token` or `owner_generation`.
+
+Run the PostgreSQL 16.4 shell persistence matrix and typed Go integration tests:
+
+```text
+PGHOST=127.0.0.1 PGPORT=5432 PGUSER=threadline_postgres_dev \
+  make -C db task-run-test
+THREADLINE_TEST_POSTGRES_DSN='<operator-supplied maintenance DSN>' \
+  make -C db task-run-go-test
 ```
 
 ## Query generation

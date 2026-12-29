@@ -16,6 +16,7 @@ sql:
       - migrations/000011_channel_event.up.sql
       - migrations/000012_sync_cursor.up.sql
       - migrations/000013_task_parent.up.sql
+      - migrations/000014_task_run_barrier.up.sql
     queries:
       - queries/core
     gen:
@@ -42,6 +43,7 @@ sql:
       - migrations/000011_channel_event.up.sql
       - migrations/000012_sync_cursor.up.sql
       - migrations/000013_task_parent.up.sql
+      - migrations/000014_task_run_barrier.up.sql
     queries:
       - queries/worker
     gen:
