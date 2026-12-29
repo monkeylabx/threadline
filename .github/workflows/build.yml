@@ -299,6 +299,7 @@ jobs:
           make -C db task-parent-test
           make -C db task-run-test
           make -C db run-approval-test
+          make -C db runtime-control-stream-test
       - name: Test all PostgreSQL-backed Go stores
         if: needs.contracts.result == 'success' && needs.contracts.outputs.docs_only != 'true'
         working-directory: services

@@ -6,7 +6,7 @@ ATLAS_VERSION := 1.3.0
 CORE_GENERATED_DIR := $(CURDIR)/../services/core/internal/dbgen
 WORKER_GENERATED_DIR := $(CURDIR)/../services/worker/internal/dbgen
 
-.PHONY: check check-atlas check-sqlc generate generate-check migration-apply migration-integrity migration-ledger-test migration-status migration-static migration-test organization-test organization-go-test member-test member-go-test space-test space-go-test channel-dm-test channel-dm-go-test channel-membership-test channel-membership-go-test resource-acl-test resource-acl-go-test authorization-current-test authorization-current-go-test channel-archive-go-test transactional-outbox-test transactional-outbox-go-test transactional-outbox-worker-ops-test transactional-outbox-worker-go-test audit-event-go-test channel-event-test sync-cursor-test task-parent-test task-parent-go-test task-run-test task-run-go-test run-approval-test run-approval-go-test
+.PHONY: check check-atlas check-sqlc generate generate-check migration-apply migration-integrity migration-ledger-test migration-status migration-static migration-test organization-test organization-go-test member-test member-go-test space-test space-go-test channel-dm-test channel-dm-go-test channel-membership-test channel-membership-go-test resource-acl-test resource-acl-go-test authorization-current-test authorization-current-go-test channel-archive-go-test transactional-outbox-test transactional-outbox-go-test transactional-outbox-worker-ops-test transactional-outbox-worker-go-test audit-event-go-test channel-event-test sync-cursor-test task-parent-test task-parent-go-test task-run-test task-run-go-test run-approval-test run-approval-go-test runtime-control-stream-test runtime-control-stream-go-test
 
 check-atlas:
 	@actual="$$($(ATLAS) version 2>/dev/null | sed -n '1s/^atlas community version v//p')"; test "$$actual" = "$(ATLAS_VERSION)" || { echo "Atlas Community $(ATLAS_VERSION) required; found $${actual:-missing}" >&2; exit 1; }
@@ -66,6 +66,14 @@ run-approval-go-test:
 	@test -n "$$THREADLINE_TEST_POSTGRES_DSN" || { echo "THREADLINE_TEST_POSTGRES_DSN is required" >&2; exit 1; }
 	@cd "$(CURDIR)/../services" && GOTOOLCHAIN=local "$(GO)" test -mod=readonly -race \
 		./core/internal/dbgen -run '^TestRunApprovalReceiptPersistenceIntegration$$' -count=1
+
+runtime-control-stream-test:
+	@sh "$(CURDIR)/tests/runtime_control_stream_persistence.sh"
+
+runtime-control-stream-go-test:
+	@test -n "$$THREADLINE_TEST_POSTGRES_DSN" || { echo "THREADLINE_TEST_POSTGRES_DSN is required" >&2; exit 1; }
+	@cd "$(CURDIR)/../services" && GOTOOLCHAIN=local "$(GO)" test -mod=readonly -race \
+		./core/internal/dbgen -run '^TestRuntimeControlStreamPersistenceIntegration$$' -count=1
 
 transactional-outbox-go-test:
 	@test -n "$$THREADLINE_TEST_POSTGRES_DSN" || { echo "THREADLINE_TEST_POSTGRES_DSN is required" >&2; exit 1; }

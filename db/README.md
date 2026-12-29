@@ -19,8 +19,12 @@ RunExecutionLeases, durable first-wins RunCancellationIntents, immutable
 RunSafetyBarriers, and Core-allocated contiguous C2 RunEvents for Slice A
 (G5-2a). Migration `000015` adds Run Approvals, sealed eligible-approver
 snapshots, v1 signed CapabilityGrant lifecycle relations, and durable command
-and producer event receipts with tombstones for Slice A (G5-2b). This directory
-does not yet define Session, Device, key, or recovery tables.
+and producer event receipts with tombstones for Slice A (G5-2b). Migration
+`000016` adds per-recipient Runtime control stream generation heads, fixed
+128/1,024-slot queue-capacity reservations with dedicated stop reserve, queued
+dispatch issuances, contiguous C2 `ControlEnvelope` records, and monotonic
+`AcknowledgeControl` checkpoint receipts/tombstones for Slice A (G5-3a). This
+directory does not yet define Session, Device, key, or recovery tables.
 
 ## Migration rules
 
@@ -674,6 +678,39 @@ PGHOST=127.0.0.1 PGPORT=5432 PGUSER=threadline_postgres_dev \
   make -C db run-approval-test
 THREADLINE_TEST_POSTGRES_DSN='<operator-supplied maintenance DSN>' \
   make -C db run-approval-go-test
+```
+
+## Runtime control stream, queue reservation, envelope, and ACK checkpoint persistence
+
+Migration `000016` adds Slice A Runtime control delivery storage (G5-3a) from
+[Runtime control delivery](../docs/contracts/runtime-control-delivery.md) §§2–4:
+
+- `domain.runtime_control_streams` stores tenant-composite
+  `(tenant_id, runtime_id, runtime_generation)` stream heads bound to an active
+  Human operator Member and Device, enforcing irreversible `consumer_mode`
+  exclusion between `runtime-control/1` and legacy `ReceiveDispatch`, monotonic
+  `connection_epoch` fencing, checked `retained_floor_sequence` /
+  `head_sequence` / `checkpoint_sequence` bounds, `0..8` active Run reservations
+  (`0..1,024` slots), and permanent `RETIRED` tombstoning.
+- `domain.runtime_control_run_reservations` and `domain.runtime_run_dispatches`
+  atomically reserve 128 slots per Run at `StartRun`, bound `1..8` dispatch
+  issuances and `0..16` prepared actions, protect 16 stop-reserve slots from
+  general progress hints (`<= 112`), and block reservation release until the Run
+  is terminal, free of active barriers or pending cancel/unreconciled actions,
+  and `checkpoint_sequence >= terminal_control_sequence`.
+- `domain.runtime_control_envelopes` and `domain.runtime_control_ack_receipts`
+  store contiguous 1-based C2 `ControlEnvelope` records (`<= 16,384` bytes, 1:1
+  typed hints, reviewed checkpointed-prefix purge only) and durable
+  `threadline.runtime-control-ack-ns/1` cumulative ACK receipts with
+  `RETENTION_EXPIRED` tombstones preventing retired-key recreation.
+
+Run the PostgreSQL 16.4 shell persistence matrix and typed Go integration tests:
+
+```text
+PGHOST=127.0.0.1 PGPORT=5432 PGUSER=threadline_postgres_dev \
+  make -C db runtime-control-stream-test
+THREADLINE_TEST_POSTGRES_DSN='<operator-supplied maintenance DSN>' \
+  make -C db runtime-control-stream-go-test
 ```
 
 ## Query generation
