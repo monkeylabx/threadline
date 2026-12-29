@@ -17,6 +17,7 @@ sql:
       - migrations/000012_sync_cursor.up.sql
       - migrations/000013_task_parent.up.sql
       - migrations/000014_task_run_barrier.up.sql
+      - migrations/000015_approval_and_receipts.up.sql
     queries:
       - queries/core
     gen:
@@ -44,6 +45,7 @@ sql:
       - migrations/000012_sync_cursor.up.sql
       - migrations/000013_task_parent.up.sql
       - migrations/000014_task_run_barrier.up.sql
+      - migrations/000015_approval_and_receipts.up.sql
     queries:
       - queries/worker
     gen:

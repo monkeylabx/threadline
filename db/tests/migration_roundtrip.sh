@@ -31,6 +31,8 @@ TASK_PARENT_UP="$DB_DIR/migrations/000013_task_parent.up.sql"
 TASK_PARENT_DOWN="$DB_DIR/migrations/000013_task_parent.down.sql"
 TASK_RUN_BARRIER_UP="$DB_DIR/migrations/000014_task_run_barrier.up.sql"
 TASK_RUN_BARRIER_DOWN="$DB_DIR/migrations/000014_task_run_barrier.down.sql"
+APPROVAL_RECEIPTS_UP="$DB_DIR/migrations/000015_approval_and_receipts.up.sql"
+APPROVAL_RECEIPTS_DOWN="$DB_DIR/migrations/000015_approval_and_receipts.down.sql"
 OUTBOX_CORE_QUERY="$DB_DIR/queries/core/transactional_outbox.sql"
 OUTBOX_WORKER_QUERY="$DB_DIR/queries/worker/transactional_outbox.sql"
 AUDIT_EVENT_CORE_QUERY="$DB_DIR/queries/core/audit_event.sql"
@@ -38,6 +40,7 @@ CHANNEL_EVENT_CORE_QUERY="$DB_DIR/queries/core/channel_event.sql"
 SYNC_CURSOR_CORE_QUERY="$DB_DIR/queries/core/sync_cursor.sql"
 TASK_PARENT_CORE_QUERY="$DB_DIR/queries/core/task.sql"
 TASK_RUN_CORE_QUERY="$DB_DIR/queries/core/task_run.sql"
+RUN_APPROVAL_CORE_QUERY="$DB_DIR/queries/core/run_approval.sql"
 CORE_DBGEN_DIR="$DB_DIR/../services/core/internal/dbgen"
 WORKER_DBGEN_DIR="$DB_DIR/../services/worker/internal/dbgen"
 
@@ -81,6 +84,8 @@ verify_static_contract() {
   test -f "$TASK_PARENT_DOWN" || postgres_test_fail "missing 000013 down migration"
   test -f "$TASK_RUN_BARRIER_UP" || postgres_test_fail "missing 000014 up migration"
   test -f "$TASK_RUN_BARRIER_DOWN" || postgres_test_fail "missing 000014 down migration"
+  test -f "$APPROVAL_RECEIPTS_UP" || postgres_test_fail "missing 000015 up migration"
+  test -f "$APPROVAL_RECEIPTS_DOWN" || postgres_test_fail "missing 000015 down migration"
   test -f "$OUTBOX_CORE_QUERY" || postgres_test_fail "missing 000008 Core query surface"
   test -f "$OUTBOX_WORKER_QUERY" || postgres_test_fail "missing 000009 Worker query surface"
   test -f "$AUDIT_EVENT_CORE_QUERY" || postgres_test_fail "missing 000010 Core query surface"
@@ -88,6 +93,7 @@ verify_static_contract() {
   test -f "$SYNC_CURSOR_CORE_QUERY" || postgres_test_fail "missing 000012 Core query surface"
   test -f "$TASK_PARENT_CORE_QUERY" || postgres_test_fail "missing 000013 Core query surface"
   test -f "$TASK_RUN_CORE_QUERY" || postgres_test_fail "missing 000014 Core query surface"
+  test -f "$RUN_APPROVAL_CORE_QUERY" || postgres_test_fail "missing 000015 Core query surface"
   grep -Eq '^CREATE SCHEMA domain;$' "$FOUNDATION_UP" || postgres_test_fail "000001 up must create schema domain"
   grep -Eq '^DROP SCHEMA domain;$' "$FOUNDATION_DOWN" || postgres_test_fail "000001 down must drop schema domain"
   grep -Eq '^CREATE TABLE domain\.organizations \($' "$ORGANIZATION_UP" || postgres_test_fail "000002 up must create domain.organizations"
@@ -224,6 +230,21 @@ verify_static_contract() {
   if grep -Eiq 'DELETE[[:space:]]+FROM[[:space:]]+domain\.(task_runs|run_execution_leases|run_cancellation_intents|run_safety_barriers|run_events)|UPDATE[[:space:]]+domain\.run_events' "$TASK_RUN_CORE_QUERY"; then
     postgres_test_fail "000014 Core query surface exposes forbidden Run/Event deletion or mutation"
   fi
+  grep -Eq '^CREATE TABLE domain\.run_approvals \($' "$APPROVAL_RECEIPTS_UP" || postgres_test_fail "000015 up must create domain.run_approvals"
+  grep -Eq '^CREATE UNIQUE INDEX run_approvals_one_active_action_per_run$' "$APPROVAL_RECEIPTS_UP" || postgres_test_fail "000015 up must enforce at most one active action per Run"
+  grep -Eq '^CREATE TABLE domain\.run_approval_eligible_approvers \($' "$APPROVAL_RECEIPTS_UP" || postgres_test_fail "000015 up must create domain.run_approval_eligible_approvers"
+  grep -Eq '^CREATE CONSTRAINT TRIGGER run_approvals_eligible_approvers_sealed_at_commit$' "$APPROVAL_RECEIPTS_UP" || postgres_test_fail "000015 up must defer eligible approver sealing until commit"
+  grep -Eq '^CREATE TABLE domain\.run_capability_grants \($' "$APPROVAL_RECEIPTS_UP" || postgres_test_fail "000015 up must create domain.run_capability_grants"
+  grep -Eq '^CREATE TABLE domain\.task_command_receipts \($' "$APPROVAL_RECEIPTS_UP" || postgres_test_fail "000015 up must create domain.task_command_receipts"
+  grep -Eq '^CREATE TABLE domain\.run_producer_receipts \($' "$APPROVAL_RECEIPTS_UP" || postgres_test_fail "000015 up must create domain.run_producer_receipts"
+  grep -Eq '^DROP TABLE domain\.run_producer_receipts;$' "$APPROVAL_RECEIPTS_DOWN" || postgres_test_fail "000015 down must drop domain.run_producer_receipts exactly"
+  grep -Eq '^DROP TABLE domain\.task_command_receipts;$' "$APPROVAL_RECEIPTS_DOWN" || postgres_test_fail "000015 down must drop domain.task_command_receipts exactly"
+  grep -Eq '^DROP TABLE domain\.run_capability_grants;$' "$APPROVAL_RECEIPTS_DOWN" || postgres_test_fail "000015 down must drop domain.run_capability_grants exactly"
+  grep -Eq '^DROP TABLE domain\.run_approval_eligible_approvers;$' "$APPROVAL_RECEIPTS_DOWN" || postgres_test_fail "000015 down must drop domain.run_approval_eligible_approvers exactly"
+  grep -Eq '^DROP TABLE domain\.run_approvals;$' "$APPROVAL_RECEIPTS_DOWN" || postgres_test_fail "000015 down must drop domain.run_approvals exactly"
+  if grep -Eiq 'DELETE[[:space:]]+FROM[[:space:]]+domain\.(run_approvals|run_approval_eligible_approvers|run_capability_grants|task_command_receipts|run_producer_receipts)|UPDATE[[:space:]]+domain\.run_approval_eligible_approvers' "$RUN_APPROVAL_CORE_QUERY"; then
+    postgres_test_fail "000015 Core query surface exposes forbidden Approval/Grant/Receipt deletion or snapshot mutation"
+  fi
   for down_migration in "$DB_DIR"/migrations/*.down.sql; do
     if grep -Eiq '(^|[^[:alnum:]_])CASCADE([^[:alnum:]_]|$)' "$down_migration"; then
       postgres_test_fail "down migration must not use CASCADE: $(basename "$down_migration")"
@@ -265,9 +286,11 @@ apply_up_migrations() {
   psql_test --file="$SYNC_CURSOR_UP"
   psql_test --file="$TASK_PARENT_UP"
   psql_test --file="$TASK_RUN_BARRIER_UP"
+  psql_test --file="$APPROVAL_RECEIPTS_UP"
 }
 
 apply_down_migrations() {
+  psql_test --file="$APPROVAL_RECEIPTS_DOWN"
   psql_test --file="$TASK_RUN_BARRIER_DOWN"
   psql_test --file="$TASK_PARENT_DOWN"
   psql_test --file="$SYNC_CURSOR_DOWN"
@@ -323,6 +346,7 @@ test "$roundtrip_tenant_count" = "1" || postgres_test_fail "000007 down changed 
 psql_test --file="$RESOURCE_ACL_UP"
 psql_test --file="$OUTBOX_UP"
 psql_test --file="$OUTBOX_WORKER_OPS_UP"
+psql_test --file="$APPROVAL_RECEIPTS_DOWN"
 psql_test --file="$TASK_RUN_BARRIER_DOWN"
 psql_test --file="$TASK_PARENT_DOWN"
 psql_test --file="$SYNC_CURSOR_DOWN"
@@ -358,6 +382,12 @@ roundtrip_tenant_count=$(
     --command="SELECT count(*) FROM domain.organizations WHERE tenant_id = 'tenant-acl-roundtrip-synthetic'"
 )
 test "$roundtrip_tenant_count" = "1" || postgres_test_fail "000014 up changed data owned by a prior migration"
+psql_test --file="$APPROVAL_RECEIPTS_UP"
+roundtrip_tenant_count=$(
+  psql_test --tuples-only --no-align \
+    --command="SELECT count(*) FROM domain.organizations WHERE tenant_id = 'tenant-acl-roundtrip-synthetic'"
+)
+test "$roundtrip_tenant_count" = "1" || postgres_test_fail "000015 up changed data owned by a prior migration"
 psql_test --command="DELETE FROM domain.organizations WHERE tenant_id = 'tenant-acl-roundtrip-synthetic'"
 
 apply_down_migrations
@@ -368,6 +398,7 @@ apply_up_migrations
 dump_domain_schema >"$temp_dir/second.sql"
 cmp -s "$temp_dir/first.sql" "$temp_dir/second.sql" || postgres_test_fail "up migrations produced different schemas"
 
+psql_test --file="$APPROVAL_RECEIPTS_DOWN"
 psql_test --file="$TASK_RUN_BARRIER_DOWN"
 psql_test --file="$TASK_PARENT_DOWN"
 psql_test --file="$SYNC_CURSOR_DOWN"
