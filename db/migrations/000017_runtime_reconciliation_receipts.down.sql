@@ -1,0 +1,35 @@
+DROP TRIGGER runtime_control_run_reservations_reconciliation_release_guard ON domain.runtime_control_run_reservations;
+DROP TRIGGER runtime_control_streams_reconciliation_retire_guard ON domain.runtime_control_streams;
+DROP TRIGGER runtime_authority_receipts_lifecycle_guard ON domain.runtime_authority_receipts;
+DROP TRIGGER runtime_authority_receipts_insert_guard ON domain.runtime_authority_receipts;
+DROP TRIGGER run_safety_barrier_resolutions_applied_at_commit ON domain.run_safety_barrier_resolutions;
+DROP TRIGGER run_safety_barrier_resolutions_immutable_guard ON domain.run_safety_barrier_resolutions;
+DROP TRIGGER run_safety_barrier_resolutions_insert_guard ON domain.run_safety_barrier_resolutions;
+DROP TRIGGER run_cleanup_evidences_immutable_guard ON domain.run_cleanup_evidences;
+DROP TRIGGER run_cleanup_evidences_insert_guard ON domain.run_cleanup_evidences;
+DROP TRIGGER runtime_reconciliation_credential_ledger_immutable_guard ON domain.runtime_reconciliation_credential_ledger;
+DROP TRIGGER runtime_reconciliation_assignments_record_credential ON domain.runtime_reconciliation_assignments;
+DROP TRIGGER runtime_reconciliation_assignments_lifecycle_guard ON domain.runtime_reconciliation_assignments;
+DROP TRIGGER runtime_reconciliation_assignments_insert_guard ON domain.runtime_reconciliation_assignments;
+
+ALTER TABLE domain.run_safety_barriers
+  DROP CONSTRAINT run_safety_barriers_clearance_resolution_fk;
+
+DROP TABLE domain.runtime_authority_receipts;
+DROP TABLE domain.run_safety_barrier_resolutions;
+DROP TABLE domain.run_cleanup_evidences;
+DROP TABLE domain.runtime_reconciliation_credential_ledger;
+DROP TABLE domain.runtime_reconciliation_assignments;
+
+DROP FUNCTION domain.enforce_runtime_control_reservation_reconciliation_release();
+DROP FUNCTION domain.enforce_runtime_control_stream_reconciliation_retire();
+DROP FUNCTION domain.enforce_runtime_authority_receipt_lifecycle();
+DROP FUNCTION domain.enforce_runtime_authority_receipt_insert();
+DROP FUNCTION domain.require_safety_barrier_resolution_applied();
+DROP FUNCTION domain.enforce_run_safety_barrier_resolution_insert();
+DROP FUNCTION domain.enforce_run_cleanup_evidence_insert();
+DROP FUNCTION domain.enforce_reconciliation_ledger_immutability();
+DROP FUNCTION domain.record_runtime_reconciliation_credential_ledger();
+DROP FUNCTION domain.enforce_runtime_reconciliation_assignment_lifecycle();
+DROP FUNCTION domain.enforce_runtime_reconciliation_assignment_insert();
+DROP FUNCTION domain.reconciliation_text_is_minimized(text, boolean);

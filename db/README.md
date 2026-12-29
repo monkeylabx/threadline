@@ -23,8 +23,13 @@ and producer event receipts with tombstones for Slice A (G5-2b). Migration
 `000016` adds per-recipient Runtime control stream generation heads, fixed
 128/1,024-slot queue-capacity reservations with dedicated stop reserve, queued
 dispatch issuances, contiguous C2 `ControlEnvelope` records, and monotonic
-`AcknowledgeControl` checkpoint receipts/tombstones for Slice A (G5-3a). This
-directory does not yet define Session, Device, key, or recovery tables.
+`AcknowledgeControl` checkpoint receipts/tombstones for Slice A (G5-3a).
+Migration `000017` adds audience-restricted cleanup reconciliation assignments
+(`<= 30m`, digest-only with rotation credential ledger), immutable supervisor
+`RunCleanupEvidence`, atomic `RunSafetyBarrier` clearance resolutions, and
+`AdmitRun` / `AdmitAction` / `ReportCleanup` authority receipts/tombstones for
+Slice A (G5-3b). This directory does not yet define Session, Device, key, or
+recovery tables.
 
 ## Migration rules
 
@@ -711,6 +716,40 @@ PGHOST=127.0.0.1 PGPORT=5432 PGUSER=threadline_postgres_dev \
   make -C db runtime-control-stream-test
 THREADLINE_TEST_POSTGRES_DSN='<operator-supplied maintenance DSN>' \
   make -C db runtime-control-stream-go-test
+```
+
+## Runtime reconciliation, cleanup evidence, barrier resolution, and authority receipt persistence
+
+Migration `000017` completes GAP G5-3 (#363) from
+[Runtime control delivery](../docs/contracts/runtime-control-delivery.md) §§5, 7:
+
+- `domain.runtime_reconciliation_assignments` and
+  `domain.runtime_reconciliation_credential_ledger` store audience-restricted
+  (`threadline.runtime-cleanup-report`, `<= 30m` TTL) cleanup assignments bound
+  to `(tenant_id, run_id, owner_generation, worker_incarnation_id)` with 32-byte
+  token digests only (omitted from C2 reference queries) and permanent
+  credential/digest non-reuse across rotations.
+  `GetRuntimeReconciliationAssignmentByDigest` is the sole pre-tenant
+  bearer-digest lookup required by `runtimeidentity.CleanupStore` before
+  `CleanupAuthority.Verify` enforces exact Tenant/Run/owner binding; all
+  post-authentication queries remain explicitly `tenant_id`-scoped.
+- `domain.run_cleanup_evidences` and `domain.run_safety_barrier_resolutions`
+  store append-only supervisor containment evidence (separating synthetic
+  `tl-slice-a-synthetic-no-worker` from native containment verdicts per Run
+  owner generation, and gating `000016` admitted-Run reservation release and
+  stream retirement) and 1:1 deferred-checked atomic `RunSafetyBarrier`
+  clearance provenance (including `action_reconciled` verification for
+  approval-sourced barriers) without rewriting terminal `domain.task_runs` rows.
+- `domain.runtime_authority_receipts` enforces the `runtime/1` (`AdmitRun`,
+  `AdmitAction`) and `cleanup/1` (`ReportCleanup`, `CANCELLED` or `FAILED` only)
+  command namespaces with `RETENTION_EXPIRED` tombstones preventing retired-key
+  recreation.
+
+```text
+PGHOST=127.0.0.1 PGPORT=5432 PGUSER=threadline_postgres_dev \
+  make -C db runtime-reconciliation-test
+THREADLINE_TEST_POSTGRES_DSN='<operator-supplied maintenance DSN>' \
+  make -C db runtime-reconciliation-go-test
 ```
 
 ## Query generation

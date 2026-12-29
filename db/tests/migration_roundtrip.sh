@@ -35,6 +35,8 @@ APPROVAL_RECEIPTS_UP="$DB_DIR/migrations/000015_approval_and_receipts.up.sql"
 APPROVAL_RECEIPTS_DOWN="$DB_DIR/migrations/000015_approval_and_receipts.down.sql"
 RUNTIME_CONTROL_STREAM_UP="$DB_DIR/migrations/000016_runtime_control_stream.up.sql"
 RUNTIME_CONTROL_STREAM_DOWN="$DB_DIR/migrations/000016_runtime_control_stream.down.sql"
+RUNTIME_RECONCILIATION_RECEIPTS_UP="$DB_DIR/migrations/000017_runtime_reconciliation_receipts.up.sql"
+RUNTIME_RECONCILIATION_RECEIPTS_DOWN="$DB_DIR/migrations/000017_runtime_reconciliation_receipts.down.sql"
 OUTBOX_CORE_QUERY="$DB_DIR/queries/core/transactional_outbox.sql"
 OUTBOX_WORKER_QUERY="$DB_DIR/queries/worker/transactional_outbox.sql"
 AUDIT_EVENT_CORE_QUERY="$DB_DIR/queries/core/audit_event.sql"
@@ -45,32 +47,14 @@ TASK_RUN_CORE_QUERY="$DB_DIR/queries/core/task_run.sql"
 RUN_APPROVAL_CORE_QUERY="$DB_DIR/queries/core/run_approval.sql"
 RUNTIME_CONTROL_STREAM_CORE_QUERY="$DB_DIR/queries/core/runtime_control_stream.sql"
 RUNTIME_CONTROL_ENVELOPE_CORE_QUERY="$DB_DIR/queries/core/runtime_control_envelope.sql"
+RUNTIME_RECONCILIATION_CORE_QUERY="$DB_DIR/queries/core/runtime_reconciliation.sql"
+RUNTIME_AUTHORITY_RECEIPT_CORE_QUERY="$DB_DIR/queries/core/runtime_authority_receipt.sql"
 CORE_DBGEN_DIR="$DB_DIR/../services/core/internal/dbgen"
 WORKER_DBGEN_DIR="$DB_DIR/../services/worker/internal/dbgen"
 
 . "$TESTS_DIR/postgres_harness.sh"
+. "$TESTS_DIR/migration_runtime_control_static.sh"
 POSTGRES_TEST_SUITE=migration
-
-verify_000016_static_contract() {
-  test -f "$RUNTIME_CONTROL_STREAM_UP" || postgres_test_fail "missing 000016 up migration"
-  test -f "$RUNTIME_CONTROL_STREAM_DOWN" || postgres_test_fail "missing 000016 down migration"
-  test -f "$RUNTIME_CONTROL_STREAM_CORE_QUERY" || postgres_test_fail "missing 000016 stream query surface"
-  test -f "$RUNTIME_CONTROL_ENVELOPE_CORE_QUERY" || postgres_test_fail "missing 000016 envelope query surface"
-  grep -Eq '^CREATE TABLE domain\.runtime_control_streams \($' "$RUNTIME_CONTROL_STREAM_UP" || postgres_test_fail "000016 up must create domain.runtime_control_streams"
-  grep -Eq '^CREATE TABLE domain\.runtime_control_run_reservations \($' "$RUNTIME_CONTROL_STREAM_UP" || postgres_test_fail "000016 up must create domain.runtime_control_run_reservations"
-  grep -Eq '^CREATE TABLE domain\.runtime_run_dispatches \($' "$RUNTIME_CONTROL_STREAM_UP" || postgres_test_fail "000016 up must create domain.runtime_run_dispatches"
-  grep -Eq '^CREATE TABLE domain\.runtime_control_envelopes \($' "$RUNTIME_CONTROL_STREAM_UP" || postgres_test_fail "000016 up must create domain.runtime_control_envelopes"
-  grep -Eq '^CREATE TABLE domain\.runtime_control_ack_receipts \($' "$RUNTIME_CONTROL_STREAM_UP" || postgres_test_fail "000016 up must create domain.runtime_control_ack_receipts"
-  grep -Eq '^CREATE CONSTRAINT TRIGGER runtime_control_streams_head_covered_at_commit$' "$RUNTIME_CONTROL_STREAM_UP" || postgres_test_fail "000016 up must defer stream head envelope coverage until commit"
-  grep -Eq '^DROP TABLE domain\.runtime_control_ack_receipts;$' "$RUNTIME_CONTROL_STREAM_DOWN" || postgres_test_fail "000016 down must drop domain.runtime_control_ack_receipts exactly"
-  grep -Eq '^DROP TABLE domain\.runtime_control_envelopes;$' "$RUNTIME_CONTROL_STREAM_DOWN" || postgres_test_fail "000016 down must drop domain.runtime_control_envelopes exactly"
-  grep -Eq '^DROP TABLE domain\.runtime_run_dispatches;$' "$RUNTIME_CONTROL_STREAM_DOWN" || postgres_test_fail "000016 down must drop domain.runtime_run_dispatches exactly"
-  grep -Eq '^DROP TABLE domain\.runtime_control_run_reservations;$' "$RUNTIME_CONTROL_STREAM_DOWN" || postgres_test_fail "000016 down must drop domain.runtime_control_run_reservations exactly"
-  grep -Eq '^DROP TABLE domain\.runtime_control_streams;$' "$RUNTIME_CONTROL_STREAM_DOWN" || postgres_test_fail "000016 down must drop domain.runtime_control_streams exactly"
-  if grep -Eiq 'DELETE[[:space:]]+FROM[[:space:]]+domain\.(runtime_control_streams|runtime_control_run_reservations|runtime_run_dispatches|runtime_control_envelopes|runtime_control_ack_receipts)|UPDATE[[:space:]]+domain\.runtime_control_envelopes' "$RUNTIME_CONTROL_STREAM_CORE_QUERY" "$RUNTIME_CONTROL_ENVELOPE_CORE_QUERY"; then
-    postgres_test_fail "000016 Core query surface exposes forbidden stream/reservation/dispatch/envelope/ACK deletion or envelope mutation"
-  fi
-}
 
 verify_static_contract() {
   test -f "$TESTS_DIR/postgres_harness.sh" || postgres_test_fail "missing shared PostgreSQL harness"
@@ -270,7 +254,6 @@ verify_static_contract() {
   if grep -Eiq 'DELETE[[:space:]]+FROM[[:space:]]+domain\.(run_approvals|run_approval_eligible_approvers|run_capability_grants|task_command_receipts|run_producer_receipts)|UPDATE[[:space:]]+domain\.run_approval_eligible_approvers' "$RUN_APPROVAL_CORE_QUERY"; then
     postgres_test_fail "000015 Core query surface exposes forbidden Approval/Grant/Receipt deletion or snapshot mutation"
   fi
-  verify_000016_static_contract
   for down_migration in "$DB_DIR"/migrations/*.down.sql; do
     if grep -Eiq '(^|[^[:alnum:]_])CASCADE([^[:alnum:]_]|$)' "$down_migration"; then
       postgres_test_fail "down migration must not use CASCADE: $(basename "$down_migration")"
@@ -288,6 +271,7 @@ verify_static_contract() {
 }
 
 verify_static_contract
+verify_runtime_control_migrations_static_contract
 
 if test "${1:-}" = "--static"; then
   printf '%s\n' "migration static contract passed"
@@ -314,9 +298,11 @@ apply_up_migrations() {
   psql_test --file="$TASK_RUN_BARRIER_UP"
   psql_test --file="$APPROVAL_RECEIPTS_UP"
   psql_test --file="$RUNTIME_CONTROL_STREAM_UP"
+  psql_test --file="$RUNTIME_RECONCILIATION_RECEIPTS_UP"
 }
 
 apply_down_migrations() {
+  psql_test --file="$RUNTIME_RECONCILIATION_RECEIPTS_DOWN"
   psql_test --file="$RUNTIME_CONTROL_STREAM_DOWN"
   psql_test --file="$APPROVAL_RECEIPTS_DOWN"
   psql_test --file="$TASK_RUN_BARRIER_DOWN"
@@ -374,6 +360,7 @@ test "$roundtrip_tenant_count" = "1" || postgres_test_fail "000007 down changed 
 psql_test --file="$RESOURCE_ACL_UP"
 psql_test --file="$OUTBOX_UP"
 psql_test --file="$OUTBOX_WORKER_OPS_UP"
+psql_test --file="$RUNTIME_RECONCILIATION_RECEIPTS_DOWN"
 psql_test --file="$RUNTIME_CONTROL_STREAM_DOWN"
 psql_test --file="$APPROVAL_RECEIPTS_DOWN"
 psql_test --file="$TASK_RUN_BARRIER_DOWN"
@@ -423,6 +410,12 @@ roundtrip_tenant_count=$(
     --command="SELECT count(*) FROM domain.organizations WHERE tenant_id = 'tenant-acl-roundtrip-synthetic'"
 )
 test "$roundtrip_tenant_count" = "1" || postgres_test_fail "000016 up changed data owned by a prior migration"
+psql_test --file="$RUNTIME_RECONCILIATION_RECEIPTS_UP"
+roundtrip_tenant_count=$(
+  psql_test --tuples-only --no-align \
+    --command="SELECT count(*) FROM domain.organizations WHERE tenant_id = 'tenant-acl-roundtrip-synthetic'"
+)
+test "$roundtrip_tenant_count" = "1" || postgres_test_fail "000017 up changed data owned by a prior migration"
 psql_test --command="DELETE FROM domain.organizations WHERE tenant_id = 'tenant-acl-roundtrip-synthetic'"
 
 apply_down_migrations
@@ -433,6 +426,7 @@ apply_up_migrations
 dump_domain_schema >"$temp_dir/second.sql"
 cmp -s "$temp_dir/first.sql" "$temp_dir/second.sql" || postgres_test_fail "up migrations produced different schemas"
 
+psql_test --file="$RUNTIME_RECONCILIATION_RECEIPTS_DOWN"
 psql_test --file="$RUNTIME_CONTROL_STREAM_DOWN"
 psql_test --file="$APPROVAL_RECEIPTS_DOWN"
 psql_test --file="$TASK_RUN_BARRIER_DOWN"
