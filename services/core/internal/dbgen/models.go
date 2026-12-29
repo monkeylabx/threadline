@@ -123,6 +123,66 @@ type DomainResourceAclSnapshot struct {
 	CreatedAt     pgtype.Timestamptz
 }
 
+type DomainRunCancellationIntent struct {
+	TenantID             string
+	CancellationIntentID string
+	RunID                string
+	Cause                int16
+	IntentVersion        int64
+	Disposition          int16
+	RequestedByActorType int16
+	RequestedByActorID   string
+	SourceApprovalID     *string
+	RequestedAt          pgtype.Timestamptz
+	ConfirmedAt          pgtype.Timestamptz
+}
+
+type DomainRunEvent struct {
+	TenantID        string
+	RunID           string
+	Sequence        int64
+	RunEventID      string
+	EventType       int16
+	SubjectID       *string
+	FencingToken    *int64
+	OwnerGeneration *int64
+	OccurredAt      pgtype.Timestamptz
+}
+
+type DomainRunExecutionLease struct {
+	TenantID          string
+	LeaseID           string
+	RunID             string
+	RuntimeID         string
+	RuntimeGeneration int64
+	DeviceID          string
+	AgentActorType    int16
+	AgentActorID      string
+	OwnerGeneration   int64
+	RunFence          int64
+	State             int16
+	IssuedAt          pgtype.Timestamptz
+	ExpiresAt         pgtype.Timestamptz
+	EndedAt           pgtype.Timestamptz
+}
+
+type DomainRunSafetyBarrier struct {
+	TenantID                   string
+	SafetyBarrierID            string
+	TaskID                     string
+	RunID                      string
+	OwnerGeneration            int64
+	Reason                     int16
+	State                      int16
+	BarrierVersion             int64
+	SourceCancellationIntentID *string
+	SourceApprovalID           *string
+	TriggeringEvidenceID       string
+	ClearanceReconciliationID  *string
+	RecordedAt                 pgtype.Timestamptz
+	ClearedAt                  pgtype.Timestamptz
+}
+
 type DomainSpace struct {
 	TenantID     string
 	SpaceID      string
@@ -192,4 +252,40 @@ type DomainTaskParticipant struct {
 	ActorID   string
 	Role      int16
 	AddedAt   pgtype.Timestamptz
+}
+
+type DomainTaskRun struct {
+	TenantID                string
+	RunID                   string
+	TaskID                  string
+	Attempt                 int32
+	State                   int16
+	ControlRevision         int64
+	AgentActorType          int16
+	AgentActorID            string
+	TargetRuntimeID         string
+	TargetRuntimeGeneration int64
+	ExecutionDeviceID       string
+	OwnerGeneration         int64
+	RunFence                int64
+	EverAdmitted            bool
+	CapabilityGrantID       *string
+	ContextManifestID       string
+	ContextManifestVersion  int64
+	PinnedRouteID           string
+	PinnedRouteRevision     int64
+	PolicyVersion           string
+	FailureReason           *string
+	UsageInputTokens        *int64
+	UsageOutputTokens       *int64
+	UsageCostMinorUnits     *int64
+	UsageCurrencyCode       *string
+	UsageModelID            *string
+	UsageModelVersion       *string
+	UsageWallClockMillis    *int64
+	LastEventSequence       int64
+	CreatedAt               pgtype.Timestamptz
+	AdmittedAt              pgtype.Timestamptz
+	StartedAt               pgtype.Timestamptz
+	FinishedAt              pgtype.Timestamptz
 }
