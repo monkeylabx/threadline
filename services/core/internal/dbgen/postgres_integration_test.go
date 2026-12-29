@@ -110,7 +110,7 @@ func applyPostgresTestMigrations(
 
 func knownPostgresTestSuite(suite string) bool {
 	switch suite {
-	case "organization", "member", "space", "channel_dm", "channel_membership", "audit_event", "task_parent", "task_run", "run_approval", "runtime_control_stream":
+	case "organization", "member", "space", "channel_dm", "channel_membership", "audit_event", "task_parent", "task_run", "run_approval", "runtime_control_stream", "runtime_reconciliation":
 		return true
 	default:
 		return false
