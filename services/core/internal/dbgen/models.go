@@ -123,6 +123,15 @@ type DomainResourceAclSnapshot struct {
 	CreatedAt     pgtype.Timestamptz
 }
 
+type DomainRunApprovalEligibleApprover struct {
+	TenantID      string
+	RunID         string
+	ApprovalID    string
+	ActorType     int16
+	ActorID       string
+	SnapshottedAt pgtype.Timestamptz
+}
+
 type DomainRunCancellationIntent struct {
 	TenantID             string
 	CancellationIntentID string
@@ -135,6 +144,38 @@ type DomainRunCancellationIntent struct {
 	SourceApprovalID     *string
 	RequestedAt          pgtype.Timestamptz
 	ConfirmedAt          pgtype.Timestamptz
+}
+
+type DomainRunCapabilityGrant struct {
+	TenantID                   string
+	CapabilityGrantID          string
+	TaskID                     string
+	RunID                      string
+	SourceApprovalID           *string
+	GranteeActorType           int16
+	GranteeActorID             string
+	InitiatorActorType         int16
+	InitiatorActorID           string
+	Capabilities               []int16
+	ScopeChannelIds            []string
+	ScopeDmIds                 []string
+	ScopeEventIds              []string
+	ScopeThreadIds             []string
+	ScopeFileIds               []string
+	ScopeWorkspaceBindingIds   []string
+	ScopeWorkspacePathPrefixes []string
+	ScopeToolIds               []string
+	State                      int16
+	IssuedAt                   pgtype.Timestamptz
+	ExpiresAt                  pgtype.Timestamptz
+	RevokedAt                  pgtype.Timestamptz
+	Nonce                      []byte
+	PolicyVersion              string
+	Signature                  []byte
+	ExecutionDeviceID          string
+	SignatureProfile           int16
+	SigningKeyID               string
+	SignedProjectionVersion    int32
 }
 
 type DomainRunEvent struct {
@@ -164,6 +205,25 @@ type DomainRunExecutionLease struct {
 	IssuedAt          pgtype.Timestamptz
 	ExpiresAt         pgtype.Timestamptz
 	EndedAt           pgtype.Timestamptz
+}
+
+type DomainRunProducerReceipt struct {
+	TenantID          string
+	RuntimeID         string
+	RuntimeGeneration int64
+	RunID             string
+	OwnerGeneration   int64
+	ProducerID        string
+	ProducerPosition  int64
+	ProducerEventID   string
+	EventType         int16
+	SubjectID         *string
+	PayloadCommitment []byte
+	RunEventID        string
+	CanonicalSequence int64
+	ReceiptState      int16
+	CommittedAt       pgtype.Timestamptz
+	ExpiredAt         pgtype.Timestamptz
 }
 
 type DomainRunSafetyBarrier struct {
@@ -231,6 +291,33 @@ type DomainTask struct {
 	CreatedAt             pgtype.Timestamptz
 	DueAt                 pgtype.Timestamptz
 	CompletedAt           pgtype.Timestamptz
+}
+
+type DomainTaskCommandReceipt struct {
+	TenantID                string
+	ReceiptID               string
+	NamespaceKind           int16
+	ActorType               int16
+	ActorID                 string
+	DeviceID                string
+	RuntimeID               *string
+	RuntimeGeneration       *int64
+	RunOwnerGeneration      *int64
+	RpcMethod               string
+	OperationID             string
+	RequestCommitment       []byte
+	ReceiptState            int16
+	TaskID                  *string
+	ContextManifestID       *string
+	ContextManifestVersion  *int64
+	RunID                   *string
+	ApprovalID              *string
+	IssuedCapabilityGrantID *string
+	CancellationIntentID    *string
+	DecisionRevision        *int64
+	ResultRevision          *int64
+	CommittedAt             pgtype.Timestamptz
+	ExpiredAt               pgtype.Timestamptz
 }
 
 type DomainTaskContextManifest struct {
