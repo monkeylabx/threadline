@@ -17,8 +17,10 @@ Context Manifests, and sealed Task participant sets for Slice A (G5-1).
 Migration `000014` adds TaskRun execution attempts, explicit no-workspace
 RunExecutionLeases, durable first-wins RunCancellationIntents, immutable
 RunSafetyBarriers, and Core-allocated contiguous C2 RunEvents for Slice A
-(G5-2a). This directory does not yet define Session, Device, key, or recovery
-tables.
+(G5-2a). Migration `000015` adds Run Approvals, sealed eligible-approver
+snapshots, v1 signed CapabilityGrant lifecycle relations, and durable command
+and producer event receipts with tombstones for Slice A (G5-2b). This directory
+does not yet define Session, Device, key, or recovery tables.
 
 ## Migration rules
 
@@ -636,6 +638,42 @@ PGHOST=127.0.0.1 PGPORT=5432 PGUSER=threadline_postgres_dev \
   make -C db task-run-test
 THREADLINE_TEST_POSTGRES_DSN='<operator-supplied maintenance DSN>' \
   make -C db task-run-go-test
+```
+
+## Run Approval, CapabilityGrant, and command/producer receipt persistence
+
+Migration `000015` completes GAP G5-2 (#490) from
+[Core Task control](../docs/contracts/slice-a-task-control.md),
+[Runtime control delivery](../docs/contracts/runtime-control-delivery.md), and
+[Task control authorization](../docs/contracts/task-control-authorization.md):
+
+- `domain.run_approvals` and `domain.run_approval_eligible_approvers` store
+  tenant-composite prepared-action Approvals with a partial unique index
+  permitting at most one active or unreconciled action per Run, a restricted
+  32-byte `HMAC_SHA256_V1` commitment (omitted from C2 summary reads), mutually
+  exclusive `EncryptedField` vs `DevAuthoredField` `justification` and optional
+  `decision_note` matching the parent Task's pinned authored profile, deferred
+  commit sealing of 1–16 Human eligible approvers, `ONCE`-only scope, and unique
+  `consumption_id` assignment. `000015` also binds `source_approval_id` on
+  `domain.run_cancellation_intents` and `domain.run_safety_barriers` to
+  `domain.run_approvals` via composite foreign keys.
+- `domain.run_capability_grants` stores all 16 immutable properties of the v1
+  Ed25519 JCS signed `CapabilityGrant` projection plus its 64-byte signature and
+  tenant-unique 32-byte nonce, allowing mutation only on `state` (`ACTIVE ->
+  EXPIRED | REVOKED`) and `revoked_at`.
+- `domain.task_command_receipts` and `domain.run_producer_receipts` store
+  Human and Runtime command deduplication bindings and contiguous 1-based
+  `RUN_STARTED` producer-event mappings to canonical `domain.run_events`
+  sequences, using permanent `RETENTION_EXPIRED` tombstones (never row deletion)
+  so retired keys cannot reopen or recreate work.
+
+Run the PostgreSQL 16.4 shell persistence matrix and typed Go integration tests:
+
+```text
+PGHOST=127.0.0.1 PGPORT=5432 PGUSER=threadline_postgres_dev \
+  make -C db run-approval-test
+THREADLINE_TEST_POSTGRES_DSN='<operator-supplied maintenance DSN>' \
+  make -C db run-approval-go-test
 ```
 
 ## Query generation
