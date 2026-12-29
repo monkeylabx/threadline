@@ -243,6 +243,138 @@ type DomainRunSafetyBarrier struct {
 	ClearedAt                  pgtype.Timestamptz
 }
 
+type DomainRuntimeControlAckReceipt struct {
+	TenantID                    string
+	AckReceiptID                string
+	OperatorActorType           int16
+	OperatorActorID             string
+	DeviceID                    string
+	RuntimeID                   string
+	RuntimeGeneration           int64
+	RpcMethod                   string
+	OperationID                 string
+	ConnectionEpoch             int64
+	AcknowledgedDeliveryID      string
+	AcknowledgedSequence        int64
+	HandlingOutcome             int16
+	CommittedCheckpointSequence int64
+	RequestCommitment           []byte
+	ReceiptState                int16
+	AcknowledgedAt              pgtype.Timestamptz
+	ExpiredAt                   pgtype.Timestamptz
+}
+
+type DomainRuntimeControlEnvelope struct {
+	TenantID                        string
+	RuntimeID                       string
+	RuntimeGeneration               int64
+	Sequence                        int64
+	DeliveryID                      string
+	ControlProfile                  string
+	TaskID                          string
+	RunID                           string
+	AgentActorType                  int16
+	AgentActorID                    string
+	DeviceID                        string
+	OwnerGeneration                 int64
+	RunFence                        int64
+	ControlRevision                 int64
+	Kind                            int16
+	EncodedSizeBytes                int32
+	DispatchID                      *string
+	DispatchManifestID              *string
+	DispatchManifestVersion         *int64
+	DispatchExpiresAt               pgtype.Timestamptz
+	ApprovalID                      *string
+	ApprovalState                   *int16
+	ActionID                        *string
+	ActionVersion                   *int64
+	DecisionRevision                *int64
+	ConsumptionID                   *string
+	ApprovalExpiresAt               pgtype.Timestamptz
+	InvalidationReason              *int16
+	InvalidationSubjectID           *string
+	InvalidationPolicyVersion       *string
+	CancellationIntentID            *string
+	IntentVersion                   *int64
+	CancelCause                     *int16
+	CancelSourceApprovalID          *string
+	CancelRequestedAt               pgtype.Timestamptz
+	TerminalState                   *int16
+	TerminalFailureReason           *string
+	TerminalCancellationIntentID    *string
+	TerminalCancellationDisposition *int16
+	TerminalSafetyBarrierID         *string
+	TerminalFinishedAt              pgtype.Timestamptz
+	CommittedAt                     pgtype.Timestamptz
+}
+
+type DomainRuntimeControlRunReservation struct {
+	TenantID                string
+	ReservationID           string
+	TaskID                  string
+	RunID                   string
+	RuntimeID               string
+	RuntimeGeneration       int64
+	DeviceID                string
+	ReservedSlots           int32
+	GeneralSlotLimit        int32
+	StopReserveSlots        int32
+	DispatchIssuances       int32
+	PreparedActions         int32
+	GeneralSlotsUsed        int32
+	StopSlotsUsed           int32
+	InvalidationNotified    bool
+	TerminalControlSequence *int64
+	State                   int16
+	ReservedAt              pgtype.Timestamptz
+	ReleasedAt              pgtype.Timestamptz
+}
+
+type DomainRuntimeControlStream struct {
+	TenantID              string
+	RuntimeID             string
+	RuntimeGeneration     int64
+	OperatorActorType     int16
+	OperatorActorID       string
+	DeviceID              string
+	CredentialID          string
+	CredentialVersion     int64
+	ConsumerMode          int16
+	ConnectionEpoch       int64
+	RetainedFloorSequence int64
+	HeadSequence          int64
+	CheckpointSequence    int64
+	ActiveRunReservations int32
+	ReservedControlSlots  int32
+	State                 int16
+	CreatedAt             pgtype.Timestamptz
+	UpdatedAt             pgtype.Timestamptz
+	RevokedAt             pgtype.Timestamptz
+	RetiredAt             pgtype.Timestamptz
+}
+
+type DomainRuntimeRunDispatch struct {
+	TenantID                    string
+	DispatchID                  string
+	TaskID                      string
+	RunID                       string
+	RuntimeID                   string
+	RuntimeGeneration           int64
+	DeviceID                    string
+	DispatchNumber              int32
+	OwnerGeneration             int64
+	RunFence                    int64
+	ControlRevision             int64
+	ContextManifestID           string
+	ContextManifestVersion      int64
+	State                       int16
+	AdmittedWorkerIncarnationID *string
+	IssuedAt                    pgtype.Timestamptz
+	ExpiresAt                   pgtype.Timestamptz
+	ResolvedAt                  pgtype.Timestamptz
+}
+
 type DomainSpace struct {
 	TenantID     string
 	SpaceID      string
