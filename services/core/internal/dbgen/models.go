@@ -178,6 +178,28 @@ type DomainRunCapabilityGrant struct {
 	SignedProjectionVersion    int32
 }
 
+type DomainRunCleanupEvidence struct {
+	TenantID                         string
+	EvidenceID                       string
+	TaskID                           string
+	RunID                            string
+	ReconciliationAssignmentID       *string
+	ReconciliationAssignmentRevision *int64
+	CancellationIntentID             *string
+	SafetyBarrierID                  *string
+	RuntimeID                        string
+	RuntimeGeneration                int64
+	DeviceID                         string
+	OwnerGeneration                  int64
+	RunFence                         int64
+	WorkerIncarnationID              string
+	ContainmentProfileID             string
+	EvidenceFormatVersion            int32
+	Verdict                          int16
+	MinimizedReason                  string
+	RecordedAt                       pgtype.Timestamptz
+}
+
 type DomainRunEvent struct {
 	TenantID        string
 	RunID           string
@@ -241,6 +263,60 @@ type DomainRunSafetyBarrier struct {
 	ClearanceReconciliationID  *string
 	RecordedAt                 pgtype.Timestamptz
 	ClearedAt                  pgtype.Timestamptz
+}
+
+type DomainRunSafetyBarrierResolution struct {
+	TenantID             string
+	ResolutionID         string
+	TaskID               string
+	RunID                string
+	SafetyBarrierID      string
+	OwnerGeneration      int64
+	VerifierActorType    int16
+	VerifierActorID      string
+	VerificationSource   string
+	CleanupEvidenceID    *string
+	ReconciledApprovalID *string
+	AuditEventID         string
+	MinimizedRationale   string
+	ResolvedAt           pgtype.Timestamptz
+}
+
+type DomainRuntimeAuthorityReceipt struct {
+	TenantID                   string
+	ReceiptID                  string
+	NamespaceKind              int16
+	OperatorActorType          *int16
+	OperatorActorID            *string
+	ReconciliationAssignmentID *string
+	DeviceID                   string
+	RuntimeID                  string
+	RuntimeGeneration          int64
+	TaskID                     string
+	RunID                      string
+	OwnerGeneration            int64
+	WorkerIncarnationID        *string
+	RpcMethod                  string
+	OperationID                string
+	RequestCommitment          []byte
+	AdmissionID                *string
+	DispatchID                 *string
+	ExecutionLeaseID           *string
+	ApprovalID                 *string
+	DecisionRevision           *int64
+	ActionID                   *string
+	ActionVersion              *int64
+	ConsumptionID              *string
+	CleanupEvidenceID          *string
+	CommittedTerminalState     *int16
+	CancellationIntentID       *string
+	CancellationDisposition    *int16
+	SafetyBarrierID            *string
+	SafetyBarrierState         *int16
+	ResultControlRevision      int64
+	ReceiptState               int16
+	CommittedAt                pgtype.Timestamptz
+	ExpiredAt                  pgtype.Timestamptz
 }
 
 type DomainRuntimeControlAckReceipt struct {
@@ -352,6 +428,31 @@ type DomainRuntimeControlStream struct {
 	UpdatedAt             pgtype.Timestamptz
 	RevokedAt             pgtype.Timestamptz
 	RetiredAt             pgtype.Timestamptz
+}
+
+type DomainRuntimeReconciliationAssignment struct {
+	TenantID                   string
+	AssignmentID               string
+	AssignmentRevision         int64
+	TaskID                     string
+	RunID                      string
+	OperatorActorType          int16
+	OperatorActorID            string
+	RuntimeID                  string
+	RuntimeGeneration          int64
+	DeviceID                   string
+	OwnerGeneration            int64
+	RunFence                   int64
+	WorkerIncarnationID        string
+	Audience                   string
+	CredentialID               string
+	TokenDigest                []byte
+	TargetCancellationIntentID *string
+	TargetSafetyBarrierID      *string
+	State                      int16
+	IssuedAt                   pgtype.Timestamptz
+	ExpiresAt                  pgtype.Timestamptz
+	RevokedAt                  pgtype.Timestamptz
 }
 
 type DomainRuntimeRunDispatch struct {
